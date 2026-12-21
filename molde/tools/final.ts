@@ -58,7 +58,17 @@ export async function final(nome: string, dirP: string, plano: Plano, o: { conco
   const tempos: Record<string, string> = {};
   const qdir = path.join(TMP, 'molde-quadros', nome); fs.rmSync(qdir, { recursive: true, force: true }); fs.mkdirSync(qdir, { recursive: true });
   let t = Date.now();
-  await renderQuadros(plano, nome, qdir, { concorrencia: conc, progresso: s => o.log('  render: ' + s) });
+  // Linux sem GPU: o SwiftShader usa 1 núcleo por navegador → vários navegadores, cada um com uma faixa
+  const paralelos = process.platform === 'win32' ? 1 : Math.max(1, (cfg as any).paralelosNuvem ?? 4);
+  if (paralelos > 1) {
+    await obterBundle(); // um bundle só, antes dos navegadores (senão o webpack corre consigo mesmo)
+    const n = plano.quadros, passo = Math.ceil(n / paralelos);
+    const faixas: [number, number][] = [];
+    for (let i = 0; i < n; i += passo) faixas.push([i, Math.min(n - 1, i + passo - 1)]);
+    await Promise.all(faixas.map((f, i) => renderQuadros(plano, nome, qdir, { concorrencia: 1, faixa: f, progresso: s => o.log(`  render ${i + 1}/${faixas.length}: ` + s) })));
+  } else {
+    await renderQuadros(plano, nome, qdir, { concorrencia: conc, progresso: s => o.log('  render: ' + s) });
+  }
   tempos.render = ms(t); const segRender = (Date.now() - t) / 1000;
   o.log(`render: ${plano.quadros} quadros em ${tempos.render} (${(segRender / plano.duracao * 60 / 60).toFixed(1)} min por minuto de vídeo, concorrência ${conc})`);
   // detector de faixas nos JPGs; re-renderiza só os quebrados (até 2 vezes, depois com concorrência 1)

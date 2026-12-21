@@ -2,6 +2,9 @@
 
 Este arquivo é o pedido de cada rodada agendada (3 por dia). O andre está viajando até pelo menos 4/jan/2027 e **pediu para postar sem aprovação**. Fale em português nas notas; o vídeo é em inglês.
 
+## Regra número 1 do andre
+**Vídeo que ninguém consegue passar direto**: curiosidade no gancho (1ª frase e 1º quadro), e em tudo depois dele. Cada frase abre uma pergunta que só a próxima responde; nada de introdução, nada de pausa morta. Antes de renderizar, leia o roteiro como um espectador com o dedo no botão de pular: se alguma frase não puxa a próxima, reescreva. Estude `config/analise-ricksclips.md` (ganchos, ritmo e números das referências) para cada roteiro.
+
 ## 0. Preparar (≈3 min)
 ```
 bash nuvem/preparar.sh          # npm ci, pacotes Python, modelos Kokoro, variáveis
@@ -26,10 +29,10 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 1. Comprima para postar: `bash nuvem/publicavel.sh <nome>` → `publicar/<AAAA-MM-DD>-<nome>.mp4` (≤ 60 MB).
 2. Faça commit só desse arquivo no ramo `publicar` e dê push. O link público é
    `https://raw.githubusercontent.com/<dono>/<repo>/publicar/publicar/<arquivo>.mp4`. Confira com `curl -sI` que responde 200 e `video/mp4` ou `application/octet-stream`.
-3. Pelo conector **Buffer**, crie o post no **TikTok** e no **YouTube** com esse link, agendado para o próximo horário livre da grade abaixo:
+3. Pelo conector **Buffer**, crie o post do **mesmo vídeo** no **TikTok** e no **YouTube** com esse link, agendado para o próximo horário livre da grade abaixo:
    - Grade (horário de Brasília): **14:00, 19:00, 22:00** (público dos EUA: meio-dia, 17h e 20h em Nova York).
-   - Legenda TikTok: frase-gancho curta + 3 a 5 hashtags (#history #storytime #didyouknow + do tema). Marque **conteúdo gerado por IA** se a opção existir.
-   - YouTube: título ≤ 70 caracteres com o gancho + `#shorts`; descrição com 1 linha e as fontes.
+   - Legenda TikTok: frase-gancho curta que dá vontade de assistir + **sempre** 4 a 6 hashtags (#history #storytime #didyouknow #animation + 1 ou 2 do tema). Marque **conteúdo gerado por IA** se a opção existir.
+   - YouTube: título ≤ 70 caracteres com o gancho + `#shorts`; descrição com 1 linha, as mesmas hashtags e as fontes.
 4. Acrescente uma linha em `dados/posts.jsonl`: `{"data","nome","titulo","tema","gancho","duracao_s","horario","buffer_ids","url_video"}`.
 5. Commit de `projects/<nome>/` (sem mp4/wav), `dados/` e qualquer peça nova do motor no ramo principal, e push.
 
