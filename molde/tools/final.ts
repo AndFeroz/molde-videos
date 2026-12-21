@@ -69,6 +69,14 @@ export async function final(nome: string, dirP: string, plano: Plano, o: { conco
   } else {
     await renderQuadros(plano, nome, qdir, { concorrencia: conc, progresso: s => o.log('  render: ' + s) });
   }
+  // faixas paralelas saem com preenchimento diferente (element-158 vs element-0868): padroniza para 4 dígitos
+  for (const f of fs.readdirSync(qdir)) {
+    const m = /^element-(\d+)\.jpeg$/.exec(f); if (!m) continue;
+    const novo = `element-${m[1].padStart(4, '0').replace(/^0+(?=\d{4,})/, '')}.jpeg`;
+    if (novo !== f) fs.renameSync(path.join(qdir, f), path.join(qdir, novo));
+  }
+  { const n = fs.readdirSync(qdir).filter(f => f.startsWith('element-')).length;
+    if (n !== plano.quadros) throw new Error(`faltam quadros: ${n} de ${plano.quadros}`); }
   tempos.render = ms(t); const segRender = (Date.now() - t) / 1000;
   o.log(`render: ${plano.quadros} quadros em ${tempos.render} (${(segRender / plano.duracao * 60 / 60).toFixed(1)} min por minuto de vídeo, concorrência ${conc})`);
   // detector de faixas nos JPGs; re-renderiza só os quebrados (até 2 vezes, depois com concorrência 1)
