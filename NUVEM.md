@@ -29,8 +29,14 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 
 ## 3. Publicar (≈5 min)
 1. Comprima para postar: `bash nuvem/publicavel.sh <nome>` → `publicar/<AAAA-MM-DD>-<nome>.mp4` (≤ 60 MB).
-2. Faça commit só desse arquivo no ramo `publicar` e dê push. O link público é
-   `https://raw.githubusercontent.com/<dono>/<repo>/publicar/publicar/<arquivo>.mp4`. Confira com `curl -sI` que responde 200 e `video/mp4` ou `application/octet-stream`.
+2. Publique o link: o ramo `publicar` é um ramo à parte só com vídeos, recriado a cada vez (não acumula histórico). Mantenha os 12 vídeos mais recentes:
+   ```
+   rm -rf /tmp/pub && mkdir -p /tmp/pub/publicar && cd /tmp/pub && git init -q -b publicar
+   # copie para /tmp/pub/publicar/ os 11 mp4 mais recentes que já estavam lá (baixe do raw se preciso, veja dados/posts.jsonl) + o novo
+   git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "Vídeos para postar"
+   git remote add origin https://github.com/AndFeroz/molde-videos && git push -q -f origin publicar
+   ```
+   O link é `https://raw.githubusercontent.com/AndFeroz/molde-videos/publicar/publicar/<arquivo>.mp4` (testado: responde 200). Confira com `curl -sI`. Se o Buffer recusar o link (tipo de arquivo), tente `https://cdn.jsdelivr.net/gh/AndFeroz/molde-videos@publicar/publicar/<arquivo>.mp4`. Nunca apague um vídeo que ainda está agendado no Buffer.
 3. Pelo conector **Buffer**, crie o post do **mesmo vídeo** no **TikTok** e no **YouTube** com esse link, agendado para o próximo horário livre da grade abaixo:
    - Grade (horário de Brasília): **14:00, 19:00, 22:00** (público dos EUA: meio-dia, 17h e 20h em Nova York).
    - Legenda TikTok: frase-gancho curta que dá vontade de assistir + **sempre** a hashtag da marca **#WaitWhatTales** (em todo post, nas duas redes) + 4 a 6 hashtags (#history #storytime #didyouknow #animation + 1 ou 2 do tema). Marque **conteúdo gerado por IA** se a opção existir.
@@ -45,6 +51,12 @@ Não mande mensagem na thread nem anexe vídeo. Só registre em `dados/rodadas.m
 - Nada de subagentes. Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
 - Anote em `dados/rodadas.md` quanto tempo a rodada levou e se apareceu aviso de limite.
 - Se uma rodada anterior registrou que o limite acabou, ou a fila do Buffer está cheia, não faça vídeo novo: só estude as métricas, registre e termine.
+
+## 3c. Plano B de postagem (o andre pediu: se o Buffer falhar, poste você mesmo)
+No início de cada rodada (passo 1), confira pelo Buffer o status dos posts dos últimos 3 dias. Se algum **falhou**, ou o horário passou e não saiu, ou o Buffer está desconectado:
+1. Tente reagendar no Buffer uma vez.
+2. Se continuar falhando, use o conector **Taisly** (conta grátis, só **5 posts no total**, é reserva): `taisly_platforms_list`; se TikTok/YouTube não estiverem ligados lá, registre em `dados/rodadas.md` e avise o andre em 2 linhas na thread (só nesse caso). Se estiverem, `taisly_posts_validate` e depois `taisly_posts_create` com `confirmed: true`, o mesmo link público, mesma legenda/hashtags, TikTok com `is_aigc: true` e `status: PUBLIC_TO_EVERYONE`, YouTube `public`. Conte quantos posts do Taisly já foram usados.
+3. Registre tudo em `dados/rodadas.md`.
 
 ## 4. Fechar
 Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o que melhorar. Se a fila do Buffer já tiver 9 ou mais posts agendados em alguma conta, não crie vídeo novo nesta rodada (o grátis aceita até 10).
