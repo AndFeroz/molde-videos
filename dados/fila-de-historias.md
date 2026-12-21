@@ -3,7 +3,7 @@
 Regra: escolha a 1ª história ainda não postada (veja `dados/posts.jsonl`). Antes de escrever, faça a checagem de viabilidade (10 min no máximo): cada objeto, lugar, pose e ação central tem que estar em `molde/CATALOGO.md`. Se faltar peça central, pule para a próxima da fila. Só crie peça nova se for simples (um objeto) e a história for muito boa.
 
 ## Prontas para render (já aprovadas pelo andre ou quase)
-1. **Backfire** (`projects/backfire-molde`, o andre gostou). Rode `npm run voz backfire-molde` (o voz.wav não está no git) e `npm run final backfire-molde`; depois 2b. Pode trocar o gancho se o revisor pedir (sem zoom no rosto).
+1. **Backfire (ADIADA 21/12: reprovada 3x, ver rodadas.md)** (`projects/backfire-molde`, o andre gostou). Rode `npm run voz backfire-molde` (o voz.wav não está no git) e `npm run final backfire-molde`; depois 2b. Pode trocar o gancho se o revisor pedir (sem zoom no rosto).
 2. **Canary v2** (`projects/canary-in-the-mine`). O revisor exigiu: (a) gancho novo, ex. "For a hundred years, miners trusted their lives to a bird that died first." (b) sempre alguém em quadro, nada de entrada vazia (cenas 'You see', 'Then one', 'Well'); (c) pés no chão do novato (cenas 'Every morning', 'The men'); (d) gaiola presa pela mão e reta (`segura`), contradição de 22 s; (e) cena 'Joe digs' com câmera legível; (f) fecho com close/virada mais forte. Refaça `roteiro.txt` + `voz` + `historia.ts`.
 
 ## Ideias novas (fatos reais; confirme e cite fontes em fontes.md)
