@@ -38,8 +38,8 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 4. Acrescente uma linha em `dados/posts.jsonl`: `{"data","nome","titulo","tema","gancho","duracao_s","horario","buffer_ids","url_video"}`.
 5. Commit de `projects/<nome>/` (sem mp4/wav), `dados/` e qualquer peça nova do motor no ramo principal, e push.
 
-## 3b. Avisar o andre (ele pediu)
-Na thread desta rodada, mande uma mensagem curta em português com: título, horário agendado (Brasília), o link do vídeo e os links dos posts quando existirem. Anexe uma versão leve do vídeo: `ffmpeg -i publicar/<arquivo>.mp4 -vf scale=540:-2 -c:v libx264 -crf 28 -c:a aac -b:a 96k /mnt/project-files/videos-postados/<arquivo>.mp4` (crie a pasta) e passe esse caminho em `attached_outputs`.
+## 3b. NÃO avisar o andre a cada vídeo (ele pediu, gasta token)
+Não mande mensagem na thread nem anexe vídeo. Só registre em `dados/rodadas.md` (e `dados/posts.jsonl`) o que foi agendado, com os links. Só fale com ele na thread se algo **falhar** (Buffer desconectado, limite do plano acabando, render quebrado repetidamente), em 2 linhas.
 
 ## Economia do limite do plano (o limite semanal tem que durar a semana)
 - Nada de subagentes. Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
