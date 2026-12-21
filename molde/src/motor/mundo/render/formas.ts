@@ -183,6 +183,30 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.caixa('tecido', '#3f6fd0', [0.03, 0.06, 0.005], [0, 0.08, 0]);
       m.cil('metal', '#e8b83a', 0.03, 0.03, 0.008, [0, 0.03, 0], 14, [PI / 2, 0, 0]);
       return true;
+    case 'cesta-paes':
+      m.cil('madeira', '#b88a52', 0.17, 0.13, 0.18, [0, 0.09, 0], 12);
+      m.toro('madeira', '#8e5f34', 0.17, 0.012, [0, 0.18, 0], [PI / 2, 0, 0], PI * 2, 14);
+      for (const [x, z] of [[-0.07, 0], [0.07, 0], [0, 0.07], [0, -0.07]] as const) m.bolha('liso', '#d9a05b', 0.075, [x, 0.2, z], [1.3, 0.8, 0.8], 1, [0, z ? PI / 2 : 0, 0]);
+      m.toro('madeira', '#8e5f34', 0.16, 0.01, [0, 0.2, 0], [0, 0, 0], PI, 12);
+      return true;
+    case 'balanca':
+      m.toro('metal', '#d0a043', 0.04, 0.008, [0, 0.46, 0], [0, 0, 0], PI * 2, 10);
+      m.cil('metal', '#d0a043', 0.008, 0.008, 0.2, [0, 0.34, 0], 6);
+      m.caixa('metal', '#d0a043', [0.36, 0.016, 0.016], [0, 0.24, 0]);
+      for (const x of [-0.17, 0.17]) {
+        m.cil('metal', '#a8864a', 0.004, 0.004, 0.14, [x, 0.17, 0], 4);
+        m.cil('metal', '#d0a043', 0.09, 0.05, 0.025, [x, 0.095, 0], 12);
+      }
+      m.bolha('liso', '#d9a05b', 0.05, [-0.17, 0.13, 0], [1.3, 0.8, 0.9], 1);
+      return true;
+    case 'tronco':
+      for (const x of [-0.75, 0.75]) m.caixa('madeira', '#7a4e2a', [0.12, 1.3, 0.14], [x, 0.65, 0]);
+      m.caixa('madeira', '#9a6a3c', [1.6, 0.16, 0.1], [0, 0.35, 0]);
+      m.caixa('madeira', '#9a6a3c', [1.6, 0.16, 0.1], [0, 1.0, 0]);
+      m.caixa('madeira', '#9a6a3c', [1.6, 0.14, 0.1], [0, 0.52, 0.0]);
+      for (const x of [-0.35, 0.35]) m.cil('madeira', '#3b2a1a', 0.07, 0.07, 0.12, [x, 0.435, 0.0], 10, [PI / 2, 0, 0]);
+      m.cil('madeira', '#3b2a1a', 0.1, 0.1, 0.12, [0, 0.435, 0.0], 12, [PI / 2, 0, 0]);
+      return true;
     case 'saco':
       m.bolha('tecido', '#c9a66e', 0.24, [0, 0.26, 0], [0.95, 1.1, 0.75], 1);
       m.cil('tecido', '#c9a66e', 0.06, 0.12, 0.14, [0, 0.52, 0], 7); m.toro('tecido', '#8a6a40', 0.06, 0.012, [0, 0.5, 0], [PI / 2, 0, 0]);

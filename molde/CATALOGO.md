@@ -186,6 +186,9 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `multa` | 0.15×0.24×0.01 | sim | papel de multa amarelo com carimbo vermelho |
 | `medalha` | 0.07×0.11×0.01 | sim | medalha de ouro com fita azul |
 | `saco` | 0.45×0.62×0.35 | sim | saco de estopa cheio, amarrado em cima |
+| `cesta-paes` | 0.40×0.40×0.30 | sim | cesta de vime cheia de pães dourados, com alça |
+| `balanca` | 0.40×0.50×0.10 | sim | balança de pratos de latão com um pão num prato, segurada pela argola |
+| `tronco` | 1.60×1.30×0.30 |  | tronco de madeira (stocks) com dois buracos para mãos e cabeça |
 | `caixa` | 0.60×0.50×0.60 |  | caixa de madeira com tábuas e travessas |
 | `barril` | 0.60×0.85×0.60 |  | barril de carvalho com aros de ferro |
 | `cadeira` | 0.46×0.92×0.46 |  | cadeira de madeira (assento a 0,45 m) |

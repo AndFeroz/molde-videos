@@ -29,6 +29,9 @@ export const OBJETOS = {
   medalha: { descricao: 'medalha de ouro com fita azul', tamanho: [0.07, 0.11, 0.012], pega: [0, 0.1, 0], portatil: true },
   saco: { descricao: 'saco de estopa cheio, amarrado em cima', tamanho: [0.45, 0.62, 0.35], pega: [0, 0.6, 0], portatil: true },
   // ── móveis e cenário pequeno ──
+  'cesta-paes': { descricao: 'cesta de vime cheia de pães dourados, com alça', tamanho: [0.4, 0.4, 0.3], pega: [0, 0.4, 0], ponta: [0, 0.2, 0], portatil: true },
+  balanca: { descricao: 'balança de pratos de latão com um pão num prato, segurada pela argola', tamanho: [0.4, 0.5, 0.1], pega: [0, 0.5, 0], ponta: [0, 0.2, 0], portatil: true },
+  tronco: { descricao: 'tronco de madeira (stocks) com dois buracos para mãos e cabeça', tamanho: [1.6, 1.3, 0.3], portatil: false },
   caixa: { descricao: 'caixa de madeira com tábuas e travessas', tamanho: [0.6, 0.5, 0.6], portatil: false },
   barril: { descricao: 'barril de carvalho com aros de ferro', tamanho: [0.6, 0.85, 0.6], portatil: false },
   cadeira: { descricao: 'cadeira de madeira (assento a 0,45 m)', tamanho: [0.46, 0.92, 0.46], portatil: false },
