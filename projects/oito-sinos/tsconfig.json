@@ -1,0 +1,11 @@
+{
+  "extends": "../../molde/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": [
+      "../../molde/node_modules/@types"
+    ]
+  },
+  "include": [
+    "historia.ts"
+  ]
+}

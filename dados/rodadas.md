@@ -1,0 +1,2 @@
+# Rodadas automáticas
+

@@ -1,0 +1,79 @@
+// Junta as áreas no browser: só DESENHA o Estado (nenhuma decisão de história aqui).
+import * as THREE from 'three';
+import type { ContextoRender, Estado, Plano } from '../motor/nucleo/tipos';
+import { CAMADA_SEM_TINTA } from '../motor/nucleo/tipos';
+import type { Compositor, ModuloAmbiente, ModuloEfeitos, ModuloLugar, ModuloObjeto, ModuloPersonagem } from '../motor/nucleo/render-tipos';
+import { construirLugar, criarAmbiente, criarObjeto } from '../motor/mundo/render';
+import { criarPersonagem } from '../motor/personagens/render';
+import { criarEfeitos } from '../motor/efeitos/render';
+import { criarCompositor } from '../motor/efeitos/pos';
+
+export class Mundo3D {
+  renderer: THREE.WebGLRenderer;
+  cena = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 1500);
+  ctx: ContextoRender;
+  ambiente: ModuloAmbiente;
+  efeitos: ModuloEfeitos;
+  compositor: Compositor;
+  lugares = new Map<string, ModuloLugar>();
+  personagens = new Map<string, ModuloPersonagem>();
+  objetos = new Map<string, ModuloObjeto>();
+
+  constructor(canvas: HTMLCanvasElement, public plano: Plano, largura: number, altura: number) {
+    this.ctx = { escalaPx: altura / 1920, largura, altura };
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(1);
+    this.renderer.setSize(largura, altura, false);
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.camera.layers.enable(CAMADA_SEM_TINTA);
+    this.ambiente = criarAmbiente(this.cena, this.ctx); this.cena.add(this.ambiente.grupo);
+    this.efeitos = criarEfeitos(plano, this.ctx); this.cena.add(this.efeitos.grupo);
+    this.compositor = criarCompositor(this.renderer, this.ctx);
+  }
+
+  private lugar(nome: string) {
+    let l = this.lugares.get(nome);
+    if (!l) { l = construirLugar(nome, this.plano, this.ctx); this.lugares.set(nome, l); this.cena.add(l.grupo); }
+    return l;
+  }
+
+  desenhar(e: Estado) {
+    for (const [n, l] of this.lugares) l.grupo.visible = n === e.lugar;
+    const L = this.lugar(e.lugar); L.grupo.visible = true; L.atualizar(e, this.plano);
+    this.ambiente.atualizar(e);
+    const vivos = new Set<string>();
+    for (const ep of e.personagens) {
+      let m = this.personagens.get(ep.id);
+      if (!m) { m = criarPersonagem(this.plano.personagens[ep.id], this.ctx); this.personagens.set(ep.id, m); this.cena.add(m.grupo); }
+      m.grupo.visible = ep.visivel; m.atualizar(ep, e); vivos.add(ep.id);
+    }
+    for (const [id, m] of this.personagens) if (!vivos.has(id)) m.grupo.visible = false;
+    const objs = new Set<string>();
+    for (const eo of e.objetos) {
+      let m = this.objetos.get(eo.id);
+      if (!m) { m = criarObjeto(eo.tipo, this.ctx); this.objetos.set(eo.id, m); this.cena.add(m.grupo); }
+      const g = m.grupo; g.visible = true;
+      g.position.set(...eo.pos); g.quaternion.set(...eo.quat); g.scale.setScalar(eo.escala);
+      if (eo.preso) { // objeto na mão fica 4 cm à frente do cartão (a mão do cartão é desenhada por cima)
+        const d = new THREE.Vector3(...e.camera.pos).sub(g.position).setY(0).normalize().multiplyScalar(0.04); g.position.add(d);
+      }
+      m.atualizar(eo, e); objs.add(eo.id);
+    }
+    for (const [id, m] of this.objetos) if (!objs.has(id)) m.grupo.visible = false;
+    this.efeitos.atualizar(e, this.plano, this.camera);
+
+    const c = e.camera, cam = this.camera;
+    cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.alvo);
+    cam.rotateZ(c.rolagem * Math.PI / 180);
+    cam.fov = c.fov; cam.near = 0.1; cam.far = 1500;
+    const { largura: W, altura: H } = this.ctx;
+    if (e.tremida[0] || e.tremida[1]) cam.setViewOffset(W, H, e.tremida[0] * W, e.tremida[1] * H, W, H); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    this.compositor.renderizar(this.cena, cam, e);
+  }
+
+  dispose() { this.renderer.dispose(); }
+}

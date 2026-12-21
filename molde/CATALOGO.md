@@ -1,0 +1,291 @@
+# CATÁLOGO DO MOLDE
+
+> Gerado por `npm run catalogo` a partir do código. Não edite à mão.
+
+## Lugares
+
+### `campo` — vila embaixo, campo de trigo subindo o morro e encosta de mato até o topo (Backfire)
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `rua-tom`
+- combustíveis (fogo): `trigo` (trigo), `mato` (mato)
+
+### `vila` — vila de casinhas em volta de um largo com poço, horta e celeiro
+- hora padrão: `manha` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `poco`, `porta-casa`, `casa`, `celeiro`, `horta`, `carroca`, `estrada`
+
+### `interior-casa` — sala-cozinha de madeira com lareira, mesa, estante e janelas
+- hora padrão: `tarde` · interior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`
+
+### `praca` — praça calçada com chafariz, igreja ao fundo, feira e bancos
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `fonte`, `igreja`, `banco`, `barraca`, `poste`, `feira`
+
+### `rua` — rua de pedra entre sobrados, com calçadas e postes
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `calcada-esq`, `calcada-dir`, `porta`, `esquina`, `poste`, `carroca`
+
+### `porto` — cais de pedra com píer de madeira, barcos, armazéns e mar
+- hora padrão: `manha` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `cais`, `pier`, `barco`, `veleiro`, `ponta-pier`, `armazem`
+
+### `mina` — cânion de rocha com a boca da mina, trilhos, vagonetes e galpão
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `entrada`, `trilho`, `carrinho`, `galpao`, `pedras`
+
+### `estrada` — estrada de terra no interior, entre pastos, cercas e plantações
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `placa`, `curva`, `carroca`, `arvore`, `longe`
+
+## Horas e clima
+
+`manha`, `tarde`, `por-do-sol`, `noite`, `tempestade`
+
+Sem `hora`, o motor faz o arco: hora padrão do lugar → pôr do sol → noite → manhã.
+
+## Planos de câmera
+
+| plano | o que faz |
+|---|---|
+| `gancho` | abertura forte: médio-close baixo no foco, com aproximação |
+| `aberto` | situa o lugar inteiro com o foco pequeno |
+| `medio` | corpo inteiro / cintura do foco |
+| `close-reacao` | rosto do foco (~27 % do quadro, alterna com médio), fundo desfocado |
+| `sobre-o-ombro` | por trás do ombro de um, olhando o outro |
+| `seguir` | acompanha o foco andando |
+| `revelar` | começa perto/baixo e abre revelando o lugar |
+| `aproximar-lento` | aproximação lenta e contínua no foco |
+| `chicote` | chega com chicote de câmera rápido |
+| `crash-zoom` | zoom brusco no rosto até 35 % do quadro (susto, revelação); no máximo 1 a cada 10 s |
+| `de-cima` | visto do alto, quase vertical |
+
+Sem `plano`, o motor escolhe (gancho na 1ª cena, aberto na troca de lugar, close em quem fala...).
+
+## Elenco (combine os dados)
+
+- corpo: `adulto`, `crianca`, `idoso`, `gordo`, `magro-alto`, `forte`
+- roupa: `macacao-azul`, `macacao-verde`, `xadrez-vermelho`, `xadrez-verde`, `xadrez-azul`, `camisa-branca`, `camisa-azul`, `camisa-amarela`, `camiseta-vermelha`, `camiseta-verde`, `camiseta-laranja`, `moletom-roxo`, `casaco-marrom`, `terno-prefeito`, `terno-cinza`, `terno-marrom`, `bombeiro`, `marinheiro`, `mineiro`, `avental-cozinheiro`, `avental-padeiro`, `vestido-vermelho`, `vestido-azul`, `vestido-florido`, `vestido-amarelo`, `soldado`, `policial`, `medico`, `pirata`, `padre`
+- chapeu: `palha`, `bone`, `bone-azul`, `bone-verde`, `cartola`, `capacete-bombeiro`, `capacete-mineiro`, `chapeu-marinheiro`, `touca`, `touca-vermelha`, `touca-chef`, `cowboy`, `quepe`, `quepe-policia`, `capacete-obra`, `boina`, `bandana`, `coco`, `coroa`
+- cabelo: `curto`, `curto-preto`, `curto-loiro`, `curto-ruivo`, `curto-grisalho`, `careca`, `calvo`, `comprido`, `comprido-loiro`, `comprido-preto`, `rabo-de-cavalo`, `coque`, `coque-preto`, `cacheado`, `topete`, `espetado`, `franja`, `trancas`, `liso-lado`
+- e ainda: `bigode`, `barba`, `oculos` (true), `pele` (cor)
+
+## Expressões (por família)
+
+- **calmo**: `neutro`, `calmo`, `atento`, `sereno`, `entediado`
+- **feliz**: `feliz`, `sorridente`, `radiante`, `gargalhada`, `contente`, `orgulhoso`
+- **triste**: `triste`, `choroso`, `desanimado`, `magoado`
+- **bravo**: `bravo`, `furioso`, `irritado`, `emburrado`, `rosnando`
+- **surpreso**: `surpreso`, `chocado`, `espantado`, `boquiaberto`
+- **medo**: `assustado`, `apavorado`, `nervoso`, `receoso`
+- **duvida**: `confuso`, `desconfiado`, `pensativo`, `cetico`
+- **malicia**: `malicioso`, `convencido`, `debochado`, `piscadela`
+- **cansado**: `cansado`, `sonolento`, `exausto`, `tonto`
+- **dor**: `dor`, `enjoado`, `nojo`, `careta`, `morto`
+- **vergonha**: `envergonhado`, `sem-graca`, `timido`
+- **decidido**: `determinado`, `focado`, `confiante`
+
+Total: 51. Quem está em cena troca sozinho para outra expressão da mesma família a cada frase.
+
+## Extras do rosto
+
+`suor`, `lagrima`, `veia`, `rubor`, `estrelas`, `interrogacao`, `exclamacao`, `fumaca`, `coracao`, `gotas`
+
+## Poses (mantidas)
+
+| pose | |
+|---|---|
+| `parado` |  |
+| `maos-na-cintura` |  |
+| `bracos-cruzados` |  |
+| `pensativo` |  |
+| `maos-para-tras` |  |
+| `ombros-caidos` |  |
+| `orgulhoso` |  |
+| `encolhido` |  |
+| `punhos-cerrados` |  |
+| `relaxado` |  |
+| `maos-no-bolso` |  |
+| `braco-levantado` |  |
+| `agachado` |  |
+| `maos-juntas` |  |
+| `pernas-abertas` |  |
+
+## Gestos (curtos, numa palavra)
+
+| gesto | |
+|---|---|
+| `aponta` |  |
+| `aponta-cima` |  |
+| `acena` |  |
+| `levanta-mao` |  |
+| `ombros` |  |
+| `coca-cabeca` |  |
+| `mao-no-queixo` |  |
+| `punho` |  |
+| `positivo` |  |
+| `mao-na-testa` |  |
+| `abre-bracos` |  |
+| `mostra` |  |
+| `recua` |  |
+| `assente` |  |
+| `nega` |  |
+| `chama` |  |
+| `sacode-punho` |  |
+| `bate-palma` |  |
+| `maos-na-cabeca` |  |
+| `pede-calma` |  |
+
+## Ações (`acao: { quem: "nome:alvo" }`)
+
+| ação | |
+|---|---|
+| `anda` | anda até a marca (anda:<marca>) |
+| `corre` | corre até a marca (corre:<marca>) |
+| `encosta-tocha` | agacha e encosta a ponta da tocha no chão/combustível à frente (contato 0,12 s depois da palavra) |
+| `pega` | abaixa e pega algo do chão |
+| `solta` | abre a mão e deixa cair |
+| `entrega` | estende o braço para o alvo |
+| `bate` | soco/batida na direção do alvo |
+| `pula` | pulo no lugar |
+| `comemora` | pulo com o punho para cima |
+| `cai` | cai de costas e fica no chão até "levanta" |
+| `tropeca` | tropeça e se equilibra |
+| `senta` | senta (no objeto alvo ou no chão) até "levanta" |
+| `levanta` | levanta (de sentado ou caído) |
+| `agacha` | agacha e fica agachado até "levanta" |
+| `empurra` | empurra com as duas mãos |
+| `puxa` | puxa com as duas mãos |
+| `cava` | cava (3 golpes) |
+| `martela` | martela (3 golpes) |
+| `joga` | arremessa por cima do ombro |
+| `chuta` | chute para a frente |
+| `treme` | treme de medo/frio |
+
+## Objetos
+
+| objeto | tamanho (l×a×p m) | segura? | descrição |
+|---|---|---|---|
+| `tocha` | 0.12×0.75×0.12 | sim | tocha de madeira: cabo reto com a pega embaixo, trapo enrolado no alto e a chama saindo da ponta de cima |
+| `lampiao` | 0.20×0.36×0.20 | sim | lampião de querosene com alça em cima e vidro aceso |
+| `gaiola` | 0.24×0.36×0.24 | sim | gaiola de mina com um canário amarelo no poleiro (alça em cima) |
+| `gaiola-caido` | 0.24×0.36×0.24 | sim | a mesma gaiola com o canário desmaiado deitado no fundo |
+| `gaiola-oxigenio` | 0.34×0.36×0.24 | sim | gaiola de resgate com tanquinho de oxigênio verde ao lado e o canário de pé |
+| `balde` | 0.32×0.32×0.32 | sim | balde de madeira com aros de ferro e alça |
+| `pa` | 0.24×1.30×0.10 | sim | pá de cabo longo, lâmina embaixo |
+| `forcado` | 0.26×1.55×0.06 | sim | forcado de feno com três dentes para cima |
+| `machado` | 0.30×0.85×0.06 | sim | machado de lenhador, cabeça de ferro no alto |
+| `martelo` | 0.13×0.33×0.04 | sim | martelo de carpinteiro |
+| `picareta` | 0.62×0.90×0.06 | sim | picareta de mineiro |
+| `mangueira` | 0.50×0.14×0.50 | sim | mangueira enrolada com esguicho de latão |
+| `sino` | 0.14×0.24×0.14 | sim | sino de mão de latão com cabo de madeira |
+| `xicara` | 0.10×0.07×0.10 | sim | xícara de café com pires |
+| `caneca` | 0.11×0.13×0.11 | sim | caneca grande de barro |
+| `garrafa` | 0.08×0.30×0.08 | sim | garrafa de vidro verde com rolha |
+| `livro` | 0.17×0.24×0.04 | sim | livro de capa vermelha, em pé |
+| `carta` | 0.15×0.21×0.01 | sim | carta dobrada com selo de cera |
+| `multa` | 0.15×0.24×0.01 | sim | papel de multa amarelo com carimbo vermelho |
+| `medalha` | 0.07×0.11×0.01 | sim | medalha de ouro com fita azul |
+| `saco` | 0.45×0.62×0.35 | sim | saco de estopa cheio, amarrado em cima |
+| `caixa` | 0.60×0.50×0.60 |  | caixa de madeira com tábuas e travessas |
+| `barril` | 0.60×0.85×0.60 |  | barril de carvalho com aros de ferro |
+| `cadeira` | 0.46×0.92×0.46 |  | cadeira de madeira (assento a 0,45 m) |
+| `mesa` | 1.50×0.76×0.85 |  | mesa de madeira (tampo a 0,76 m) |
+| `banco` | 1.70×0.85×0.55 |  | banco de praça com encosto |
+| `estante` | 1.30×2.00×0.40 |  | estante com livros e potes |
+| `cama` | 1.20×0.95×2.10 |  | cama de madeira com colcha xadrez |
+| `lareira` | 1.80×1.70×0.70 |  | lareira de pedra com fogo baixo |
+| `tapete` | 2.20×0.02×1.50 |  | tapete oval |
+| `cerca` | 3.00×1.10×0.12 |  | trecho de cerca de madeira (3 m) |
+| `placa` | 0.95×1.90×0.12 |  | placa de madeira num poste |
+| `fardo-feno` | 1.10×0.50×0.50 |  | fardo de feno amarrado |
+| `pedra` | 1.30×0.80×1.10 |  | pedra grande arredondada |
+| `ancora` | 0.90×1.20×0.30 |  | âncora de ferro encostada |
+| `poste` | 0.45×3.80×0.45 |  | poste de luz de ferro com lanterna |
+| `poste-madeira` | 1.20×6.00×0.25 |  | poste de telégrafo de madeira |
+| `barraca` | 2.60×2.60×1.60 |  | barraca de feira com toldo listrado |
+| `carroca` | 1.70×1.35×3.20 |  | carroça de quatro rodas com tábuas laterais |
+| `carrinho-mina` | 0.90×1.05×1.30 |  | vagonete de mina sobre trilhos, cheio de pedra |
+| `trilho` | 1.10×0.14×2.00 |  | trecho de trilho de mina (2 m) |
+| `barco` | 1.50×0.75×4.20 |  | bote a remo de madeira |
+| `veleiro` | 2.80×8.00×8.00 |  | barco de pesca a vela |
+| `arvore` | 4.60×7.00×4.60 |  | árvore de copa redonda |
+| `pinheiro` | 3.20×8.50×3.20 |  | pinheiro alto |
+| `arbusto` | 1.50×1.10×1.50 |  | arbusto redondo |
+| `casa` | 8.00×7.20×6.50 |  | casa de dois andares com telhado de duas águas e chaminé (7,2 m) |
+| `casa-alta` | 7.00×9.80×6.50 |  | sobrado alto e estreito (9,8 m) |
+| `chale` | 7.50×6.00×7.00 |  | chalé térreo de madeira com varanda |
+| `igreja` | 10.00×17.00×20.00 |  | igreja branca com torre do sino e janelas altas (torre de 17 m) |
+| `celeiro` | 9.00×8.00×12.00 |  | celeiro vermelho de madeira |
+| `armazem` | 12.00×8.00×10.00 |  | armazém do porto de tijolo |
+| `poco` | 1.70×2.50×1.70 |  | poço de pedra com telhadinho e balde |
+| `fonte` | 3.60×2.20×3.60 |  | chafariz de pedra com água |
+| `entrada-mina` | 4.40×4.20×2.00 |  | boca de mina com escoras de madeira e lampiões |
+| `escora` | 3.20×3.00×0.30 |  | pórtico de escora de mina |
+| `galpao` | 6.00×4.20×5.00 |  | galpão de tábuas com telhado de zinco |
+
+## Efeitos de cena (`fx` na cena)
+
+| fx | |
+|---|---|
+| `chuva` | chuva caindo |
+| `neve` | neve caindo |
+| `incendio` | incêndio grande que nasce numa marca (incendio:<marca>) |
+| `fumaca` | coluna de fumaça numa marca (fumaca:<marca>) |
+| `brasas` | brasas subindo no ar |
+| `vaga_lumes` | pontinhos de luz no ar (noite) |
+| `cinzas` | cinzas cinzentas caindo devagar (depois do incêndio) |
+
+## Efeitos pontuais (`fx` na batida)
+
+| fx | |
+|---|---|
+| `explosao` | explosão cartoon com estrela e fumaça |
+| `estrelas` | estrelinhas de impacto |
+| `poeira` | nuvem de poeira no chão |
+| `brilho` | brilho/cintilância |
+| `faiscas` | faíscas |
+| `puff` | puff de fumaça |
+| `respingo` | respingo de água |
+| `velocidade` | linhas de velocidade |
+
+## Sons (`som` na batida)
+
+| som | |
+|---|---|
+| `boom` | explosão grave |
+| `acende` | fogo acendendo (whoosh + estalo) |
+| `crepita` | fogo crepitando (1,5 s) |
+| `vidro` | vidro rachando |
+| `batida` | batida na porta (2 toques) |
+| `passos` | passos (4 passos) |
+| `whoosh` | passagem rápida |
+| `pop` | pop curto |
+| `ding` | sino/medalha |
+| `papel` | papel/caneta riscando |
+| `wahwah` | trombone triste |
+| `mastiga` | mordidas |
+| `grito` | grito cartoon (sem voz) |
+| `pulo` | boing |
+| `queda` | baque no chão |
+| `agua` | splash |
+| `sino` | sino de igreja |
+| `porta` | porta rangendo |
+| `moeda` | moedas |
+| `trovao` | trovão |
+| `vento` | rajada de vento |
+| `risada` | risadinha cartoon (sintetizada) |
+| `apito` | apito |
+| `tic` | tique de relógio |
+| `canto` | canário cantando (1,2 s) |
+
+## Música (`musica: [início, meio, fim]`)
+
+| clima | |
+|---|---|
+| `aventura` | marcha pizzicato alegre |
+| `tensao` | pulso grave tenso |
+| `misterio` | notas soltas, menor |
+| `calmo` | acordes suaves |
+| `triunfo` | maior, metais sintéticos |
+| `comico` | staccato bobo |
+

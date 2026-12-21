@@ -1,0 +1,89 @@
+// API DA HISTÓRIA: a única coisa escrita em cada vídeo (projects/<nome>/historia.ts).
+// Tudo é ancorado em PALAVRAS do roteiro. Palavra repetida exige a ocorrência: ["big", 2] (1 = primeira).
+import type { Ancora } from './nucleo/palavras';
+import type { Vec2 } from './nucleo/util';
+import type { NomeAcao, NomeCabelo, NomeChapeu, NomeCorpo, NomeExpressao, NomeExtra, NomeGesto, NomePose, NomeRoupa } from './personagens/catalogo';
+import type { NomeHora, NomeLugar, NomeObjeto } from './mundo/catalogo';
+import type { NomeFx, NomePontual } from './efeitos/catalogo';
+import type { NomePlano } from './camera/catalogo';
+import type { NomeClima, NomeSom } from './som/catalogo';
+
+export type { Ancora };
+export type ComAlvo<N extends string> = N | `${N}:${string}`;
+
+export interface VisualEntrada {
+  corpo: NomeCorpo; roupa?: NomeRoupa; chapeu?: NomeChapeu; cabelo?: NomeCabelo;
+  bigode?: boolean; barba?: boolean; oculos?: boolean; pele?: string;
+}
+type PorPersonagem<E extends string, V> = Partial<Record<NoInfer<E>, V>>;
+
+export interface CenaEntrada<E extends string> {
+  /** palavra em que a cena começa (vai até a próxima cena) */
+  de: Ancora;
+  lugar?: NomeLugar;                    // herda da cena anterior
+  hora?: NomeHora;                      // padrão: arco automático claro → escuro → claro
+  plano?: NomePlano;                    // padrão: escolhido pelo ritmo
+  /** quem a câmera mostra: personagem(ns), "marca:<nome>", "objeto:<id>" ou "fogo" */
+  foco?: NoInfer<E> | NoInfer<E>[] | `marca:${string}` | `objeto:${string}` | 'fogo';
+  /** onde cada um está: marca, ou [de, para] para andar durante a cena. Omitido: herda. */
+  quem?: PorPersonagem<E, string | [string, string] | [string, string, 'corre']>;
+  /** tira personagens da cena */
+  sai?: NoInfer<E>[];
+  segura?: PorPersonagem<E, NomeObjeto | null>;
+  rosto?: PorPersonagem<E, NomeExpressao>;
+  pose?: PorPersonagem<E, NomePose>;
+  olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
+  fx?: ComAlvo<NomeFx>[];
+  /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number }>;
+  transicao?: 'corte' | 'chicote' | 'dissolve' | 'glide';
+  dof?: boolean;
+}
+
+export interface BatidaEntrada<E extends string> {
+  em: Ancora;
+  acao?: PorPersonagem<E, ComAlvo<NomeAcao>>;
+  rosto?: PorPersonagem<E, NomeExpressao>;
+  gesto?: PorPersonagem<E, ComAlvo<NomeGesto>>;
+  pose?: PorPersonagem<E, NomePose>;
+  extra?: PorPersonagem<E, NomeExtra>;
+  olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
+  segura?: PorPersonagem<E, NomeObjeto | null>;
+  /** efeito pontual: "explosao" (no foco) ou "explosao:<personagem|marca>" */
+  fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
+  flash?: boolean;
+  /** força da tremida 0..1 */
+  tremida?: number;
+  som?: NomeSom | NomeSom[];
+  /** só para leitura (relatórios): o que acontece aqui */
+  evento?: string;
+}
+
+export interface FalaEntrada<E extends string> { de: Ancora; ate: Ancora; quem: NoInfer<E> }
+
+export interface FogoEntrada<E extends string> {
+  /** nasce na ponta da tocha de alguém (na ação "encosta-tocha") ou numa marca */
+  nasce: { tocha: NoInfer<E> } | { marca: string; em?: Ancora };
+  vento?: Vec2;
+  velocidade?: number;
+  escala?: number;
+  /** calibra a velocidade: a frente chega nesta marca nesta palavra */
+  chega?: { marca: string; em: Ancora };
+}
+
+export interface HistoriaEntrada<E extends string> {
+  titulo: string;
+  elenco: Record<E, VisualEntrada>;
+  falas?: FalaEntrada<E>[];
+  cenas: CenaEntrada<E>[];
+  batidas?: BatidaEntrada<E>[];
+  fogos?: Record<string, FogoEntrada<E>>;
+  legenda?: boolean;
+  /** clima da música nos 3 trechos (início, meio, fim) */
+  musica?: [NomeClima, NomeClima, NomeClima];
+  ritmo?: { composicaoS?: number; creepMin?: number; creepMax?: number; rostoMax?: number; rostoClose?: number; crashIntervaloS?: number };
+}
+
+/** marca a história; os tipos dão autocompletar e erro para nome inexistente */
+export function historia<const E extends string>(h: HistoriaEntrada<E>): HistoriaEntrada<E> { return h; }
+export type HistoriaQualquer = HistoriaEntrada<string>;
