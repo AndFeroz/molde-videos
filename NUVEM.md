@@ -34,9 +34,9 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de 3 rodadas de correção; se na 3ª ainda reprovar, NÃO poste: registre em `dados/rodadas.md` o que falhou e termine.
 1. Portão automático: `python3 molde/tools/revisar.py projects/<nome>` (duração = plano, sem quadros faltando/congelamento/preto, áudio, marcas do checar). Se REPROVADO, conserte a causa (render quebrado → rode `npm run final` de novo) e repita.
 2. Folhas: `bash nuvem/folhas-revisor.sh <nome>`.
-3. Revisor independente: chame **1 subagente** do tipo `revisor` (definido em `.claude/agents/revisor.md`) com o prompt `Revise projects/<nome>`. Ele devolve APROVADO/REPROVADO com falhas e quem arruma.
+3. Revisor independente, **DUAS passagens completas** (o andre exige revisão 2x): chame o subagente `revisor` (`.claude/agents/revisor.md`; se o tipo não existir, use um subagente geral mandando seguir esse arquivo) com `Revise projects/<nome>`, e depois chame **outro subagente novo** (sem ver o veredito do primeiro) com o mesmo prompt. Na 2ª passagem acrescente: `confira também por extração de quadros exatos (ffmpeg -ss) os momentos de risco: início de cada cena, falas importantes, qualquer personagem perto de parede/objeto`. Os dois devolvem APROVADO/REPROVADO com falhas e quem arruma.
 4. Se REPROVADO: corrija **todas** as falhas graves (história, gancho/roteiro, ou peça do motor conforme o LEIAME), rode de novo `validar`, `checar`, `final` (ou só o necessário), o portão automático, as folhas e chame o revisor outra vez (subagente novo). Falha de gancho: reescreva o roteiro e refaça a voz.
-5. Só avance para o passo 3 com **APROVADO**. Guarde o veredito em `projects/<nome>/REVISAO.md`.
+5. Só avance para o passo 3 se **as duas passagens APROVAREM** na mesma versão do vídeo. Qualquer correção reinicia as duas passagens. Guarde os 2 vereditos em `projects/<nome>/REVISAO.md`.
 Falhas recorrentes que o revisor achar: anote em `molde/LICOES.md` (uma linha) e, se for do motor, conserte o motor (com `npm run testar`) para nunca mais acontecer.
 
 ## 3. Publicar (≈5 min)

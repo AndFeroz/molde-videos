@@ -26,4 +26,4 @@ FALHAS GRAVES (bloqueiam):
 - [tempo/quadro] descrição → como arrumar (arquivo dono)
 FALHAS LEVES (não bloqueiam):
 - ...
-Só APROVE se não houver falha grave e o gancho for nota ≥ 8.
+Só APROVE se não houver falha grave e o gancho for nota ≥ 8. Você é a 1ª ou a 2ª de duas passagens independentes: não presuma que a outra achou tudo; extraia quadros exatos dos momentos de risco antes de aprovar.
