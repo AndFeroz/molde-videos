@@ -19,6 +19,9 @@ bash nuvem/preparar.sh          # npm ci, pacotes Python, modelos Kokoro, variá
 ```
 Se algo falhar aqui, anote em `dados/rodadas.md` e pare (não invente vídeo).
 
+## 0b. PRIMEIRO: postar vídeo aprovado que já está pronto (urgente, andre quer hoje)
+Se `dados/fila-postar.md` listar vídeo `pendente`: NÃO faça vídeo novo antes. Link raw do ramo `publicar` (curl 200), Buffer `upload_asset` + `create_post` TikTok+YouTube (legenda/hashtags no arquivo, #WaitWhatTales), **postar o mais cedo possível** (agora, `shareNow`/primeiro horário livre; o dia foi perdido), log em `dados/posts.jsonl`, marcar `postado` no arquivo e push em main. Só depois siga para o vídeo da rodada.
+
 ## 1. Estudar antes de escrever (≈5 min)
 1. Leia `dados/aprendizados.md` (o que funcionou e o que não) e as últimas 15 linhas de `dados/posts.jsonl`.
 2. Pelo conector **Buffer**, puxe as métricas dos posts publicados há mais de 24 h que ainda não têm números em `dados/posts.jsonl` (views, curtidas, comentários, compartilhamentos e, se vier, tempo médio assistido). Grave os números na linha do post.
@@ -81,3 +84,6 @@ Dê push **direto na principal**: `git pull --rebase origin main && git push ori
 
 ## 4. Fechar
 Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o que melhorar. Se a fila do Buffer já tiver 9 ou mais posts agendados em alguma conta, não crie vídeo novo nesta rodada (o grátis aceita até 10).
+
+
+## Regra nova do andre (21/12): reprovou, refaz até aprovar. Sem limite de 2 correções; ajuste só o orçamento do dia. Não desista do horário: se reprovar, corrija a causa raiz (motor/história) e renderize de novo. Revise primeiro os stills (barato), render só depois.

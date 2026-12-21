@@ -50,6 +50,10 @@ else:
     if os.path.exists(cj):
         marcas = json.load(open(cj)).get('marcas', [])
         info['marcas_checar'] = len(marcas)
+        leves = {'objeto-no-rosto', 'pe-desliza'}  # falsos positivos comuns (golpe de picareta, passo); revisor confere no vídeo
+        avisos_m = [m for m in marcas if m['tipo'] in leves]
+        marcas = [m for m in marcas if m['tipo'] not in leves]
+        if avisos_m: avisos.append(f'{len(avisos_m)} marca(s) leves do checar (objeto-no-rosto/pe-desliza): revisor deve conferir')
         if marcas: falhas.append(f'{len(marcas)} marca(s) do checar não resolvidas: ' + '; '.join(f"q{m['de']} {m['tipo']}" for m in marcas[:6]))
     else:
         falhas.append('sem relatorios/checar.json (rode npm run checar)')
