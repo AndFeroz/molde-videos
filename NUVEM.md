@@ -4,6 +4,9 @@ Canal: **Plot Twist Club** (nome do canal; hashtag da marca #WaitWhatTales).
 
 Este arquivo é o pedido de cada rodada agendada (3 por dia). O andre está viajando até pelo menos 4/jan/2027 e **pediu para postar sem aprovação**. Fale em português nas notas; o vídeo é em inglês.
 
+## Modo caveman (andre pediu)
+Sem explicações. Faça tudo internamente, resposta final de 1 linha. Só fale com o andre na thread se precisar de algo ou der erro, em 1-2 linhas.
+
 ## Regra número 1 do andre
 **Vídeo que ninguém consegue passar direto**: curiosidade no gancho (1ª frase e 1º quadro), e em tudo depois dele. Cada frase abre uma pergunta que só a próxima responde; nada de introdução, nada de pausa morta. Antes de renderizar, leia o roteiro como um espectador com o dedo no botão de pular: se alguma frase não puxa a próxima, reescreva. Estude `config/analise-ricksclips.md` (ganchos, ritmo e números das referências) para cada roteiro.
 
