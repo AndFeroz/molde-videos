@@ -8,7 +8,7 @@ Regra: escolha a 1ª história ainda não postada (veja `dados/posts.jsonl`). An
 
 ## Ideias novas (fatos reais; confirme e cite fontes em fontes.md)
 3. **O Nobel dissolvido** (1940, George de Hevesy): escondeu duas medalhas de ouro do Nobel dissolvendo-as em ácido numa garrafa na prateleira do laboratório, com os invasores em Copenhague; depois recuperou o ouro e as medalhas foram refeitas. Lugar `interior-casa` (`estante`, `mesa`), objetos `garrafa`, `medalha`, `estante`. Soldados sem insígnias nem símbolos.
-4. **A vila que se trancou** (Eyam, Inglaterra, 1665–66): a vila se isolou para a peste não sair; deixava moedas em vinagre num poço-limite para receber comida. Lugar `vila` (marca `poco`), objetos `caneca`, `garrafa`, `saco`, `carroca`.
+4. **A vila que se trancou (ADIADA 21/12: reprovada 4x, falta moeda e linha de pedras no motor)** (Eyam, Inglaterra, 1665–66): a vila se isolou para a peste não sair; deixava moedas em vinagre num poço-limite para receber comida. Lugar `vila` (marca `poco`), objetos `caneca`, `garrafa`, `saco`, `carroca`.
 5. (acrescente aqui novas ideias que passarem na checagem de viabilidade; mantenha 6+ na fila)
 
 ## Limitações conhecidas do motor (planeje em volta delas)
