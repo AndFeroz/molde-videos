@@ -7,6 +7,9 @@ Este arquivo é o pedido de cada rodada agendada (3 por dia). O andre está viaj
 ## Modo caveman (andre pediu)
 Sem explicações. Faça tudo internamente, resposta final de 1 linha. Só fale com o andre na thread se precisar de algo ou der erro, em 1-2 linhas.
 
+## Proibido
+NUNCA agende vídeo que já existe em `dados/posts.jsonl`/`projects/` de antes da rodada (nem o Canary de teste): toda rodada faz um vídeo NOVO e só posta depois de passar o passo 2b (duas revisões). Se a fila estiver vazia, não é motivo para reaproveitar.
+
 ## Regra número 1 do andre
 **Vídeo que ninguém consegue passar direto**: curiosidade no gancho (1ª frase e 1º quadro), e em tudo depois dele. Cada frase abre uma pergunta que só a próxima responde; nada de introdução, nada de pausa morta. Antes de renderizar, leia o roteiro como um espectador com o dedo no botão de pular: se alguma frase não puxa a próxima, reescreva. Estude `config/analise-ricksclips.md` (ganchos, ritmo e números das referências) para cada roteiro.
 
