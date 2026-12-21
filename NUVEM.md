@@ -30,6 +30,15 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 - Regras do andre: nada flutua, fogo nasce onde encosta, **sem zoom exagerado no rosto**, nenhum cenário vazio.
 - Se o `final` marcar problema grave (quadro preto, congelado, estourado) e não der para corrigir em 2 tentativas, **não poste**: anote em `dados/rodadas.md`.
 
+## 2b. PORTÃO DE QUALIDADE (obrigatório, ninguém supervisiona)
+O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de 3 rodadas de correção; se na 3ª ainda reprovar, NÃO poste: registre em `dados/rodadas.md` o que falhou e termine.
+1. Portão automático: `python3 molde/tools/revisar.py projects/<nome>` (duração = plano, sem quadros faltando/congelamento/preto, áudio, marcas do checar). Se REPROVADO, conserte a causa (render quebrado → rode `npm run final` de novo) e repita.
+2. Folhas: `bash nuvem/folhas-revisor.sh <nome>`.
+3. Revisor independente: chame **1 subagente** do tipo `revisor` (definido em `.claude/agents/revisor.md`) com o prompt `Revise projects/<nome>`. Ele devolve APROVADO/REPROVADO com falhas e quem arruma.
+4. Se REPROVADO: corrija **todas** as falhas graves (história, gancho/roteiro, ou peça do motor conforme o LEIAME), rode de novo `validar`, `checar`, `final` (ou só o necessário), o portão automático, as folhas e chame o revisor outra vez (subagente novo). Falha de gancho: reescreva o roteiro e refaça a voz.
+5. Só avance para o passo 3 com **APROVADO**. Guarde o veredito em `projects/<nome>/REVISAO.md`.
+Falhas recorrentes que o revisor achar: anote em `molde/LICOES.md` (uma linha) e, se for do motor, conserte o motor (com `npm run testar`) para nunca mais acontecer.
+
 ## 3. Publicar (≈5 min)
 1. Comprima para postar: `bash nuvem/publicavel.sh <nome>` → `publicar/<AAAA-MM-DD>-<nome>.mp4` (≤ 60 MB).
 2. Publique o link: o ramo `publicar` é um ramo à parte só com vídeos, recriado a cada vez (não acumula histórico). Mantenha os 12 vídeos mais recentes:
@@ -51,7 +60,7 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 Não mande mensagem na thread nem anexe vídeo. Só registre em `dados/rodadas.md` (e `dados/posts.jsonl`) o que foi agendado, com os links. Só fale com ele na thread se algo **falhar** (Buffer desconectado, limite do plano acabando, render quebrado repetidamente), em 2 linhas.
 
 ## Economia do limite do plano (o limite semanal tem que durar a semana)
-- Nada de subagentes. Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
+- Único subagente permitido: o `revisor` (passo 2b). Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
 - Anote em `dados/rodadas.md` quanto tempo a rodada levou e se apareceu aviso de limite.
 - Se uma rodada anterior registrou que o limite acabou, ou a fila do Buffer está cheia, não faça vídeo novo: só estude as métricas, registre e termine.
 
