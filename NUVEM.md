@@ -27,14 +27,14 @@ Se algo falhar aqui, anote em `dados/rodadas.md` e pare (não invente vídeo).
 
 ## 2. Fazer o vídeo (≈75 min, a maior parte é render)
 Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever a história). Resumo:
-- Escolha uma história real, surpreendente e visual que **não esteja em `dados/posts.jsonl`**. Cheque os fatos e anote fontes em `projects/<nome>/fontes.md`.
+- **Escolha da história: use `dados/fila-de-historias.md`** (só peças que o motor já tem; 1ª ainda não postada). Faça a checagem de viabilidade antes de escrever. Só saia da fila se tiver uma ideia melhor E viável. Real, surpreendente e visual, **fora de `dados/posts.jsonl`** (exceto itens da fila marcados como prontos para render). Cheque os fatos e anote fontes em `projects/<nome>/fontes.md`.
 - `cd molde && npm run novo <nome>` → `roteiro.txt` (fórmula: gancho, "You see", escalada, pergunta, explicação com analogia, virada; 55–70 s) → `npm run voz <nome>` → `historia.ts` (≤150 linhas) → `npm run validar <nome>` → `npm run checar <nome>` → `npm run stills <nome>` (olhe a folha UMA vez) → `npm run final <nome>`.
 - Corrija mexendo só na história. Peças novas no motor só do jeito do LEIAME, com `npm run testar`.
 - Regras do andre: nada flutua, fogo nasce onde encosta, **sem zoom exagerado no rosto**, nenhum cenário vazio.
 - Se o `final` marcar problema grave (quadro preto, congelado, estourado) e não der para corrigir em 2 tentativas, **não poste**: anote em `dados/rodadas.md`.
 
 ## 2b. PORTÃO DE QUALIDADE (obrigatório, ninguém supervisiona)
-O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de 3 rodadas de correção; se na 3ª ainda reprovar, NÃO poste: registre em `dados/rodadas.md` o que falhou e termine.
+O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de **2** rodadas de correção por história (cada render custa ~30 min). Se na 2ª ainda reprovar, NÃO poste esse vídeo: registre o que falhou em `dados/rodadas.md` e `molde/LICOES.md`, marque a história como `adiada` na fila e **comece outra história da fila na mesma rodada** (a rodada não pode acabar sem vídeo se ainda houver tempo). Falhas LEVES não bloqueiam; só falhas graves ou gancho < 8.
 1. Portão automático: `python3 molde/tools/revisar.py projects/<nome>` (duração = plano, sem quadros faltando/congelamento/preto, áudio, marcas do checar). Se REPROVADO, conserte a causa (render quebrado → rode `npm run final` de novo) e repita.
 2. Folhas: `bash nuvem/folhas-revisor.sh <nome>`.
 3. Revisor independente, **DUAS passagens completas** (o andre exige revisão 2x): chame o subagente `revisor` (`.claude/agents/revisor.md`; se o tipo não existir, use um subagente geral mandando seguir esse arquivo) com `Revise projects/<nome>`, e depois chame **outro subagente novo** (sem ver o veredito do primeiro) com o mesmo prompt. Na 2ª passagem acrescente: `confira também por extração de quadros exatos (ffmpeg -ss) os momentos de risco: início de cada cena, falas importantes, qualquer personagem perto de parede/objeto`. Os dois devolvem APROVADO/REPROVADO com falhas e quem arruma.
@@ -72,6 +72,12 @@ No início de cada rodada (passo 1), confira pelo Buffer o status dos posts dos 
 1. Tente reagendar no Buffer uma vez.
 2. Se continuar falhando, use o conector **Taisly** (conta grátis, só **5 posts no total**, é reserva): `taisly_platforms_list`; se TikTok/YouTube não estiverem ligados lá, registre em `dados/rodadas.md` e avise o andre em 2 linhas na thread (só nesse caso). Se estiverem, `taisly_posts_validate` e depois `taisly_posts_create` com `confirmed: true`, o mesmo link público, mesma legenda/hashtags, TikTok com `is_aigc: true` e `status: PUBLIC_TO_EVERYONE`, YouTube `public`. Conte quantos posts do Taisly já foram usados.
 3. Registre tudo em `dados/rodadas.md`.
+
+## 3d. Recuperar o horário perdido
+No passo 1, leia o fim de `dados/rodadas.md`: se a rodada anterior não postou, esta rodada tem prioridade máxima em ter um vídeo aprovado e agendado no próximo horário livre (pode pegar a ideia pronta da fila, como Backfire, que só precisa de render + revisão).
+
+## 3e. Git
+Dê push **direto na principal**: `git pull --rebase origin main && git push origin HEAD:main` (lições, peças novas e logs só valem para a próxima rodada se estiverem na principal). Nunca deixe trabalho só numa branch `claude/...`.
 
 ## 4. Fechar
 Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o que melhorar. Se a fila do Buffer já tiver 9 ou mais posts agendados em alguma conta, não crie vídeo novo nesta rodada (o grátis aceita até 10).
