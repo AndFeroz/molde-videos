@@ -1,5 +1,7 @@
 # Rodada automática na nuvem: 1 Short por rodada
 
+Canal: **Plot Twist Club** (nome do canal; hashtag da marca #WaitWhatTales).
+
 Este arquivo é o pedido de cada rodada agendada (3 por dia). O andre está viajando até pelo menos 4/jan/2027 e **pediu para postar sem aprovação**. Fale em português nas notas; o vídeo é em inglês.
 
 ## Regra número 1 do andre
@@ -31,7 +33,7 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
    `https://raw.githubusercontent.com/<dono>/<repo>/publicar/publicar/<arquivo>.mp4`. Confira com `curl -sI` que responde 200 e `video/mp4` ou `application/octet-stream`.
 3. Pelo conector **Buffer**, crie o post do **mesmo vídeo** no **TikTok** e no **YouTube** com esse link, agendado para o próximo horário livre da grade abaixo:
    - Grade (horário de Brasília): **14:00, 19:00, 22:00** (público dos EUA: meio-dia, 17h e 20h em Nova York).
-   - Legenda TikTok: frase-gancho curta que dá vontade de assistir + **sempre** 4 a 6 hashtags (#history #storytime #didyouknow #animation + 1 ou 2 do tema). Marque **conteúdo gerado por IA** se a opção existir.
+   - Legenda TikTok: frase-gancho curta que dá vontade de assistir + **sempre** a hashtag da marca **#WaitWhatTales** (em todo post, nas duas redes) + 4 a 6 hashtags (#history #storytime #didyouknow #animation + 1 ou 2 do tema). Marque **conteúdo gerado por IA** se a opção existir.
    - YouTube: título ≤ 70 caracteres com o gancho + `#shorts`; descrição com 1 linha, as mesmas hashtags e as fontes.
 4. Acrescente uma linha em `dados/posts.jsonl`: `{"data","nome","titulo","tema","gancho","duracao_s","horario","buffer_ids","url_video"}`.
 5. Commit de `projects/<nome>/` (sem mp4/wav), `dados/` e qualquer peça nova do motor no ramo principal, e push.
