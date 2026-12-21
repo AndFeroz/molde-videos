@@ -36,5 +36,13 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 4. Acrescente uma linha em `dados/posts.jsonl`: `{"data","nome","titulo","tema","gancho","duracao_s","horario","buffer_ids","url_video"}`.
 5. Commit de `projects/<nome>/` (sem mp4/wav), `dados/` e qualquer peça nova do motor no ramo principal, e push.
 
+## 3b. Avisar o andre (ele pediu)
+Na thread desta rodada, mande uma mensagem curta em português com: título, horário agendado (Brasília), o link do vídeo e os links dos posts quando existirem. Anexe uma versão leve do vídeo: `ffmpeg -i publicar/<arquivo>.mp4 -vf scale=540:-2 -c:v libx264 -crf 28 -c:a aac -b:a 96k /mnt/project-files/videos-postados/<arquivo>.mp4` (crie a pasta) e passe esse caminho em `attached_outputs`.
+
+## Economia do limite do plano (o limite semanal tem que durar a semana)
+- Nada de subagentes. Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
+- Anote em `dados/rodadas.md` quanto tempo a rodada levou e se apareceu aviso de limite.
+- Se uma rodada anterior registrou que o limite acabou, ou a fila do Buffer está cheia, não faça vídeo novo: só estude as métricas, registre e termine.
+
 ## 4. Fechar
 Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o que melhorar. Se a fila do Buffer já tiver 9 ou mais posts agendados em alguma conta, não crie vídeo novo nesta rodada (o grátis aceita até 10).
