@@ -51,6 +51,8 @@ export interface BatidaEntrada<E extends string> {
   segura?: PorPersonagem<E, NomeObjeto | null>;
   /** efeito pontual: "explosao" (no foco) ou "explosao:<personagem|marca>" */
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
+  /** objeto da cena que se move: voa/é carregado até a marca (arco = altura do pulo em m) */
+  move?: Record<string, { para: string; dur?: number; arco?: number }>;
   flash?: boolean;
   /** força da tremida 0..1 */
   tremida?: number;

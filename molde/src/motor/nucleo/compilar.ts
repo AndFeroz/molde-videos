@@ -255,6 +255,15 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
         for (const dt of GOLPES[a].tempos) eventos.push({ t: t + dt, tipo: 'fx', valor: GOLPES[a].fx, pos: ponto, ancora: textoAncora(b.em) });
       }
     }
+    for (const [oid, mv] of Object.entries(b.move ?? {})) {
+      const reg = [...objetosCena].reverse().find(o => o.id === oid && o.lugar === C.lugar && o.t0 <= t);
+      const m = resolveMarca(C.lugar, mv.para, onde);
+      if (!reg || !m) { R.erros.push(`${onde}: move "${oid}" precisa de objeto da cena e marca válida`); continue; }
+      const L = getLugar(C.lugar); const dur = mv.dur ?? 0.8;
+      const ult = reg.mov?.length ? reg.mov[reg.mov.length - 1] : null;
+      const de = ult ? ult.para : reg.pos;
+      (reg.mov ??= []).push({ t0: t, t1: t + dur, de, para: noChao(L, m), arco: mv.arco ?? 0.6 });
+    }
     const fxs = b.fx == null ? [] : Array.isArray(b.fx) ? b.fx : [b.fx];
     for (const f of fxs) {
       const [fx, alvo] = comAlvo(f); if (!nome('efeito pontual', fx, PONTUAIS, onde)) continue;
