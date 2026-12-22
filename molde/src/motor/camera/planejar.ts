@@ -69,11 +69,11 @@ function alvoGrupo(plano: Plano, L: Lugar, foco: string[], principal: string, t:
   const a = alvoEm(plano, L, principal, t);
   const todos = foco.map(f => alvoEm(plano, L, f, t)).filter(x => x);
   if (todos.length < 2) return { a, sep: 0, eixo: NaN };
-  const cx = todos.reduce((s, x) => s + x.chao[0], 0) / todos.length, cz = todos.reduce((s, x) => s + x.chao[2], 0) / todos.length;
   // ponta a ponta: distância entre centros + meia largura de cada um; `eixo` = direção da maior separação
-  let sep = 0, eixo = 0; for (const x of todos) for (const y of todos) {
-    const d = Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]); const s = d + ((x.largura ?? 0.7) + (y.largura ?? 0.7)) / 2;
-    if (x !== y && s > sep) { sep = s; eixo = d > 0.3 ? Math.atan2(y.chao[0] - x.chao[0], y.chao[2] - x.chao[2]) : NaN; }
+  let sep = 0, eixo = 0, cx = a.chao[0], cz = a.chao[2]; for (const x of todos) for (const y of todos) {
+    const d = Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]); const lx = (x.largura ?? 0.7) / 2, ly = (y.largura ?? 0.7) / 2; const s = d + lx + ly;
+    // centro do grupo = meio entre as BORDAS (não entre os centros): objeto largo de um lado não fica cortado
+    if (x !== y && s > sep) { const k = d > 1e-6 ? 0.5 + (ly - lx) / (2 * d) : 0.5; cx = x.chao[0] + (y.chao[0] - x.chao[0]) * k; cz = x.chao[2] + (y.chao[2] - x.chao[2]) * k; sep = s; eixo = d > 0.3 ? Math.atan2(y.chao[0] - x.chao[0], y.chao[2] - x.chao[2]) : NaN; }
   }
   const altura = Math.max(...todos.map(x => x.altura));
   const dx = cx - a.chao[0], dz = cz - a.chao[2];

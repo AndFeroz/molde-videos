@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { Montador } from './montador';
 
+/** anel achatado (órbita desenhada na lousa) */
+const elipse = (rx: number, ry: number) => new THREE.TorusGeometry(rx, 0.012, 5, 24).scale(1, ry / rx, 1);
+
 const PI = Math.PI;
 const PAREDES = ['#ecdcb8', '#e0b264', '#d68a5c', '#c9775a', '#efe4cf', '#9fc0d4', '#e9c9a0'];
 const TELHADOS = ['#b8553a', '#a34a3a', '#5e6b80', '#8a5a3c', '#c0643f'];
@@ -375,6 +378,32 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.bolha('liso', '#8fb0c8', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
       m.toro('liso', '#ffd84a', 0.08, 0.014, [0, 0.6, 0.08], [PI / 2.4, 0, 0], PI * 2, 16);
       return true;
+    case 'engenhoca':
+      m.caixa('madeira', '#7a4a2a', [0.62, 0.06, 0.3], [0, 0.03, 0]);
+      // frasco de veneno
+      m.cil('liso', '#f08a24', 0.03, 0.1, 0.17, [-0.17, 0.145, 0.02], 10); m.cil('liso', '#dff0f4', 0.03, 0.03, 0.08, [-0.17, 0.27, 0.02], 8); m.cil('madeira', '#a8703e', 0.034, 0.03, 0.03, [-0.17, 0.32, 0.02], 8);
+      // poste e martelo armado por cima do frasco
+      m.caixa('metal', FERRO, [0.04, 0.6, 0.04], [0.06, 0.35, -0.05]);
+      m.caixa('madeira', '#c08a50', [0.3, 0.035, 0.035], [-0.05, 0.58, 0.02], [0, 0, -0.45]);
+      m.caixa('metal', '#c7362c', [0.1, 0.17, 0.1], [-0.18, 0.62, 0.02], [0, 0, -0.45]);
+      // mostrador meio verde, meio vermelho, com o átomo em cima
+      m.caixa('liso', '#4fae5a', [0.12, 0.2, 0.06], [0.14, 0.2, 0.06]); m.caixa('liso', '#d8453a', [0.12, 0.2, 0.06], [0.26, 0.2, 0.06]);
+      m.caixa('liso', '#1e1a1f', [0.02, 0.17, 0.02], [0.2, 0.21, 0.1]);
+      m.bolha('liso', '#ffd84a', 0.045, [0.2, 0.44, 0.06], [1, 1, 1], 1);
+      for (const r of [0, PI / 3, -PI / 3]) m.toro('metal', '#3a6fd0', 0.12, 0.011, [0.2, 0.44, 0.06], [PI / 2.6, r, 0], PI * 2, 18);
+      return true;
+    case 'lousa-atomo': {
+      for (const x of [-0.4, 0.4]) m.caixa('madeira', '#a8703e', [0.06, 1.75, 0.06], [x, 0.87, -0.04], [-0.08, 0, 0]);
+      m.caixa('madeira', '#a8703e', [1.1, 0.82, 0.05], [0, 1.25, 0]); m.caixa('liso', '#2f5a48', [1.0, 0.72, 0.03], [0, 1.25, 0.025]);
+      m.bolha('liso', '#ffd84a', 0.06, [0, 1.25, 0.05], [1, 1, 0.4], 1);
+      for (const r of [0, PI / 3, -PI / 3]) m.geo('liso', '#f4f1ea', elipse(0.22, 0.08), [0, 1.25, 0.05], [0, 0, r]);
+      // seta para cima e seta para baixo: dois estados
+      for (const [x, s, cor] of [[-0.36, 1, '#8fe08a'], [0.36, -1, '#f58a7a']] as const) {
+        m.caixa('liso', cor, [0.05, 0.3, 0.02], [x, 1.25 - s * 0.05, 0.05]);
+        m.cil('liso', cor, s > 0 ? 0 : 0.09, s > 0 ? 0.09 : 0, 0.13, [x, 1.25 + s * 0.15, 0.05], 4, [0, 0, 0], [1, 1, 0.2]);
+      }
+      return true;
+    }
     case 'trem': {
       for (const x of [-1.15, 1.15]) m.caixa('metal', FERRO, [0.1, 0.1, 9], [x, 0.5, 0]);
       m.caixa('liso', '#2d2d33', [2.2, 0.4, 5.2], [0, 0.8, 1.6]);

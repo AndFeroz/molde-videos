@@ -74,7 +74,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       const f = fracaoRosto(c, p.cabeca, (p.desenho as { HH?: number }).HH ?? p.altura / 3.5);
       if (f != null && f > LIMITES.rostoMax) marca(q, 'rosto-grande', `${p.id} ${Math.round(f * 100)}% do quadro`);
     }
-    if (e.personagens.length && !tm?.foco.some(f => f.startsWith('objeto:') && tm.foco.length === 1) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
+    if (e.personagens.length && !(tm?.foco.length && tm.foco.every(f => f.startsWith('objeto:'))) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
     if (c.dof) comDof++;
     // personagens
     for (const p of e.personagens) {
