@@ -185,7 +185,8 @@ export const construirLugar: ConstruirLugar = (nome, plano) => {
       TOM.uTempo.value = e.t;
       const noite = THREE.MathUtils.smoothstep(e.luz.escuridao, 0.4, 0.62);
       NOITE.value = e.cena.fx.includes('janelas-escuras') ? 0 : noite;
-      TOM.uNeve.value = !L.interior && e.cena.fx.includes('neve') ? 0.92 : 0;
+      TOM.uNeve.value = e.cena.fx.includes('neve') ? 0.92 : 0;
+      if (L.interior) TOM.uSala.value.set(L.limites[0] - 0.5, L.limites[1] - 0.5, L.limites[2] + 0.5, L.limites[3] + 0.5); else TOM.uSala.value.set(1, 1, 0, 0);
       for (const l of luzes) {
         const tremor = 0.85 + 0.15 * Math.sin(e.t * 9.1 + l.fase) * Math.sin(e.t * 5.3 + l.fase * 2);
         l.luz.intensity = l.base * Math.PI * (l.noturna ? NOITE.value * 2.2 : (0.8 + noite * 1.6) * tremor);
