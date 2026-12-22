@@ -14,7 +14,7 @@ const SALA: Sala = {
 
 const pecas: Peca[] = [
   ['lareira', -4.6, -0.6, 90, 'lareira'], ['mesa', 0.6, -0.6, 0, 'mesa'],
-  ['cadeira', -0.2, 0.2, 180], ['cadeira', 1.4, 0.2, 180], ['cadeira', -0.2, -1.4, 0], ['cadeira', 1.4, -1.4, 0],
+  ['cadeira', 1.5, 0.2, 180], ['cadeira', 4.2, 0.4, -90], ['cadeira', 1.7, -1.6, 0],
   ['estante', 3.2, -3.75, 0, 'estante'], ['cama', -3.4, -2.9, 90, 'cama'], ['tapete', 0.6, -0.4, 0],
   // lá fora (visto pelas janelas e no plano aberto)
   ['arvore', -11, -12], ['arvore', 12, -14], ['arvore', 15, 7], ['arvore', -15, 9], ['pinheiro', -4, -22], ['pinheiro', 22, -20], ['pinheiro', -24, -6],

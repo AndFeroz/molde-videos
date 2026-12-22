@@ -367,6 +367,14 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.toro('liso', '#d99a52', 0.14, 0.035, [0.08, 0.07, -0.08], [PI / 2, 0, 0], PI * 1.6, 10);
       for (const y of [0.24, 0.31]) m.caixa('liso', '#9a6430', [0.2, 0.018, 0.28], [0, y, 0.0]); // listras
       return true;
+    case 'gato-fantasma':
+      m.bolha('liso', '#cfe6f5', 0.17, [0, 0.19, 0], [1, 1.15, 1.2], 1);
+      m.bolha('liso', '#cfe6f5', 0.12, [0, 0.38, 0.1], [1, 0.95, 0.95], 1);
+      for (const x of [-0.07, 0.07]) m.cil('liso', '#cfe6f5', 0, 0.045, 0.1, [x, 0.5, 0.1], 4);
+      for (const x of [-0.045, 0.045]) for (const r of [-PI / 4, PI / 4]) m.caixa('liso', '#2a3040', [0.05, 0.012, 0.012], [x, 0.4, 0.215], [0, 0, r]);
+      m.bolha('liso', '#8fb0c8', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
+      m.toro('liso', '#ffd84a', 0.08, 0.014, [0, 0.6, 0.08], [PI / 2.4, 0, 0], PI * 2, 16);
+      return true;
     case 'trem': {
       for (const x of [-1.15, 1.15]) m.caixa('metal', FERRO, [0.1, 0.1, 9], [x, 0.5, 0]);
       m.caixa('liso', '#2d2d33', [2.2, 0.4, 5.2], [0, 0.8, 1.6]);

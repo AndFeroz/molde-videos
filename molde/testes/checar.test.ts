@@ -59,6 +59,14 @@ test('checar estado: objeto segurado longe da mão, objeto flutuando, personagem
   }));
   assert.ok(tipos(r).has('objeto-longe-da-mao')); assert.ok(tipos(r).has('objeto-flutua')); assert.ok(tipos(r).has('atravessa'));
 });
+test('checar estado: objeto dentro da caixa-grande não conta como flutuando; solto no ar conta', () => {
+  const p = P(); const poe = (comCaixa: boolean) => checarEstado(p, 3, comErro((e, _p, t) => {
+    if (t < 2 || t > 3) return;
+    if (comCaixa) e.objetos.push({ id: 'cx', tipo: 'caixa-grande', lugar: e.lugar, pos: [0, 0, 0], quat: [0, 0, 0, 1], escala: 1 });
+    e.objetos.push({ id: 'g', tipo: 'gato', lugar: e.lugar, pos: [0, 0.95, 0], quat: [0, 0, 0, 1], escala: 1 });
+  })).marcas.some(m => m.tipo === 'objeto-flutua' && m.detalhe.startsWith('g '));
+  assert.equal(poe(true), false); assert.equal(poe(false), true);
+});
 test('checar estado: expressão atrasada em relação à palavra', () => {
   const p = P(); const rw = p.personagens.ana.rostos.find(x => !x.auto && x.expressao === 'feliz')!;
   const r = checarEstado(p, 1, comErro((e, _p, t) => { const a = e.personagens.find(x => x.id === 'ana'); if (a && t < rw.t + 0.25 && a.expressao === 'feliz') a.expressao = 'neutro'; }));

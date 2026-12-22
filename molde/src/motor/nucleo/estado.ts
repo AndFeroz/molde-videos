@@ -95,7 +95,7 @@ export function estado(plano: Plano, t: number): Estado {
   const objetos: EstadoObjeto[] = [];
   for (const ep of personagens) { const o = objetoNaMao(ep); if (o) objetos.push(o); }
   for (const o of plano.objetosCena) if (o.lugar === cena.lugar && t >= o.t0 && t < o.t1)
-    objetos.push({ id: o.id, tipo: o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: [0, Math.sin(o.giro * deg / 2), 0, Math.cos(o.giro * deg / 2)], escala: 1 });
+    objetos.push({ id: o.id, tipo: o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: [0, Math.sin(o.giro * deg / 2), 0, Math.cos(o.giro * deg / 2)], escala: o.escala });
   const ant = plano.cenas[cena.i - 1];
   const dissolve = cena.transicao === 'dissolve' && ant ? clamp(1 - (t - cena.t0) / 0.22) : 0;
   const efeitos = estadoEfeitos(plano, t, cena.lugar);
@@ -109,7 +109,7 @@ export function estado(plano: Plano, t: number): Estado {
 }
 
 /** posição do objeto de cena no tempo t: parado em pos ou em voo/carregado entre marcas (com arco) */
-function posObjeto(o: Plano['objetosCena'][number], t: number): Vec3 {
+export function posObjeto(o: Plano['objetosCena'][number], t: number): Vec3 {
   let p = o.pos;
   for (const m of o.mov ?? []) {
     if (t >= m.t1) { p = m.para; continue; }

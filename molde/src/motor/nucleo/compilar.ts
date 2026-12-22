@@ -169,7 +169,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       if (!nome('objeto', o.tipo, OBJETOS, onde)) continue;
       const m = resolveMarca(lg, o.em, onde); if (!m) continue;
       const L = getLugar(lg);
-      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, o.desloca ? [m[0] + o.desloca[0], m[1] + o.desloca[1]] : m), giro: o.giro ?? 0, t0: C.t0, t1: fim };
+      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, [m[0] + (o.desloca?.[0] ?? 0), m[1] + (o.desloca?.[1] ?? 0)], o.sobe ?? 0), giro: o.giro ?? 0, escala: o.escala ?? 1, marca: m, t0: C.t0, t1: fim };
       objetosCena.push(reg); objetosLugar.push(reg);
     }
     if (C.transicao === 'dissolve' || (i > 0 && cenas[i - 1].lugar !== lg)) eventos.push({ t: C.t0, tipo: 'flash', valor: 'troca-lugar', forca: 0.35 });
@@ -257,12 +257,12 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     }
     for (const [oid, mv] of Object.entries(b.move ?? {})) {
       const reg = [...objetosCena].reverse().find(o => o.id === oid && o.lugar === C.lugar && o.t0 <= t);
-      const m = resolveMarca(C.lugar, mv.para, onde);
+      const m = mv.para ? resolveMarca(C.lugar, mv.para, onde) : reg?.marca;
       if (!reg || !m) { R.erros.push(`${onde}: move "${oid}" precisa de objeto da cena e marca válida`); continue; }
       const L = getLugar(C.lugar); const dur = mv.dur ?? 0.8;
       const ult = reg.mov?.length ? reg.mov[reg.mov.length - 1] : null;
       const de = ult ? ult.para : reg.pos;
-      (reg.mov ??= []).push({ t0: t, t1: t + dur, de, para: noChao(L, m), arco: mv.arco ?? 0.6 });
+      (reg.mov ??= []).push({ t0: t, t1: t + dur, de, para: noChao(L, [m[0] + (mv.desloca?.[0] ?? 0), m[1] + (mv.desloca?.[1] ?? 0)], mv.sobe ?? 0), arco: mv.arco ?? 0.6 });
     }
     const fxs = b.fx == null ? [] : Array.isArray(b.fx) ? b.fx : [b.fx];
     for (const f of fxs) {

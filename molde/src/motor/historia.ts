@@ -35,7 +35,7 @@ export interface CenaEntrada<E extends string> {
   olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number] }>;
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number }>;
   transicao?: 'corte' | 'chicote' | 'dissolve' | 'glide';
   dof?: boolean;
 }
@@ -52,7 +52,7 @@ export interface BatidaEntrada<E extends string> {
   /** efeito pontual: "explosao" (no foco) ou "explosao:<personagem|marca>" */
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
   /** objeto da cena que se move: voa/é carregado até a marca (arco = altura do pulo em m) */
-  move?: Record<string, { para: string; dur?: number; arco?: number }>;
+  move?: Record<string, { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number }>;
   flash?: boolean;
   /** força da tremida 0..1 */
   tremida?: number;

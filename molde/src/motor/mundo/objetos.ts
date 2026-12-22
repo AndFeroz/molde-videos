@@ -32,6 +32,7 @@ export const OBJETOS = {
   'barril-aberto': { descricao: 'barril grande ABERTO (1,15 m): quem está na mesma marca aparece de peito para cima, DENTRO dele', tamanho: [1.0, 1.15, 1.0], portatil: false },
   'caixa-grande': { descricao: 'caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela', tamanho: [1.4, 1.25, 1.1], portatil: false },
   gato: { descricao: 'gato malhado sentado, rabo enrolado', tamanho: [0.3, 0.42, 0.45], portatil: false },
+  'gato-fantasma': { descricao: 'gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar)', tamanho: [0.3, 0.62, 0.45], portatil: false },
   trem: { descricao: 'locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca)', tamanho: [2.6, 3.8, 9], portatil: false },
   vagao: { descricao: 'vagão de carga de madeira vermelho com porta de correr aberta (7 m)', tamanho: [2.6, 3.4, 7], portatil: false },
   'queda-dagua': { descricao: 'paredão de rocha com cachoeira branca caindo (8 m de altura) e espuma na base', tamanho: [10, 8, 3], portatil: false },
