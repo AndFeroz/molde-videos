@@ -4,3 +4,4 @@
   - Schrödinger chama o caso de "quite ridiculous" e escreve com ironia; era crítica, só um experimento mental.
   - Einstein respondeu que concordava com ele.
 - Simplificações do vídeo: a caixa é de madeira (no texto, câmara de aço); o contador Geiger foi omitido; "joking" resume a ironia do texto.
+- A fala "Fine, then let's try it with a cat" é dramatização, não citação.
