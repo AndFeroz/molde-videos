@@ -360,6 +360,12 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.bolha('metal', '#5c5348', 0.06, [0, -0.64, 0]); m.cil('tecido', '#e8d9b0', 0.018, 0.018, 0.5, [0, -0.92, 0], 6); m.bolha('tecido', '#e8d9b0', 0.04, [0, -1.18, 0]);
       return true;
     case 'navio': {
+      // bote salva-vidas no convés (marca 'bote'): casco com lado de dentro, piso a 0,52 m
+      { const X = -2.8, Z = 3.6;
+        m.geo('madeira', '#c4683e', casco(), [X, 0.95, Z], [0, 0, 0], [0.85, 0.95, 2.1]); m.geo('madeira', '#e0b27a', casco(true), [X, 0.95, Z], [0, 0, 0], [0.8, 0.9, 2.04]);
+        m.caixa('madeira', '#e8d2a0', [0.95, 0.05, 2.0], [X, 0.5, Z]);
+        for (const z of [-1.15, 1.15]) m.caixa('madeira', '#a8743f', [1.0, 0.06, 0.3], [X, 0.78, Z + z]);
+        for (const z of [-1, 1]) m.caixa('madeira', '#8a5f38', [1.0, 0.24, 0.16], [X, 0.1, Z + z]); }
       const T = '#b98a56', E = '#8a5f38', B = '#f1e7d2', AZ = '#2f5a86';
       for (let i = 0; i < 18; i++) m.caixa('madeira', i % 2 ? '#c99a63' : '#bd8d57', [0.525, 0.3, 26.4], [-4.46 + i * 0.525, -0.11, 0]);          // tábuas do convés
       for (const s of [-1, 1]) {
@@ -581,10 +587,11 @@ function janelaAlta(m: Montador, x: number, z: number, ry: number, y = 4.6, w = 
 }
 
 /** casco de barco: meia esfera de baixo, achatada nas pontas */
-function casco() {
+function casco(dentro = false) {
   const g = new THREE.SphereGeometry(1, 14, 7, 0, PI * 2, PI / 2, PI / 2);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setX(i, p.getX(i) * (1 - 0.35 * z * z)); }
+  if (dentro) { const ix = g.index!; for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i); ix.setX(i, ix.getX(i + 1)); ix.setX(i + 1, a); } g.computeVertexNormals(); }
   return g;
 }
 function vela() {
