@@ -109,6 +109,15 @@ export function simularFogo(L: Lugar, defs: DefFogo[], _fim: number): FogoPlano 
     }
   });
   const { T, F } = dijkstra(fontes, escala);
+  // arrancada final: remapeia os tempos (monótono, quem queima e quem bloqueia não muda). Perto do choque a frente anda 3× mais rápido
+  const ARRANCA = 3;
+  for (let i = 0; i < N; i++) {
+    const d = defs[F[i]]; const g = d?.chega; if (!g?.corre || T[i] >= NUNCA) continue;
+    const antes = g.t - g.corre * ARRANCA, depois = g.t - g.corre;
+    if (antes <= d.t0) continue;
+    if (T[i] > antes && T[i] < g.t) T[i] = g.t - (g.t - T[i]) / ARRANCA;
+    else if (T[i] > d.t0 && T[i] <= antes) T[i] = d.t0 + (T[i] - d.t0) * (depois - d.t0) / (antes - d.t0);
+  }
   const defsOut = defs.map((d, k) => ({ ...d, velocidade: d.velocidade / escala[k], origem: origens[k] >= 0 ? d.origem : { ...d.origem, pos: undefined } }));
   return { grade: { x0, z0, passo, nx, nz }, chegada: T, fonte: F, altura, queima: QUEIMA_S, defs: defsOut };
 }

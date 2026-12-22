@@ -46,7 +46,7 @@ export const Video: React.FC<PropsVideo> = (props) => {
       <canvas ref={ref} width={width} height={height} style={{ width: '100%', height: '100%' }} />
       <canvas ref={refAnt} width={width} height={height} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: e?.dissolve ?? 0 }} />
       {e && e.flash > 0 && <AbsoluteFill style={{ backgroundColor: '#fff', opacity: e.flash }} />}
-      {e?.legenda && <Legenda palavra={e.legenda.palavra} idade={e.legenda.idade} escala={height / 1920} />}
+      {e?.legenda && <Legenda palavra={e.legenda.palavra} idade={e.legenda.idade} y={e.legenda.y} escala={height / 1920} />}
     </AbsoluteFill>
   );
 };

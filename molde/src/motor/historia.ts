@@ -80,7 +80,7 @@ export interface FogoEntrada<E extends string> {
   /** quem acende vai riscando uma linha para os dois lados: ate = metros para cada lado, em = segundos para chegar lá */
   faixa?: { ate: number; em: number };
   /** calibra a velocidade: a frente chega nesta marca nesta palavra */
-  chega?: { marca: string; em: Ancora };
+  chega?: { marca: string; em: Ancora; /** arrancada: segundos finais em que a frente dispara (percorre em `corre` s o que levaria 3× mais): choque visível na tela */ corre?: number };
   /** as chamas morrem até esta palavra (acabou o combustível); fica só fumaça e chão preto */
   apaga?: Ancora;
 }

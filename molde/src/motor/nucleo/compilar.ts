@@ -341,7 +341,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     if (!def) continue;
     if (f.vento) def.vento = f.vento; if (f.velocidade) def.velocidade = f.velocidade; if (f.escala) def.escala = f.escala; if (f.faixa) def.faixa = f.faixa;
     if (f.apaga) { const t = T(f.apaga, onde); if (t != null) def.apaga = t; }
-    if (f.chega) { const t = T(f.chega.em, onde); const lg = cenaEm(t ?? 0).lugar; const m = resolveMarca(lg, f.chega.marca, onde); if (t != null && m) def.chega = { pos: m, t }; }
+    if (f.chega) { const t = T(f.chega.em, onde); const lg = cenaEm(t ?? 0).lugar; const m = resolveMarca(lg, f.chega.marca, onde); if (t != null && m) def.chega = { pos: m, t, ...(f.chega.corre ? { corre: f.chega.corre } : {}) }; }
     fogosDefs.push(def);
   }
   for (const ig of ignicoesTocha) fogosDefs.push(defTocha(plano, ig.quem, ig.t, ig.id));

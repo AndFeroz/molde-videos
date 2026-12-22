@@ -55,8 +55,9 @@ export const campo = montar({
     mirante: [33, -52], celeiro: [35.5, 9], aceiro: [2, -0.5],
     // beira do trigo no vão entre duas casas: a câmera recua sem parede e vê gente + campo + morro
     // dentro da beirada do trigo (a tocha encosta no trigo) e chão já queimado atrás do contrafogo
-    'beira-trigo': [5.5, -0.65], queimado: [3, -8], 'atras-beira': [5.6, 0.35],
+    'beira-trigo': [5.5, -0.65], queimado: [5.7, -8], 'atras-beira': [5.6, 0.35],
     // gente fugindo pela rua, em bando: fuga-N → longe-N (mesma distância, ninguém se atravessa)
+    'trigo-lado': [2.4, -1.9], premio: [0.95, 14.2], 'povo-1': [-2.6, 13.3], 'povo-2': [2.4, 13.2], 'povo-3': [3.5, 14], 'povo-4': [-3.6, 14.1],
     'fuga-1': [-1, 14.2], 'fuga-2': [-2.3, 15.6], 'fuga-3': [0.4, 16.2], 'fuga-4': [-3.4, 14], 'longe-1': [6, 14.2], 'longe-2': [4.7, 15.6], 'longe-3': [7.4, 17.2], 'longe-4': [3.6, 14],
     beira: [5.5, -0.4], 'beira-esq': [3.8, 0.4], 'beira-dir': [7.2, 0.4], 'rua-tom': [3, 13.2],
   },

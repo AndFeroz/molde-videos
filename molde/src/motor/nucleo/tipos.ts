@@ -144,7 +144,7 @@ export interface DefFogo {
   escala: number;             // altura da chama (1 = normal; 3 = incêndio)
   faixa?: { ate: number; em: number }; // acende uma linha em x: até ± metros, em tantos segundos
   apaga?: number;                   // instante em que as chamas deste fogo terminam de morrer (sem combustível)
-  chega?: { pos: Vec2; t: number }; // calibra a velocidade para chegar nesse ponto nesse instante
+  chega?: { pos: Vec2; t: number; corre?: number }; // calibra a velocidade para chegar nesse ponto nesse instante
   combustivel?: string;       // nome do combustível em que nasce (ou qualquer)
 }
 export interface FogoPlano {
@@ -231,7 +231,7 @@ export interface Estado {
   flash: number;                          // 0..1 (branco por cima)
   tremida: Vec2;                          // deslocamento em fração da tela
   dissolve: number;                       // 0..1 mistura com a cena anterior (render)
-  legenda: { palavra: string; idade: number } | null;
+  legenda: { palavra: string; idade: number; /** centro da palavra (0..1 da altura do quadro), escolhido por cena para não tapar rosto */ y?: number } | null;
 }
 
 // ───────────────────────── Interfaces de render (browser) ─────────────────────────
