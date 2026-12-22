@@ -112,3 +112,8 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - Horários: a grade 14h/19h/22h é o ponto de partida; ajuste para os melhores horários conforme as métricas (`dados/aprendizados.md`), anotando a mudança.
 - Tudo roda na nuvem (render, revisão, Buffer, `publicar`): não use o PC do andre. Teste local só se ele pedir.
 - Buffer grátis aceita até 10 posts agendados por conta: respeite o teto do passo 4.
+
+## Uma rodada por dia, 3 vídeos (andre, 22/12)
+- A tarefa agendada roda **1 vez por dia, 20:07 Brasília**, e faz os 3 vídeos do dia seguinte em sequência (mínimo 2). Onde este arquivo diz "a rodada faz 1 vídeo", leia "cada vídeo da rodada".
+- **Antes de escolher o tema**: estude as métricas (passo 1) e identifique o vídeo que mais rendeu (views, tempo assistido, compartilhamentos); repita esse formato/tema/gancho em 2 dos 3 vídeos (70/30) e registre a escolha em `dados/aprendizados.md`.
+- Horários de amanhã: os 3 melhores segundo as métricas; sem dados, 14:00, 19:00, 22:00.
