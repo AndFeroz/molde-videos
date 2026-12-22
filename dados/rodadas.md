@@ -36,3 +36,4 @@ Falta no motor para histórias de ação: cena de barco com objeto à deriva, c�
 
 ## 22/12 noite — Schrodinger e o gato (projects/schrodinger-gato): NÃO renderizado
 História simples (cientista + caixa-grande + gato + frasco, rua). Portão ok (poucas marcas), mas nos quadros parados o gato e a caixa NUNCA aparecem no plano médio: a câmera enquadra só o personagem; marcas/objetos a 2,5 m não entram. Com plano aberto tudo fica minúsculo. Lacuna do motor: `foco` com objeto/marca junto do personagem não enquadra os dois (foco: ['erwin','marca:direita'] ignora a marca). Conserto necessário antes de histórias com personagem + objeto separados: enquadrar o grupo (personagem + objeto) com zoom calculado, ou colocar objeto a <1,2 m do personagem (marcas mais próximas por lugar). Não repetir essa história sem isso.
+- 2026-12-22 (refazer vídeos antigos, pedido do andre): backfire-molde AGENDADO YT 22/12 21:14 BRT; TikTok 22/12 22:48 BRT. v5 APROVADO nas 2 passagens (gancho 8)
