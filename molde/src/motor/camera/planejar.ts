@@ -59,6 +59,18 @@ function alvoEm(plano: Plano, L: Lugar, foco: string, t: number): Alvo {
   const chao = noChao(L, L.marcas[L.centro]); return { chao, olhos: v3.add(chao, [0, 1.4, 0]), altura: 2 };
 }
 
+
+/** foco com várias coisas (personagens, marca:, objeto:): alvo no centro do grupo + maior separação entre elas (m) */
+function alvoGrupo(plano: Plano, L: Lugar, foco: string[], principal: string, t: number): { a: Alvo; sep: number } {
+  const a = alvoEm(plano, L, principal, t);
+  const todos = foco.map(f => alvoEm(plano, L, f, t)).filter(x => x);
+  if (todos.length < 2) return { a, sep: 0 };
+  const cx = todos.reduce((s, x) => s + x.chao[0], 0) / todos.length, cz = todos.reduce((s, x) => s + x.chao[2], 0) / todos.length;
+  let sep = 0; for (const x of todos) for (const y of todos) sep = Math.max(sep, Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]));
+  const dx = cx - a.chao[0], dz = cz - a.chao[2];
+  return { a: { ...a, chao: [a.chao[0] + dx, a.chao[1], a.chao[2] + dz], olhos: [a.olhos[0] + dx, a.olhos[1], a.olhos[2] + dz], cabeca: sep > 0.8 ? undefined : a.cabeca }, sep };
+}
+
 /** câmera para um tipo de plano, olhando o alvo a partir do azimute `az` (0 = câmera em +Z do alvo) */
 function enquadrar(tipo: string, a: Alvo, az: number, k: { dist?: number; alt?: number; grupo?: number } = {}): Rig {
   const dir: Vec3 = [Math.sin(az), 0, Math.cos(az)];
@@ -189,10 +201,10 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
     const anda = (id: string) => plano.personagens[id]?.trilha.some(s => s.modo !== 'parado' && s.t0 < c.t1 && s.t1 > c.t0) ?? false;
 
     // azimute base: fundo rico + continuidade + lado "frente"
-    const a0 = alvoEm(plano, L, principal, c.t0 + 0.1);
+    const g0 = alvoGrupo(plano, L, foco, principal, c.t0 + 0.1); const a0 = g0.a;
     const frente = L.marcas.frente && L.marcas.centro ? v3.norm([L.marcas.frente[0] - L.marcas.centro[0], 0, L.marcas.frente[1] - L.marcas.centro[1]]) : null;
     let melhor = 0, melhorS = -Infinity;
-    const grupoSep = foco.filter(f => f in plano.personagens).length > 1 ? Math.max(...foco.filter(f => f in plano.personagens).map(f => v3.dist(alvoEm(plano, L, f, tm).chao, a0.chao))) : 0;
+    const grupoSep = g0.sep;
     for (let k = 0; k < 24; k++) {
       let az = k * 15 * deg;
       if (ombro) { const o = alvoEm(plano, L, ombro, tm); az = Math.atan2(o.chao[0] - a0.chao[0], o.chao[2] - a0.chao[2]) + (k % 2 ? 18 : -18) * deg; if (k > 1) break; }
@@ -211,7 +223,7 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
     const chaves: ChaveCamera[] = [];
     inicios.forEach((tj, j) => {
       if (foco.length > 1 && j > 0 && j % 2 === 1 && tipo !== 'aberto') principal = foco[(j >> 1) % foco.length]; // alterna entre focos
-      const a = alvoEm(plano, L, principal, tj + 0.15);
+      const a = alvoGrupo(plano, L, foco, principal, tj + 0.15).a;
       const varia = j === 0 ? { da: 0, dd: 1, dh: 0, rol: 0 } : {
         da: (rnd(c.i * 17 + j) - 0.5) * 34 * deg, dd: 0.84 + rnd(c.i * 7 + j) * 0.24, dh: (rnd(c.i * 3 + j) - 0.5) * 0.5,
         rol: rnd(c.i * 11 + j) < 0.3 ? (rnd(j + c.i) < 0.5 ? -1 : 1) * (2 + rnd(j * 3) * 2.5) : 0,

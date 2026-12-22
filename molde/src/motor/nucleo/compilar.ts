@@ -169,7 +169,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       if (!nome('objeto', o.tipo, OBJETOS, onde)) continue;
       const m = resolveMarca(lg, o.em, onde); if (!m) continue;
       const L = getLugar(lg);
-      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, m), giro: o.giro ?? 0, t0: C.t0, t1: fim };
+      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, o.desloca ? [m[0] + o.desloca[0], m[1] + o.desloca[1]] : m), giro: o.giro ?? 0, t0: C.t0, t1: fim };
       objetosCena.push(reg); objetosLugar.push(reg);
     }
     if (C.transicao === 'dissolve' || (i > 0 && cenas[i - 1].lugar !== lg)) eventos.push({ t: C.t0, tipo: 'flash', valor: 'troca-lugar', forca: 0.35 });

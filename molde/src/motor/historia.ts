@@ -24,7 +24,7 @@ export interface CenaEntrada<E extends string> {
   hora?: NomeHora;                      // padrão: arco automático claro → escuro → claro
   plano?: NomePlano;                    // padrão: escolhido pelo ritmo
   /** quem a câmera mostra: personagem(ns), "marca:<nome>", "objeto:<id>" ou "fogo" */
-  foco?: NoInfer<E> | NoInfer<E>[] | `marca:${string}` | `objeto:${string}` | 'fogo';
+  foco?: NoInfer<E> | (NoInfer<E> | `marca:${string}` | `objeto:${string}`)[] | `marca:${string}` | `objeto:${string}` | 'fogo';
   /** onde cada um está: marca, ou [de, para] para andar durante a cena. Omitido: herda. */
   quem?: PorPersonagem<E, string | [string, string] | [string, string, 'corre']>;
   /** tira personagens da cena */
@@ -35,7 +35,7 @@ export interface CenaEntrada<E extends string> {
   olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number }>;
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number] }>;
   transicao?: 'corte' | 'chicote' | 'dissolve' | 'glide';
   dof?: boolean;
 }
