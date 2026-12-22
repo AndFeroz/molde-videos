@@ -95,6 +95,13 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 
 
 ## Regra do andre (22/12, vale sobre as anteriores): 3 vídeos aprovados por dia
-- Meta fixa: **3 vídeos postados por dia** (14h, 19h, 22h). Cada rodada tem que sair com 1 vídeo aprovado agendado; se o dia estiver com menos de 3 agendados/postados (confira `dados/posts.jsonl` e o Buffer), a rodada faz o que faltar, inclusive recuperando horários perdidos.
+- **Mínimo combinado: 2 vídeos postados por dia; meta: 3** (14h, 19h, 22h). O mínimo nunca é quebrado; o 3º só se o limite do plano permitir. Cada rodada tem que sair com 1 vídeo aprovado agendado; se o dia estiver com menos de 3 agendados/postados (confira `dados/posts.jsonl` e o Buffer), a rodada faz o que faltar, inclusive recuperando horários perdidos.
 - Reprovou: corrija a causa (história/motor), rode `cobertura` e refaça. **Máximo de 2 novas tentativas** na mesma história (3 versões no total). Se a 3ª ainda reprovar, **abandone e comece OUTRA história da fila** na mesma rodada (marque a anterior `adiada`, registre o motivo em `dados/rodadas.md`/`LICOES.md`). Nunca fique preso numa história só e nunca poste sem as duas revisões aprovando.
 - Revise primeiro os stills (barato); render só depois. Ordem de economia: `validar` → `cobertura` (0 GRAVE) → stills → render.
+
+## Gasto de tokens (andre pediu controle: sobrar limite para vídeos melhores)
+- Não releia arquivos grandes: `NUVEM.md` e `LICOES.md` uma vez por rodada; `CATALOGO.md` só as seções de que precisa (grep); nunca `analise-ricksclips.md` inteiro (só gancho/ritmo), nem `posts.jsonl` inteiro (últimas 15 linhas).
+- Barato primeiro: `validar` → `checar` → `cobertura` (0 GRAVE) → stills (1 olhada) → render. Nunca renderize com GRAVE aberto; render é o maior custo.
+- Reprovação: corrija TODAS as falhas de uma vez, não uma por render. Renderize só o trecho afetado (`clipe`) para conferir antes do `final`.
+- Subagentes só `fidelidade`, `cenario`, `revisor`; peça resposta curta. Nada de pesquisa longa: 1 busca por história.
+- Anote em `dados/rodadas.md` o gasto (tentativas, renders) de cada rodada; se o aviso de limite aparecer, faça só os 2 do mínimo e pare.
