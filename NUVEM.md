@@ -123,3 +123,10 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - Plano B, em ordem: (1) Buffer falhou → reagendar; (2) ainda falhou → Taisly (passo 3c); (3) render/limite falhou → postar o que já estiver aprovado, registrar em `dados/rodadas.md` e terminar; (4) nada aprovado → NÃO postar lixo, registrar e tentar de novo na rodada seguinte (a de 20:07 recupera o que faltou).
 - Se uma ferramenta sumir ou o Buffer pedir reconexão, registre em `dados/rodadas.md` com data e o que fazer; ele lê isso quando voltar. Não gaste tentativas em loop.
 - Melhoria contínua: toda falha nova do revisor vira linha em `molde/LICOES.md` e, se for do motor, conserto no motor (com `npm run testar`) na mesma rodada.
+
+## Dicas de crescimento (referência do andre, 22/12; afirmações de um criador, não verificadas; não mudam as regras acima)
+- 1º segundo mostra o perigo/surpresa em ação, nunca personagem parado; algo novo a cada 10–15 s.
+- Um nicho só, com voz, humor e bordões próprios e reconhecíveis (cara de modelo repetido atrapalha). Repetir o formato que rendeu ≠ repetir história ou visual.
+- Título claro com as palavras que alguém buscaria. Hashtags e horário pesam pouco: o que conta é gancho, título e qualidade.
+- Métricas-chave: "stayed to watch" × "swiped away" e % média assistida; se o conector não der, registre isso e use o que houver. Mude uma coisa por vez; poucas views em canal novo não condenam a ideia.
+- Nunca apagar e repostar o mesmo vídeo.
