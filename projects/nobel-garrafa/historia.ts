@@ -1,0 +1,45 @@
+// George de Hevesy dissolve as medalhas do Nobel em ácido para escondê-las dos invasores (1940).
+import { historia } from '../../molde/src/motor/historia';
+
+export default historia({
+  titulo: 'Nobel Garrafa',
+  elenco: {
+    george: { corpo: 'idoso', roupa: 'medico', cabelo: 'curto-grisalho', oculos: true, bigode: true },
+    assistente: { corpo: 'magro-alto', roupa: 'camisa-azul', cabelo: 'curto-ruivo', oculos: true },
+    soldado1: { corpo: 'forte', roupa: 'soldado', chapeu: 'quepe' },
+    soldado2: { corpo: 'magro-alto', roupa: 'soldado', chapeu: 'quepe' },
+    soldado3: { corpo: 'adulto', roupa: 'soldado', chapeu: 'quepe', bigode: true },
+    soldado4: { corpo: 'gordo', roupa: 'soldado', chapeu: 'quepe' },
+  },
+  falas: [],
+  musica: ['tensao', 'misterio', 'triunfo'],
+  cenas: [
+    { de: ['A', 1], lugar: 'interior-casa', hora: 'tarde', plano: 'medio', foco: 'george',
+      quem: { george: 'mesa' }, segura: { george: 'garrafa' }, objetos: { m1: { tipo: 'medalha', em: 'mesa' }, m2: { tipo: 'medalha', em: 'mesa' } }, rosto: { george: 'determinado' }, olha: { george: 'camera' } },
+    { de: 'You see', lugar: 'rua', hora: 'manha', plano: 'aberto', foco: ['soldado1', 'soldado2'],
+      quem: { soldado1: 'centro', soldado2: 'esquerda', soldado3: 'direita', soldado4: 'frente' }, rosto: { soldado1: 'rosnando', soldado2: 'convencido' } },
+    { de: 'George is', lugar: 'interior-casa', hora: 'tarde', plano: 'medio', foco: 'george',
+      quem: { george: 'mesa' }, segura: { george: 'medalha' }, rosto: { george: 'nervoso' } },
+    { de: 'If the', plano: 'aberto', foco: 'assistente', quem: { george: 'janela', assistente: 'lareira', soldado1: 'porta', soldado2: 'centro', soldado3: 'frente' }, segura: { george: null }, rosto: { assistente: 'assustado', george: 'apavorado' } },
+    { de: 'So George', plano: 'medio', foco: 'george', quem: { george: 'mesa' }, segura: { george: 'garrafa' }, objetos: { m1: { tipo: 'medalha', em: 'mesa' }, m2: { tipo: 'medalha', em: 'mesa' } }, rosto: { george: 'focado' } },
+    { de: ['The gold', 1], plano: 'medio', foco: 'assistente', quem: { assistente: 'mesa' }, rosto: { assistente: 'espantado' } },
+    { de: 'To anyone', plano: 'close-reacao', foco: 'george', rosto: { george: 'convencido' } },
+    { de: 'Then he', plano: 'de-cima', foco: 'george', quem: { george: 'estante' }, rosto: { george: 'sereno' } },
+    { de: 'Soldiers storm', plano: 'medio', foco: ['soldado1', 'soldado2'], objetos: { garrafa: { tipo: 'garrafa', em: 'estante' } }, quem: { soldado1: 'porta', soldado2: 'mesa', soldado3: 'lareira', soldado4: 'janela', george: 'estante' }, segura: { george: null }, rosto: { soldado1: 'bravo', soldado2: 'rosnando', george: 'receoso' } },
+    { de: 'Not one', plano: 'medio', foco: ['soldado3', 'george'], quem: { soldado3: 'estante', soldado2: 'cama', soldado1: 'porta' }, rosto: { soldado1: 'entediado', george: 'nervoso' } },
+    { de: 'George holds', plano: 'medio', foco: 'soldado3', rosto: { george: 'apavorado' } },
+    { de: 'Wait', lugar: 'rua', hora: 'tarde', plano: 'aberto', foco: ['soldado2', 'soldado1'], quem: { soldado2: 'centro', soldado1: 'esquerda' }, rosto: { soldado2: 'confuso' }, olha: { soldado2: 'camera' } },
+    { de: 'Well', lugar: 'interior-casa', plano: 'medio', foco: 'george', quem: { george: 'estante' }, segura: { george: 'garrafa' }, rosto: { george: 'convencido' } },
+    { de: 'After the', hora: 'manha', plano: 'medio', foco: 'assistente', quem: { assistente: 'porta', george: 'mesa' }, rosto: { george: 'focado' } },
+    { de: 'The Nobel', plano: 'medio', foco: ['george', 'assistente'], segura: { george: 'medalha' }, rosto: { george: 'radiante' } },
+  ],
+  batidas: [
+    { em: ['A', 1], flash: true },
+    { em: 'marching', som: 'passos' },
+    { em: 'drops', acao: { george: 'solta' }, som: 'agua', fx: 'respingo' },
+    { em: 'fizzes', fx: 'faiscas', som: 'crepita' },
+    { em: 'storm', som: 'porta', tremida: 0.4 },
+    { em: 'ticks', som: 'tic' },
+    { em: 'magic', fx: 'brilho', som: 'ding' },
+  ],
+});
