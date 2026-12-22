@@ -25,3 +25,6 @@ Próximo: gancho em plano próximo com barril em movimento até a queda + névoa
 historia.ts de annie-barril já editada: cena 1 foco 'objeto:barril' (plano medio), 'Well' plano 'seguir' no barril, `move` do barril até 'fundo' em 'Niagara' e 'bobbed'. validar ok, checar 0 marcas.
 Stills (frame 8): foco 'objeto:' enquadra o barril GRANDE demais (corta Annie, sem cachoeira/marujo) — usar plano 'medio' com foco ['annie','marujo'] ou 'aberto' só se Annie ficar legível; testar stills (q00008, q00420-462 gato, q00988) antes do render.
 Ainda faltam: cenas dedicadas a barco+corda cortada, resgate (barril puxado) e quebrar sequência de Annie (5-6 cenas seguidas). Um render por vez; se reprovar, parar.
+
+## 22/12 tarde (retomada, regras novas do andre)
+Causa das reprovações: histórias históricas complexas (multidão, barco, cachoeira, época) que o motor mostra como bonecos parados; só molde Canary (1 pessoa + 1 objeto + 1 lugar) funciona. Davy Lamp (molde Canary) 1 render de 19 min: gate APROVADO, revisor REPROVADO (gancho 6; explosão/fuga/arame não aparecem), PUBLICADO pela regra "publica mesmo reprovado": YT 21:14 e TikTok 22:48 (grade Buffer). Melhorias do revisor: ação no quadro 0, explosão/fuga visíveis na palavra certa, mais figurantes, 4 tipos de plano, diagrama/close do objeto nas explicações.
