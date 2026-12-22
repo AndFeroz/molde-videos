@@ -1,0 +1,1 @@
+- Erwin Schrodinger, 1935, experimento mental do gato: proposto para criticar a interpretação de Copenhague (superposição), não um experimento real. Fonte: Britannica, "Schrodinger's cat"; Stanford Encyclopedia of Philosophy.
