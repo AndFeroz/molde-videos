@@ -296,6 +296,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     for (const f of tempos.frases) {
       const t = f.s; if (!pp.presente.some(p => t >= p.t0 && t < p.t1)) continue;
       if (explicitos.some(r => r.t >= f.s - 0.05 && r.t < f.e)) continue;
+      if (h.cenas[[...cenas].reverse().find(c => c.t0 <= t + 0.35)?.i ?? 0]?.rostoFixo) continue;
       const atual = [...explicitos].reverse().find(r => r.t <= t)?.expressao ?? 'neutro';
       const fam = familias[(EXPRESSOES as Record<string, { familia: string }>)[atual]?.familia ?? 'calmo'] ?? [atual];
       const opc = fam.filter(x => x !== atual); if (!opc.length) continue;

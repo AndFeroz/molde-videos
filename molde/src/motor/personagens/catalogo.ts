@@ -258,6 +258,8 @@ export const POSES = {
   'maos-no-bolso': { dir: B(0.0, 0.22, 0.25, 1, -0.25), esq: B(0.0, 0.22, 0.25, 1, -0.25), ombros: 0.02 },
   'braco-levantado': { dir: B(2.9, 0.2, 0.1, 1), esq: BRACO_SOLTO },
   agachado: { agacha: 0.45, incF: 0.35, dir: B(0.6, 0.2, 0.5), esq: B(0.6, 0.2, 0.5) },
+  // luto/respeito: cabeça baixa, mãos cruzadas na frente
+  'cabeca-baixa': { dir: B(0.38, 0.05, 0.95, 1, -0.95), esq: B(0.38, 0.05, 0.95, 1, -0.95), incF: 0.16, cabF: 0.5, ombros: -0.03 },
   'maos-juntas': { dir: B(0.45, 0.08, 0.95, 1, -0.95), esq: B(0.45, 0.08, 0.95, 1, -0.95), cabF: 0.05 },
   'pernas-abertas': { pernas: 0.12, dir: B(0.1, 0.35, 0.3, 1), esq: B(0.1, 0.35, 0.3, 1), peito: 0.04 },
 } satisfies Record<string, PoseParcial>;

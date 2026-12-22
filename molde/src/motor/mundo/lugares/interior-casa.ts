@@ -30,7 +30,7 @@ export const interiorCasa = montar({
   marcas: {
     centro: [0.6, 1.3], esquerda: [-1.6, 1.4], direita: [2.6, 1.2], frente: [0.6, 3.2], fundo: [0.5, -2.8],
     mesa: [2.6, -0.6], lareira: [-3.4, 0.2], janela: [-2, -3.2], porta: [4.2, 2], cama: [-1.9, -2.2], estante: [3.2, -2.9],
-    'fora-1': [-2.35, -5.6], 'fora-2': [-1.55, -5.9], 'fora-3': [-2.9, -6.8], 'fora-4': [-1.1, -7.1], 'junto-janela': [-1.0, -3.1],
+    'fora-1': [-2.35, -5.6], 'fora-2': [-1.55, -5.9], 'fora-3': [-2.9, -6.8], 'fora-4': [-1.1, -7.1], 'junto-janela': [-1.0, -3.1], 'vidro-1': [-2.3, -4.75], 'vidro-2': [-1.65, -4.95], 'vidro-3': [-2.45, -7.3],
   },
   caminhos: { entrada: [[4.2, 2], [0.6, 1.3]] },
   pecas,

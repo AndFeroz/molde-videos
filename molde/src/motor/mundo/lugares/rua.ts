@@ -27,7 +27,9 @@ export const rua = montar({
   marcas: {
     centro: [0, 0], esquerda: [-2.5, 0], direita: [2.5, 0], frente: [0, 9], fundo: [0, -14],
     'calcada-esq': [-5, 1], 'calcada-dir': [5, -1], porta: [-5.8, -7.6], esquina: [0, -50], poste: [4.4, 3.8], carroca: [0.4, -12],
-    'velha-janela': [-5.1, -4.3], 'multidao-1': [-1.3, -1], 'multidao-2': [1.35, -1.2], 'multidao-3': [-2.6, -2.5], 'multidao-4': [0.05, -2.7], 'multidao-5': [2.7, -2.7],
+    'velha-janela': [-5.1, -4.3], 'multidao-1': [-1.3, -1], 'multidao-2': [1.35, -1.2], 'multidao-3': [-2.6, -2.5], 'multidao-4': [0.05, -2.7], 'multidao-5': [2.7, -2.7], 'multidao-6': [-4.7, -5.4], 'multidao-7': [3.9, -4.4],
+    // multidão indo embora: cada um para a sua calçada, sem se atravessar
+    'partida-1': [-4.4, -8.5], 'partida-2': [4.6, -7.5], 'partida-3': [-3, -13], 'partida-4': [0.4, -16], 'partida-5': [1.9, -8.6], 'partida-6': [-4.4, -17], 'partida-7': [4.4, -17],
   },
   caminhos: { rua: [[0, 30], [0, -60]], 'calcada-esq': [[-5, 25], [-5, -55]], 'calcada-dir': [[5, 25], [5, -55]] },
   pecas,

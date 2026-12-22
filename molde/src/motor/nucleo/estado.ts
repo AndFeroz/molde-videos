@@ -43,10 +43,13 @@ export function rotQuat(q: [number, number, number, number], v: Vec3): Vec3 {
   return v3.add(v, v3.add(v3.mul(uv, 2 * w), v3.mul(uuv, 2)));
 }
 
+const PENDURADOS = new Set(['lampiao', 'gaiola']);
 export function objetoNaMao(ep: EstadoPersonagem): EstadoObjeto | null {
   if (!ep.segura) return null;
   const o = getObjeto(ep.segura.objeto); const mao = ep.maos[ep.segura.mao];
-  const q = quatDeY(v3.norm(mao.eixo));
+  // pendurado pela alça (lampião, gaiola): a mão leva, mas o peso puxa para baixo; nunca deita de lado
+  const eixo: Vec3 = PENDURADOS.has(ep.segura.objeto) ? [mao.eixo[0] * 0.18, 1, mao.eixo[2] * 0.18] : mao.eixo;
+  const q = quatDeY(v3.norm(eixo));
   const pega = o.pega ?? [0, o.tamanho[1] * 0.3, 0];
   const pos = v3.sub(mao.pos, rotQuat(q, pega));
   return {

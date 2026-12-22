@@ -343,6 +343,9 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       for (let i = 0; i < 9; i++) m.cil('tecido', i % 2 ? '#d9524a' : '#c24139', 0.09, 0.1, 1.7, [-0.6 + i * 0.15, 0.85, i % 2 ? 0.02 : -0.02], 8, [0, 0, 0], [1, 1, 0.45]);
       m.cil('madeira', '#7a4a2a', 0.025, 0.025, 1.9, [0, 1.72, 0.02], 8, [0, 0, PI / 2]);
       return true;
+    case 'cortina-meia':
+      for (let i = 0; i < 5; i++) m.cil('tecido', i % 2 ? '#d9524a' : '#c24139', 0.085, 0.1, 1.7, [-0.28 + i * 0.14, 0.85, i % 2 ? 0.02 : -0.02], 8, [0, 0, 0], [1, 1, 0.45]);
+      return true;
     case 'janela-acesa':
       m.caixa('liso', '#f4eee2', [1.2, 1.4, 0.08], [0, 0.65, 0]); m.caixa('chama', '#ffc56e', [0.98, 1.16, 0.06], [0, 0.65, 0.03]);
       m.caixa('liso', '#f4eee2', [0.06, 1.2, 0.05], [0, 0.65, 0.05]); m.caixa('liso', '#f4eee2', [1.0, 0.06, 0.05], [0, 0.65, 0.05]);
