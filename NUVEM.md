@@ -130,3 +130,6 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - Título claro com as palavras que alguém buscaria. Hashtags e horário pesam pouco: o que conta é gancho, título e qualidade.
 - Métricas-chave: "stayed to watch" × "swiped away" e % média assistida; se o conector não der, registre isso e use o que houver. Mude uma coisa por vez; poucas views em canal novo não condenam a ideia.
 - Nunca apagar e repostar o mesmo vídeo.
+
+## Monetização e toque humano (leia `config/monetizacao.md`, 1 min)
+Risco do canal = parecer produção em massa/IA genérica. Todo roteiro leva comentário/humor/conclusão própria do canal; varie estrutura, abertura, lugar e elenco entre vídeos; salve `projects/<nome>/processo.md` (≤10 linhas, verdadeiro: ideia, versões, mudanças). Não invente história pessoal do andre.
