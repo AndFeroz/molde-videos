@@ -105,3 +105,10 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - Reprovação: corrija TODAS as falhas de uma vez, não uma por render. Renderize só o trecho afetado (`clipe`) para conferir antes do `final`.
 - Subagentes só `fidelidade`, `cenario`, `revisor`; peça resposta curta. Nada de pesquisa longa: 1 busca por história.
 - Anote em `dados/rodadas.md` o gasto (tentativas, renders) de cada rodada; se o aviso de limite aparecer, faça só os 2 do mínimo e pare.
+
+## Produzir com antecedência (andre, 22/12)
+- As rodadas fazem os vídeos **um dia antes**: agende sempre no próximo horário livre do **dia seguinte** (ou dos dias seguintes até haver estoque de 2 a 3 vídeos/dia agendados para amanhã). Só agende para hoje se o dia atual estiver abaixo do mínimo de 2 e já for tarde para recuperar.
+- Quando o limite do plano resetar, comece pelos vídeos de amanhã (mínimo 2, meta 3) antes de qualquer outra coisa.
+- Horários: a grade 14h/19h/22h é o ponto de partida; ajuste para os melhores horários conforme as métricas (`dados/aprendizados.md`), anotando a mudança.
+- Tudo roda na nuvem (render, revisão, Buffer, `publicar`): não use o PC do andre. Teste local só se ele pedir.
+- Buffer grátis aceita até 10 posts agendados por conta: respeite o teto do passo 4.
