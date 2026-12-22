@@ -28,3 +28,8 @@ Ainda faltam: cenas dedicadas a barco+corda cortada, resgate (barril puxado) e q
 
 ## 22/12 tarde (retomada, regras novas do andre)
 Causa das reprovações: histórias históricas complexas (multidão, barco, cachoeira, época) que o motor mostra como bonecos parados; só molde Canary (1 pessoa + 1 objeto + 1 lugar) funciona. Davy Lamp (molde Canary) 1 render de 19 min: gate APROVADO, revisor REPROVADO (gancho 6; explosão/fuga/arame não aparecem), PUBLICADO pela regra "publica mesmo reprovado": YT 21:14 e TikTok 22:48 (grade Buffer). Melhorias do revisor: ação no quadro 0, explosão/fuga visíveis na palavra certa, mais figurantes, 4 tipos de plano, diagrama/close do objeto nas explicações.
+
+## 22/12 noite — orientação nova do andre: reprovado NÃO vai ao ar
+Davy Lamp foi apagado do Buffer (andre achou ruim). Motor/portão: checar agora marca `boneco-minusculo`, `boneco-cortado`, `cena-vazia` (barra o Davy, passa o Canary); revisor olha 1 quadro/3 s do vídeo todo (main 5cc3441).
+Annie v4 renderizada (26 min), gate APROVADO, mas minha conferência de 16 quadros: gancho melhorou (Annie no barril + gato visíveis), porém barril caindo/barco/corda/resgate nunca aparecem e há quadro borrado (~38 s) e personagens parados de frente → NÃO postada.
+Falta no motor para histórias de ação: cena de barco com objeto à deriva, câmera seguindo objeto em queda, figurantes em grupo; para o Davy: explosão (fx) visível com plano fechado no objeto e fuga com figurantes. Próxima rodada: escolher história só com 1 pessoa + 1 objeto + 1 lugar e checar stills do vídeo inteiro ANTES do render.

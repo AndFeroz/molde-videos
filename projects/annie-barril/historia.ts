@@ -14,7 +14,7 @@ export default historia({
   falas: [],
   musica: ['aventura', 'tensao', 'triunfo'],
   cenas: [
-    { de: ['A', 1], lugar: 'porto', hora: 'manha', plano: 'medio', foco: 'objeto:barril', objetos: { barril: { tipo: 'barril-aberto', em: 'cais' }, cachoeira: { tipo: 'queda-dagua', em: 'fundo' } },
+    { de: ['A', 1], lugar: 'porto', hora: 'manha', plano: 'medio', foco: 'annie', objetos: { barril: { tipo: 'barril-aberto', em: 'cais' }, cachoeira: { tipo: 'queda-dagua', em: 'fundo' } },
       quem: { annie: 'cais', marujo: 'esquerda' }, rosto: { annie: 'determinado' }, olha: { annie: 'camera' } },
     { de: 'You see', plano: 'medio', foco: ['marujo','annie'], quem: { marujo: 'esquerda', annie: 'cais' }, rosto: { marujo: 'atento' } },
     { de: 'So she', plano: 'medio', foco: ['annie','marujo'], rosto: { annie: 'confiante' } },
