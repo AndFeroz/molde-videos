@@ -133,3 +133,6 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 
 ## Monetização e toque humano (leia `config/monetizacao.md`, 1 min)
 Risco do canal = parecer produção em massa/IA genérica. Todo roteiro leva comentário/humor/conclusão própria do canal; varie estrutura, abertura, lugar e elenco entre vídeos; salve `projects/<nome>/processo.md` (≤10 linhas, verdadeiro: ideia, versões, mudanças). Não invente história pessoal do andre.
+
+## Antes de escolher a história: `molde/PARTIR-DO-MOTOR.md` (1 min)
+Lista curta do que o motor desenha (pessoa dentro de barril/caixa, gato, trem, cachoeira, cápsula, sonda, medalha em destaque, frasco...) e do que NÃO desenha. O núcleo visual da história tem que estar nela; se não estiver, troque de história na hora em vez de renderizar e ser reprovado.

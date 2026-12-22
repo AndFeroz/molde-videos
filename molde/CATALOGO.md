@@ -186,6 +186,16 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `multa` | 0.15×0.24×0.01 | sim | papel de multa amarelo com carimbo vermelho |
 | `medalha` | 0.07×0.11×0.01 | sim | medalha de ouro com fita azul |
 | `saco` | 0.45×0.62×0.35 | sim | saco de estopa cheio, amarrado em cima |
+| `barril-aberto` | 1.00×1.15×1.00 |  | barril grande ABERTO (1,15 m): quem está na mesma marca aparece de peito para cima, DENTRO dele |
+| `caixa-grande` | 1.40×1.25×1.10 |  | caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela |
+| `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
+| `trem` | 2.60×3.80×9.00 |  | locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca) |
+| `vagao` | 2.60×3.40×7.00 |  | vagão de carga de madeira vermelho com porta de correr aberta (7 m) |
+| `queda-dagua` | 10.00×8.00×3.00 |  | paredão de rocha com cachoeira branca caindo (8 m de altura) e espuma na base |
+| `capsula` | 0.62×2.30×0.62 |  | cápsula de resgate de aço vermelha e branca em pé, com janelinha e argola em cima |
+| `medalha-grande` | 0.60×1.10×0.40 |  | medalha de ouro GRANDE (45 cm) com fita azul, em pedestal de pedra: destaque de objeto pequeno |
+| `sonda` | 2.40×5.00×2.40 |  | torre de sondagem (perfuratriz) amarela com broca descendo no chão, 5 m |
+| `frasco` | 0.10×0.20×0.10 | sim | frasco de laboratório de vidro com líquido laranja (cor do líquido visível) |
 | `cesta-paes` | 0.40×0.40×0.30 | sim | cesta de vime cheia de pães dourados, com alça |
 | `balanca` | 0.40×0.50×0.10 | sim | balança de pratos de latão com um pão num prato, segurada pela argola |
 | `tronco` | 1.60×1.30×0.30 |  | tronco de madeira (stocks) com dois buracos para mãos e cabeça |

@@ -28,6 +28,17 @@ export const OBJETOS = {
   multa: { descricao: 'papel de multa amarelo com carimbo vermelho', tamanho: [0.15, 0.24, 0.006], pega: [0, 0.04, 0], portatil: true },
   medalha: { descricao: 'medalha de ouro com fita azul', tamanho: [0.07, 0.11, 0.012], pega: [0, 0.1, 0], portatil: true },
   saco: { descricao: 'saco de estopa cheio, amarrado em cima', tamanho: [0.45, 0.62, 0.35], pega: [0, 0.6, 0], portatil: true },
+  // ── peças de história (22/12): pessoa dentro de recipiente, animal, trem, queda d'água, cápsula, destaque ──
+  'barril-aberto': { descricao: 'barril grande ABERTO (1,15 m): quem está na mesma marca aparece de peito para cima, DENTRO dele', tamanho: [1.0, 1.15, 1.0], portatil: false },
+  'caixa-grande': { descricao: 'caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela', tamanho: [1.4, 1.25, 1.1], portatil: false },
+  gato: { descricao: 'gato malhado sentado, rabo enrolado', tamanho: [0.3, 0.42, 0.45], portatil: false },
+  trem: { descricao: 'locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca)', tamanho: [2.6, 3.8, 9], portatil: false },
+  vagao: { descricao: 'vagão de carga de madeira vermelho com porta de correr aberta (7 m)', tamanho: [2.6, 3.4, 7], portatil: false },
+  'queda-dagua': { descricao: 'paredão de rocha com cachoeira branca caindo (8 m de altura) e espuma na base', tamanho: [10, 8, 3], portatil: false },
+  capsula: { descricao: 'cápsula de resgate de aço vermelha e branca em pé, com janelinha e argola em cima', tamanho: [0.62, 2.3, 0.62], portatil: false },
+  'medalha-grande': { descricao: 'medalha de ouro GRANDE (45 cm) com fita azul, em pedestal de pedra: destaque de objeto pequeno', tamanho: [0.6, 1.1, 0.4], portatil: false },
+  sonda: { descricao: 'torre de sondagem (perfuratriz) amarela com broca descendo no chão, 5 m', tamanho: [2.4, 5, 2.4], portatil: false },
+  frasco: { descricao: 'frasco de laboratório de vidro com líquido laranja (cor do líquido visível)', tamanho: [0.1, 0.2, 0.1], pega: [0, 0.08, 0], ponta: [0, 0.2, 0], portatil: true },
   // ── móveis e cenário pequeno ──
   'cesta-paes': { descricao: 'cesta de vime cheia de pães dourados, com alça', tamanho: [0.4, 0.4, 0.3], pega: [0, 0.4, 0], ponta: [0, 0.2, 0], portatil: true },
   balanca: { descricao: 'balança de pratos de latão com um pão num prato, segurada pela argola', tamanho: [0.4, 0.5, 0.1], pega: [0, 0.5, 0], ponta: [0, 0.2, 0], portatil: true },
@@ -78,6 +89,9 @@ export type NomeObjeto = keyof typeof OBJETOS;
 /** formas de colisão por tipo (espaço local; [cx,cy,cz] centro e [mx,my,mz] meio). Tipos fora daqui: caixa do tamanho, se sólido. */
 export type FormaColisor = { caixa: [number, number, number, number, number, number] } | { cil: [number, number, number, number] /* cy, raio, altura, (reservado) */ };
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
+  // recipientes: sem colisor, para a pessoa poder ficar DENTRO
+  'barril-aberto': [], 'caixa-grande': [],
+  sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   arvore: [{ cil: [1.6, 0.35, 3.2, 0] }, { cil: [4.6, 2.1, 4.6, 0] }],
   pinheiro: [{ cil: [1.2, 0.3, 2.4, 0] }, { cil: [4.8, 1.5, 7, 0] }],
   arbusto: [{ cil: [0.5, 0.7, 1.0, 0] }],

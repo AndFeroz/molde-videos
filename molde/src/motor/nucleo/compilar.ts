@@ -333,7 +333,8 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
   // Coluna de fumaça "saindo do nada" não convence (Canary: fumaça na boca da mina para mostrar um gás invisível).
   for (const c of cenas) for (const f of c.fx) {
     const [fx, alvo] = comAlvo(f); if (fx !== 'fumaca') continue;
-    const temFonte = fogosDefs.length > 0 || /lareira|chamin|forno|fogueira|fogo/.test(alvo ?? '');
+    const temFonte = fogosDefs.length > 0 || /lareira|chamin|forno|fogueira|fogo/.test(alvo ?? '')
+      || objetosCena.some(o => o.lugar === c.lugar && o.t0 < c.t1 && o.t1 > c.t0 && ['trem', 'lareira'].includes(o.tipo)); // locomotiva tem chaminé
     if (!temFonte) R.erros.push(`cena ${c.i + 1}: "fumaca${alvo ? ':' + alvo : ''}" sem fonte: fumaça só sai de fogo, lareira, chaminé ou forno. Coisa invisível (gás) não se desenha: mostre o efeito nas pessoas/bichos`);
   }
   for (const c of cenas) for (const f of c.fx) {

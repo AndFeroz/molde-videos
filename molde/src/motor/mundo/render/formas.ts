@@ -342,6 +342,83 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('madeira', '#8e5f34', 0.08, 0.1, 6.4, [0, 4.6, 0.6], 8);
       m.geo('tecido', '#f6efe0', vela(), [0, 2.0, 0.75]);
       return true;
+    // ── peças de história ──
+    case 'barril-aberto': {
+      for (const [y, r] of [[0.3, 0.5], [0.85, 0.5]] as const) m.cil('madeira', '#a8703e', r, r + 0.06, 0.6, [0, y, 0], 16);
+      for (const y of [0.1, 0.5, 0.95]) m.toro('metal', FERRO, y === 0.5 ? 0.57 : 0.52, 0.025, [0, y, 0], [PI / 2, 0, 0], PI * 2, 20);
+      m.toro('madeira', '#8e5f34', 0.46, 0.04, [0, 1.14, 0], [PI / 2, 0, 0], PI * 2, 20);
+      m.cil('liso', '#2a1c14', 0.44, 0.44, 0.02, [0, 1.0, 0], 16);
+      return true;
+    }
+    case 'caixa-grande': {
+      m.caixa('madeira', '#c08a50', [1.4, 1.25, 0.06], [0, 0.625, 0.52]); m.caixa('madeira', '#c08a50', [1.4, 1.25, 0.06], [0, 0.625, -0.52]);
+      for (const x of [-0.67, 0.67]) m.caixa('madeira', '#b07a44', [0.06, 1.25, 1.0], [x, 0.625, 0]);
+      m.caixa('liso', '#2a1c14', [1.3, 0.04, 0.96], [0, 0.95, 0]);
+      for (const z of [-0.55, 0.55]) for (const y of [0.1, 1.15]) m.caixa('madeira', '#8e5f34', [1.44, 0.1, 0.05], [0, y, z]);
+      m.caixa('madeira', '#9a6a3c', [1.3, 0.06, 0.9], [0.3, 0.6, -0.75], [-1.25, 0, 0]);   // tampa encostada atrás
+      return true;
+    }
+    case 'gato':
+      m.bolha('liso', '#d99a52', 0.17, [0, 0.19, 0], [1, 1.15, 1.2], 1);
+      m.bolha('liso', '#d99a52', 0.12, [0, 0.38, 0.1], [1, 0.95, 0.95], 1);
+      for (const x of [-0.07, 0.07]) m.cil('liso', '#d99a52', 0, 0.045, 0.1, [x, 0.5, 0.1], 4);
+      for (const x of [-0.045, 0.045]) m.bolha('liso', '#2f6f3a', 0.018, [x, 0.4, 0.2], [1, 1, 0.6], 0);
+      m.bolha('liso', '#e8a0a0', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
+      m.toro('liso', '#d99a52', 0.14, 0.035, [0.08, 0.07, -0.08], [PI / 2, 0, 0], PI * 1.6, 10);
+      for (const y of [0.24, 0.31]) m.caixa('liso', '#9a6430', [0.2, 0.018, 0.28], [0, y, 0.0]); // listras
+      return true;
+    case 'trem': {
+      for (const x of [-1.15, 1.15]) m.caixa('metal', FERRO, [0.1, 0.1, 9], [x, 0.5, 0]);
+      m.caixa('liso', '#2d2d33', [2.2, 0.4, 5.2], [0, 0.8, 1.6]);
+      m.cil('liso', '#2d2d33', 0.95, 0.95, 4.2, [0, 1.95, 2.0], 16, [PI / 2, 0, 0]);
+      m.cil('metal', '#d8b04a', 0.97, 0.97, 0.12, [0, 1.95, 3.5], 16, [PI / 2, 0, 0]);
+      m.cil('liso', '#2d2d33', 0.4, 0.5, 1.5, [0, 3.35, 3.4], 12); m.cil('liso', '#c7362c', 0.55, 0.4, 0.2, [0, 4.15, 3.4], 12);
+      m.cil('metal', '#d8b04a', 0.28, 0.28, 0.3, [0, 3.15, 1.8], 10);
+      m.caixa('liso', '#c7362c', [2.3, 2.6, 1.9], [0, 2.1, -1.5]); m.caixa('liso', '#2d2d33', [2.5, 0.14, 2.1], [0, 3.5, -1.5]);
+      for (const x of [-1.16, 1.16]) m.caixa('janela', '#f4d896', [0.06, 0.8, 0.9], [x, 2.5, -1.5]);
+      m.caixa('liso', '#c7362c', [1.6, 0.5, 0.6], [0, 0.55, 4.8], [0.5, 0, 0]);               // limpa-trilhos
+      m.caixa('liso', '#7a4a2a', [2.3, 1.4, 1.9], [0, 1.1, -3.5]);                              // tender de carvão
+      m.bolha('rocha', '#262626', 0.9, [0, 1.8, -3.5], [1.1, 0.5, 0.95], 1);
+      for (const [z, r] of [[3.3, 0.55], [2.0, 0.55], [0.5, 0.55], [-1.5, 0.45], [-3.0, 0.4], [-4.0, 0.4]] as const) for (const x of [-1.2, 1.2]) m.cil('metal', FERRO, r, r, 0.12, [x, r, z], 14, [0, 0, PI / 2]);
+      return true;
+    }
+    case 'vagao':
+      m.caixa('madeira', '#a8453a', [2.6, 2.4, 7], [0, 1.9, 0]);
+      m.caixa('liso', '#2d2d33', [2.2, 0.35, 6.2], [0, 0.55, 0]);
+      m.caixa('janela-escura', '#1e1612', [0.06, 1.8, 2.2], [1.3, 1.9, 0.2]);
+      m.caixa('madeira', '#6e4a2e', [0.08, 1.9, 2.4], [1.32, 1.9, -2.0]);
+      for (const y of [0.9, 2.9]) m.caixa('madeira', '#7a2e26', [2.66, 0.1, 7.06], [0, y, 0]);
+      m.caixa('telhado', '#5e6b80', [2.8, 0.14, 7.2], [0, 3.15, 0]);
+      for (const z of [-2.3, 2.3]) for (const x of [-1.2, 1.2]) m.cil('metal', FERRO, 0.4, 0.4, 0.12, [x, 0.4, z], 14, [0, 0, PI / 2]);
+      return true;
+    case 'queda-dagua':
+      m.caixa('rocha', '#8a8478', [10, 8, 1.4], [0, 4, -0.8]); m.caixa('rocha', '#7a7468', [3.2, 8.6, 1.8], [-4.2, 4.3, -0.4]); m.caixa('rocha', '#7a7468', [3.2, 8.2, 1.8], [4.2, 4.1, -0.4]);
+      m.caixa('liso', '#e6f2fa', [4.4, 7.6, 0.5], [0, 4.1, -0.05]);
+      for (const x of [-1.4, -0.4, 0.7, 1.6]) m.caixa('liso', '#ffffff', [0.3, 7.4, 0.54], [x, 4.0, -0.04]);
+      m.caixa('agua-parada', '#6fb4d8', [7, 0.3, 3], [0, 0.15, 1.1]);
+      for (const x of [-2, -0.9, 0.2, 1.3, 2.2]) m.bolha('liso', '#ffffff', 0.7, [x, 0.5, 0.2], [1.3, 0.6, 1], 1);
+      return true;
+    case 'capsula':
+      m.cil('liso', '#d9d9de', 0.3, 0.3, 2.0, [0, 1.2, 0], 16); m.cil('liso', '#c7362c', 0.3, 0.3, 0.5, [0, 0.4, 0], 16);
+      m.bolha('liso', '#c7362c', 0.3, [0, 2.2, 0], [1, 0.5, 1], 1); m.toro('metal', FERRO, 0.1, 0.02, [0, 2.4, 0], [0, 0, 0], PI * 2, 10);
+      m.cil('vidro-luz', '#ffe9a8', 0.1, 0.1, 0.06, [0, 1.75, 0.29], 12, [PI / 2, 0, 0]);
+      m.toro('metal', FERRO, 0.3, 0.015, [0, 1.0, 0], [PI / 2, 0, 0], PI * 2, 16);
+      return true;
+    case 'medalha-grande':
+      m.caixa('pedra', '#cfc2ae', [0.6, 0.7, 0.4], [0, 0.35, 0]); m.caixa('pedra', '#bfb2a0', [0.68, 0.08, 0.46], [0, 0.72, 0]);
+      m.caixa('tecido', '#3f6fd0', [0.14, 0.26, 0.02], [0, 0.98, -0.02]);
+      m.cil('metal', '#e8b83a', 0.22, 0.22, 0.04, [0, 0.9, 0.0], 24, [PI / 2, 0, 0]);
+      m.cil('metal', '#f4cf5a', 0.16, 0.16, 0.05, [0, 0.9, 0.0], 24, [PI / 2, 0, 0]);
+      return true;
+    case 'sonda':
+      for (const [x, z] of [[-0.9, -0.9], [0.9, -0.9], [0, 1.0]] as const) m.cil('metal', '#e0a82a', 0.08, 0.1, 5, [x * 0.6, 2.4, z * 0.6], 6, [z * 0.06, 0, -x * 0.06]);
+      m.caixa('liso', '#e0a82a', [1.4, 0.2, 1.4], [0, 3.6, 0]); m.caixa('liso', '#2d2d33', [0.9, 0.9, 0.9], [0, 4.2, 0]);
+      m.cil('metal', FERRO, 0.1, 0.1, 5.2, [0, 2.4, 0], 8); m.cil('metal', '#9aa0aa', 0.22, 0.28, 0.4, [0, 0.2, 0], 10);
+      m.caixa('liso', '#e0a82a', [1.6, 0.3, 1.0], [1.4, 0.15, 0.4]);
+      return true;
+    case 'frasco':
+      m.cil('vidro-luz', '#ff9a2e', 0.05, 0.05, 0.1, [0, 0.06, 0], 12); m.cil('liso', '#cfe6ee', 0.018, 0.05, 0.06, [0, 0.14, 0], 10); m.cil('liso', '#cfe6ee', 0.018, 0.018, 0.04, [0, 0.19, 0], 8);
+      return true;
     // ── natureza ──
     case 'arvore': arvore(m, v); return true;
     case 'pinheiro': pinheiro(m, v); return true;

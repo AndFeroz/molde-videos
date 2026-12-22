@@ -16,8 +16,10 @@ const OBJ: [RegExp, string[], string][] = [
   [/^(pickaxes?|picks?)$/, ['picareta'], 'picareta'], [/^(buckets?|pails?)$/, ['balde'], 'balde'], [/^(lanterns?|lamps?|lamplight)$/, ['lampiao', 'tocha'], 'lampião'],
   [/^(torch|torches)$/, ['tocha'], 'tocha'], [/^(bells?)$/, ['sino'], 'sino'], [/^(cages?|canary|canaries|birds?)$/, ['gaiola', 'gaiola-caido', 'gaiola-oxigenio'], 'gaiola'],
   [/^(bread|loaf|loaves|baskets?)$/, ['cesta-paes'], 'cesta de pães'], [/^(scales?)$/, ['balanca'], 'balança'], [/^(books?|ledgers?)$/, ['livro'], 'livro'],
-  [/^(letters?)$/, ['carta'], 'carta'], [/^(medals?)$/, ['medalha'], 'medalha'], [/^(tickets?|fines?)$/, ['multa'], 'multa'], [/^(bottles?)$/, ['garrafa'], 'garrafa'],
-  [/^(sacks?|bags?|grain)$/, ['saco'], 'saco'], [/^(barrels?|kegs?)$/, ['barril'], 'barril'], [/^(tables?)$/, ['mesa'], 'mesa'], [/^(chairs?)$/, ['cadeira'], 'cadeira'],
+  [/^(letters?)$/, ['carta'], 'carta'], [/^(medals?)$/, ['medalha', 'medalha-grande'], 'medalha'], [/^(tickets?|fines?)$/, ['multa'], 'multa'], [/^(bottles?|flasks?|beakers?)$/, ['garrafa', 'frasco'], 'garrafa/frasco'], [/^(boxes|box|crates?)$/, ['caixa', 'caixa-grande'], 'caixa'],
+  [/^(trains?|locomotives?|railroad)$/, ['trem', 'vagao'], 'trem'], [/^(cats?|kittens?)$/, ['gato'], 'gato'], [/^(waterfalls?|falls|cliffs?)$/, ['queda-dagua'], 'cachoeira'],
+  [/^(capsules?)$/, ['capsula'], 'cápsula'], [/^(drills?|drilling|rigs?|probe)$/, ['sonda'], 'sonda'],
+  [/^(sacks?|bags?|grain)$/, ['saco'], 'saco'], [/^(barrels?|kegs?)$/, ['barril', 'barril-aberto'], 'barril'], [/^(tables?)$/, ['mesa'], 'mesa'], [/^(chairs?)$/, ['cadeira'], 'cadeira'],
   [/^(benche?s?)$/, ['banco'], 'banco'], [/^(cups?|mugs?)$/, ['caneca', 'xicara'], 'caneca'], [/^(stocks?|pillory)$/, ['tronco'], 'tronco'], [/^(hoses?)$/, ['mangueira'], 'mangueira'],
   [/^(pitchforks?)$/, ['forcado'], 'forcado'], [/^(beds?)$/, ['cama'], 'cama'], [/^(fireplaces?|hearth)$/, ['lareira'], 'lareira'],
 ];
