@@ -84,6 +84,76 @@ function pinheiro(m: Montador, v: Var) {
 export function formar(tipo: string, m: Montador, v: Var): boolean {
   switch (tipo) {
     // ── luz e fogo ──
+    case 'galao':
+      m.caixa('liso', '#3f7fd0', [0.32, 0.36, 0.18], [0, 0.18, 0]);
+      for (const y of [0.05, 0.31]) m.caixa('liso', '#2c5fa8', [0.335, 0.03, 0.195], [0, y, 0]);
+      m.bolha('liso', '#f4f8ff', 0.06, [0, 0.16, 0.08], [1, 1.1, 0.4], 1); m.cil('liso', '#f4f8ff', 0, 0.045, 0.09, [0, 0.24, 0.09], 8, [0, 0, 0], [1, 1, 0.4]);
+      m.cil('metal', '#d8dce4', 0.035, 0.035, 0.06, [0.11, 0.39, 0], 10);
+      m.toro('metal', '#2c5fa8', 0.08, 0.014, [-0.02, 0.37, 0], [0, 0, 0], PI, 12);
+      return true;
+    case 'camionete': {
+      const V = '#4f8a5a', VE = '#3a6a45', CR = '#e8e2d2';
+      m.caixa('liso', V, [1.8, 0.55, 1.5], [0, 0.85, 1.45]);                                       // capô
+      m.caixa('liso', V, [1.8, 0.55, 1.3], [0, 0.85, 0.1]); m.caixa('liso', CR, [1.6, 0.62, 1.15], [0, 1.45, 0.08]);   // cabine
+      m.caixa('liso', '#8fc4e0', [1.4, 0.42, 0.04], [0, 1.45, 0.67]); for (const x of [-0.81, 0.81]) m.caixa('liso', '#8fc4e0', [0.03, 0.4, 0.8], [x, 1.45, 0.1]);
+      m.caixa('liso', '#8fc4e0', [1.2, 0.36, 0.03], [0, 1.46, -0.51]); m.caixa('liso', V, [1.7, 0.08, 1.25], [0, 1.79, 0.08]);
+      m.caixa('madeira', '#a8743f', [1.7, 0.08, 1.75], [0, 0.72, -1.42]);                          // caçamba
+      for (const x of [-0.87, 0.87]) m.caixa('liso', V, [0.08, 0.45, 1.75], [x, 0.92, -1.42]); m.caixa('liso', V, [1.8, 0.45, 0.08], [0, 0.92, -2.28]);
+      m.caixa('metal', '#d8dce4', [1.85, 0.14, 0.12], [0, 0.55, 2.24]); m.caixa('metal', '#d8dce4', [1.85, 0.14, 0.1], [0, 0.55, -2.33]);
+      m.caixa('metal', '#c9cfd8', [0.95, 0.32, 0.05], [0, 0.88, 2.22]);
+      for (const x of [-0.68, 0.68]) m.cil('liso', '#fff3c8', 0.13, 0.13, 0.08, [x, 0.92, 2.22], 14, [PI / 2, 0, 0]);
+      for (const [x, z] of [[-0.86, 1.4], [0.86, 1.4], [-0.86, -1.45], [0.86, -1.45]]) {
+        m.cil('liso', '#26232b', 0.38, 0.38, 0.24, [x, 0.38, z], 18, [0, 0, PI / 2]); m.cil('metal', '#d8dce4', 0.18, 0.18, 0.26, [x, 0.38, z], 14, [0, 0, PI / 2]);
+        m.caixa('liso', VE, [0.26, 0.1, 0.95], [x, 0.82, z]);
+      }
+      m.cil('liso', '#f2c53d', 0.16, 0.16, 0.03, [0.92, 0.9, 0.1], 14, [0, 0, PI / 2]);
+      return true;
+    }
+    case 'torre-vigia':
+      for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) m.caixa('madeira', '#8e5f34', [0.16, 4.4, 0.16], [x, 2.2, z]);
+      for (const y of [1.1, 2.6]) for (const z of [-1, 1]) { m.caixa('madeira', '#a8743f', [2.9, 0.1, 0.08], [0, y + 0.3, z], [0, 0, 0.62]); m.caixa('madeira', '#a8743f', [2.9, 0.1, 0.08], [0, y + 0.3, z], [0, 0, -0.62]); }
+      m.caixa('madeira', '#b98250', [2.6, 0.14, 2.6], [0, 4.4, 0]); m.caixa('madeira', '#c08a50', [2.1, 0.7, 2.1], [0, 4.8, 0]);
+      m.caixa('liso', '#8fc4e0', [1.96, 0.6, 1.96], [0, 5.4, 0]);
+      for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1.0], [0, -1.0]]) m.caixa('madeira', '#7a4a2a', [0.1, 0.7, 0.1], [x, 5.4, z]);
+      m.cil('madeira', '#b8553a', 0.05, 1.95, 0.8, [0, 6.1, 0], 4, [0, PI / 4, 0]);
+      for (let i = 0; i < 9; i++) m.caixa('madeira', '#b98250', [0.5, 0.05, 0.05], [0, 0.4 + i * 0.45, 1.12]); for (const x of [-0.25, 0.25]) m.caixa('madeira', '#8e5f34', [0.05, 4.3, 0.05], [x, 2.15, 1.12]);
+      return true;
+    case 'varal':
+      for (const x of [-1.6, 1.6]) { m.caixa('madeira', '#8e5f34', [0.1, 1.95, 0.1], [x, 0.97, 0]); m.caixa('madeira', '#8e5f34', [0.08, 0.08, 0.6], [x, 1.85, 0]); }
+      m.cil('liso', '#f4eee2', 0.012, 0.012, 3.2, [0, 1.82, 0], 6, [0, 0, PI / 2]);
+      for (const [x, cor] of [[-1.05, '#e2453c'], [0.0, '#f3f1ea'], [1.05, '#f2c53d']] as const) { m.caixa('tecido', cor, [0.5, 0.62, 0.04], [x, 1.48, 0]); for (const k of [-1, 1]) m.caixa('tecido', cor, [0.24, 0.2, 0.04], [x + k * 0.32, 1.66, 0], [0, 0, k * -0.5]); for (const k of [-0.16, 0.16]) m.caixa('madeira', '#c99560', [0.03, 0.1, 0.06], [x + k, 1.82, 0]); }
+      return true;
+    case 'zarabatana':
+      m.cil('liso', '#2e2a33', 0.034, 0.034, 1.1, [0, 0.035, 0.55], 12, [PI / 2, 0, 0]); for (const z of [0.02, 1.08]) m.cil('liso', '#d8453a', 0.042, 0.042, 0.06, [0, 0.035, z], 12, [PI / 2, 0, 0]);
+      return true;
+    case 'tubo':
+      m.cil('liso', '#2e2a33', 0.034, 0.034, 1.1, [0, 0.55, 0], 12); for (const y of [0.03, 1.07]) m.cil('liso', '#d8453a', 0.042, 0.042, 0.06, [0, y, 0], 12);
+      return true;
+    case 'ervilha':
+      m.bolha('liso', '#8fd03a', 0.065, [0, 0.065, 0], [1, 1, 1], 2);
+      return true;
+    case 'despertador':
+      for (const x of [-0.09, 0.09]) m.cil('metal', '#d0a043', 0.012, 0.016, 0.08, [x, 0.03, 0], 6, [0, 0, x > 0 ? 0.4 : -0.4]);
+      m.cil('liso', '#d8453a', 0.16, 0.16, 0.12, [0, 0.2, 0], 24, [PI / 2, 0, 0]); m.cil('liso', '#fbf6ea', 0.13, 0.13, 0.13, [0, 0.2, 0], 24, [PI / 2, 0, 0]);
+      m.caixa('liso', '#26232b', [0.014, 0.1, 0.01], [0, 0.24, 0.07]); m.caixa('liso', '#26232b', [0.07, 0.014, 0.01], [0.03, 0.2, 0.07]);
+      for (const a of [0, 1, 2, 3]) m.caixa('liso', '#26232b', [0.02, 0.02, 0.01], [Math.cos(a * PI / 2) * 0.11, 0.2 + Math.sin(a * PI / 2) * 0.11, 0.068]);
+      for (const x of [-0.09, 0.09]) m.bolha('metal', '#e8b83a', 0.065, [x, 0.365, 0], [1, 0.7, 1], 1);
+      m.toro('metal', '#d0a043', 0.05, 0.01, [0, 0.4, 0], [0, 0, 0], PI, 10);
+      return true;
+    case 'tambor':
+      m.cil('madeira', '#b07a44', 0.19, 0.19, 0.24, [0, 0.13, 0], 18); for (const y of [0.03, 0.23]) m.cil('liso', '#c8372f', 0.2, 0.2, 0.045, [0, y, 0], 18);
+      m.cil('liso', '#f6efdc', 0.18, 0.18, 0.02, [0, 0.26, 0], 18);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; m.cil('liso', '#f4eee2', 0.008, 0.008, 0.2, [Math.cos(a) * 0.195, 0.13, Math.sin(a) * 0.195], 4, [0, 0, i % 2 ? 0.3 : -0.3]); }
+      m.toro('tecido', '#6e4a2e', 0.1, 0.012, [0, 0.25, 0], [0, 0, 0], PI, 10);
+      return true;
+    case 'sapatos-vermelhos':
+      for (const x of [-0.09, 0.09]) { m.bolha('liso', '#d62f2a', 0.085, [x, 0.07, 0.05], [0.9, 0.75, 1.6], 1); m.cil('liso', '#d62f2a', 0.06, 0.07, 0.1, [x, 0.13, -0.05], 10); m.caixa('liso', '#4a2a22', [0.13, 0.03, 0.27], [x, 0.012, 0.04]); m.caixa('liso', '#f2c53d', [0.06, 0.03, 0.02], [x, 0.11, 0.14]); m.cil('tecido', '#f4eee2', 0.006, 0.006, 0.24, [x * 0.5, 0.29, -0.04], 4, [0, 0, x > 0 ? 0.4 : -0.4]); }
+      return true;
+    case 'palco':
+      m.caixa('madeira', '#7a4a2a', [6.7, 0.44, 3.7], [0, 0.22, 0]);
+      for (let i = 0; i < 12; i++) m.caixa('madeira', i % 2 ? '#c08a50' : '#b07a44', [6.8 / 12 - 0.02, 0.07, 3.8], [-3.4 + (i + 0.5) * 6.8 / 12, 0.465, 0]);
+      for (let i = 0; i < 14; i++) m.caixa('tecido', ['#c8372f', '#f2c53d', '#3f6fc0'][i % 3], [0.34, 0.26, 0.02], [-3.2 + i * 0.49, 0.26, 1.9]);
+      return true;
     case 'tocha':
       m.cil('madeira', '#8a5a33', 0.02, 0.025, 0.64, [0, 0.32, 0], 7);                 // cabo reto (pega embaixo)
       m.cil('tecido', '#5a3f2a', 0.05, 0.042, 0.15, [0, 0.67, 0], 8);                  // trapo enrolado no alto

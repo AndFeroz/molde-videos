@@ -5,6 +5,7 @@ import { OBJETOS } from './objetos';
 import { campo } from './lugares/campo';
 import { vila } from './lugares/vila';
 import { praca } from './lugares/praca';
+import { mercado } from './lugares/mercado';
 import { rua } from './lugares/rua';
 import { porto } from './lugares/porto';
 import { mina } from './lugares/mina';
@@ -17,7 +18,7 @@ export { HORAS, OBJETOS };
 export type { LugarMundo };
 
 export const LUGARES = {
-  campo, vila, 'interior-casa': interiorCasa, praca, rua, porto, mina, estrada, navio,
+  campo, vila, 'interior-casa': interiorCasa, praca, mercado, rua, porto, mina, estrada, navio,
 } satisfies Record<string, LugarMundo>;
 
 export type NomeHora = keyof typeof HORAS;

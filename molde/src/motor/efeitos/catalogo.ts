@@ -20,6 +20,7 @@ export const PONTUAIS = {
   faiscas: { descricao: 'faíscas', dur: 0.6 },
   puff: { descricao: 'puff de fumaça', dur: 0.8 },
   respingo: { descricao: 'respingo de água', dur: 0.7 },
+  raio: { descricao: 'relâmpago cartoon amarelo que desce do céu até o alvo (junte flash e tremida)', dur: 0.75 },
   velocidade: { descricao: 'linhas de velocidade', dur: 0.5 },
 } satisfies Record<string, { descricao: string; dur: number }>;
 

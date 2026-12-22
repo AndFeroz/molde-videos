@@ -49,6 +49,18 @@ export const OBJETOS = {
   'janela-acesa': { descricao: 'janela com luz quente acesa (a única acesa na rua escura): ponha na parede com alto e giro', tamanho: [1.1, 1.3, 0.1], ponta: [0, 0.65, 0.5], portatil: false, luz: { cor: '#ffb45a', intensidade: 2.4, alcance: 9 } },
   'sino-navio': { descricao: 'sino GRANDE de latão pendurado (0,6 m); a origem é o eixo no alto: use em navio na marca sino com alto 2.3 e batida balanca', tamanho: [0.6, 0.7, 0.6], portatil: false },
   navio: { descricao: 'veleiro inteiro (casco, convés, mastros, cabine): peça do lugar navio', tamanho: [9.6, 14, 24.9], portatil: false },
+  // ── peças de 23/12: guarda e raios, despertadora humana, dança de 1518 ──
+  galao: { descricao: 'galão de metal azul de água com alça e uma gota branca pintada (0,42 m)', tamanho: [0.34, 0.46, 0.2], pega: [0, 0.45, 0], ponta: [0.12, 0.4, 0], portatil: true },
+  camionete: { descricao: 'caminhonete antiga verde de guarda-parque (4,6 m), frente para +Z', tamanho: [1.9, 1.85, 4.6], portatil: false },
+  'torre-vigia': { descricao: 'torre de vigia de incêndio de madeira (6,5 m) com cabine no alto', tamanho: [2.6, 6.5, 2.6], portatil: false },
+  varal: { descricao: 'varal com dois postes e roupas penduradas (3,4 m)', tamanho: [3.4, 1.95, 0.2], portatil: false },
+  zarabatana: { descricao: 'tubo comprido preto de soprar ervilhas (1,1 m), deitado ao longo de +Z; ponha com alto na altura da boca', tamanho: [0.07, 0.07, 1.1], portatil: false },
+  tubo: { descricao: 'o mesmo tubo de soprar ervilhas, em pé, para levar na mão', tamanho: [0.07, 1.1, 0.07], pega: [0, 0.35, 0], ponta: [0, 1.1, 0], portatil: true },
+  ervilha: { descricao: 'ervilha seca gigante de desenho (12 cm), para voar com move', tamanho: [0.13, 0.13, 0.13], portatil: false },
+  despertador: { descricao: 'despertador antigo vermelho de duas campainhas (0,42 m, tamanho de desenho)', tamanho: [0.36, 0.46, 0.16], pega: [0, 0.44, 0], portatil: true },
+  tambor: { descricao: 'tambor de mão antigo com faixas vermelhas', tamanho: [0.4, 0.34, 0.4], pega: [0, 0.34, 0], portatil: true },
+  'sapatos-vermelhos': { descricao: 'par de sapatos vermelhos grandes pendurados por um cordão', tamanho: [0.36, 0.4, 0.3], pega: [0, 0.4, 0], portatil: true },
+  palco: { descricao: 'palco de tábuas baixo (6,8 x 3,8 m, 0,5 m de altura) com bandeirinhas: peça do lugar mercado', tamanho: [6.8, 0.5, 3.8], portatil: false },
   // ── móveis e cenário pequeno ──
   'cesta-paes': { descricao: 'cesta de vime cheia de pães dourados, com alça', tamanho: [0.4, 0.4, 0.3], pega: [0, 0.4, 0], ponta: [0, 0.2, 0], portatil: true },
   balanca: { descricao: 'balança de pratos de latão com um pão num prato, segurada pela argola', tamanho: [0.4, 0.5, 0.1], pega: [0, 0.5, 0], ponta: [0, 0.2, 0], portatil: true },
@@ -101,6 +113,7 @@ export type FormaColisor = { caixa: [number, number, number, number, number, num
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
   'barril-aberto': [], 'caixa-grande': [],
+  zarabatana: [], ervilha: [], palco: [], varal: [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],
   navio: [{ caixa: [0, 1.4, -11.4, 2.6, 1.4, 1.6] }, { caixa: [0, 6.5, -6, 0.22, 6.5, 0.22] }, { caixa: [0, 6.5, 7, 0.22, 6.5, 0.22] }, { caixa: [0, 7.6, -5.7, 3.4, 2.6, 0.12] }],

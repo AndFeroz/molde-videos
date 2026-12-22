@@ -6,7 +6,7 @@
 
 ### `campo` — vila embaixo, campo de trigo subindo o morro e encosta de mato até o topo (Backfire)
 - hora padrão: `tarde` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `beira-trigo`, `queimado`, `atras-beira`, `fuga-1`, `fuga-2`, `fuga-3`, `fuga-4`, `longe-1`, `longe-2`, `longe-3`, `longe-4`, `beira`, `beira-esq`, `beira-dir`, `rua-tom`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `beira-trigo`, `queimado`, `atras-beira`, `trigo-lado`, `premio`, `povo-1`, `povo-2`, `povo-3`, `povo-4`, `fuga-1`, `fuga-2`, `fuga-3`, `fuga-4`, `longe-1`, `longe-2`, `longe-3`, `longe-4`, `beira`, `beira-esq`, `beira-dir`, `rua-tom`
 - combustíveis (fogo): `trigo` (trigo), `mato` (mato)
 
 ### `vila` — vila de casinhas em volta de um largo com poço, horta e celeiro
@@ -15,11 +15,15 @@
 
 ### `interior-casa` — sala-cozinha de madeira com lareira, mesa, estante e janelas
 - hora padrão: `tarde` · interior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `vidro-1`, `vidro-2`, `vidro-3`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `mesa-a`, `mesa-b`, `tampo-mesa`, `vidro-1`, `vidro-2`, `vidro-3`
 
 ### `praca` — praça calçada com chafariz, igreja ao fundo, feira e bancos
 - hora padrão: `tarde` · exterior · centro: `centro`
 - marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `fonte`, `igreja`, `banco`, `barraca`, `poste`, `feira`
+
+### `mercado` — praça de mercado antiga com palco de tábuas, barracas e igreja ao fundo
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `igreja`, `barraca`, `palco-1`, `palco-2`, `palco-3`, `palco-4`, `palco-5`, `palco-6`, `palco-7`, `chao-1`, `chao-2`, `chao-3`, `chao-4`, `musico`, `musico-2`
 
 ### `rua` — rua de pedra entre sobrados, com calçadas e postes
 - hora padrão: `tarde` · exterior · centro: `centro`
@@ -68,8 +72,8 @@ Sem `plano`, o motor escolhe (gancho na 1ª cena, aberto na troca de lugar, clos
 ## Elenco (combine os dados)
 
 - corpo: `adulto`, `crianca`, `idoso`, `gordo`, `magro-alto`, `forte`
-- roupa: `macacao-azul`, `macacao-verde`, `xadrez-vermelho`, `xadrez-verde`, `xadrez-azul`, `camisa-branca`, `camisa-azul`, `camisa-amarela`, `camiseta-vermelha`, `camiseta-verde`, `camiseta-laranja`, `moletom-roxo`, `casaco-marrom`, `terno-prefeito`, `terno-cinza`, `terno-marrom`, `bombeiro`, `marinheiro`, `mineiro`, `avental-cozinheiro`, `avental-padeiro`, `vestido-vermelho`, `vestido-azul`, `vestido-florido`, `vestido-amarelo`, `soldado`, `policial`, `medico`, `pirata`, `padre`
-- chapeu: `palha`, `bone`, `bone-azul`, `bone-verde`, `cartola`, `capacete-bombeiro`, `capacete-mineiro`, `chapeu-marinheiro`, `touca`, `touca-vermelha`, `touca-chef`, `cowboy`, `quepe`, `quepe-policia`, `capacete-obra`, `boina`, `bandana`, `coco`, `coroa`
+- roupa: `macacao-azul`, `macacao-verde`, `xadrez-vermelho`, `xadrez-verde`, `xadrez-azul`, `camisa-branca`, `camisa-azul`, `camisa-amarela`, `camiseta-vermelha`, `camiseta-verde`, `camiseta-laranja`, `moletom-roxo`, `casaco-marrom`, `terno-prefeito`, `terno-cinza`, `terno-marrom`, `bombeiro`, `marinheiro`, `mineiro`, `avental-cozinheiro`, `avental-padeiro`, `vestido-vermelho`, `vestido-azul`, `vestido-florido`, `vestido-amarelo`, `soldado`, `guarda-parque`, `doutor-antigo`, `policial`, `medico`, `pirata`, `padre`
+- chapeu: `palha`, `bone`, `bone-azul`, `bone-verde`, `cartola`, `capacete-bombeiro`, `capacete-mineiro`, `chapeu-marinheiro`, `touca`, `touca-vermelha`, `touca-chef`, `cowboy`, `chapeu-guarda`, `quepe`, `quepe-policia`, `capacete-obra`, `boina`, `bandana`, `coco`, `coroa`
 - cabelo: `curto`, `curto-preto`, `curto-loiro`, `curto-ruivo`, `curto-grisalho`, `careca`, `calvo`, `comprido`, `comprido-loiro`, `comprido-preto`, `rabo-de-cavalo`, `coque`, `coque-preto`, `cacheado`, `topete`, `espetado`, `franja`, `trancas`, `liso-lado`
 - e ainda: `bigode`, `barba`, `oculos` (true), `pele` (cor)
 
@@ -80,6 +84,7 @@ Sem `plano`, o motor escolhe (gancho na 1ª cena, aberto na troca de lugar, clos
 - **triste**: `triste`, `choroso`, `desanimado`, `magoado`
 - **bravo**: `bravo`, `furioso`, `irritado`, `emburrado`, `rosnando`
 - **surpreso**: `surpreso`, `chocado`, `espantado`, `boquiaberto`
+- **chamuscado**: `chamuscado`, `chamuscado-bravo`, `chamuscado-triste`
 - **medo**: `assustado`, `apavorado`, `nervoso`, `receoso`
 - **duvida**: `confuso`, `desconfiado`, `pensativo`, `cetico`
 - **malicia**: `malicioso`, `convencido`, `debochado`, `piscadela`
@@ -88,11 +93,11 @@ Sem `plano`, o motor escolhe (gancho na 1ª cena, aberto na troca de lugar, clos
 - **vergonha**: `envergonhado`, `sem-graca`, `timido`
 - **decidido**: `determinado`, `focado`, `confiante`
 
-Total: 51. Quem está em cena troca sozinho para outra expressão da mesma família a cada frase.
+Total: 54. Quem está em cena troca sozinho para outra expressão da mesma família a cada frase.
 
 ## Extras do rosto
 
-`suor`, `lagrima`, `veia`, `rubor`, `estrelas`, `interrogacao`, `exclamacao`, `fumaca`, `coracao`, `gotas`
+`suor`, `lagrima`, `veia`, `rubor`, `estrelas`, `interrogacao`, `exclamacao`, `fumaca`, `cabelo-fogo`, `fuligem`, `coracao`, `gotas`
 
 ## Poses (mantidas)
 
@@ -138,6 +143,8 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `sacode-punho` |  |
 | `bate-palma` |  |
 | `maos-na-cabeca` |  |
+| `assopra` |  |
+| `derrama` |  |
 | `pede-calma` |  |
 
 ## Ações (`acao: { quem: "nome:alvo" }`)
@@ -165,6 +172,9 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `joga` | arremessa por cima do ombro |
 | `chuta` | chute para a frente |
 | `treme` | treme de medo/frio |
+| `danca` | dança sem parar (braços alternados e pulinhos) até outra ação |
+| `danca-chute` | dança sem parar chutando para os lados, até outra ação |
+| `danca-giro` | dança sem parar gingando o corpo com os braços no alto, até outra ação |
 
 ## Objetos
 
@@ -196,6 +206,9 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `caixa-grande` | 1.40×1.25×1.10 |  | caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela |
 | `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
 | `gato-fantasma` | 0.30×0.62×0.45 |  | gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar) |
+| `engenhoca` | 0.62×0.75×0.30 |  | engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m) |
+| `engenhoca-disparada` | 0.62×0.75×0.30 |  | a engenhoca depois do disparo: martelo caído e frasco quebrado com poça (troque com a engenhoca na palavra da batida) |
+| `lousa-atomo` | 1.10×1.75×0.40 |  | lousa verde em cavalete com um átomo desenhado e duas setas opostas (dois estados ao mesmo tempo), 1,75 m |
 | `trem` | 2.60×3.80×9.00 |  | locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca) |
 | `vagao` | 2.60×3.40×7.00 |  | vagão de carga de madeira vermelho com porta de correr aberta (7 m) |
 | `queda-dagua` | 10.00×8.00×3.00 |  | paredão de rocha com cachoeira branca caindo (8 m de altura) e espuma na base |
@@ -208,6 +221,17 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `janela-acesa` | 1.10×1.30×0.10 |  | janela com luz quente acesa (a única acesa na rua escura): ponha na parede com alto e giro |
 | `sino-navio` | 0.60×0.70×0.60 |  | sino GRANDE de latão pendurado (0,6 m); a origem é o eixo no alto: use em navio na marca sino com alto 2.3 e batida balanca |
 | `navio` | 9.60×14.00×24.90 |  | veleiro inteiro (casco, convés, mastros, cabine): peça do lugar navio |
+| `galao` | 0.34×0.46×0.20 | sim | galão de metal azul de água com alça e uma gota branca pintada (0,42 m) |
+| `camionete` | 1.90×1.85×4.60 |  | caminhonete antiga verde de guarda-parque (4,6 m), frente para +Z |
+| `torre-vigia` | 2.60×6.50×2.60 |  | torre de vigia de incêndio de madeira (6,5 m) com cabine no alto |
+| `varal` | 3.40×1.95×0.20 |  | varal com dois postes e roupas penduradas (3,4 m) |
+| `zarabatana` | 0.07×0.07×1.10 |  | tubo comprido preto de soprar ervilhas (1,1 m), deitado ao longo de +Z; ponha com alto na altura da boca |
+| `tubo` | 0.07×1.10×0.07 | sim | o mesmo tubo de soprar ervilhas, em pé, para levar na mão |
+| `ervilha` | 0.13×0.13×0.13 |  | ervilha seca gigante de desenho (12 cm), para voar com move |
+| `despertador` | 0.36×0.46×0.16 | sim | despertador antigo vermelho de duas campainhas (0,42 m, tamanho de desenho) |
+| `tambor` | 0.40×0.34×0.40 | sim | tambor de mão antigo com faixas vermelhas |
+| `sapatos-vermelhos` | 0.36×0.40×0.30 | sim | par de sapatos vermelhos grandes pendurados por um cordão |
+| `palco` | 6.80×0.50×3.80 |  | palco de tábuas baixo (6,8 x 3,8 m, 0,5 m de altura) com bandeirinhas: peça do lugar mercado |
 | `cesta-paes` | 0.40×0.40×0.30 | sim | cesta de vime cheia de pães dourados, com alça |
 | `balanca` | 0.40×0.50×0.10 | sim | balança de pratos de latão com um pão num prato, segurada pela argola |
 | `tronco` | 1.60×1.30×0.30 |  | tronco de madeira (stocks) com dois buracos para mãos e cabeça |
@@ -272,6 +296,7 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `faiscas` | faíscas |
 | `puff` | puff de fumaça |
 | `respingo` | respingo de água |
+| `raio` | relâmpago cartoon amarelo que desce do céu até o alvo (junte flash e tremida) |
 | `velocidade` | linhas de velocidade |
 
 ## Sons (`som` na batida)

@@ -293,7 +293,7 @@ export function desenharCabeca(g: C2, d: Desenho, v: Vista, op: OpcoesDesenho) {
     const o = P.p(b.ombro), c = P.p(b.cotovelo), m = P.p(b.mao);
     P.linha([o, c, m], 5.2 * u, corB); P.ponto(m[0], m[1], (b.fechada > 0.5 ? 6.2 : 5.5) * u);
   }
-  if (!costas || d.extras.some(e => ['estrelas', 'interrogacao', 'exclamacao', 'fumaca', 'coracao'].includes(e))) extras(P, d, G, facing);
+  if (!costas || d.extras.some(e => ['estrelas', 'interrogacao', 'exclamacao', 'fumaca', 'coracao', 'cabelo-fogo'].includes(e))) extras(P, d, G, facing);
 }
 
 type Geo = ReturnType<typeof geoCabeca>;
@@ -407,7 +407,7 @@ function rosto(P: Pen, d: Desenho, G: Geo, aba: boolean) {
     const SB: Record<string, [number, number]> = { retas: [0, -1], altas: [-3, -3], 'muito-altas': [-7, -6], bravas: [3, -2], 'muito-bravas': [5, -3], preocupadas: [-3, 2], tristes: [-4, 3], relaxadas: [1, 1], franzidas: [4, 0], desconfiada: s === frenteLado ? [-4, -5] : [2, 1] };
     const [dI, dO] = SB[R.sobrancelhas] ?? [0, -1];
     const by = y - (aba ? 17 : 20) * u;
-    if (k === 'arregalados') P.elipse(x, by - 6 * u + dI * 0.3 * u, 9 * u, 3 * u, null, 4 * u, 0, 200, 340);
+    if (R.sobrancelhas === 'nenhuma') { /* queimadas: sem sobrancelha */ } else if (k === 'arregalados') P.elipse(x, by - 6 * u + dI * 0.3 * u, 9 * u, 3 * u, null, 4 * u, 0, 200, 340);
     else {
       const inn: P2 = perfil ? [x - frenteLado * 8 * u, by + dI * u] : [x - s * 8.5 * u, by + dI * u];
       const out: P2 = perfil ? [x + frenteLado * 8 * u, by + dO * u] : [x + s * 8.5 * u, by + dO * u];
@@ -590,6 +590,20 @@ function extras(P: Pen, d: Desenho, G: Geo, facing: number) {
       P.g.fillStyle = e === 'interrogacao' ? '#ffffff' : '#ffd84a'; P.g.fillText(e === 'interrogacao' ? '?' : '!', x, y); break;
     }
     case 'fumaca': for (let i = 0; i < 4; i++) { const k = (t * 0.9 + i / 4) % 1; const x = cx + Math.sin(k * 6 + i) * 10 * u + (i % 2 ? 12 : -12) * u, y = cy - B.b - k * 60 * u; P.g.globalAlpha = 1 - k; P.elipse(x, y, (6 + 12 * k) * u, (5 + 10 * k) * u, '#9a96a0', 2 * u); P.g.globalAlpha = 1; } break;
+    case 'cabelo-fogo': {
+      // chamas nascem no topo da cabeça, três camadas, ponta tremendo
+      const base = cy - B.b * 0.62;
+      for (const [cor, k] of [['#f0521e', 1], ['#ff9a2a', 0.7], ['#ffe27a', 0.4]] as const) for (let i = 0; i < 5; i++) {
+        const x = cx + (i - 2) * 15 * u, alt = (62 - Math.abs(i - 2) * 10) * k * (1 + 0.22 * Math.sin(t * 17 + i * 2.1)) * u, w = 17 * k * u, dx = 7 * u * Math.sin(t * 12 + i * 1.7) * k;
+        P.g.beginPath(); P.g.moveTo(x - w, base); P.g.quadraticCurveTo(x - w * 1.1, base - alt * 0.5, x + dx, base - alt); P.g.quadraticCurveTo(x + w * 1.1, base - alt * 0.45, x + w, base); P.g.closePath();
+        P.g.fillStyle = cor; if (k === 1) { P.g.lineWidth = 3 * u; P.g.strokeStyle = INK; P.g.stroke(); } P.g.fill();
+      }
+      break;
+    }
+    case 'fuligem':
+      for (const [dx, dy, r] of [[-24, -14, 9], [22, 14, 8], [-12, 22, 7], [26, -20, 7]]) P.elipse(cx + dx * u, cy + dy * u, r * u, r * 0.7 * u, 'rgba(52,44,50,0.55)');
+      for (let i = 0; i < 3; i++) { const k = (t * 0.7 + i / 3) % 1; P.g.globalAlpha = 1 - k; P.elipse(cx + (i - 1) * 14 * u + Math.sin(k * 6 + i) * 6 * u, cy - B.b - k * 46 * u, (4 + 8 * k) * u, (4 + 7 * k) * u, '#6d6870', 2 * u); P.g.globalAlpha = 1; }
+      break;
     case 'coracao': for (let i = 0; i < 3; i++) { const k = (t * 0.7 + i / 3) % 1; const x = cx + (i - 1) * 26 * u, y = cy - B.b - k * 50 * u; P.g.globalAlpha = 1 - k * 0.8; const r = 6 * u; P.g.beginPath(); P.g.moveTo(x, y + r); P.g.bezierCurveTo(x - r * 2, y - r * 0.5, x - r * 0.6, y - r * 2, x, y - r * 0.6); P.g.bezierCurveTo(x + r * 0.6, y - r * 2, x + r * 2, y - r * 0.5, x, y + r); P.g.fillStyle = '#e8435a'; P.g.fill(); P.g.lineWidth = 1.8 * u; P.g.strokeStyle = INK; P.g.stroke(); P.g.globalAlpha = 1; } break;
     case 'gotas': for (const [dx, dy] of [[-1, -0.6], [1, -0.7], [1.15, 0.1]]) gota(P, cx + dx * 48 * u, cy + dy * 40 * u, 4 * u); break;
   }

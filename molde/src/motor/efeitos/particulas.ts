@@ -277,6 +277,19 @@ function pontual(p: Estado['efeitos']['pontuais'][number], e: Estado, L: Lugar, 
       out.push(novo({ pos: [px, chao + 0.04, pz], tam: (0.2 + 0.8 * easeOut(u)) * k, estica: 0.35, cor: C.agua, alfa: 1 - u, forma: FORMA.anel }));
       break;
     }
+    case 'raio': {
+      // ziguezague de cima até o alvo (topo da cabeça): contorno escuro largo + miolo amarelo; pisca e some
+      const viva = u < 0.18 ? 1 : (Math.floor(u * 16) % 3 === 1 ? 0.35 : 1) * (1 - ss(0.75, 1, u));
+      const pts: Vec3[] = []; const N = 7, H = 9; const base: Vec3 = [px, py + 0.62, pz];
+      for (let j = 0; j <= N; j++) { const v = j / N; const lado = j === N ? 0 : (j % 2 ? 1 : -1) * (0.35 + 0.35 * rnd(sem + j)) * (0.5 + 0.5 * (1 - v)); pts.push(v3.add(base, v3.add(v3.mul(dir, lado), [0, H * (1 - v), 0]))); }
+      const seg = (a: Vec3, b: Vec3, larg: number, cor: Vec3, em: number) => { const d = v3.sub(b, a); const c = Math.hypot(...d); out.push(novo({ pos: v3.mul(v3.add(a, b), 0.5), dir: d, tam: larg, estica: (c * 0.56) / larg, cor, emissao: em, alfa: viva, forma: FORMA.risco })); };
+      for (let j = 0; j < N; j++) seg(pts[j], pts[j + 1], 0.24 * k, C.expLaranja, 1.1);
+      for (let j = 0; j < N; j++) seg(pts[j], pts[j + 1], 0.17 * k, C.expAmarelo, 1.5);
+      for (let j = 0; j < N; j++) seg(pts[j], pts[j + 1], 0.07 * k, C.branco, 1.9);
+      for (const j of [2, 4]) { const a = pts[j], b = v3.add(a, v3.add(v3.mul(dir, (j % 4 ? 1 : -1) * 1.1), [0, -1.1, 0])); seg(a, b, 0.1 * k, C.expAmarelo, 1.5); }
+      out.push(novo({ pos: base, tam: 0.55 * k * easeBack(clamp(u / 0.15)) * (1 - ss(0.4, 0.8, u)), cor: C.expAmarelo, emissao: 1.2, forma: FORMA.explosao, contorno: 1, giro: rnd(sem) * 6.28, alfa: 1 }));
+      break;
+    }
     case 'velocidade': {
       for (let j = 0; j < 8; j++) {
         const oy = (j / 7 - 0.5) * 1.4 * k, atraso = rnd(sem + j) * 0.3; const v = clamp((u - atraso) / 0.6); if (v <= 0 || v >= 1) continue;

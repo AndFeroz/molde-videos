@@ -66,6 +66,8 @@ export const ROUPAS = {
   'vestido-florido': { tipo: 'vestido', cor: '#f2a9c4', listras: '#f3f1ea', calca: '#f2a9c4', sapato: '#7a3a52', descricao: 'vestido rosa de bolinhas' },
   'vestido-amarelo': { tipo: 'vestido', cor: '#f2c53d', calca: '#f2c53d', sapato: '#5a3b2a', cinto: '#d6453b', descricao: 'vestido amarelo' },
   soldado: { tipo: 'uniforme', cor: '#4f6b3a', calca: '#3f5530', sapato: '#2b2326', botoes: '#e8c45a', cinto: '#3a2a1e', descricao: 'soldado: uniforme verde-oliva com cinto' },
+  'guarda-parque': { tipo: 'uniforme', cor: '#c2a56a', calca: '#4f5f3a', sapato: '#4a2f1e', botoes: '#5a3b2a', cinto: '#4a2f1e', descricao: 'guarda-parque: camisa cáqui e calça verde' },
+  'doutor-antigo': { tipo: 'batina', cor: '#7a2f3f', segunda: '#f3f1ea', calca: '#7a2f3f', sapato: '#2b2326', descricao: 'médico antigo (1500): túnica longa vinho' },
   policial: { tipo: 'uniforme', cor: '#2c4f9e', calca: '#1f2f5c', sapato: '#1e1a1f', botoes: '#e8c45a', cinto: '#1e1a1f', descricao: 'policial: uniforme azul' },
   medico: { tipo: 'jaleco', cor: '#f6f6f2', segunda: '#7fc4d8', calca: '#7fc4d8', sapato: '#f4f1ea', descricao: 'médico/cientista: jaleco branco' },
   pirata: { tipo: 'listrado', cor: '#f3f1ea', listras: '#c8372f', calca: '#3a3a4a', sapato: '#2b2326', cinto: '#5a3b2a', descricao: 'pirata: camisa listrada e faixa' },
@@ -89,6 +91,7 @@ export const CHAPEUS = {
   'touca-vermelha': { tipo: 'touca', cor: '#d6453b', segunda: '#f3f1ea', descricao: 'touca de lã vermelha' },
   'touca-chef': { tipo: 'chef', cor: '#f8f8f4', descricao: 'touca de cozinheiro' },
   cowboy: { tipo: 'cowboy', cor: '#9a6a3e', segunda: '#4a3020', descricao: 'chapéu de cowboy' },
+  'chapeu-guarda': { tipo: 'cowboy', cor: '#b8935a', segunda: '#4a3020', descricao: 'chapéu de guarda-parque de aba larga' },
   quepe: { tipo: 'quepe', cor: '#4f6b3a', segunda: '#1e1a1f', descricao: 'quepe de soldado' },
   'quepe-policia': { tipo: 'quepe', cor: '#1f2f5c', segunda: '#1e1a1f', descricao: 'quepe de polícia' },
   'capacete-obra': { tipo: 'capacete-obra', cor: '#f2c53d', descricao: 'capacete de obra amarelo' },
@@ -133,7 +136,7 @@ export const PELES: Record<string, string> = {
 /** olhos, sobrancelhas e bocas que o desenho sabe fazer (as expressões combinam estes nomes) */
 export const OLHOS = ['normais', 'ponto', 'palpebra', 'meio-fechados', 'felizes', 'fechados', 'apertados', 'arregalados', 'pequenos', 'espiral',
   'tristes', 'bravos', 'desconfiados', 'piscando', 'sono', 'mortos', 'cima', 'baixo', 'lado'] as const;
-export const SOBRANCELHAS = ['retas', 'altas', 'muito-altas', 'bravas', 'muito-bravas', 'preocupadas', 'tristes', 'desconfiada', 'relaxadas', 'franzidas'] as const;
+export const SOBRANCELHAS = ['retas', 'altas', 'muito-altas', 'bravas', 'muito-bravas', 'preocupadas', 'tristes', 'desconfiada', 'relaxadas', 'franzidas', 'nenhuma'] as const;
 export const BOCAS = ['neutra', 'leve', 'sorriso', 'sorrisao', 'gargalhada', 'aberta', 'o', 'triste', 'muito-triste', 'brava', 'dentes', 'torta',
   'onda', 'beico', 'lingua', 'grito', 'assobio', 'reta', 'mordida'] as const;
 export type Olhos = typeof OLHOS[number];
@@ -172,6 +175,10 @@ export const EXPRESSOES = {
   chocado: { sobrancelhas: 'muito-altas', olhos: 'arregalados', boca: 'aberta', familia: 'surpreso', extras: ['exclamacao'] },
   espantado: { sobrancelhas: 'muito-altas', olhos: 'arregalados', boca: 'o', familia: 'surpreso' },
   boquiaberto: { sobrancelhas: 'altas', olhos: 'pequenos', boca: 'aberta', familia: 'surpreso' },
+  // sem sobrancelhas (queimadas): família própria, ninguém cai aqui sozinho
+  chamuscado: { sobrancelhas: 'nenhuma', olhos: 'arregalados', boca: 'reta', familia: 'chamuscado', extras: ['fuligem'] },
+  'chamuscado-bravo': { sobrancelhas: 'nenhuma', olhos: 'palpebra', boca: 'brava', familia: 'chamuscado', extras: ['fuligem'] },
+  'chamuscado-triste': { sobrancelhas: 'nenhuma', olhos: 'meio-fechados', boca: 'onda', familia: 'chamuscado', extras: ['fuligem'] },
   // medo
   assustado: { sobrancelhas: 'preocupadas', olhos: 'arregalados', boca: 'dentes', familia: 'medo' },
   apavorado: { sobrancelhas: 'muito-altas', olhos: 'arregalados', boca: 'grito', familia: 'medo', extras: ['suor'] },
@@ -218,6 +225,8 @@ export const EXTRAS = {
   interrogacao: { descricao: '? em cima da cabeça' },
   exclamacao: { descricao: '! em cima da cabeça' },
   fumaca: { descricao: 'fumaça saindo da cabeça (raiva)' },
+  'cabelo-fogo': { descricao: 'cabelo pegando fogo (chamas em cima da cabeça)' },
+  fuligem: { descricao: 'manchas de fuligem no rosto e fiapo de fumaça' },
   coracao: { descricao: 'coraçõezinhos subindo' },
   gotas: { descricao: 'gotas de susto em volta da cabeça' },
 } satisfies Record<string, { descricao: string }>;
@@ -286,6 +295,8 @@ export const GESTOS = {
   'sacode-punho': { alvo: { dir: B(0.4, 1.2, 2.3, 1, 0.3), incF: 0.08, cabF: 0.06 }, segura: 0.8, repete: 3, vai: 0.15 },
   'bate-palma': { alvo: { dir: B(0.6, 0.15, 0.95, 0, -0.95), esq: B(0.6, 0.15, 0.95, 0, -0.95) }, segura: 0.6, repete: 3, vai: 0.12 },
   'maos-na-cabeca': { alvo: { dir: B(0.9, 1.1, 1.75, 1, -0.9), esq: B(0.9, 1.1, 1.75, 1, -0.9), cabF: 0.05 }, segura: 1.0 },
+  assopra: { alvo: { dir: B(1.25, -0.1, 1.0, 1, -0.5), esq: B(1.1, 0.0, 1.3, 1, -0.6), incF: 0.06, cabF: -0.06 }, segura: 1.6 },
+  derrama: { alvo: { dir: B(2.6, 0.15, 0.9, 1, -0.6), cabF: 0.1 }, segura: 1.6 },
   'pede-calma': { alvo: { dir: B(1.0, 0.75, 0.6), esq: B(1.0, 0.75, 0.6), incF: -0.04 }, segura: 0.8, repete: 2, vai: 0.12 },
 } satisfies Record<string, DadosGesto>;
 
@@ -313,6 +324,9 @@ export const ACOES = {
   joga: { descricao: 'arremessa por cima do ombro', dur: 0.8 },
   chuta: { descricao: 'chute para a frente', dur: 0.7 },
   treme: { descricao: 'treme de medo/frio', dur: 1.2 },
+  danca: { descricao: 'dança sem parar (braços alternados e pulinhos) até outra ação', dur: 48 },
+  'danca-chute': { descricao: 'dança sem parar chutando para os lados, até outra ação', dur: 48 },
+  'danca-giro': { descricao: 'dança sem parar gingando o corpo com os braços no alto, até outra ação', dur: 48 },
 } satisfies Record<string, DadosAcao>;
 
 export type NomeCorpo = keyof typeof CORPOS;
