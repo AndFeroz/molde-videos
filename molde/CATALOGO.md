@@ -6,7 +6,7 @@
 
 ### `campo` — vila embaixo, campo de trigo subindo o morro e encosta de mato até o topo (Backfire)
 - hora padrão: `tarde` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `beira-trigo`, `queimado`, `atras-beira`, `fuga-1`, `fuga-2`, `fuga-3`, `fuga-4`, `longe-1`, `longe-2`, `longe-3`, `longe-4`, `beira`, `beira-esq`, `beira-dir`, `rua-tom`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `beira-trigo`, `queimado`, `atras-beira`, `trigo-lado`, `premio`, `povo-1`, `povo-2`, `povo-3`, `povo-4`, `fuga-1`, `fuga-2`, `fuga-3`, `fuga-4`, `longe-1`, `longe-2`, `longe-3`, `longe-4`, `beira`, `beira-esq`, `beira-dir`, `rua-tom`
 - combustíveis (fogo): `trigo` (trigo), `mato` (mato)
 
 ### `vila` — vila de casinhas em volta de um largo com poço, horta e celeiro
@@ -15,7 +15,7 @@
 
 ### `interior-casa` — sala-cozinha de madeira com lareira, mesa, estante e janelas
 - hora padrão: `tarde` · interior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `vidro-1`, `vidro-2`, `vidro-3`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `mesa-a`, `mesa-b`, `tampo-mesa`, `vidro-1`, `vidro-2`, `vidro-3`
 
 ### `praca` — praça calçada com chafariz, igreja ao fundo, feira e bancos
 - hora padrão: `tarde` · exterior · centro: `centro`
@@ -39,7 +39,7 @@
 
 ### `navio` — convés de um veleiro em alto-mar, com mastros, velas, cabine e pórtico do sino
 - hora padrão: `manha` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `sino`, `sino-lado`, `sino-perto`, `bote`, `amurada`, `barril`, `junto-barril`, `mastro`, `cabine`, `popa`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `sino`, `sino-lado`, `sino-perto`, `bote`, `beira-bote`, `amurada`, `barril`, `junto-barril`, `mastro`, `cabine`, `popa`
 
 ## Horas e clima
 
@@ -146,6 +146,7 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 |---|---|
 | `anda` | anda até a marca (anda:<marca>) |
 | `corre` | corre até a marca (corre:<marca>) |
+| `salta` | salta num arco até a marca, braços para cima (salta:<marca>, ex.: salta:bote); comece perto, a 1,5–2 m |
 | `encosta-tocha` | agacha e encosta a ponta da tocha no chão/combustível à frente (contato 0,12 s depois da palavra) |
 | `pega` | abaixa e pega algo do chão |
 | `solta` | abre a mão e deixa cair |
@@ -159,7 +160,7 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `levanta` | levanta (de sentado ou caído) |
 | `agacha` | agacha e fica agachado até "levanta" |
 | `empurra` | empurra com as duas mãos |
-| `puxa` | puxa com as duas mãos |
+| `puxa` | puxa com as duas mãos (puxa:sino com o sino-navio: as mãos seguram a ponta da corda) |
 | `cava` | cava (3 golpes) |
 | `martela` | martela (3 golpes) |
 | `joga` | arremessa por cima do ombro |
@@ -196,6 +197,8 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `caixa-grande` | 1.40×1.25×1.10 |  | caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela |
 | `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
 | `gato-fantasma` | 0.30×0.62×0.45 |  | gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar) |
+| `engenhoca` | 0.62×0.75×0.30 |  | engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m) |
+| `lousa-atomo` | 1.10×1.75×0.40 |  | lousa verde em cavalete com um átomo desenhado e duas setas opostas (dois estados ao mesmo tempo), 1,75 m |
 | `trem` | 2.60×3.80×9.00 |  | locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca) |
 | `vagao` | 2.60×3.40×7.00 |  | vagão de carga de madeira vermelho com porta de correr aberta (7 m) |
 | `queda-dagua` | 10.00×8.00×3.00 |  | paredão de rocha com cachoeira branca caindo (8 m de altura) e espuma na base |

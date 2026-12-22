@@ -53,3 +53,8 @@
 - (22/12, Curtains v2) Fala que descreve ação ("fechou", "abriu", "foram embora", "ninguém pisca") precisa da ação NA palavra: peça que se move com `move` (cortina-meia), gente com `quem: ['a','b']`, e `rostoFixo: true` para o motor não trocar a expressão sozinho. Primeiro quadro com conflito visível (rosto furioso no vidro) em vez de personagem sorrindo.
 - (22/12) `camera: { lado, dist, alt, mira }` por cena resolve enquadramento; confira com `stills <nome> --quadros a,b,c --escala 0.2` antes do render inteiro. O revisor custa ~55 mil tokens por passagem: só chame depois de conferir a folha do vídeo inteiro.
 - (22/12) Objeto preso na parede/pendurado: `alto` (não conta como flutuando); em cima de caixa/mesa: `sobe`. Trocar de marca durante um glide faz o personagem atravessar o quadro: use `transicao: 'corte'`.
+- (22/12) Sino: `puxa:sino` (com 'sino-navio') prende as duas mãos na ponta da corda. Sem o alvo, a mão fica no ar e o revisor reprova. Quem toca fica em `sino-lado`; quem sai desse lugar vem ANTES no `quem` da cena, senão o novo é empurrado.
+- (22/12) Pulo citado na fala tem que ser visto: batida `acao: { x: 'salta:bote' }` saindo de `beira-bote`.
+- (22/12) `anda:`/`corre:`/`salta:` numa batida não apaga mais as marcas explícitas das cenas seguintes.
+- (22/12) Foco em `marca:` perto de mastro/prédio afasta a câmera para caber o prédio inteiro: para chão, use só o personagem.
+- (22/12) Na virada, mostre quem fala; não corte para a nuca de outro personagem.
