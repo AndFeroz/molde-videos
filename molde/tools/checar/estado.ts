@@ -15,6 +15,8 @@ export const LIMITES = {
   maoLonge: 0.025,       // m entre a mão e a pega do objeto
   objetoChao: 0.06,      // m de folga para objeto apoiado
   objetoRosto: 1.0,      // HH mínimo entre a haste do objeto na mão e o centro da cabeça
+  corpoMin: 0.16,        // altura mínima do corpo do foco, fração da altura do quadro (abaixo = boneco minúsculo)
+  corpoVisivel: 0.6,     // fração mínima do corpo do foco dentro do quadro
   rostoMax: 0.36,        // fração da altura do quadro (o planejador mira 0,35)
   expressaoAntes: [1, 6] as [number, number],   // quadros ANTES da palavra (alvo 2–4)
   gestoAntes: [3, 12] as [number, number],      // início do gesto, quadros antes da palavra (5–6 + 0–3)
@@ -55,12 +57,22 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       if (pf && !pf.startsWith('câmera')) marca(q, 'foco-tapado', `${ep.id}: ${pf}`);
       const s = projetar(c, ep.olhos);
       if (!s || s[0] < 0.03 || s[0] > 0.97 || s[1] < 0.03 || s[1] > 0.97) marca(q, 'foco-fora', ep.id);
+      // quanto do corpo do foco aparece e com que tamanho (aberto demais = bonecos minúsculos; cortado = metade fora)
+      const dentro = e.objetos.some(o => ['barril-aberto', 'caixa-grande'].includes(o.tipo));
+      const sc = projetar(c, ep.cabeca), sp = projetar(c, ep.pos);
+      if (sc && sp && !dentro) {
+        const h = sp[1] - sc[1];
+        if (h > 0 && h < LIMITES.corpoMin) marca(q, 'boneco-minusculo', `${ep.id} ocupa ${(h * 100).toFixed(0)}% da altura do quadro`);
+        const vis = (Math.min(sp[1], 1) - Math.max(sc[1], 0)) / Math.max(1e-6, sp[1] - sc[1]);
+        if (h > 0 && vis < LIMITES.corpoVisivel) marca(q, 'boneco-cortado', `${ep.id}: só ${(Math.max(0, vis) * 100).toFixed(0)}% do corpo no quadro`);
+      }
     }
     // rosto grande demais (zoom na cara)
     for (const p of e.personagens) {
       const f = fracaoRosto(c, p.cabeca, (p.desenho as { HH?: number }).HH ?? p.altura / 3.5);
       if (f != null && f > LIMITES.rostoMax) marca(q, 'rosto-grande', `${p.id} ${Math.round(f * 100)}% do quadro`);
     }
+    if (!emTransicao && e.personagens.length && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
     if (c.dof) comDof++;
     // personagens
     for (const p of e.personagens) {
