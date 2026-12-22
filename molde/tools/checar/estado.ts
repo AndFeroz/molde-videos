@@ -74,6 +74,8 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       const f = fracaoRosto(c, p.cabeca, (p.desenho as { HH?: number }).HH ?? p.altura / 3.5);
       if (f != null && f > LIMITES.rostoMax) marca(q, 'rosto-grande', `${p.id} ${Math.round(f * 100)}% do quadro`);
     }
+    // pé longe do corpo (perna esticada como vara atravessando o quadro)
+    for (const p of e.personagens) if (p.pes.some(f => Math.hypot(f[0] - p.pos[0], f[2] - p.pos[2]) > 0.75 * p.altura)) marca(q, 'perna-esticada', p.id);
     // plano aéreo do fogo (foco só em marca, com chamas): o fogo é o assunto, não é cenário vazio
     const planoDoFogo = !!tm && tm.foco.length > 0 && tm.foco.every(f => f.startsWith('marca:')) && e.efeitos.chamas.length > 0;
     if (e.personagens.length && !planoDoFogo && !tm?.foco.some(f => f.startsWith('objeto:') && tm.foco.length === 1) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');

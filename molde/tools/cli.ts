@@ -119,7 +119,19 @@ async function clipe() {
   console.log(`clipe: quadros ${de}–${ate} → ${path.relative(VIDEO, saida)} — ${ms(t0)}`);
 }
 
-const comandos: Record<string, () => Promise<unknown>> = { novo, voz, validar, stills, clipe };
+/** conserta um trecho do final.mp4 sem renderizar tudo: npm run remendo <nome> -- --de 846 --ate 989 */
+async function remendo() {
+  const d = dirProjeto(nome); const t0 = Date.now();
+  const { plano, relatorio } = await compilarProjeto(d);
+  if (!plano) { console.log(relatorio.erros.join('\n')); process.exitCode = 1; return; }
+  const { remendar } = await import('./final');
+  const de = Number(flag('--de')), ate = Math.min(plano.quadros - 1, Number(flag('--ate')));
+  if (!(de >= 0 && ate >= de)) { console.log('uso: npm run remendo <nome> -- --de <quadro> --ate <quadro>'); process.exitCode = 1; return; }
+  await remendar(nome, d, plano, de, ate, s => console.log('  ' + s));
+  console.log(`remendo: quadros ${de}–${ate} trocados em final.mp4 — ${ms(t0)}`);
+}
+
+const comandos: Record<string, () => Promise<unknown>> = { novo, voz, validar, stills, clipe, remendo };
 (async () => {
   const f = comandos[cmd];
   if (!f) {
