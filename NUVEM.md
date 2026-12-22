@@ -31,13 +31,21 @@ Se `dados/fila-postar.md` listar vídeo `pendente`: NÃO faça vídeo novo antes
 ## 2. Fazer o vídeo (≈75 min, a maior parte é render)
 Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever a história). Resumo:
 - **Escolha da história: use `dados/fila-de-historias.md`** (só peças que o motor já tem; 1ª ainda não postada). Faça a checagem de viabilidade antes de escrever. Só saia da fila se tiver uma ideia melhor E viável. Real, surpreendente e visual, **fora de `dados/posts.jsonl`** (exceto itens da fila marcados como prontos para render). Cheque os fatos e anote fontes em `projects/<nome>/fontes.md`.
-- `cd molde && npm run novo <nome>` → `roteiro.txt` (fórmula: gancho, "You see", escalada, pergunta, explicação com analogia, virada; 55–70 s) → `npm run voz <nome>` → `historia.ts` (≤150 linhas) → `npm run validar <nome>` → `npm run checar <nome>` → `npm run stills <nome>` (olhe a folha UMA vez) → `npm run final <nome>`.
+- `cd molde && npm run novo <nome>` → `roteiro.txt` (fórmula: gancho, "You see", escalada, pergunta, explicação com analogia, virada; 55–70 s) → `npm run voz <nome>` → `historia.ts` (≤150 linhas) → `npm run validar <nome>` → `npm run checar <nome>` → **passo 2a (agentes `fidelidade` e `cenario`, `npm run cobertura <nome>` sem GRAVE)** → `npm run stills <nome>` (olhe a folha UMA vez) → `npm run final <nome>`.
 - Corrija mexendo só na história. Peças novas no motor só do jeito do LEIAME, com `npm run testar`.
 - Regras do andre: nada flutua, fogo nasce onde encosta, **sem zoom exagerado no rosto**, nenhum cenário vazio.
 - Se o `final` marcar problema grave (quadro preto, congelado, estourado) e não der para corrigir em 2 tentativas, **não poste**: anote em `dados/rodadas.md`.
 
+## 2a. AGENTES DE DETALHE (obrigatório, ANTES do render e antes da revisão 2x)
+O andre achou: mesmo personagem toda hora, fumaça citada sem fumaça, equipamentos deixados sem equipamento, gente correndo que não corre, falta de detalhe. Depois de `validar` e `checar` e ANTES de `stills`/`final` (render custa ~20 min, corrigir a história custa segundos):
+1. Subagente `fidelidade` (`.claude/agents/fidelidade.md`) com `Rode fidelidade em <nome>`: faz tudo que a fala cita aparecer na imagem.
+2. Depois, subagente `cenario` (`.claude/agents/cenario.md`) com `Rode cenario em <nome>`: varia foco/planos/personagens e enche o ambiente de detalhe.
+3. Confirme você mesmo: `cd molde && npm run validar <nome> && npm run cobertura <nome>`. Só siga com **0 GRAVE** (o comando sai com código 1 se houver). Falhas leves: corrija as baratas. Relatório em `projects/<nome>/relatorios/cobertura.txt`.
+4. Se o subagente do tipo não existir, use um subagente geral mandando seguir o arquivo. Esses dois e o `revisor` são os únicos subagentes permitidos.
+Na correção após reprovação do revisor, rode `cobertura` de novo antes de renderizar.
+
 ## 2b. PORTÃO DE QUALIDADE (obrigatório, ninguém supervisiona)
-O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de **2** rodadas de correção por história (cada render custa ~30 min). Se na 2ª ainda reprovar, NÃO poste esse vídeo: registre o que falhou em `dados/rodadas.md` e `molde/LICOES.md`, marque a história como `adiada` na fila e **comece outra história da fila na mesma rodada** (a rodada não pode acabar sem vídeo se ainda houver tempo). Falhas LEVES não bloqueiam; só falhas graves ou gancho < 8.
+O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de **2** novas tentativas por história (cada render custa ~30 min). Se na 3ª versão ainda reprovar, NÃO poste esse vídeo: registre o que falhou em `dados/rodadas.md` e `molde/LICOES.md`, marque a história como `adiada` na fila e **comece outra história da fila na mesma rodada** (a rodada não pode acabar sem vídeo se ainda houver tempo). Falhas LEVES não bloqueiam; só falhas graves ou gancho < 8.
 1. Portão automático: `python3 molde/tools/revisar.py projects/<nome>` (duração = plano, sem quadros faltando/congelamento/preto, áudio, marcas do checar). Se REPROVADO, conserte a causa (render quebrado → rode `npm run final` de novo) e repita.
 2. Folhas: `bash nuvem/folhas-revisor.sh <nome>`.
 3. Revisor independente, **DUAS passagens completas** (o andre exige revisão 2x): chame o subagente `revisor` (`.claude/agents/revisor.md`; se o tipo não existir, use um subagente geral mandando seguir esse arquivo) com `Revise projects/<nome>`, e depois chame **outro subagente novo** (sem ver o veredito do primeiro) com o mesmo prompt. Na 2ª passagem acrescente: `confira também por extração de quadros exatos (ffmpeg -ss) os momentos de risco: início de cada cena, falas importantes, qualquer personagem perto de parede/objeto`. Os dois devolvem APROVADO/REPROVADO com falhas e quem arruma.
@@ -66,7 +74,7 @@ Falhas recorrentes que o revisor achar: anote em `molde/LICOES.md` (uma linha) e
 Não mande mensagem na thread nem anexe vídeo. Só registre em `dados/rodadas.md` (e `dados/posts.jsonl`) o que foi agendado, com os links. Só fale com ele na thread se algo **falhar** (Buffer desconectado, limite do plano acabando, render quebrado repetidamente), em 2 linhas.
 
 ## Economia do limite do plano (o limite semanal tem que durar a semana)
-- Único subagente permitido: o `revisor` (passo 2b). Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
+- Subagentes permitidos: `fidelidade` e `cenario` (passo 2a, só edição de texto, barato) e `revisor` (passo 2b). Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
 - Anote em `dados/rodadas.md` quanto tempo a rodada levou e se apareceu aviso de limite.
 - Se uma rodada anterior registrou que o limite acabou, ou a fila do Buffer está cheia, não faça vídeo novo: só estude as métricas, registre e termine.
 
@@ -86,4 +94,26 @@ Dê push **direto na principal**: `git pull --rebase origin main && git push ori
 Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o que melhorar. Se a fila do Buffer já tiver 9 ou mais posts agendados em alguma conta, não crie vídeo novo nesta rodada (o grátis aceita até 10).
 
 
-## Regra nova do andre (21/12): reprovou, refaz até aprovar. Sem limite de 2 correções; ajuste só o orçamento do dia. Não desista do horário: se reprovar, corrija a causa raiz (motor/história) e renderize de novo. Revise primeiro os stills (barato), render só depois.
+## Regra do andre (22/12, vale sobre as anteriores): 3 vídeos aprovados por dia
+- **Mínimo combinado: 2 vídeos postados por dia; meta: 3** (14h, 19h, 22h). O mínimo nunca é quebrado; o 3º só se o limite do plano permitir. Cada rodada tem que sair com 1 vídeo aprovado agendado; se o dia estiver com menos de 3 agendados/postados (confira `dados/posts.jsonl` e o Buffer), a rodada faz o que faltar, inclusive recuperando horários perdidos.
+- Reprovou: corrija a causa (história/motor), rode `cobertura` e refaça. **Máximo de 2 novas tentativas** na mesma história (3 versões no total). Se a 3ª ainda reprovar, **abandone e comece OUTRA história da fila** na mesma rodada (marque a anterior `adiada`, registre o motivo em `dados/rodadas.md`/`LICOES.md`). Nunca fique preso numa história só e nunca poste sem as duas revisões aprovando.
+- Revise primeiro os stills (barato); render só depois. Ordem de economia: `validar` → `cobertura` (0 GRAVE) → stills → render.
+
+## Gasto de tokens (andre pediu controle: sobrar limite para vídeos melhores)
+- Não releia arquivos grandes: `NUVEM.md` e `LICOES.md` uma vez por rodada; `CATALOGO.md` só as seções de que precisa (grep); nunca `analise-ricksclips.md` inteiro (só gancho/ritmo), nem `posts.jsonl` inteiro (últimas 15 linhas).
+- Barato primeiro: `validar` → `checar` → `cobertura` (0 GRAVE) → stills (1 olhada) → render. Nunca renderize com GRAVE aberto; render é o maior custo.
+- Reprovação: corrija TODAS as falhas de uma vez, não uma por render. Renderize só o trecho afetado (`clipe`) para conferir antes do `final`.
+- Subagentes só `fidelidade`, `cenario`, `revisor`; peça resposta curta. Nada de pesquisa longa: 1 busca por história.
+- Anote em `dados/rodadas.md` o gasto (tentativas, renders) de cada rodada; se o aviso de limite aparecer, faça só os 2 do mínimo e pare.
+
+## Produzir com antecedência (andre, 22/12)
+- As rodadas fazem os vídeos **um dia antes**: agende sempre no próximo horário livre do **dia seguinte** (ou dos dias seguintes até haver estoque de 2 a 3 vídeos/dia agendados para amanhã). Só agende para hoje se o dia atual estiver abaixo do mínimo de 2 e já for tarde para recuperar.
+- Quando o limite do plano resetar, comece pelos vídeos de amanhã (mínimo 2, meta 3) antes de qualquer outra coisa.
+- Horários: a grade 14h/19h/22h é o ponto de partida; ajuste para os melhores horários conforme as métricas (`dados/aprendizados.md`), anotando a mudança.
+- Tudo roda na nuvem (render, revisão, Buffer, `publicar`): não use o PC do andre. Teste local só se ele pedir.
+- Buffer grátis aceita até 10 posts agendados por conta: respeite o teto do passo 4.
+
+## Uma rodada por dia, 3 vídeos (andre, 22/12)
+- A tarefa agendada roda **1 vez por dia, 20:07 Brasília**, e faz os 3 vídeos do dia seguinte em sequência (mínimo 2). Onde este arquivo diz "a rodada faz 1 vídeo", leia "cada vídeo da rodada".
+- **Antes de escolher o tema**: estude as métricas (passo 1) e identifique o vídeo que mais rendeu (views, tempo assistido, compartilhamentos); repita esse formato/tema/gancho em 2 dos 3 vídeos (70/30) e registre a escolha em `dados/aprendizados.md`.
+- Horários de amanhã: os 3 melhores segundo as métricas; sem dados, 14:00, 19:00, 22:00.
