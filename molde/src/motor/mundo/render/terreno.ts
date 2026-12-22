@@ -115,10 +115,17 @@ export function construirTerreno(L: LugarMundo): { malha: THREE.Mesh; dispose():
       // queimado: terra preta/carvão com manchas de cinza (bem visível)
       float cinza = 0.5 + 0.5 * sin( vMundo.x * 3.1 + sin( vMundo.z * 2.3 ) * 2.0 ) * sin( vMundo.z * 2.7 );
       // carvão não é preto puro: à noite, preto * luar = buraco sem detalhe (luma 0,14). Cinza-carvão com cinzas claras
-      vec3 carvao = mix( vec3( 0.07, 0.064, 0.06 ), vec3( 0.18, 0.168, 0.158 ), cinza * 0.7 );
+      // pouco azul no albedo: a sombra do mundo é azul (#5262a8) e deixava o queimado azul-marinho, parecendo água
+      vec3 carvao = mix( vec3( 0.105, 0.066, 0.030 ), vec3( 0.24, 0.175, 0.095 ), cinza * 0.7 );
       diffuseColor.rgb = mix( diffuseColor.rgb, carvao, smoothstep( 0.02, 0.45, q ) * 0.97 );
     }`,
-    emis: `{ float q = queimaEm( vMundo ); totalEmissiveRadiance += vec3( 1.0, 0.32, 0.06 ) * 0.9 * smoothstep( 0.0, 0.08, q ) * ( 1.0 - smoothstep( 0.15, 0.6, q ) ); }`,
+    emis: `{ float q = queimaEm( vMundo ); totalEmissiveRadiance += vec3( 1.0, 0.32, 0.06 ) * 0.9 * smoothstep( 0.0, 0.08, q ) * ( 1.0 - smoothstep( 0.15, 0.6, q ) );
+      // queimado: base quente (não azula na sombra) + brasinhas espalhadas que pulsam
+      float qq = smoothstep( 0.3, 0.7, q ); totalEmissiveRadiance += vec3( 0.030, 0.019, 0.010 ) * qq;
+      vec2 cb = floor( vMundo.xz * 2.2 ); vec2 fb = fract( vMundo.xz * 2.2 ) - 0.5;
+      float hb = fract( sin( dot( cb, vec2( 127.1, 311.7 ) ) ) * 43758.5453 );
+      float br = step( 0.9, hb ) * ( 1.0 - smoothstep( 0.10, 0.20, length( fb ) ) ) * ( 0.6 + 0.4 * sin( uTempo * 3.0 + hb * 90.0 ) );
+      totalEmissiveRadiance += vec3( 1.0, 0.30, 0.05 ) * br * qq; }`,
   });
   const ob = mat.onBeforeCompile; mat.onBeforeCompile = (sh, r) => { Object.assign(sh.uniforms, U); ob.call(mat, sh, r); };
   const malha = new THREE.Mesh(geo, mat); malha.receiveShadow = true; malha.castShadow = !L.sala;

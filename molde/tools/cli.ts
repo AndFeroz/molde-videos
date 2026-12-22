@@ -94,7 +94,9 @@ async function stills() {
   if (pedidos) quadros = pedidos.split(',').map(Number);
   else { quadros = []; for (const c of plano.cenas) { const a = Math.round((c.t0 + 0.25) * 30), b = Math.round(((c.t0 + c.t1) / 2) * 30); quadros.push(a); if (c.t1 - c.t0 > 1.6) quadros.push(b); } }
   rot = quadros.map(q => { const c = plano.cenas.find(x => q / 30 >= x.t0 && q / 30 < x.t1); return `q${q} c${(c?.i ?? 0) + 1} ${c?.plano ?? ''}`; });
-  const dir = path.join(d, 'relatorios', 'stills');
+  const parte = flag('--parte');   // --parte 1/3: divide os quadros entre processos em paralelo
+  if (parte) { const [i, n] = String(parte).split('/').map(Number); const ok = quadros.map((_, k) => k % n === i - 1); rot = rot.filter((_, k) => ok[k]); quadros = quadros.filter((_, k) => ok[k]); }
+  const dir = path.join(d, 'relatorios', 'stills' + (parte ? '-' + String(parte).split('/')[0] : ''));
   fs.rmSync(dir, { recursive: true, force: true });
   const fs_ = await rs(plano, nome, quadros, dir, Number(flag('--escala') ?? 0.5));
   await fecharNavegador();

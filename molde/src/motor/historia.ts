@@ -35,9 +35,13 @@ export interface CenaEntrada<E extends string> {
   olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number] }>;
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): pendurado ou apoiado em cima de algo */ alto?: number }>;
+  /** tira objetos desta cena em diante */
+  tira?: string[];
   transicao?: 'corte' | 'chicote' | 'dissolve' | 'glide';
   dof?: boolean;
+  /** direção manual da câmera: lado = graus (0 = câmera ao sul olhando para o norte, 90 = a leste, 180 = ao norte), dist = multiplica a distância, alt = sobe/desce (m) */
+  camera?: { lado?: number; dist?: number; alt?: number; /** sobe o ponto mirado (m): gente mais embaixo no quadro, mais fundo em cima */ mira?: number };
 }
 
 export interface BatidaEntrada<E extends string> {
@@ -53,6 +57,8 @@ export interface BatidaEntrada<E extends string> {
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
   /** objeto da cena que se move: voa/é carregado até a marca (arco = altura do pulo em m) */
   move?: Record<string, { para: string; dur?: number; arco?: number }>;
+  /** balança um objeto pendurado (sino) a partir desta palavra */
+  balanca?: string;
   flash?: boolean;
   /** força da tremida 0..1 */
   tremida?: number;
@@ -65,10 +71,12 @@ export interface FalaEntrada<E extends string> { de: Ancora; ate: Ancora; quem: 
 
 export interface FogoEntrada<E extends string> {
   /** nasce na ponta da tocha de alguém (na ação "encosta-tocha") ou numa marca */
-  nasce: { tocha: NoInfer<E> } | { marca: string; em?: Ancora };
+  nasce: { tocha: NoInfer<E> } | { marca: string; em?: Ancora; /** já queimava há tantos segundos */ antes?: number };
   vento?: Vec2;
   velocidade?: number;
   escala?: number;
+  /** quem acende vai riscando uma linha para os dois lados: ate = metros para cada lado, em = segundos para chegar lá */
+  faixa?: { ate: number; em: number };
   /** calibra a velocidade: a frente chega nesta marca nesta palavra */
   chega?: { marca: string; em: Ancora };
 }

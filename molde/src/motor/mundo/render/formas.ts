@@ -330,10 +330,52 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       return true;
     case 'barco':
       m.geo('madeira', '#c4683e', casco(), [0, 0.75, 0], [0, 0, 0], [0.75, 0.75, 2.1]);
-      m.caixa('madeira', '#e8d2a0', [1.2, 0.05, 3.6], [0, 0.5, 0]);
-      for (const z of [-0.8, 0.6]) m.caixa('madeira', '#a8743f', [1.3, 0.06, 0.3], [0, 0.6, z]);
-      m.caixa('madeira', '#f2eadb', [1.52, 0.06, 0.1], [0, 0.72, 0], [0, 0, 0]);
+      m.caixa('madeira', '#e8d2a0', [0.9, 0.05, 2.5], [0, 0.5, 0]);
+      for (const z of [-0.8, 0.6]) m.caixa('madeira', '#a8743f', [1.1, 0.06, 0.3], [0, 0.6, z]);
+      m.caixa('madeira', '#f2eadb', [1.42, 0.06, 0.1], [0, 0.7, 0], [0, 0, 0]);
       return true;
+    case 'cortina-fechada':
+      for (let i = 0; i < 9; i++) m.cil('tecido', i % 2 ? '#d9524a' : '#c24139', 0.09, 0.1, 1.7, [-0.6 + i * 0.15, 0.85, i % 2 ? 0.02 : -0.02], 8, [0, 0, 0], [1, 1, 0.45]);
+      m.cil('madeira', '#7a4a2a', 0.025, 0.025, 1.9, [0, 1.72, 0.02], 8, [0, 0, PI / 2]);
+      return true;
+    case 'janela-acesa':
+      m.caixa('liso', '#f4eee2', [1.2, 1.4, 0.08], [0, 0.65, 0]); m.caixa('chama', '#ffc56e', [0.98, 1.16, 0.06], [0, 0.65, 0.03]);
+      m.caixa('liso', '#f4eee2', [0.06, 1.2, 0.05], [0, 0.65, 0.05]); m.caixa('liso', '#f4eee2', [1.0, 0.06, 0.05], [0, 0.65, 0.05]);
+      for (const s of [-1, 1]) m.caixa('tecido', '#d9524a', [0.2, 1.2, 0.06], [s * 0.4, 0.65, 0.06]);
+      return true;
+    case 'sino-navio':   // origem no eixo: tudo pende para baixo
+      m.cil('metal', '#8a6a2c', 0.05, 0.05, 0.12, [0, -0.05, 0], 8);
+      m.cil('metal', '#e2b84a', 0.09, 0.19, 0.16, [0, -0.17, 0], 16);
+      m.cil('metal', '#e2b84a', 0.19, 0.24, 0.22, [0, -0.36, 0], 16);
+      m.cil('metal', '#e2b84a', 0.24, 0.32, 0.12, [0, -0.53, 0], 16);
+      m.toro('metal', '#c4982f', 0.31, 0.03, [0, -0.59, 0], [PI / 2, 0, 0], PI * 2, 20); m.toro('metal', '#c4982f', 0.2, 0.014, [0, -0.27, 0], [PI / 2, 0, 0], PI * 2, 20);
+      m.bolha('metal', '#5c5348', 0.06, [0, -0.64, 0]); m.cil('tecido', '#e8d9b0', 0.018, 0.018, 0.5, [0, -0.92, 0], 6); m.bolha('tecido', '#e8d9b0', 0.04, [0, -1.18, 0]);
+      return true;
+    case 'navio': {
+      const T = '#b98a56', E = '#8a5f38', B = '#f1e7d2', AZ = '#2f5a86';
+      for (let i = 0; i < 18; i++) m.caixa('madeira', i % 2 ? '#c99a63' : '#bd8d57', [0.525, 0.3, 26.4], [-4.46 + i * 0.525, -0.11, 0]);          // tábuas do convés
+      for (const s of [-1, 1]) {
+        m.caixa('madeira', AZ, [0.35, 3.2, 26.6], [s * 4.75, -1.5, 0]); m.caixa('madeira', B, [0.36, 0.22, 26.6], [s * 4.77, -0.35, 0]);
+        m.caixa('madeira', B, [0.14, 0.72, 26.6], [s * 4.7, 0.4, 0]); m.caixa('madeira', E, [0.34, 0.1, 26.7], [s * 4.7, 0.81, 0]);
+        for (let z = -12; z <= 12; z += 2) m.caixa('madeira', T, [0.16, 0.78, 0.16], [s * 4.58, 0.4, z]);
+        for (const mz of [-6, 7]) for (const dz of [-1.3, 0, 1.3]) {   // enxárcias (cordas do mastro)
+          const a: [number, number, number] = [s * 4.6, 0.85, mz + dz], b: [number, number, number] = [0, 9.6, mz]; const d = Math.hypot(a[0], b[1] - a[1], dz);
+          m.cil('tecido', '#5a4632', 0.022, 0.022, d, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], 5, [-Math.asin(dz / d), 0, s * Math.asin(4.6 / d)]);
+        }
+      }
+      for (const s of [-1, 1]) { m.caixa('madeira', AZ, [9.8, 3.2, 0.35], [0, -1.5, s * 13.2]); m.caixa('madeira', B, [9.5, 0.72, 0.14], [0, 0.4, s * 13.2]); m.caixa('madeira', E, [9.7, 0.1, 0.34], [0, 0.81, s * 13.2]); }
+      for (const z of [-6, 7]) {
+        m.cil('madeira', E, 0.13, 0.22, 13, [0, 6.5, z], 10); m.cil('metal', '#4a4038', 0.24, 0.24, 0.1, [0, 1.2, z], 10);
+        m.cil('madeira', E, 0.09, 0.09, 7.6, [0, 10.4, z + 0.3], 8, [0, 0, PI / 2]); m.cil('madeira', E, 0.09, 0.09, 7.2, [0, 5, z + 0.3], 8, [0, 0, PI / 2]);
+        m.caixa('tecido', '#f7f0df', [6.8, 5.3, 0.06], [0, 7.7, z + 0.32]); for (const y of [6.6, 8.6]) m.caixa('tecido', '#e2d6b8', [6.8, 0.06, 0.08], [0, y, z + 0.32]);
+      }
+      m.caixa('madeira', '#d9b27c', [5.2, 2.6, 3.2], [0, 1.3, -11.4]); m.caixa('telhado', '#7a3f30', [5.6, 0.18, 3.6], [0, 2.68, -11.4]);                   // cabine
+      m.caixa('madeira', '#6e4527', [1, 2.05, 0.1], [0, 1.03, -9.78]); for (const x of [-1.6, 1.6]) { m.caixa('madeira', B, [1, 0.9, 0.08], [x, 1.55, -9.78]); m.caixa('janela', '#ffffff', [0.8, 0.7, 0.1], [x, 1.55, -9.77]); }
+      for (const x of [0.4, 2.8]) m.caixa('madeira', E, [0.14, 2.45, 0.14], [x, 1.22, -2.7]);                                                            // pórtico do sino
+      m.caixa('madeira', E, [2.9, 0.18, 0.2], [1.6, 2.48, -2.6]);
+      for (const [x, z] of [[-3.9, 0.9], [3.9, 4.6]]) for (const y of [0.05, 0.14, 0.23]) m.toro('tecido', '#d8c08a', 0.3, 0.06, [x, y, z], [PI / 2, 0, 0], PI * 2, 14);   // cordas enroladas
+      return true;
+    }
     case 'veleiro':
       m.geo('madeira', '#3f6fa8', casco(), [0, 1.6, 0], [0, 0, 0], [1.4, 1.6, 4]);
       m.caixa('madeira', '#e8c890', [2.4, 0.1, 7.0], [0, 1.45, 0]);

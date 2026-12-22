@@ -27,6 +27,7 @@ export const rua = montar({
   marcas: {
     centro: [0, 0], esquerda: [-2.5, 0], direita: [2.5, 0], frente: [0, 9], fundo: [0, -14],
     'calcada-esq': [-5, 1], 'calcada-dir': [5, -1], porta: [-5.8, -7.6], esquina: [0, -50], poste: [4.4, 3.8], carroca: [0.4, -12],
+    'velha-janela': [-5.1, -4.3], 'multidao-1': [-1.3, -1], 'multidao-2': [1.35, -1.2], 'multidao-3': [-2.6, -2.5], 'multidao-4': [0.05, -2.7], 'multidao-5': [2.7, -2.7],
   },
   caminhos: { rua: [[0, 30], [0, -60]], 'calcada-esq': [[-5, 25], [-5, -55]], 'calcada-dir': [[5, 25], [5, -55]] },
   pecas,

@@ -52,7 +52,9 @@ export const campo = montar({
     centro: [0, 14], esquerda: [-6, 14.5], direita: [5.5, 15.6], frente: [2, 19.5], fundo: [-5.5, 0.5],
     rua: [-4, 15.5], 'casa-tom': [0, 11.6], 'porta-tom': [0, 10.05], igreja: [-30, 17], praca: [-23, 15.3],
     carroca: [8, 16.3], trigo: [0, -3], 'campo-meio': [0, -20], 'borda-campo': [0, -38.5], colina: [0, -88],
-    mirante: [33, -52], celeiro: [35.5, 9], aceiro: [2, -0.5], 'rua-tom': [3, 13.2],
+    mirante: [33, -52], celeiro: [35.5, 9], aceiro: [2, -0.5],
+    // beira do trigo no vão entre duas casas: a câmera recua sem parede e vê gente + campo + morro
+    beira: [5.5, -0.4], 'beira-esq': [3.8, 0.4], 'beira-dir': [7.2, 0.4], 'rua-tom': [3, 13.2],
   },
   caminhos: {
     rua: [[-50, 15], [50, 15]],

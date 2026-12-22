@@ -105,7 +105,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
         }
       } else {
         const h = L.altura(o.pos[0], o.pos[2]);
-        const emVoo = plano.objetosCena.some(oc => oc.id === o.id && (oc.mov ?? []).some(m => t >= m.t0 && t < m.t1));
+        const emVoo = plano.objetosCena.some(oc => oc.id === o.id && !!oc.alto) || plano.objetosCena.some(oc => oc.id === o.id && (oc.mov ?? []).some(m => t >= m.t0 && t < m.t1));
         if (!emVoo && Math.abs(o.pos[1] - h) > LIMITES.objetoChao) marca(q, o.pos[1] > h ? 'objeto-flutua' : 'objeto-enterrado', `${o.id} ${(o.pos[1] - h).toFixed(2)} m`);
         for (const col of L.colisores) if (dentroColisor(v3.add(o.pos, [0, d.tamanho[1] / 2, 0]), col, -0.05)) marca(q, 'atravessa', `${o.id} dentro de ${col.nome ?? col.tipo}`);
       }

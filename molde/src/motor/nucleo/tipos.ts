@@ -142,6 +142,7 @@ export interface DefFogo {
   velocidade: number;         // m/s base
   vento: Vec2;                // direção+força (0..1) para onde o fogo corre mais
   escala: number;             // altura da chama (1 = normal; 3 = incêndio)
+  faixa?: { ate: number; em: number }; // acende uma linha em x: até ± metros, em tantos segundos
   chega?: { pos: Vec2; t: number }; // calibra a velocidade para chegar nesse ponto nesse instante
   combustivel?: string;       // nome do combustível em que nasce (ou qualquer)
 }
@@ -183,6 +184,7 @@ export interface CenaPlano {
   fx: string[];
   dof: boolean | null;                   // null = automático
   ancora: string;                        // texto da âncora (para relatórios)
+  camera?: { lado?: number; dist?: number; alt?: number; mira?: number }; // direção manual (lado em graus)
 }
 export interface EventoPlano {
   t: number;
@@ -206,7 +208,7 @@ export interface Plano {
   personagens: Record<string, PlanoPersonagem>;
   cenas: CenaPlano[];
   eventos: EventoPlano[];
-  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; t0: number; t1: number; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[] }[];
+  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[] }[];
   fogo: FogoPlano | null;
   tomadas: TomadaPlano[];
   luz: { t: number; hora: string }[];    // arco de luz (troca com transição curta)

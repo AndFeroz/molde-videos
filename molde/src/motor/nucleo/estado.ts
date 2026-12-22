@@ -95,7 +95,7 @@ export function estado(plano: Plano, t: number): Estado {
   const objetos: EstadoObjeto[] = [];
   for (const ep of personagens) { const o = objetoNaMao(ep); if (o) objetos.push(o); }
   for (const o of plano.objetosCena) if (o.lugar === cena.lugar && t >= o.t0 && t < o.t1)
-    objetos.push({ id: o.id, tipo: o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: [0, Math.sin(o.giro * deg / 2), 0, Math.cos(o.giro * deg / 2)], escala: 1 });
+    objetos.push({ id: o.id, tipo: o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: quatObjeto(o, t), escala: 1, aceso: !!getObjeto(o.tipo).luz });
   const ant = plano.cenas[cena.i - 1];
   const dissolve = cena.transicao === 'dissolve' && ant ? clamp(1 - (t - cena.t0) / 0.22) : 0;
   const efeitos = estadoEfeitos(plano, t, cena.lugar);
@@ -106,6 +106,14 @@ export function estado(plano: Plano, t: number): Estado {
     efeitos,
     flash, tremida: tremidaEm(plano, t), dissolve, legenda: legendaEm(plano, t),
   };
+}
+
+/** giro do objeto + balanço amortecido (sino): cada badalada soma um impulso */
+function quatObjeto(o: Plano['objetosCena'][number], t: number): [number, number, number, number] {
+  const sy = Math.sin(o.giro * deg / 2), cy = Math.cos(o.giro * deg / 2);
+  let a = 0; for (const b of o.balanca ?? []) { const d = t - b; if (d > 0 && d < 5) a += 0.62 * Math.exp(-d * 1.1) * Math.sin(d * 6.2); }
+  a = Math.max(-0.8, Math.min(0.8, a)); const sz = Math.sin(a / 2), cz = Math.cos(a / 2);
+  return [sy * sz, sy * cz, cy * sz, cy * cz];
 }
 
 /** posição do objeto de cena no tempo t: parado em pos ou em voo/carregado entre marcas (com arco) */
