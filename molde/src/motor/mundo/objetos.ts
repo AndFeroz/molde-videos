@@ -34,6 +34,8 @@ export const OBJETOS = {
   gato: { descricao: 'gato malhado sentado, rabo enrolado', tamanho: [0.3, 0.42, 0.45], portatil: false },
   'gato-fantasma': { descricao: 'gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar)', tamanho: [0.3, 0.62, 0.45], portatil: false },
   engenhoca: { descricao: 'engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m)', tamanho: [0.62, 0.75, 0.3], portatil: false },
+  'engenhoca-ameaca': { descricao: 'a engenhoca com o martelo quase encostando no frasco inteiro (alterne com a engenhoca para o martelo balançar)', tamanho: [0.62, 0.75, 0.3], portatil: false },
+  'tampa-caixa': { descricao: 'tampa da caixa-grande: mesma escala da caixa, sobe = 1.25 x escala para fechar', tamanho: [1.5, 0.12, 1.16], portatil: false },
   'engenhoca-disparada': { descricao: 'a engenhoca depois do disparo: martelo caído e frasco quebrado com poça (troque com a engenhoca na palavra da batida)', tamanho: [0.62, 0.75, 0.3], portatil: false },
   'lousa-atomo': { descricao: 'lousa verde em cavalete com um átomo desenhado e duas setas opostas (dois estados ao mesmo tempo), 1,75 m', tamanho: [1.1, 1.75, 0.4], portatil: false },
   trem: { descricao: 'locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca)', tamanho: [2.6, 3.8, 9], portatil: false },
