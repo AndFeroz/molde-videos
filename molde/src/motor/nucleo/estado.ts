@@ -5,6 +5,7 @@ import { hora as getHora, objeto as getObjeto } from './lugares';
 import { presenteEm, segmentoEm } from './trilha';
 import { animarPersonagem } from '../personagens/animar';
 import { cameraEm } from '../camera/planejar';
+import { projetar } from '../camera/geometria';
 import { estadoEfeitos } from '../efeitos/estado';
 
 export const cenaEm = (plano: Plano, t: number): CenaPlano =>
@@ -43,10 +44,14 @@ export function rotQuat(q: [number, number, number, number], v: Vec3): Vec3 {
   return v3.add(v, v3.add(v3.mul(uv, 2 * w), v3.mul(uuv, 2)));
 }
 
+const comAltura = (l: Estado['legenda'], plano: Plano, cena: CenaPlano): Estado['legenda'] => l && { ...l, y: alturaLegenda(plano, cena) };
+const PENDURADOS = new Set(['lampiao', 'gaiola']);
 export function objetoNaMao(ep: EstadoPersonagem): EstadoObjeto | null {
   if (!ep.segura) return null;
   const o = getObjeto(ep.segura.objeto); const mao = ep.maos[ep.segura.mao];
-  const q = quatDeY(v3.norm(mao.eixo));
+  // pendurado pela alça (lampião, gaiola): a mão leva, mas o peso puxa para baixo; nunca deita de lado
+  const eixo: Vec3 = PENDURADOS.has(ep.segura.objeto) ? [mao.eixo[0] * 0.18, 1, mao.eixo[2] * 0.18] : mao.eixo;
+  const q = quatDeY(v3.norm(eixo));
   const pega = o.pega ?? [0, o.tamanho[1] * 0.3, 0];
   const pos = v3.sub(mao.pos, rotQuat(q, pega));
   return {
@@ -82,6 +87,28 @@ export function legendaEm(plano: Plano, t: number): Estado['legenda'] {
   return null;
 }
 
+/** alturas possíveis da legenda (fração do quadro): a padrão e duas mais baixas, ainda acima dos botões do TikTok/YouTube */
+export const LEGENDA_ALTURAS = [1130 / 1920, 1265 / 1920, 1390 / 1920];
+const legendaPorCena = new WeakMap<Plano, Map<number, number>>();
+/** altura da legenda na cena: a primeira que não passa por cima do rosto de ninguém (fixa na cena inteira, para o texto não pular) */
+export function alturaLegenda(plano: Plano, cena: CenaPlano): number {
+  let m = legendaPorCena.get(plano); if (!m) legendaPorCena.set(plano, m = new Map());
+  const pronta = m.get(cena.i); if (pronta != null) return pronta;
+  const custo = LEGENDA_ALTURAS.map(() => 0);
+  for (const u of [0.08, 0.3, 0.55, 0.8, 0.97]) {
+    const t = cena.t0 + (cena.t1 - cena.t0) * u; const cam = cameraEm(plano, t);
+    for (const pp of Object.values(plano.personagens)) {
+      if (!presenteEm(pp, t)) continue; const s = segmentoEm(pp, t); if (!s || s.lugar !== cena.lugar) continue;
+      const ep = animarPersonagem(plano, pp, t, cam); const HH = (ep.desenho as { HH?: number }).HH ?? ep.altura / 3.5;
+      const c = projetar(cam, ep.cabeca), topo = projetar(cam, v3.add(ep.cabeca, [0, HH / 2, 0])); if (!c || !topo) continue;
+      const r = Math.abs(c[1] - topo[1]); if (r < 0.012 || Math.abs(c[0] - 0.5) > 0.24 + r * 1.6) continue;   // longe demais, ou fora da faixa do texto
+      LEGENDA_ALTURAS.forEach((y, k) => { custo[k] += Math.max(0, r + 0.026 - Math.abs(c[1] - y)); });
+    }
+  }
+  let k = 0; for (let j = 1; j < custo.length; j++) if (custo[j] < custo[k] - 0.004) k = j;
+  m.set(cena.i, LEGENDA_ALTURAS[k]); return LEGENDA_ALTURAS[k];
+}
+
 export function estado(plano: Plano, t: number): Estado {
   const quadro = Math.round(t * plano.fps);
   const cena = cenaEm(plano, t);
@@ -95,7 +122,7 @@ export function estado(plano: Plano, t: number): Estado {
   const objetos: EstadoObjeto[] = [];
   for (const ep of personagens) { const o = objetoNaMao(ep); if (o) objetos.push(o); }
   for (const o of plano.objetosCena) if (o.lugar === cena.lugar && t >= o.t0 && t < o.t1)
-    objetos.push({ id: o.id, tipo: o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: [0, Math.sin(o.giro * deg / 2), 0, Math.cos(o.giro * deg / 2)], escala: o.escala });
+    objetos.push({ id: o.id, tipo: o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: quatObjeto(o, t), escala: o.escala, aceso: !!getObjeto(o.tipo).luz });
   const ant = plano.cenas[cena.i - 1];
   const dissolve = cena.transicao === 'dissolve' && ant ? clamp(1 - (t - cena.t0) / 0.22) : 0;
   const efeitos = estadoEfeitos(plano, t, cena.lugar);
@@ -104,8 +131,16 @@ export function estado(plano: Plano, t: number): Estado {
   return {
     t, quadro, cena, lugar: cena.lugar, luz: luzEm(plano, t), camera, personagens, objetos,
     efeitos,
-    flash, tremida: tremidaEm(plano, t), dissolve, legenda: legendaEm(plano, t),
+    flash, tremida: tremidaEm(plano, t), dissolve, legenda: comAltura(legendaEm(plano, t), plano, cena),
   };
+}
+
+/** giro do objeto + balanço amortecido (sino): cada badalada soma um impulso */
+function quatObjeto(o: Plano['objetosCena'][number], t: number): [number, number, number, number] {
+  const sy = Math.sin(o.giro * deg / 2), cy = Math.cos(o.giro * deg / 2);
+  let a = 0; for (const b of o.balanca ?? []) { const d = t - b; if (d > 0 && d < 5) a += 0.62 * Math.exp(-d * 1.1) * Math.sin(d * 6.2); }
+  a = Math.max(-0.8, Math.min(0.8, a)); const sz = Math.sin(a / 2), cz = Math.cos(a / 2);
+  return [sy * sz, sy * cz, cy * sz, cy * cz];
 }
 
 /** posição do objeto de cena no tempo t: parado em pos ou em voo/carregado entre marcas (com arco) */

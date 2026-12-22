@@ -26,6 +26,7 @@ export const OBJETOS = {
   livro: { descricao: 'livro de capa vermelha, em pé', tamanho: [0.17, 0.24, 0.04], pega: [0, 0.12, 0], portatil: true },
   carta: { descricao: 'carta dobrada com selo de cera', tamanho: [0.15, 0.21, 0.006], pega: [0, 0.04, 0], portatil: true },
   multa: { descricao: 'papel de multa amarelo com carimbo vermelho', tamanho: [0.15, 0.24, 0.006], pega: [0, 0.04, 0], portatil: true },
+  medalhao: { descricao: 'medalhão de ouro grande (30 cm) com fita azul, para entregar na mão e ler no celular', tamanho: [0.3, 0.44, 0.03], pega: [0, 0.4, 0], portatil: true },
   medalha: { descricao: 'medalha de ouro com fita azul', tamanho: [0.07, 0.11, 0.012], pega: [0, 0.1, 0], portatil: true },
   saco: { descricao: 'saco de estopa cheio, amarrado em cima', tamanho: [0.45, 0.62, 0.35], pega: [0, 0.6, 0], portatil: true },
   // ── peças de história (22/12): pessoa dentro de recipiente, animal, trem, queda d'água, cápsula, destaque ──
@@ -43,6 +44,11 @@ export const OBJETOS = {
   'medalha-grande': { descricao: 'medalha de ouro GRANDE (45 cm) com fita azul, em pedestal de pedra: destaque de objeto pequeno', tamanho: [0.6, 1.1, 0.4], portatil: false },
   sonda: { descricao: 'torre de sondagem (perfuratriz) amarela com broca descendo no chão, 5 m', tamanho: [2.4, 5, 2.4], portatil: false },
   frasco: { descricao: 'frasco de laboratório de vidro com líquido laranja (cor do líquido visível)', tamanho: [0.1, 0.2, 0.1], pega: [0, 0.08, 0], ponta: [0, 0.2, 0], portatil: true },
+  'cortina-fechada': { descricao: 'cortina vermelha fechada tapando uma janela de interior-casa (ponha em janela com desloca [0, -0.66] e alto 0.95)', tamanho: [1.35, 1.75, 0.1], portatil: false },
+  'cortina-meia': { descricao: 'metade de uma cortina (0,7 m): use duas e feche/abra com move (arco 0, sobe = alto)', tamanho: [0.7, 1.75, 0.12], portatil: false },
+  'janela-acesa': { descricao: 'janela com luz quente acesa (a única acesa na rua escura): ponha na parede com alto e giro', tamanho: [1.1, 1.3, 0.1], ponta: [0, 0.65, 0.5], portatil: false, luz: { cor: '#ffb45a', intensidade: 2.4, alcance: 9 } },
+  'sino-navio': { descricao: 'sino GRANDE de latão pendurado (0,6 m); a origem é o eixo no alto: use em navio na marca sino com alto 2.3 e batida balanca', tamanho: [0.6, 0.7, 0.6], portatil: false },
+  navio: { descricao: 'veleiro inteiro (casco, convés, mastros, cabine): peça do lugar navio', tamanho: [9.6, 14, 24.9], portatil: false },
   // ── móveis e cenário pequeno ──
   'cesta-paes': { descricao: 'cesta de vime cheia de pães dourados, com alça', tamanho: [0.4, 0.4, 0.3], pega: [0, 0.4, 0], ponta: [0, 0.2, 0], portatil: true },
   balanca: { descricao: 'balança de pratos de latão com um pão num prato, segurada pela argola', tamanho: [0.4, 0.5, 0.1], pega: [0, 0.5, 0], ponta: [0, 0.2, 0], portatil: true },
@@ -96,6 +102,8 @@ export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
   'barril-aberto': [], 'caixa-grande': [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
+  'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],
+  navio: [{ caixa: [0, 1.4, -11.4, 2.6, 1.4, 1.6] }, { caixa: [0, 6.5, -6, 0.22, 6.5, 0.22] }, { caixa: [0, 6.5, 7, 0.22, 6.5, 0.22] }, { caixa: [0, 7.6, -5.7, 3.4, 2.6, 0.12] }],
   arvore: [{ cil: [1.6, 0.35, 3.2, 0] }, { cil: [4.6, 2.1, 4.6, 0] }],
   pinheiro: [{ cil: [1.2, 0.3, 2.4, 0] }, { cil: [4.8, 1.5, 7, 0] }],
   arbusto: [{ cil: [0.5, 0.7, 1.0, 0] }],

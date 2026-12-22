@@ -14,6 +14,8 @@ import { clamp, rnd } from '../nucleo/util';
 export const NUNCA = 1e9;
 export const QUEIMA_S = 4.5;      // tempo que uma célula fica em chamas
 const CRESCE_S = 3.0;             // o fogo nasce pequeno: escala sobe nesse tempo depois da ignição
+/** as chamas baixam juntas neste tempo antes de `apaga` */
+export const APAGA_S = 1.6;
 const SEMENTE_S = 1.4;            // a chaminha da origem (ponta da tocha) vive esse tempo
 /** folga entre o topo do combustível e a base da chama (m): a base nunca fica enterrada no trigo */
 export const FOLGA_BASE = 0.04;
@@ -97,7 +99,25 @@ export function simularFogo(L: Lugar, defs: DefFogo[], _fim: number): FogoPlano 
     const alvo = maisPerto(d.chega.pos[0], d.chega.pos[1], 30);
     if (alvo >= 0 && T[alvo] < NUNCA && T[alvo] > 0) escala[k] = Math.max(0.05, (d.chega.t - d.t0) / T[alvo]);
   });
-  const { T, F } = dijkstra(defs.map((d, k) => ({ i: origens[k], t: d.t0, d: k })), escala);
+  const fontes = defs.map((d, k) => ({ i: origens[k], t: d.t0, d: k }));
+  // linha acesa aos poucos para os dois lados da origem (contrafogo de verdade é riscado assim)
+  defs.forEach((d, k) => {
+    if (!d.faixa || !d.origem.pos || origens[k] < 0) return;
+    for (let m = passo; m <= d.faixa.ate; m += passo) for (const s of [-1, 1]) {
+      const i = maisPerto(d.origem.pos[0] + s * m, d.origem.pos[2], 2.5);
+      if (i >= 0) fontes.push({ i, t: d.t0 + m / d.faixa.ate * d.faixa.em, d: k });
+    }
+  });
+  const { T, F } = dijkstra(fontes, escala);
+  // arrancada final: remapeia os tempos (monótono, quem queima e quem bloqueia não muda). Perto do choque a frente anda 3× mais rápido
+  const ARRANCA = 3;
+  for (let i = 0; i < N; i++) {
+    const d = defs[F[i]]; const g = d?.chega; if (!g?.corre || T[i] >= NUNCA) continue;
+    const antes = g.t - g.corre * ARRANCA, depois = g.t - g.corre;
+    if (antes <= d.t0) continue;
+    if (T[i] > antes && T[i] < g.t) T[i] = g.t - (g.t - T[i]) / ARRANCA;
+    else if (T[i] > d.t0 && T[i] <= antes) T[i] = d.t0 + (T[i] - d.t0) * (depois - d.t0) / (antes - d.t0);
+  }
   const defsOut = defs.map((d, k) => ({ ...d, velocidade: d.velocidade / escala[k], origem: origens[k] >= 0 ? d.origem : { ...d.origem, pos: undefined } }));
   return { grade: { x0, z0, passo, nx, nz }, chegada: T, fonte: F, altura, queima: QUEIMA_S, defs: defsOut };
 }
@@ -151,16 +171,25 @@ export function chamasEm(f: FogoPlano, L: Lugar, t: number, maxChamas = 900): Ch
     const c = f.chegada[i]; if (c >= NUNCA || t < c || t > c + f.queima) continue;
     const d = f.defs[f.fonte[i]]; const idade = (t - c) / f.queima;
     const nasce = crescimento(d, t);
+    const morre = d.apaga == null ? 1 : clamp((d.apaga + 0.35 * rnd(i + 5) - t) / APAGA_S); if (!morre) continue;
     // cresce rápido (~0,4 s), fica alta e vai baixando até apagar
     const vida = clamp(idade / 0.09) ** 0.8 * (1 - clamp((idade - 0.45) / 0.55)) ** 0.9;
     const [x, z] = posCelula(f, i);
-    const tam = (0.55 + 0.5 * rnd(i + 3)) * d.escala * nasce * vida * Math.max(0.7, passo / 0.5);
+    const tam = (0.55 + 0.5 * rnd(i + 3)) * d.escala * nasce * vida * morre * Math.max(0.7, passo / 0.5);
     if (tam < 0.04) continue;
     const pos: Vec3 = [x, topoCelula(f, L, i, x, z), z];
     out.push({ pos, tam, fase: rnd(i + 11), fonte: f.fonte[i] });
   }
-  if (out.length > maxChamas) { out.sort((a, b) => b.tam - a.tam); out.length = maxChamas; }
-  return out;
+  if (out.length <= maxChamas) return out;
+  // cota por fogo: com dois fogos, o incêndio grande não pode apagar da tela as chamas do pequeno
+  const porFonte = new Map<number, Chama[]>(); for (const c of out) { const l = porFonte.get(c.fonte); if (l) l.push(c); else porFonte.set(c.fonte, [c]); }
+  let resta = maxChamas, n = porFonte.size; const fica: Chama[] = [];
+  for (const l of [...porFonte.values()].sort((a, b) => a.length - b.length)) {
+    const k = Math.min(l.length, Math.floor(resta / n)); resta -= k; n--;
+    // amostra fixa por posição (não por tamanho): a frente inteira continua coberta e as chamas não piscam
+    if (k < l.length) l.sort((a, b) => rnd(a.fase * 91.7) - rnd(b.fase * 91.7)); fica.push(...l.slice(0, k));
+  }
+  return fica;
 }
 
 /** células que estiveram acesas em algum momento de [ta, tb] (para fumaça e brasas analíticas) */

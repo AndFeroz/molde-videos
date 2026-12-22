@@ -17,6 +17,8 @@ export interface ExtrasMundo {
   /** água (porto): nível e região */
   agua?: { nivel: number; poligono: Vec2[] };
   sala?: Sala;
+  /** sem chão desenhado em volta (navio no mar): só as peças e a água */
+  semTerreno?: boolean;
   /** paredões de rocha (mina): o terreno sobe, pintado de rocha acima desta inclinação */
   rochaInclinacao?: number;
   /** dimensão do terreno desenhado (m) em volta do centro dos limites */

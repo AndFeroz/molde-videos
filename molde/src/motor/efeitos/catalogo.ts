@@ -2,7 +2,8 @@
 /** efeitos de cena (duram a cena inteira). "incendio:<marca>" acende um fogo grande na marca. */
 export const FX = {
   chuva: { descricao: 'chuva caindo' },
-  neve: { descricao: 'neve caindo' },
+  neve: { descricao: 'neve caindo (chão, telhados e tudo que olha para cima ficam brancos)' },
+  'janelas-escuras': { descricao: 'à noite, todas as janelas e postes do lugar apagados (use com janela-acesa)' },
   incendio: { descricao: 'incêndio grande que nasce numa marca (incendio:<marca>)' },
   fumaca: { descricao: 'coluna de fumaça numa marca (fumaca:<marca>)' },
   brasas: { descricao: 'brasas subindo no ar' },

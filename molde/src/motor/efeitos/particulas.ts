@@ -81,8 +81,9 @@ function fogo(plano: Plano, L: Lugar, t: number, out: Cartao[]) {
       for (let j = 0; j * FUMACA_INTERVALO < f.queima * 0.85; j++) {
         const tb = c + 0.25 + j * FUMACA_INTERVALO + rnd(i + j * 3.7) * 0.3; const a = t - tb;
         if (a < 0 || a > FUMACA_VIDA) continue;
+        // fogo recém-aceso quase não solta fumaça (não cobre o rosto de quem acendeu); depois de `apaga` não nasce mais
         const u = a / FUMACA_VIDA, s = i * 7 + j;
-        const cresce = crescimento(d, tb);
+        const cresce = crescimento(d, tb); if (tb - d.t0 < 2 || (d.apaga != null && tb > d.apaga)) continue;
         const sobe = (1.1 + 0.6 * rnd(s)) * re * a * (1 - 0.25 * u);
         const deriva = v3.add(v3.mul(vento, 1.8 * a * re), [0.25 * a, 0, 0.1 * a]);
         const ondula = 0.25 * Math.sin(a * 1.7 + rnd(s + 1) * 6.28) * u;

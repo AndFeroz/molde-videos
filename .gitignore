@@ -12,3 +12,4 @@ projects/*/previa*.mp4
 projects/*/voz.wav
 projects/*/som/
 projects/*/relatorios/
+node_modules
