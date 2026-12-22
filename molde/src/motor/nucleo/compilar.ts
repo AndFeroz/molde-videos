@@ -15,6 +15,7 @@ import { simularFogo } from '../efeitos/fogo';
 import { planejarTomadas } from '../camera/planejar';
 import { posicaoNaTrilha } from './trilha';
 import { animarPersonagem } from '../personagens/animar';
+import { posObjeto } from './estado';
 
 export interface Relatorio { erros: string[]; avisos: string[] }
 export class ErroCompilar extends Error { constructor(public relatorio: Relatorio) { super(relatorio.erros.join('\n')); } }
@@ -270,6 +271,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       const L = getLugar(C.lugar); let p: Vec3 | undefined;
       const alvoFinal = alvo ?? C.foco.find(x => ids.includes(x));
       if (alvoFinal && ids.includes(alvoFinal)) p = noChao(L, posicaoNaTrilha(P[alvoFinal], t), 1.0);
+      else if (alvoFinal && objetosCena.some(o => o.id === alvoFinal && o.lugar === C.lugar && o.t0 <= t)) { const o = [...objetosCena].reverse().find(x => x.id === alvoFinal && x.lugar === C.lugar && x.t0 <= t)!; const q = posObjeto(o, t + 0.05); p = [q[0], q[1] + 0.3, q[2]]; }
       else if (alvoFinal && alvoFinal in L.marcas) p = noChao(L, L.marcas[alvoFinal], 0.3);
       else p = noChao(L, L.marcas[L.centro], 0.5);
       eventos.push({ t, tipo: 'fx', valor: fx, pos: p, ancora: textoAncora(b.em) });

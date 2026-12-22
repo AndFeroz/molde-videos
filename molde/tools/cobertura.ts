@@ -12,12 +12,12 @@ type Janela = { a: number; b: number };
 const FERRAMENTAS = ['tocha', 'lampiao', 'pa', 'forcado', 'machado', 'martelo', 'picareta', 'mangueira', 'balde', 'saco', 'caixa', 'barril', 'carroca'];
 /** palavra da fala (regex sobre a palavra normalizada) → objeto(s) que têm que aparecer na imagem */
 export const OBJ: [RegExp, string[], string][] = [
-  [/^(shovels?|spades?)$/, ['pa'], 'pá'], [/^(axes?|axe)$/, ['machado'], 'machado'], [/^(hammers?|mallets?)$/, ['martelo', 'engenhoca'], 'martelo'],
+  [/^(shovels?|spades?)$/, ['pa'], 'pá'], [/^(axes?|axe)$/, ['machado'], 'machado'], [/^(hammers?|mallets?)$/, ['martelo', 'engenhoca', 'engenhoca-disparada'], 'martelo'],
   [/^(pickaxes?|picks?)$/, ['picareta'], 'picareta'], [/^(buckets?|pails?)$/, ['balde'], 'balde'], [/^(lanterns?|lamps?|lamplight)$/, ['lampiao', 'tocha'], 'lampião'],
   [/^(torch|torches)$/, ['tocha'], 'tocha'], [/^(bells?)$/, ['sino'], 'sino'], [/^(cages?|canary|canaries|birds?)$/, ['gaiola', 'gaiola-caido', 'gaiola-oxigenio'], 'gaiola'],
   [/^(bread|loaf|loaves|baskets?)$/, ['cesta-paes'], 'cesta de pães'], [/^(scales?)$/, ['balanca'], 'balança'], [/^(books?|ledgers?)$/, ['livro'], 'livro'],
-  [/^(letters?)$/, ['carta'], 'carta'], [/^(medals?)$/, ['medalha', 'medalha-grande'], 'medalha'], [/^(tickets?|fines|fined)$/, ['multa'], 'multa'], [/^(bottles?|flasks?|beakers?)$/, ['garrafa', 'frasco', 'engenhoca'], 'garrafa/frasco'], [/^(boxes|box|crates?)$/, ['caixa', 'caixa-grande'], 'caixa'],
-  [/^(trains?|locomotives?|railroad)$/, ['trem', 'vagao'], 'trem'], [/^(cats?|kittens?)$/, ['gato', 'gato-fantasma'], 'gato'], [/^(atoms?|particles?)$/, ['lousa-atomo', 'engenhoca'], 'átomo (lousa/engenhoca)'], [/^(ghosts?)$/, ['gato-fantasma'], 'fantasma'], [/^(waterfalls?|falls|cliffs?)$/, ['queda-dagua'], 'cachoeira'],
+  [/^(letters?)$/, ['carta'], 'carta'], [/^(medals?)$/, ['medalha', 'medalha-grande'], 'medalha'], [/^(tickets?|fines|fined)$/, ['multa'], 'multa'], [/^(bottles?|flasks?|beakers?)$/, ['garrafa', 'frasco', 'engenhoca', 'engenhoca-disparada'], 'garrafa/frasco'], [/^(boxes|box|crates?)$/, ['caixa', 'caixa-grande'], 'caixa'],
+  [/^(trains?|locomotives?|railroad)$/, ['trem', 'vagao'], 'trem'], [/^(cats?|kittens?)$/, ['gato', 'gato-fantasma'], 'gato'], [/^(atoms?|particles?)$/, ['lousa-atomo', 'engenhoca', 'engenhoca-disparada'], 'átomo (lousa/engenhoca)'], [/^(ghosts?)$/, ['gato-fantasma'], 'fantasma'], [/^(waterfalls?|falls|cliffs?)$/, ['queda-dagua'], 'cachoeira'],
   [/^(capsules?)$/, ['capsula'], 'cápsula'], [/^(drills?|drilling|rigs?|probe)$/, ['sonda'], 'sonda'],
   [/^(sacks?|bags?|grain)$/, ['saco'], 'saco'], [/^(barrels?|kegs?)$/, ['barril', 'barril-aberto'], 'barril'], [/^(tables?)$/, ['mesa'], 'mesa'], [/^(chairs?)$/, ['cadeira'], 'cadeira'],
   [/^(benche?s?)$/, ['banco'], 'banco'], [/^(cups?|mugs?)$/, ['caneca', 'xicara'], 'caneca'], [/^(stocks?|pillory)$/, ['tronco'], 'tronco'], [/^(hoses?)$/, ['mangueira'], 'mangueira'],
