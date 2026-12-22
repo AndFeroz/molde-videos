@@ -40,7 +40,7 @@ test('marcas dentro dos limites e fora dos colisores; marcas obrigatórias', () 
     const [x0, z0, x1, z1] = L.limites;
     for (const [n, [x, z]] of Object.entries(L.marcas)) {
       // 'fora-N' = marca do lado de fora de um interior (gente vista pela janela): fica além da parede de propósito
-      if (!n.startsWith('fora-')) assert.ok(x >= x0 && x <= x1 && z >= z0 && z <= z1, `${L.nome}.${n} fora dos limites`);
+      if (!n.startsWith('fora-') && !n.startsWith('vidro-')) assert.ok(x >= x0 && x <= x1 && z >= z0 && z <= z1, `${L.nome}.${n} fora dos limites`);
       for (const c of L.colisores) assert.ok(!dentroColisor([x, L.altura(x, z) + 0.1, z], c, 0.2), `${L.nome}.${n} dentro de ${c.nome}`);
     }
     assert.ok(L.objetos.length >= 10, `${L.nome}: cenário vazio`);

@@ -6,7 +6,7 @@
 
 ### `campo` — vila embaixo, campo de trigo subindo o morro e encosta de mato até o topo (Backfire)
 - hora padrão: `tarde` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `rua-tom`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `rua`, `casa-tom`, `porta-tom`, `igreja`, `praca`, `carroca`, `trigo`, `campo-meio`, `borda-campo`, `colina`, `mirante`, `celeiro`, `aceiro`, `beira-trigo`, `queimado`, `atras-beira`, `fuga-1`, `fuga-2`, `fuga-3`, `fuga-4`, `longe-1`, `longe-2`, `longe-3`, `longe-4`, `beira`, `beira-esq`, `beira-dir`, `rua-tom`
 - combustíveis (fogo): `trigo` (trigo), `mato` (mato)
 
 ### `vila` — vila de casinhas em volta de um largo com poço, horta e celeiro
@@ -15,7 +15,7 @@
 
 ### `interior-casa` — sala-cozinha de madeira com lareira, mesa, estante e janelas
 - hora padrão: `tarde` · interior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `vidro-1`, `vidro-2`, `vidro-3`
 
 ### `praca` — praça calçada com chafariz, igreja ao fundo, feira e bancos
 - hora padrão: `tarde` · exterior · centro: `centro`
@@ -23,7 +23,7 @@
 
 ### `rua` — rua de pedra entre sobrados, com calçadas e postes
 - hora padrão: `tarde` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `calcada-esq`, `calcada-dir`, `porta`, `esquina`, `poste`, `carroca`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `calcada-esq`, `calcada-dir`, `porta`, `esquina`, `poste`, `carroca`, `velha-janela`, `multidao-1`, `multidao-2`, `multidao-3`, `multidao-4`, `multidao-5`, `multidao-6`, `multidao-7`, `partida-1`, `partida-2`, `partida-3`, `partida-4`, `partida-5`, `partida-6`, `partida-7`
 
 ### `porto` — cais de pedra com píer de madeira, barcos, armazéns e mar
 - hora padrão: `manha` · exterior · centro: `centro`
@@ -36,6 +36,10 @@
 ### `estrada` — estrada de terra no interior, entre pastos, cercas e plantações
 - hora padrão: `tarde` · exterior · centro: `centro`
 - marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `placa`, `curva`, `carroca`, `arvore`, `longe`
+
+### `navio` — convés de um veleiro em alto-mar, com mastros, velas, cabine e pórtico do sino
+- hora padrão: `manha` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `sino`, `sino-lado`, `sino-perto`, `bote`, `amurada`, `barril`, `junto-barril`, `mastro`, `cabine`, `popa`
 
 ## Horas e clima
 
@@ -107,6 +111,7 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `maos-no-bolso` |  |
 | `braco-levantado` |  |
 | `agachado` |  |
+| `cabeca-baixa` |  |
 | `maos-juntas` |  |
 | `pernas-abertas` |  |
 
@@ -184,11 +189,13 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `livro` | 0.17×0.24×0.04 | sim | livro de capa vermelha, em pé |
 | `carta` | 0.15×0.21×0.01 | sim | carta dobrada com selo de cera |
 | `multa` | 0.15×0.24×0.01 | sim | papel de multa amarelo com carimbo vermelho |
+| `medalhao` | 0.30×0.44×0.03 | sim | medalhão de ouro grande (30 cm) com fita azul, para entregar na mão e ler no celular |
 | `medalha` | 0.07×0.11×0.01 | sim | medalha de ouro com fita azul |
 | `saco` | 0.45×0.62×0.35 | sim | saco de estopa cheio, amarrado em cima |
 | `barril-aberto` | 1.00×1.15×1.00 |  | barril grande ABERTO (1,15 m): quem está na mesma marca aparece de peito para cima, DENTRO dele |
 | `caixa-grande` | 1.40×1.25×1.10 |  | caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela |
 | `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
+| `gato-fantasma` | 0.30×0.62×0.45 |  | gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar) |
 | `trem` | 2.60×3.80×9.00 |  | locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca) |
 | `vagao` | 2.60×3.40×7.00 |  | vagão de carga de madeira vermelho com porta de correr aberta (7 m) |
 | `queda-dagua` | 10.00×8.00×3.00 |  | paredão de rocha com cachoeira branca caindo (8 m de altura) e espuma na base |
@@ -196,6 +203,11 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `medalha-grande` | 0.60×1.10×0.40 |  | medalha de ouro GRANDE (45 cm) com fita azul, em pedestal de pedra: destaque de objeto pequeno |
 | `sonda` | 2.40×5.00×2.40 |  | torre de sondagem (perfuratriz) amarela com broca descendo no chão, 5 m |
 | `frasco` | 0.10×0.20×0.10 | sim | frasco de laboratório de vidro com líquido laranja (cor do líquido visível) |
+| `cortina-fechada` | 1.35×1.75×0.10 |  | cortina vermelha fechada tapando uma janela de interior-casa (ponha em janela com desloca [0, -0.66] e alto 0.95) |
+| `cortina-meia` | 0.70×1.75×0.12 |  | metade de uma cortina (0,7 m): use duas e feche/abra com move (arco 0, sobe = alto) |
+| `janela-acesa` | 1.10×1.30×0.10 |  | janela com luz quente acesa (a única acesa na rua escura): ponha na parede com alto e giro |
+| `sino-navio` | 0.60×0.70×0.60 |  | sino GRANDE de latão pendurado (0,6 m); a origem é o eixo no alto: use em navio na marca sino com alto 2.3 e batida balanca |
+| `navio` | 9.60×14.00×24.90 |  | veleiro inteiro (casco, convés, mastros, cabine): peça do lugar navio |
 | `cesta-paes` | 0.40×0.40×0.30 | sim | cesta de vime cheia de pães dourados, com alça |
 | `balanca` | 0.40×0.50×0.10 | sim | balança de pratos de latão com um pão num prato, segurada pela argola |
 | `tronco` | 1.60×1.30×0.30 |  | tronco de madeira (stocks) com dois buracos para mãos e cabeça |
@@ -241,7 +253,8 @@ Total: 51. Quem está em cena troca sozinho para outra expressão da mesma famí
 | fx | |
 |---|---|
 | `chuva` | chuva caindo |
-| `neve` | neve caindo |
+| `neve` | neve caindo (chão, telhados e tudo que olha para cima ficam brancos) |
+| `janelas-escuras` | à noite, todas as janelas e postes do lugar apagados (use com janela-acesa) |
 | `incendio` | incêndio grande que nasce numa marca (incendio:<marca>) |
 | `fumaca` | coluna de fumaça numa marca (fumaca:<marca>) |
 | `brasas` | brasas subindo no ar |
