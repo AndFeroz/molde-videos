@@ -69,11 +69,11 @@ function alvoGrupo(plano: Plano, L: Lugar, foco: string[], principal: string, t:
   const a = alvoEm(plano, L, principal, t);
   const todos = foco.map(f => alvoEm(plano, L, f, t)).filter(x => x);
   if (todos.length < 2) return { a, sep: 0, eixo: NaN };
-  const cx = todos.reduce((s, x) => s + x.chao[0], 0) / todos.length, cz = todos.reduce((s, x) => s + x.chao[2], 0) / todos.length;
   // ponta a ponta: distância entre centros + meia largura de cada um; `eixo` = direção da maior separação
-  let sep = 0, eixo = 0; for (const x of todos) for (const y of todos) {
-    const d = Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]); const s = d + ((x.largura ?? 0.7) + (y.largura ?? 0.7)) / 2;
-    if (x !== y && s > sep) { sep = s; eixo = d > 0.3 ? Math.atan2(y.chao[0] - x.chao[0], y.chao[2] - x.chao[2]) : NaN; }
+  let sep = 0, eixo = 0, cx = a.chao[0], cz = a.chao[2]; for (const x of todos) for (const y of todos) {
+    const d = Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]); const lx = (x.largura ?? 0.7) / 2, ly = (y.largura ?? 0.7) / 2; const s = d + lx + ly;
+    // centro do grupo = meio entre as BORDAS (não entre os centros): objeto largo de um lado não fica cortado
+    if (x !== y && s > sep) { const k = d > 1e-6 ? 0.5 + (ly - lx) / (2 * d) : 0.5; cx = x.chao[0] + (y.chao[0] - x.chao[0]) * k; cz = x.chao[2] + (y.chao[2] - x.chao[2]) * k; sep = s; eixo = d > 0.3 ? Math.atan2(y.chao[0] - x.chao[0], y.chao[2] - x.chao[2]) : NaN; }
   }
   const altura = Math.max(...todos.map(x => x.altura));
   const dx = cx - a.chao[0], dz = cz - a.chao[2];
@@ -250,6 +250,24 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
       const r = corrigir(L, tipoJ, a, melhor + varia.da, { mira: c.camera?.mira, dist: (grupoSep && !c.camera ? Math.max(1, varia.dd) : varia.dd) * (c.camera?.dist ?? 1), alt: varia.dh + (c.camera?.alt ?? 0), grupo: grupoSep }, obs, alvos);
       if (r.aviso) avisos.push(r.aviso);
       const rig = r.rig; rig.rolagem += varia.rol;
+      // grupo: todos os focos inteiros no quadro durante a composição (perspectiva e pulos contam); recentra de lado e recua até caber
+      if (grupoSep && !(principal in plano.personagens && anda(principal))) {
+        const fimJ = j + 1 < inicios.length ? inicios[j + 1] : c.t1; const ts = [0.15, 0.4, 0.7, 1].map(u => tj + (fimJ - tj) * u - 0.001);
+        for (let k = 0; k < 10; k++) {
+          const f = v3.norm(v3.sub(rig.alvo, rig.pos)); const dir = v3.norm(v3.cross(f, [0, 1, 0]));
+          let mn = 1, mx = 0;
+          for (const tt of ts) for (const fo of foco) {
+            const b = alvoEm(plano, L, fo, tt); const m = (b.largura ?? 0.7) / 2;
+            for (const lado of [-m, m]) { const s = projetar({ ...rig, rolagem: 0 }, v3.add(v3.add(b.chao, [0, b.altura * 0.6, 0]), v3.mul(dir, lado))); if (s) { mn = Math.min(mn, s[0]); mx = Math.max(mx, s[0]); } }
+          }
+          if (mn >= 0.05 && mx <= 0.95) break;
+          const dist = v3.dist(rig.pos, rig.alvo); const desl = v3.mul(dir, ((mn + mx) / 2 - 0.5) * 2 * dist * tanM(rig.fov) * 9 / 16);
+          const recuo = v3.mul([f[0], 0, f[2]], -(mx - mn > 0.9 ? dist * Math.min(0.12, (mx - mn) / 0.9 - 1 + 0.02) : 0));
+          const np = v3.add(v3.add(rig.pos, desl), recuo);
+          if (problemaCamera(L, np, [], obs)) { const so = v3.add(rig.pos, desl); if (problemaCamera(L, so, [], obs)) break; rig.pos = so; rig.alvo = v3.add(rig.alvo, desl); continue; }
+          rig.pos = np; rig.alvo = v3.add(rig.alvo, desl);
+        }
+      }
       const rel = principal in plano.personagens && anda(principal) ? principal : undefined;
       const base = rel ? a.chao : [0, 0, 0] as Vec3;
       const ch: ChaveCamera = { t: tj, pos: v3.sub(rig.pos, base), alvo: v3.sub(rig.alvo, base), fov: rig.fov, rolagem: rig.rolagem, corte: false, dur: 0, rel };

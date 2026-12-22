@@ -26,7 +26,7 @@ export default historia({
     tom: { nasce: { tocha: 'tom' }, escala: 1.15, faixa: { ate: 45, em: 14 }, vento: [0, -0.5], chega: { marca: 'campo-meio', em: ['other', 2], corre: 2.6 }, apaga: 'die' },
   },
   cenas: [
-    { de: ['Tom', 1], hora: 'tarde', plano: 'medio', lugar: 'campo', foco: 'tom', camera: { lado: -20, dist: 1.5, alt: 0.9, mira: 0.7 }, quem: { tom: 'beira-trigo' }, segura: { tom: 'tocha' }, rosto: { tom: 'focado' }, olha: { tom: 'marca:trigo-lado' } },
+    { de: ['Tom', 1], hora: 'tarde', plano: 'medio', lugar: 'campo', foco: 'tom', camera: { lado: -20, dist: 1.5, alt: 0.9, mira: 0.7 }, quem: { tom: 'beira-trigo' }, segura: { tom: 'tocha' }, rosto: { tom: 'focado' }, olha: { tom: 'camera' } },
     { de: ['while', 1], hora: 'tarde', plano: 'medio', foco: 'marca:campo-meio', transicao: 'corte', camera: { lado: 6, dist: 14, alt: 22, mira: 1.5 } },
     { de: 'On purpose', hora: 'tarde', plano: 'medio', foco: 'tom', transicao: 'corte', camera: { lado: -62, dist: 1.15, alt: 0.2, mira: 0.2 }, quem: { tom: 'beira' }, olha: { tom: 'camera' }, rosto: { tom: 'convencido' } },
     { de: 'You see', hora: 'tarde', plano: 'medio', foco: ['ana', 'moca'], transicao: 'corte', camera: { lado: -6, dist: 1.35, alt: 0.7, mira: 0.45 }, quem: { ana: ['fuga-1', 'longe-1', 'corre'], velho: ['fuga-2', 'longe-2', 'corre'], moca: ['fuga-4', 'longe-4', 'corre'], menino: ['fuga-3', 'longe-3', 'corre'] }, rosto: { ana: 'apavorado', menino: 'apavorado', velho: 'apavorado', moca: 'apavorado' } },

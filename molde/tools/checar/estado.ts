@@ -44,6 +44,11 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
   for (let q = 0; q < plano.quadros; q += passo) {
     const t = q / fps; const e = estadoFn(plano, t); estados[q] = e;
     const L = getLugar(e.lugar); const c = e.camera;
+    // objeto do foco cortado na borda (mais de 15% da largura para fora)
+    { const tf = plano.tomadas.find(x => t >= x.t0 && t < x.t1); for (const f of tf?.foco ?? []) if (f.startsWith('objeto:')) { const o = e.objetos.find(x => x.id === f.slice(7)); if (!o) continue;
+      const tam = getObjeto(o.tipo).tamanho; const fr = v3.norm(v3.sub(c.alvo, c.pos)); const dr = v3.norm(v3.cross(fr, [0, 1, 0])); const meio = v3.add(o.pos, [0, tam[1] * o.escala * 0.6, 0]);
+      const a = projetar({ ...c, rolagem: 0 }, v3.add(meio, v3.mul(dr, -tam[0] * o.escala / 2))), b = projetar({ ...c, rolagem: 0 }, v3.add(meio, v3.mul(dr, tam[0] * o.escala / 2)));
+      if (a && b) { const fora = (Math.max(0, -a[0]) + Math.max(0, b[0] - 1)) / Math.max(1e-6, b[0] - a[0]); if (fora > 0.15) marca(q, 'objeto-cortado', `${o.id} cortado na borda`); } } }
     // câmera
     const pc = problemaCamera(L, c.pos, []);
     if (pc) marca(q, 'camera-dentro', pc);
@@ -76,7 +81,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
     }
     // plano aéreo do fogo (foco só em marca, com chamas): o fogo é o assunto, não é cenário vazio
     const planoDoFogo = !!tm && tm.foco.length > 0 && tm.foco.every(f => f.startsWith('marca:')) && e.efeitos.chamas.length > 0;
-    if (e.personagens.length && !planoDoFogo && !tm?.foco.some(f => f.startsWith('objeto:') && tm.foco.length === 1) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
+    if (e.personagens.length && !planoDoFogo && !(tm?.foco.length && tm.foco.every(f => f.startsWith('objeto:'))) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
     if (c.dof) comDof++;
     // personagens
     for (const p of e.personagens) {
@@ -178,7 +183,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       if (antes < LIMITES.gestoAntes[0] || antes > LIMITES.gestoAntes[1]) brutas.push({ q: qw, tipo: 'gesto-atrasado', detalhe: `${pp.id} ${g.gesto}: começa ${antes} q antes da palavra` });
     }
   }
-  const marcas = juntar(brutas).filter(m => m.tipo !== 'cena-vazia' || m.ate - m.de >= 9);   // passagem rápida de câmera (<0,3 s) não é cena vazia
+  const marcas = juntar(brutas).filter(m => !['cena-vazia', 'objeto-cortado'].includes(m.tipo) || m.ate - m.de >= (m.tipo === 'cena-vazia' ? 9 : 14));   // passagem rápida de câmera (<0,3 s) não é cena vazia
   const porTipo: Record<string, number> = {};
   for (const m of marcas) porTipo[m.tipo] = (porTipo[m.tipo] ?? 0) + 1;
   const n = Math.ceil(plano.quadros / passo);
