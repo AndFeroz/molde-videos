@@ -35,7 +35,7 @@ export interface CenaEntrada<E extends string> {
   olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number }>;
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number; /** acompanha este personagem quando ele anda (caminhonete que ele dirige, nuvem que o persegue) */ com?: NoInfer<E>; /** atraso (s) ao acompanhar */ atraso?: number }>;
   /** ninguém troca de expressão sozinho nesta cena (vale só o `rosto` pedido): multidão encarando, momento triste */
   rostoFixo?: boolean;
   /** tira objetos desta cena em diante */

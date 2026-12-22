@@ -124,6 +124,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
   const eventos: EventoPlano[] = [];
   const objetosCena: Plano['objetosCena'] = [];
   let objetosLugar: Plano['objetosCena'] = [];
+  const seguem: { reg: Plano['objetosCena'][number]; quem: string; dx: number; dz: number; sobe: number; atraso: number }[] = [];
 
   const resolveMarca = (lg: string, m: string, onde: string): Vec2 | null => {
     const L = getLugar(lg);
@@ -173,6 +174,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       const L = getLugar(lg);
       const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, [m[0] + (o.desloca?.[0] ?? 0), m[1] + (o.desloca?.[1] ?? 0)], o.alto ?? o.sobe ?? 0), giro: o.giro ?? 0, ...(o.alto ? { alto: o.alto } : {}), escala: o.escala ?? 1, marca: m, t0: C.t0, t1: fim };
       objetosCena.push(reg); objetosLugar.push(reg);
+      if (o.com && ehPersonagem(o.com, onde)) seguem.push({ reg, quem: o.com, dx: o.desloca?.[0] ?? 0, dz: o.desloca?.[1] ?? 0, sobe: o.alto ?? o.sobe ?? 0, atraso: o.atraso ?? 0 });
     }
     if (C.transicao === 'dissolve' || (i > 0 && cenas[i - 1].lugar !== lg)) eventos.push({ t: C.t0, tipo: 'flash', valor: 'troca-lugar', forca: 0.35 });
   });
@@ -285,6 +287,18 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     if (b.tremida) eventos.push({ t, tipo: 'tremida', valor: 'impacto', forca: b.tremida, ancora: textoAncora(b.em) });
     for (const s of b.som == null ? [] : Array.isArray(b.som) ? b.som : [b.som]) if (nome('som', s, SONS, onde)) eventos.push({ t, tipo: 'som', valor: s, ancora: textoAncora(b.em) });
     if (b.evento) eventos.push({ t, tipo: 'evento', valor: b.evento, ancora: textoAncora(b.em) });
+  }
+  // objeto que acompanha alguém (com): amostra a caminhada dele a 15 Hz e vira trechos de movimento
+  for (const s of seguem) {
+    if (s.reg.mov?.length) continue;   // a história já move este objeto
+    const L = getLugar(s.reg.lugar); const PASSO = 1 / 15;
+    const em = (t: number) => { const c = cenaEm(t); const tt = Math.max(c.t0, t - s.atraso); const q = posicaoNaTrilha(P[s.quem], tt); return noChao(L, [q[0] + s.dx, q[1] + s.dz], s.sobe); };
+    const mov: NonNullable<typeof s.reg.mov> = []; let de = em(s.reg.t0 + 1e-3); s.reg.pos = de;
+    for (let t = s.reg.t0; t < s.reg.t1; t += PASSO) {
+      if (!P[s.quem].presente.some(p => t >= p.t0 && t < p.t1)) continue;
+      const para = em(t + PASSO); if (v3.dist(de, para) > 1e-4) mov.push({ t0: t, t1: v3.dist(de, para) > 2 ? t + 1e-3 : t + PASSO, de, para, arco: 0 }); de = para;
+    }
+    if (mov.length) s.reg.mov = mov;
   }
   if (h.musica) for (const m of h.musica) nome('clima de música', m, CLIMAS, 'musica');
   if (R.erros.length) return { plano: null as unknown as Plano, relatorio: R };

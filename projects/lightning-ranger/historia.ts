@@ -1,30 +1,85 @@
-// HISTÓRIA EM BRANCO — copie com `npm run novo <nome>`. Consulte molde/CATALOGO.md para os nomes.
-// Regras: tudo ancora em PALAVRAS do roteiro.txt; palavra repetida precisa do número: ["big", 2] (1 = primeira vez).
+// Roy Sullivan, guarda-parque da Virgínia: 7 raios. Vilã: uma nuvem zangada que o persegue até dentro de casa.
 import { historia } from '../../molde/src/motor/historia';
 
+type N = { tipo: 'nuvem'; em: string; desloca: [number, number]; alto: number; escala?: number };
+const nuvem = (em: string, x = 0, z = -0.35, alto = 2.75): N => ({ tipo: 'nuvem', em, desloca: [x, z], alto });
+const vai = (x: number, dur: number, sobe = 2.75, z = -0.35) => ({ nv: { desloca: [x, z] as [number, number], sobe, dur, arco: 0 } });
+
 export default historia({
-  titulo: 'Título do vídeo',
-
-  // personagem = combinação de dados (corpo + roupa + chapéu + cabelo + bigode/barba/óculos)
+  titulo: 'Seven Bolts',
   elenco: {
-    tom: { corpo: 'adulto', roupa: 'macacao-azul', chapeu: 'palha' },
+    roy: { corpo: 'adulto', roupa: 'guarda-parque', cabelo: 'liso-lado' },
+    chefe: { corpo: 'forte', roupa: 'guarda-parque', chapeu: 'chapeu-guarda', bigode: true },
+    esposa: { corpo: 'gordo', roupa: 'vestido-florido', cabelo: 'coque-preto' },
+    turista: { corpo: 'magro-alto', roupa: 'camiseta-laranja', chapeu: 'bone-azul', oculos: true },
+    menino: { corpo: 'crianca', roupa: 'camiseta-vermelha', cabelo: 'espetado' },
   },
-
-  // falas entre aspas do roteiro: quem fala mexe a boca só aqui
-  falas: [
-    // { de: "Are", ate: "crazy?", quem: 'vizinha' },
-  ],
-
-  // cada cena vai da sua palavra até a próxima cena. Omitidos: lugar/quem herdam; plano e hora são automáticos.
+  falas: [{ de: "I'll see", ate: ['Roy', 3], quem: 'chefe' }],
+  musica: ['aventura', 'tensao', 'comico'],
   cenas: [
-    { de: 'He', lugar: 'campo', plano: 'gancho', foco: 'tom', quem: { tom: 'centro' }, rosto: { tom: 'neutro' } },
-    // { de: 'You see', plano: 'aberto' },
-    // { de: ['fire', 2], plano: 'close-reacao', foco: 'tom', rosto: { tom: 'feliz' } },
+    { de: ['Lightning', 1], lugar: 'estrada', hora: 'tarde', plano: 'medio', foco: 'roy', camera: { lado: 8, dist: 1.36, mira: 0.8 }, objetos: { nv: nuvem('centro') }, quem: { roy: 'centro' }, segura: { roy: 'galao' }, olha: { roy: 'camera' }, rosto: { roy: 'apavorado' } },
+    { de: 'You see', hora: 'manha', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', tira: ['nv'], camera: { lado: 4, dist: 0.9, mira: 0.8 }, objetos: { nv: nuvem('centro', 1.5, -1.8) }, quem: { roy: 'centro' }, segura: { roy: null }, olha: { roy: 'camera' }, rosto: { roy: 'orgulhoso' } },
+    { de: 'The first', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:torre'], transicao: 'corte', camera: { lado: 0, dist: 0.75 }, tira: ['nv'], objetos: { torre: { tipo: 'torre-vigia', em: 'centro', desloca: [1.6, -11] } }, quem: { roy: ['fundo', 'centro', 'corre'] }, olha: { roy: 'frente' }, rosto: { roy: 'apavorado' } },
+    { de: 'The next', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:carro'], transicao: 'corte', camera: { lado: 14, dist: 1.75, mira: 0.7 }, tira: ['torre'], objetos: { carro: { tipo: 'camionete', em: 'centro', giro: 90 } }, quem: { roy: 'centro' }, olha: { roy: 'camera' }, rosto: { roy: 'contente' } },
+    { de: 'Then it gets', lugar: 'vila', hora: 'manha', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', camera: { lado: 6, dist: 0.85, mira: 0.7 }, objetos: { nv: nuvem('casa', 2.6) }, quem: { roy: 'casa' }, segura: { roy: 'xicara' }, olha: { roy: 'camera' }, rosto: { roy: 'chamuscado' } },
+    { de: 'Fine', lugar: 'interior-casa', hora: 'tarde', plano: 'medio', foco: 'roy', transicao: 'corte', camera: { lado: -6, dist: 1.1, mira: 0.25 }, quem: { roy: ['porta', 'centro'] }, segura: { roy: null }, rosto: { roy: 'irritado' } },
+    { de: 'It comes', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', camera: { lado: 6, dist: 1.3, mira: 0.6 }, objetos: { nv: { ...nuvem('junto-janela', 1.7, -0.2, 2.1), escala: 0.8 } }, quem: { roy: 'junto-janela' }, olha: { roy: 'camera' }, rosto: { roy: 'chocado' } },
+    { de: 'So now', lugar: 'estrada', hora: 'manha', plano: 'medio', foco: ['roy', 'chefe'], transicao: 'corte', camera: { lado: 6, dist: 1.05 }, quem: { roy: 'centro', chefe: 'direita' }, segura: { roy: 'galao' }, olha: { roy: 'camera', chefe: 'roy' }, rosto: { roy: 'determinado', chefe: 'cetico' } },
+    { de: 'Then one', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', camera: { lado: 5, dist: 0.95, mira: 0.8 }, sai: ['chefe'], objetos: { nv: nuvem('centro', 1.15, -1.2, 2.5) }, quem: { roy: 'centro' }, segura: { roy: null }, olha: { roy: 'marca:direita' }, rosto: { roy: 'assustado' } },
+    { de: 'jumps', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', camera: { lado: -14, dist: 0.85 }, tira: ['nv'], objetos: { carro2: { tipo: 'camionete', em: 'fundo', giro: 0, com: 'roy' }, nv: { ...nuvem('fundo', 0.9, -2.6, 2.9), com: 'roy', atraso: 0.5 } }, quem: { roy: ['fundo', 'frente', 'corre'] }, rosto: { roy: 'determinado' } },
+    { de: 'He climbs', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:carro3'], transicao: 'corte', camera: { lado: 6, dist: 1.0, mira: 0.7 }, tira: ['nv', 'carro2'], objetos: { carro3: { tipo: 'camionete', em: 'esquerda', desloca: [-0.6, -1.9], giro: 70 }, nv: nuvem('centro', 3.6) }, quem: { roy: 'centro' }, olha: { roy: 'camera' }, rosto: { roy: 'convencido' }, pose: { roy: 'orgulhoso' } },
+    { de: 'Good thing', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:carro3'], transicao: 'corte', tira: ['nv'], camera: { lado: -8, dist: 0.8, mira: 0.5 }, quem: { roy: 'centro' }, segura: { roy: 'galao' }, pose: { roy: 'parado' }, olha: { roy: 'camera' }, rosto: { roy: 'chamuscado-triste' } },
+    { de: 'Even his', hora: 'manha', plano: 'medio', foco: ['roy', 'chefe'], transicao: 'corte', camera: { lado: 6, dist: 1.05 }, tira: ['carro3'], objetos: { nv: { ...nuvem('fundo', 4.6, -8, 5.5), escala: 1.3 } }, quem: { chefe: 'direita', roy: 'centro' }, olha: { chefe: 'camera', roy: 'chefe' }, rosto: { chefe: 'nervoso', roy: 'contente' } },
+    { de: 'says', hora: 'manha', plano: 'medio', foco: 'chefe', transicao: 'corte', camera: { lado: -10, dist: 1.4 }, olha: { chefe: 'camera', roy: 'chefe' }, rosto: { chefe: 'sorridente', roy: 'triste' } },
+    { de: ['Wait', 1], hora: 'manha', plano: 'medio', foco: 'turista', transicao: 'corte', camera: { lado: -6, dist: 1.5 }, tira: ['nv'], sai: ['chefe'], quem: { turista: 'esquerda', roy: 'centro' }, segura: { roy: 'galao' }, olha: { turista: 'roy', roy: 'camera' }, rosto: { turista: 'confuso', roy: 'entediado' } },
+    { de: 'Well', hora: 'tempestade', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', camera: { lado: 10, dist: 0.95, mira: 0.7 }, fx: ['chuva'], sai: ['turista'], objetos: { nv: nuvem('centro', 0.35) }, quem: { roy: 'centro' }, olha: { roy: 'camera' }, rosto: { roy: 'desanimado' } },
+    { de: 'Stand next', lugar: 'vila', hora: 'manha', plano: 'medio', foco: ['menino', 'objeto:agua'], transicao: 'corte', camera: { lado: 5, dist: 1.0, mira: 0.15 }, objetos: { agua: { tipo: 'aspersor', em: 'direita', desloca: [1.0, 0.1] } }, quem: { menino: 'direita' }, olha: { menino: 'camera' }, rosto: { menino: 'feliz' } },
+    { de: ['But', 1], hora: 'manha', plano: 'medio', foco: ['roy', 'esposa'], transicao: 'corte', camera: { lado: 0, dist: 1.05, mira: 0.3 }, sai: ['menino'], tira: ['agua'], objetos: { corda: { tipo: 'varal', em: 'casa', desloca: [1.0, -0.75] }, nv: nuvem('casa', 4.6) }, quem: { roy: 'casa', esposa: 'varal' }, segura: { roy: null }, olha: { roy: 'esposa', esposa: 'camera' }, rosto: { roy: 'sorridente', esposa: 'feliz' } },
+    { de: 'This time', hora: 'tarde', plano: 'medio', foco: ['roy', 'esposa'], transicao: 'corte', camera: { lado: 0, dist: 1.2, mira: 0.6 }, olha: { roy: 'camera', esposa: 'roy' }, rosto: { roy: 'apavorado', esposa: 'confuso' } },
+    { de: 'She survives', hora: 'manha', plano: 'medio', foco: 'esposa', transicao: 'corte', camera: { lado: -8, dist: 1.1 }, tira: ['nv'], olha: { esposa: 'camera', roy: 'esposa' }, rosto: { esposa: 'chamuscado-bravo', roy: 'sem-graca' } },
+    { de: 'And honestly', lugar: 'interior-casa', hora: 'tarde', plano: 'medio', foco: ['roy', 'esposa'], transicao: 'corte', camera: { lado: 0, dist: 1.1, mira: 0.3 }, objetos: { corda: { tipo: 'varal', em: 'junto-janela', desloca: [0.75, -0.55] }, nv: { ...nuvem('junto-janela', 4.2, -0.2, 2.1), escala: 0.8 } }, quem: { roy: 'junto-janela', esposa: 'fundo' }, olha: { roy: 'camera', esposa: 'camera' }, rosto: { roy: 'contente', esposa: 'contente' } },
+    { de: 'Oh, wait', hora: 'tarde', plano: 'medio', foco: ['roy', 'esposa'], transicao: 'corte', camera: { lado: 6, dist: 1.1, mira: 0.6 }, olha: { roy: 'camera', esposa: 'roy' }, rosto: { roy: 'entediado', esposa: 'nervoso' } },
   ],
-
-  // acontecimentos numa palavra: ação, gesto, rosto, olhar, efeito, flash, tremida, som
   batidas: [
-    // { em: 'torch', acao: { tom: 'encosta-tocha:trigo' }, som: 'acende' },
-    // { em: ['big', 1], fx: 'explosao', flash: true, tremida: 0.5, som: 'boom' },
+    { em: ['Lightning', 1], fx: 'raio-curto:roy', extra: { roy: 'cabelo-fogo' }, som: ['trovao', 'boom'], flash: true, tremida: 0.4 },
+    { em: 'times', fx: 'raio-curto:roy', extra: { roy: 'cabelo-fogo' }, som: 'trovao', tremida: 0.3 },
+    { em: ['water', 1], gesto: { roy: 'derrama' }, som: 'agua' },
+    { em: ['hair', 1], fx: 'respingo:roy', rosto: { roy: 'chamuscado' } },
+    { em: 'ranger', gesto: { roy: 'acena' } },
+    { em: ['sky', 1], move: vai(0.55, 1.0, 2.75, -1.2) },
+    { em: 'problem', som: 'trovao', tremida: 0.2, rosto: { roy: 'receoso' } },
+    { em: 'catches', fx: 'raio:roy', som: ['trovao', 'boom'], flash: true, tremida: 0.4 },
+    { em: ['truck', 1], gesto: { roy: 'acena' } },
+    { em: 'burns', fx: 'raio:roy', som: ['trovao', 'boom'], rosto: { roy: 'chamuscado' }, tremida: 0.4 },
+    { em: ['home', 1], move: vai(0.1, 0.8) },
+    { em: 'yard', fx: 'raio-curto:roy', som: ['trovao', 'boom'], rosto: { roy: 'chamuscado-triste' }, flash: true, tremida: 0.4 },
+    { em: 'comes', move: vai(0.05, 0.6, 2.1, -0.2), rosto: { roy: 'chocado' } },
+    { em: ['sets', 1], fx: 'raio-baixo:roy', som: ['trovao', 'boom'], extra: { roy: 'cabelo-fogo' }, tremida: 0.4 },
+    { em: ['fire', 2], gesto: { roy: 'maos-na-cabeca' }, rosto: { roy: 'apavorado' }, som: 'grito' },
+    { em: ['water', 2], gesto: { roy: 'levanta-mao', chefe: 'coca-cabeca' }, som: 'agua' },
+    { em: 'spots', gesto: { roy: 'aponta' }, extra: { roy: 'exclamacao' } },
+    { em: 'outruns', som: 'whoosh' },
+    { em: 'proud', move: vai(0.05, 1.0), gesto: { roy: 'positivo' } },
+    { em: 'Boom', fx: 'raio-curto:roy', som: ['trovao', 'boom'], extra: { roy: 'cabelo-fogo' }, rosto: { roy: 'chamuscado' }, flash: true, tremida: 0.5 },
+    { em: 'Again', rosto: { roy: 'chamuscado-bravo' }, gesto: { roy: 'ombros' } },
+    { em: 'Good', extra: { roy: 'cabelo-fogo' } },
+    { em: 'packed', gesto: { roy: 'derrama' } },
+    { em: ['water', 3], fx: 'respingo:roy', som: 'agua', extra: { roy: 'gotas' } },
+    { em: 'thunder', som: 'trovao', extra: { chefe: 'exclamacao' } },
+    { em: 'later', acao: { chefe: 'corre:arvore' }, som: 'passos', gesto: { roy: 'acena' } },
+    { em: 'magnet', gesto: { turista: 'mostra', roy: 'ombros' } },
+    { em: 'chase', gesto: { roy: 'nega' } },
+    { em: ['storm', 2], som: 'trovao' },
+    { em: 'sprinkler', som: 'agua' },
+    { em: 'wet', fx: 'respingo:menino', acao: { menino: 'comemora' }, rosto: { menino: 'gargalhada' } },
+    { em: 'laundry', gesto: { esposa: 'mostra' } },
+    { em: 'rolls', move: vai(1.0, 0.8), som: 'trovao' },
+    { em: 'misses', move: vai(1.5, 0.5, 2.75, -1.95), gesto: { roy: 'recua' } },
+    { em: 'hits', fx: 'raio-curto:esposa', som: ['trovao', 'boom'], rosto: { esposa: 'chamuscado', roy: 'chocado' }, extra: { esposa: 'cabelo-fogo' }, flash: true, tremida: 0.5 },
+    { em: 'survives', gesto: { esposa: 'sacode-punho' } },
+    { em: 'clothes', gesto: { roy: 'mostra' } },
+    { em: 'Oh,', move: vai(0.05, 0.9, 2.1, -0.2), som: 'vento' },
+    { em: 'tried', rosto: { roy: 'desanimado' } },
+    { em: ['inside.', 2], fx: 'raio-baixo:roy', som: ['trovao', 'boom'], extra: { roy: 'cabelo-fogo' }, rosto: { roy: 'chamuscado', esposa: 'chocado' }, tremida: 0.4 },
   ],
 });

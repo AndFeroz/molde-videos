@@ -53,7 +53,7 @@ function posturaParada(pp: PlanoPersonagem, t: number, L: Lugar, M: Medidas, rum
   // fim de caminhada recente (mesmo lugar, até 0,6 s): pés onde pousaram
   if (s) {
     const i = pp.trilha.indexOf(s); const ant = i > 0 ? pp.trilha[i - 1] : null;
-    if (ant && movendo(ant) && ant.lugar === s.lugar && t - s.t0 < 0.6 && Math.abs(ant.t1 - s.t0) < 1e-3) {
+    if (ant && movendo(ant) && ant.lugar === s.lugar && t - s.t0 < 0.6 && Math.abs(ant.t1 - s.t0) < 1e-3 && Math.hypot(ant.para[0] - s.de[0], ant.para[1] - s.de[1]) < 0.5) {
       const D = Math.hypot(ant.para[0] - ant.de[0], ant.para[1] - ant.de[1]);
       const dm: Vec3 = [(ant.para[0] - ant.de[0]) / D, 0, (ant.para[1] - ant.de[1]) / D]; const rt = direitaDe(dm);
       const pes = [1, -1].map(k => { const x = ant.para[0] + rt[0] * lat * k, z = ant.para[1] + rt[2] * lat * k; return [x, L.altura(x, z), z] as Vec3; }) as [Vec3, Vec3];
@@ -84,8 +84,10 @@ function locomocao(ctx: Ctx, t: number, girando: boolean): Loc {
   const alt = (corre ? 0.32 : 0.16) * M.HH;
   // pés antes do 1º passo: onde estavam parados (sem pulo no começo da caminhada)
   const i0 = pp.trilha.indexOf(s); const antS = i0 > 0 ? pp.trilha[i0 - 1] : null;
-  let inicio: Vec3[] | null = antS && !movendo(antS) && antS.lugar === s.lugar ? posturaParada(pp, s.t0 - 1e-4, L, M, rumoDosPes(ctx, s.t0 - 1e-4)).pes : null;
-  if (antS && movendo(antS) && antS.lugar === s.lugar && Math.abs(antS.t1 - s.t0) < 1e-3) {
+  // (só se a pessoa estava mesmo ali: num corte de cena ela pode ter sido levada para outra marca)
+  const colado = !!antS && antS.lugar === s.lugar && Math.hypot(antS.para[0] - s.de[0], antS.para[1] - s.de[1]) < 0.5;
+  let inicio: Vec3[] | null = antS && colado && !movendo(antS) ? posturaParada(pp, s.t0 - 1e-4, L, M, rumoDosPes(ctx, s.t0 - 1e-4)).pes : null;
+  if (antS && colado && movendo(antS) && Math.abs(antS.t1 - s.t0) < 1e-3) {
     // caminhada emendada: começa de onde os pés pousaram no fim do trecho anterior
     const Da = Math.hypot(antS.para[0] - antS.de[0], antS.para[1] - antS.de[1]);
     const ra = direitaDe([(antS.para[0] - antS.de[0]) / Da, 0, (antS.para[1] - antS.de[1]) / Da]);

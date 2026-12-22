@@ -28,7 +28,7 @@ export const vila = montar({
   limites: [-40, -40, 40, 40], horaPadrao: 'manha', altura,
   marcas: {
     centro: [0, 3.5], esquerda: [-5, 3], direita: [5, 3], frente: [0, 9], fundo: [0, -10],
-    poco: [0, 2.2], 'porta-casa': [0, -12.6], casa: [-1.5, -11], celeiro: [22, -17], horta: [-6, 12.5], carroca: [7, -1.5], estrada: [-4, 20],
+    poco: [0, 2.2], 'porta-casa': [0, -12.6], casa: [-1.5, -11], varal: [0.5, -11], celeiro: [22, -17], horta: [-6, 12.5], carroca: [7, -1.5], estrada: [-4, 20],
   },
   caminhos: { largo: [[-12, 0], [0, 3.5], [12, 0]], estrada: [[-4, 40], [-4, 18], [0, 6], [-2.6, 2.5], [-2.6, -2.5], [0, -6], [0, -12]] },
   pecas,

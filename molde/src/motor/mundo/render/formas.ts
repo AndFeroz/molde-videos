@@ -94,9 +94,12 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
     case 'camionete': {
       const V = '#4f8a5a', VE = '#3a6a45', CR = '#e8e2d2';
       m.caixa('liso', V, [1.8, 0.55, 1.5], [0, 0.85, 1.45]);                                       // capô
-      m.caixa('liso', V, [1.8, 0.55, 1.3], [0, 0.85, 0.1]); m.caixa('liso', CR, [1.6, 0.62, 1.15], [0, 1.45, 0.08]);   // cabine
-      m.caixa('liso', '#8fc4e0', [1.4, 0.42, 0.04], [0, 1.45, 0.67]); for (const x of [-0.81, 0.81]) m.caixa('liso', '#8fc4e0', [0.03, 0.4, 0.8], [x, 1.45, 0.1]);
-      m.caixa('liso', '#8fc4e0', [1.2, 0.36, 0.03], [0, 1.46, -0.51]); m.caixa('liso', V, [1.7, 0.08, 1.25], [0, 1.79, 0.08]);
+      m.caixa('liso', V, [1.8, 0.55, 1.3], [0, 0.85, 0.1]);                             // capô e portas
+      // cabine ABERTA dos lados: quem está na mesma marca aparece da janela para cima (cabeça e ombros), dirigindo
+      for (const x of [-0.82, 0.82]) for (const z of [-0.5, 0.68]) m.caixa('liso', CR, [0.09, 0.86, 0.09], [x, 1.52, z]);
+      m.caixa('liso', CR, [1.76, 0.1, 1.4], [0, 1.96, 0.09]); m.caixa('liso', CR, [1.6, 0.35, 0.05], [0, 1.27, -0.5]);
+      m.caixa('liso', '#26232b', [1.5, 0.52, 4.2], [0, 0.32, 0]);                                  // chassi tapa as pernas
+      m.toro('liso', '#26232b', 0.17, 0.025, [0, 1.25, 0.52], [0.5, 0, 0], PI * 2, 16);
       m.caixa('madeira', '#a8743f', [1.7, 0.08, 1.75], [0, 0.72, -1.42]);                          // caçamba
       for (const x of [-0.87, 0.87]) m.caixa('liso', V, [0.08, 0.45, 1.75], [x, 0.92, -1.42]); m.caixa('liso', V, [1.8, 0.45, 0.08], [0, 0.92, -2.28]);
       m.caixa('metal', '#d8dce4', [1.85, 0.14, 0.12], [0, 0.55, 2.24]); m.caixa('metal', '#d8dce4', [1.85, 0.14, 0.1], [0, 0.55, -2.33]);
@@ -117,6 +120,20 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1.0], [0, -1.0]]) m.caixa('madeira', '#7a4a2a', [0.1, 0.7, 0.1], [x, 5.4, z]);
       m.cil('madeira', '#b8553a', 0.05, 1.95, 0.8, [0, 6.1, 0], 4, [0, PI / 4, 0]);
       for (let i = 0; i < 9; i++) m.caixa('madeira', '#b98250', [0.5, 0.05, 0.05], [0, 0.4 + i * 0.45, 1.12]); for (const x of [-0.25, 0.25]) m.caixa('madeira', '#8e5f34', [0.05, 4.3, 0.05], [x, 2.15, 1.12]);
+      return true;
+    case 'nuvem':
+      for (const [x, y, z, r] of [[0, 0.55, 0, 0.55], [-0.62, 0.42, 0.05, 0.42], [0.64, 0.44, 0, 0.44], [-1.0, 0.32, 0, 0.28], [1.02, 0.32, 0.02, 0.28], [0.25, 0.78, -0.1, 0.36], [-0.3, 0.72, -0.05, 0.36]] as const) m.bolha('liso', y > 0.6 ? '#7d8498' : '#666d82', r, [x, y, z], [1.05, 0.85, 0.9], 2);
+      for (const k of [-1, 1]) { m.bolha('liso', '#fbf6ea', 0.1, [k * 0.2, 0.52, 0.5], [1, 1.1, 0.5], 2); m.bolha('liso', '#1e1a1f', 0.045, [k * 0.17, 0.5, 0.55], [1, 1, 0.5], 1); m.caixa('liso', '#1e1a1f', [0.26, 0.055, 0.05], [k * 0.21, 0.66, 0.53], [0, 0, k * 0.42]); }
+      m.caixa('liso', '#1e1a1f', [0.26, 0.045, 0.05], [0, 0.29, 0.5]);
+      return true;
+    case 'aspersor':
+      m.cil('metal', '#3f8a4a', 0.12, 0.16, 0.06, [0, 0.03, 0], 12); m.cil('metal', '#d0a043', 0.03, 0.03, 0.2, [0, 0.14, 0], 8); m.caixa('metal', '#d0a043', [0.26, 0.04, 0.04], [0, 0.25, 0]);
+      // fios de água em arco (contínuos, mais finos na ponta) e gotas soltas no fim de cada fio
+      for (let i = 0; i < 7; i++) {
+        const vx = (i - 3) * 0.55, vy = 4.6 - Math.abs(i - 3) * 0.35; const q = (t: number): [number, number] => [vx * t, 0.27 + vy * t - 4.9 * t * t];
+        for (let j = 0; j < 9; j++) { const [x0, y0] = q(j * 0.09), [x1, y1] = q((j + 1) * 0.09); if (y1 < 0.05) break; const l = Math.hypot(x1 - x0, y1 - y0); m.cil('liso', i % 2 ? '#8fd0ff' : '#c4e8ff', 0.013, 0.016, l * 1.05, [(x0 + x1) / 2, (y0 + y1) / 2, (i - 3) * 0.03], 5, [0, 0, -Math.atan2(x1 - x0, y1 - y0)]); }
+        for (const t of [0.8, 0.86, 0.92]) { const [x, y] = q(t); if (y > 0.05) m.bolha('liso', '#7cc6ff', 0.03, [x + 0.05, y, (i - 3) * 0.03], [1, 1.4, 1], 1); }
+      }
       return true;
     case 'varal':
       for (const x of [-1.6, 1.6]) { m.caixa('madeira', '#8e5f34', [0.1, 1.95, 0.1], [x, 0.97, 0]); m.caixa('madeira', '#8e5f34', [0.08, 0.08, 0.6], [x, 1.85, 0]); }

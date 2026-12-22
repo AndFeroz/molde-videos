@@ -56,6 +56,9 @@ function correndo(p: Plano, j: Janela) {
 }
 function fxCena(p: Plano, j: Janela) { return p.cenas.filter(c => c.t0 < j.b && c.t1 > j.a).flatMap(c => c.fx.map(f => f.split(':')[0])); }
 function fxPontual(p: Plano, j: Janela) { return p.eventos.filter(e => e.tipo === 'fx' && e.t >= j.a - 0.3 && e.t <= j.b).map(e => e.valor.split(':')[0]); }
+/** raio caindo ou cabelo pegando fogo também mostram "fogo"/"boom" */
+const raio = (p: Plano, j: Janela) => fxPontual(p, j).some(f => f.startsWith('raio'));
+const cabeloEmFogo = (p: Plano, j: Janela) => Object.values(p.personagens).some(pe => pe.extras.some(e => e.extra === 'cabelo-fogo' && e.t < j.b && e.t1 > j.a));
 function fogoAtivo(p: Plano, j: Janela) {
   if (!p.fogo) return false;
   const min = Math.min(...p.fogo.chegada.filter(x => x < 1e8)); const max = Math.max(...p.fogo.chegada.filter(x => x < 1e8));
@@ -76,18 +79,18 @@ export function cobertura(p: Plano, roteiro: string) {
     const ant = pals.slice(Math.max(0, k - 3), k).map(x => x.norm);
     if (RE_FUMACA.test(n) && !cobreFumaca(p, j))
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" mas não há fumaça na imagem`, conserto: `cena com fx 'fumaca:<marca>' (marca com fonte: lareira/chaminé/fogueira/fogo) ou batida fx 'puff'/'explosao' na palavra "${w.w}"; se a fonte for fogo, ponha a fonte em quadro` });
-    if (RE_FOGO.test(n) && !cobreFumaca(p, j) && !objetosVisiveis(p, j).has('tocha') && !objetosVisiveis(p, j).has('lareira'))
+    if (RE_FOGO.test(n) && !['tower', 'truck', 'station'].includes(pals[k + 1]?.norm) && !cabeloEmFogo(p, j) && !cobreFumaca(p, j) && !objetosVisiveis(p, j).has('tocha') && !objetosVisiveis(p, j).has('lareira'))
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" mas não há fogo na imagem`, conserto: `fx 'incendio:<marca>' na cena, ação 'encosta-tocha' ou fogos: { nasce }` });
     const objs = OBJ.find(([re]) => re.test(n));
     if (objs && ![...objetosVisiveis(p, j)].some(o => objs[1].includes(o)))
       add({ grave: false, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" mas o objeto (${objs[2]}) não aparece`, conserto: `objetos: { id: { tipo: '${objs[1][0]}', em: '<marca>' } } na cena, ou segura: { quem: '${objs[1][0]}' }` });
     if (RE_EQUIP.test(n) && (ant.some(a => RE_DEIXAR.test(a)) || pals.slice(k + 1, k + 4).some(x => RE_DEIXAR.test(x.norm))) && ferramentasNaTela({ a: w.s - 0.4, b: w.e + 3 }).length < 3)
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita equipamento deixado/abandonado mas há menos de 3 ferramentas visíveis (${ferramentasNaTela({ a: w.s - 0.4, b: w.e + 3 }).join(', ') || 'nenhuma'})`, conserto: `espalhar 3–6 objetos de ferramenta (pa, picareta, martelo, machado, balde, tocha, lampiao, caixa, saco) pelo chão da cena com 'objetos', fora da mão de todo mundo` });
-    if (RE_CORRER.test(n) && correndo(p, j).length < 2 && !ant.includes('not'))
+    if (RE_CORRER.test(n) && correndo(p, j).length < (ant.includes('him') || ant.includes('her') ? 1 : 2) && !ant.includes('not'))
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita correr/fugir ("${w.w}") e ${correndo(p, j).length ? 'só 1 pessoa corre' : 'ninguém corre'} na imagem`, conserto: `quem: { a: ['m1','m2','corre'], b: [...,'corre'], c: [...,'corre'] } ou batida acao 'corre:<marca>' em 2+ personagens (use figurantes), plano 'seguir' ou 'aberto'` });
     if (RE_MULTIDAO.test(n) && personagensVisiveis(p, j).length < 4 && !['men', 'people'].includes(n))
       add({ grave: false, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita grupo ("${w.w}") e só ${personagensVisiveis(p, j).length} pessoa(s) aparecem`, conserto: 'adicionar figurantes ao elenco (4–6 no total) e deixá-los em quadro nessa cena' });
-    if (RE_EXPLOSAO.test(n) && !fxPontual(p, j).some(f => ['explosao', 'faiscas'].includes(f)))
+    if (RE_EXPLOSAO.test(n) && !raio(p, j) && !fxPontual(p, j).some(f => ['explosao', 'faiscas'].includes(f)))
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" sem explosão na imagem`, conserto: `batida em "${w.w}" com fx 'explosao', flash e tremida` });
     if (RE_CHUVA.test(n) && !fxCena(p, j).includes('chuva') && !p.cenas.some(c => c.t0 < j.b && c.t1 > j.a && c.hora === 'tempestade'))
       add({ grave: false, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" sem chuva`, conserto: "fx: ['chuva'] ou hora 'tempestade'" });
