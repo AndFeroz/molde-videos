@@ -20,3 +20,8 @@
 Motor novo: `move` de objeto em arco nas batidas (main 4a8fdbb), testes ok. Annie v3: checar 0 marcas, gate APROVADO.
 Revisor: gancho 4/10 (plano aberto, elenco minúsculo, martelar invisível, cachoeira = retângulo liso). Falhas: queda do gato fora de quadro/pequena, barco/corda/deriva ausentes, barril descendo a cachoeira nunca aparece, resgate ausente, Annie em 5-6 cenas seguidas.
 Próximo: gancho em plano próximo com barril em movimento até a queda + névoa; cenas dedicadas ao barril boiando/caindo; câmera 'seguir' no objeto movido. Parei para poupar limite (ordem do coordenador). Nada agendado no Buffer.
+
+### Preparação para a rodada 20:07 (Annie v4, SEM render ainda)
+historia.ts de annie-barril já editada: cena 1 foco 'objeto:barril' (plano medio), 'Well' plano 'seguir' no barril, `move` do barril até 'fundo' em 'Niagara' e 'bobbed'. validar ok, checar 0 marcas.
+Stills (frame 8): foco 'objeto:' enquadra o barril GRANDE demais (corta Annie, sem cachoeira/marujo) — usar plano 'medio' com foco ['annie','marujo'] ou 'aberto' só se Annie ficar legível; testar stills (q00008, q00420-462 gato, q00988) antes do render.
+Ainda faltam: cenas dedicadas a barco+corda cortada, resgate (barril puxado) e quebrar sequência de Annie (5-6 cenas seguidas). Um render por vez; se reprovar, parar.
