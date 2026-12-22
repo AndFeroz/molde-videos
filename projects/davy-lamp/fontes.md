@@ -1,0 +1,2 @@
+- Humphry Davy inventou a lâmpada de segurança em 1815 (tela de arame que esfria a chama; gás grisu/firedamp queima dentro, não propaga). Davy não patenteou (Britannica; Science Museum Group).
+- Joe/novato: personagens fictícios para ilustrar.

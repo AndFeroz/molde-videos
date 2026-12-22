@@ -136,3 +136,11 @@ Risco do canal = parecer produção em massa/IA genérica. Todo roteiro leva com
 
 ## Antes de escolher a história: `molde/PARTIR-DO-MOTOR.md` (1 min)
 Lista curta do que o motor desenha (pessoa dentro de barril/caixa, gato, trem, cachoeira, cápsula, sonda, medalha em destaque, frasco...) e do que NÃO desenha. O núcleo visual da história tem que estar nela; se não estiver, troque de história na hora em vez de renderizar e ser reprovado.
+
+## REGRAS DO ANDRE (22/12 tarde) — SUBSTITUEM TUDO ACIMA QUE CONFLITAR
+1. **Ele está de férias: não pergunte nada, resolva sozinho.**
+2. **3 vídeos por dia** (2 só em caso extremo), **os mesmos no TikTok e no YouTube**, com hashtags (#WaitWhatTales etc.) e pacote completo (título, descrição, tags).
+3. **Publique mesmo se o revisor reprovar.** Tente ao máximo passar (no máx. 2 novas tentativas por história, depois troque), mas se não passar publique a melhor versão. Só segure vídeo realmente QUEBRADO (cortado, tela preta, sem áudio, duração errada): conserte e publique. Registre a reprovação em dados/rodadas.md.
+4. **Horários = grade do Buffer, não fixos.** Leia a grade de cada canal com `get_channel` (muda por dia da semana) e agende nela (`addToQueue` ou dueAt igual ao horário da grade). Terça 22/12 (Brasília): YouTube 18:00 e 21:14; TikTok 17:09 e 22:48. Se o vídeo não ficar pronto a tempo, use o próximo horário da grade.
+5. **Escolha de história:** comece pelo que o motor mostra (molde/PARTIR-DO-MOTOR.md): 1 personagem + 1 objeto na mão + 1 lugar (molde Canary), cenas médias, ação visível; evite eras/multidões/texto/mapas. Gancho com ação no quadro 0. Rode stills antes do render. Cada vídeo precisa de processo.md e opinião própria no roteiro. O motor tem `move` (objeto em arco) em batidas.
+6. Histórias já usadas hoje (não repetir): Annie (barril), Davy Lamp (lâmpada de segurança), Box Brown, Garrafa 132, Lanternas, Nobel, Chile.
