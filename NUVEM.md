@@ -117,3 +117,9 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - A tarefa agendada roda **1 vez por dia, 20:07 Brasília**, e faz os 3 vídeos do dia seguinte em sequência (mínimo 2). Onde este arquivo diz "a rodada faz 1 vídeo", leia "cada vídeo da rodada".
 - **Antes de escolher o tema**: estude as métricas (passo 1) e identifique o vídeo que mais rendeu (views, tempo assistido, compartilhamentos); repita esse formato/tema/gancho em 2 dos 3 vídeos (70/30) e registre a escolha em `dados/aprendizados.md`.
 - Horários de amanhã: os 3 melhores segundo as métricas; sem dados, 14:00, 19:00, 22:00.
+
+## Autonomia total (andre, 22/12: PC desligado, ele não volta ao chat)
+- Nada depende do PC do andre. Tudo (molde, lições, guia `config/projeto/CONHECIMENTO-VIDEOS.md`, pedidos e identidade do canal em `config/projeto/`) está neste repositório. Nunca peça arquivo ou ação dele.
+- Plano B, em ordem: (1) Buffer falhou → reagendar; (2) ainda falhou → Taisly (passo 3c); (3) render/limite falhou → postar o que já estiver aprovado, registrar em `dados/rodadas.md` e terminar; (4) nada aprovado → NÃO postar lixo, registrar e tentar de novo na rodada seguinte (a de 20:07 recupera o que faltou).
+- Se uma ferramenta sumir ou o Buffer pedir reconexão, registre em `dados/rodadas.md` com data e o que fazer; ele lê isso quando voltar. Não gaste tentativas em loop.
+- Melhoria contínua: toda falha nova do revisor vira linha em `molde/LICOES.md` e, se for do motor, conserto no motor (com `npm run testar`) na mesma rodada.
