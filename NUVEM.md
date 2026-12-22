@@ -31,10 +31,18 @@ Se `dados/fila-postar.md` listar vídeo `pendente`: NÃO faça vídeo novo antes
 ## 2. Fazer o vídeo (≈75 min, a maior parte é render)
 Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever a história). Resumo:
 - **Escolha da história: use `dados/fila-de-historias.md`** (só peças que o motor já tem; 1ª ainda não postada). Faça a checagem de viabilidade antes de escrever. Só saia da fila se tiver uma ideia melhor E viável. Real, surpreendente e visual, **fora de `dados/posts.jsonl`** (exceto itens da fila marcados como prontos para render). Cheque os fatos e anote fontes em `projects/<nome>/fontes.md`.
-- `cd molde && npm run novo <nome>` → `roteiro.txt` (fórmula: gancho, "You see", escalada, pergunta, explicação com analogia, virada; 55–70 s) → `npm run voz <nome>` → `historia.ts` (≤150 linhas) → `npm run validar <nome>` → `npm run checar <nome>` → `npm run stills <nome>` (olhe a folha UMA vez) → `npm run final <nome>`.
+- `cd molde && npm run novo <nome>` → `roteiro.txt` (fórmula: gancho, "You see", escalada, pergunta, explicação com analogia, virada; 55–70 s) → `npm run voz <nome>` → `historia.ts` (≤150 linhas) → `npm run validar <nome>` → `npm run checar <nome>` → **passo 2a (agentes `fidelidade` e `cenario`, `npm run cobertura <nome>` sem GRAVE)** → `npm run stills <nome>` (olhe a folha UMA vez) → `npm run final <nome>`.
 - Corrija mexendo só na história. Peças novas no motor só do jeito do LEIAME, com `npm run testar`.
 - Regras do andre: nada flutua, fogo nasce onde encosta, **sem zoom exagerado no rosto**, nenhum cenário vazio.
 - Se o `final` marcar problema grave (quadro preto, congelado, estourado) e não der para corrigir em 2 tentativas, **não poste**: anote em `dados/rodadas.md`.
+
+## 2a. AGENTES DE DETALHE (obrigatório, ANTES do render e antes da revisão 2x)
+O andre achou: mesmo personagem toda hora, fumaça citada sem fumaça, equipamentos deixados sem equipamento, gente correndo que não corre, falta de detalhe. Depois de `validar` e `checar` e ANTES de `stills`/`final` (render custa ~20 min, corrigir a história custa segundos):
+1. Subagente `fidelidade` (`.claude/agents/fidelidade.md`) com `Rode fidelidade em <nome>`: faz tudo que a fala cita aparecer na imagem.
+2. Depois, subagente `cenario` (`.claude/agents/cenario.md`) com `Rode cenario em <nome>`: varia foco/planos/personagens e enche o ambiente de detalhe.
+3. Confirme você mesmo: `cd molde && npm run validar <nome> && npm run cobertura <nome>`. Só siga com **0 GRAVE** (o comando sai com código 1 se houver). Falhas leves: corrija as baratas. Relatório em `projects/<nome>/relatorios/cobertura.txt`.
+4. Se o subagente do tipo não existir, use um subagente geral mandando seguir o arquivo. Esses dois e o `revisor` são os únicos subagentes permitidos.
+Na correção após reprovação do revisor, rode `cobertura` de novo antes de renderizar.
 
 ## 2b. PORTÃO DE QUALIDADE (obrigatório, ninguém supervisiona)
 O andre está fora e não vê nada antes de ir ao ar. **Nenhum vídeo é agendado sem passar aqui.** Máximo de **2** rodadas de correção por história (cada render custa ~30 min). Se na 2ª ainda reprovar, NÃO poste esse vídeo: registre o que falhou em `dados/rodadas.md` e `molde/LICOES.md`, marque a história como `adiada` na fila e **comece outra história da fila na mesma rodada** (a rodada não pode acabar sem vídeo se ainda houver tempo). Falhas LEVES não bloqueiam; só falhas graves ou gancho < 8.
@@ -66,7 +74,7 @@ Falhas recorrentes que o revisor achar: anote em `molde/LICOES.md` (uma linha) e
 Não mande mensagem na thread nem anexe vídeo. Só registre em `dados/rodadas.md` (e `dados/posts.jsonl`) o que foi agendado, com os links. Só fale com ele na thread se algo **falhar** (Buffer desconectado, limite do plano acabando, render quebrado repetidamente), em 2 linhas.
 
 ## Economia do limite do plano (o limite semanal tem que durar a semana)
-- Único subagente permitido: o `revisor` (passo 2b). Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
+- Subagentes permitidos: `fidelidade` e `cenario` (passo 2a, só edição de texto, barato) e `revisor` (passo 2b). Leia só os arquivos citados aqui. Olhe as folhas de imagem uma vez cada; no máximo 2 rodadas de correção na história.
 - Anote em `dados/rodadas.md` quanto tempo a rodada levou e se apareceu aviso de limite.
 - Se uma rodada anterior registrou que o limite acabou, ou a fila do Buffer está cheia, não faça vídeo novo: só estude as métricas, registre e termine.
 

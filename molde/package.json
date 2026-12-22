@@ -7,6 +7,7 @@
     "voz": "tsx tools/cli.ts voz",
     "validar": "tsx tools/cli.ts validar",
     "checar": "tsx tools/cli.ts checar",
+    "cobertura": "tsx tools/cli.ts cobertura",
     "folha": "tsx tools/cli.ts folha",
     "stills": "tsx tools/cli.ts stills",
     "clipe": "tsx tools/cli.ts clipe",

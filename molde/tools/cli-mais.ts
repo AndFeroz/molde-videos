@@ -123,4 +123,4 @@ async function catalogo() {
   console.log(`CATALOGO.md: ${fs.readFileSync(f, 'utf8').split('\n').length} linhas`);
 }
 
-export const comandos: Record<string, (nome: string, resto: string[]) => Promise<unknown>> = { testar, checar, folha, som, final, catalogo };
+export const comandos: Record<string, (nome: string, resto: string[]) => Promise<unknown>> = { testar, checar, folha, som, final, catalogo, cobertura: async (nome: string) => (await import('./cobertura')).comandoCobertura(nome) };
