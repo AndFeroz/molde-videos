@@ -35,7 +35,7 @@ export interface CenaEntrada<E extends string> {
   olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): pendurado ou apoiado em cima de algo */ alto?: number }>;
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number }>;
   /** tira objetos desta cena em diante */
   tira?: string[];
   transicao?: 'corte' | 'chicote' | 'dissolve' | 'glide';
@@ -56,7 +56,7 @@ export interface BatidaEntrada<E extends string> {
   /** efeito pontual: "explosao" (no foco) ou "explosao:<personagem|marca>" */
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
   /** objeto da cena que se move: voa/é carregado até a marca (arco = altura do pulo em m) */
-  move?: Record<string, { para: string; dur?: number; arco?: number }>;
+  move?: Record<string, { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number }>;
   /** balança um objeto pendurado (sino) a partir desta palavra */
   balanca?: string;
   flash?: boolean;
@@ -79,6 +79,8 @@ export interface FogoEntrada<E extends string> {
   faixa?: { ate: number; em: number };
   /** calibra a velocidade: a frente chega nesta marca nesta palavra */
   chega?: { marca: string; em: Ancora };
+  /** as chamas morrem até esta palavra (acabou o combustível); fica só fumaça e chão preto */
+  apaga?: Ancora;
 }
 
 export interface HistoriaEntrada<E extends string> {

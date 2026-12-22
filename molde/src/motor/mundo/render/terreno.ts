@@ -113,7 +113,11 @@ export function construirTerreno(L: LugarMundo): { malha: THREE.Mesh; dispose():
       diffuseColor.rgb *= alb * mix( vec3( 1.0 ), det, 0.9 );
       float q = queimaEm( vMundo );
       // queimado: terra preta/carvão com manchas de cinza (bem visível)
-      float cinza = 0.5 + 0.5 * sin( vMundo.x * 3.1 + sin( vMundo.z * 2.3 ) * 2.0 ) * sin( vMundo.z * 2.7 );
+      // manchas tortas em duas escalas (o seno alinhado aos eixos virava zigue-zague de tapete visto de cima)
+      vec2 xz = vMundo.xz;
+      float ca = sin( dot( xz, vec2( 0.91, 0.37 ) ) + 2.1 * sin( dot( xz, vec2( -0.29, 0.61 ) ) ) + 1.3 * sin( dot( xz, vec2( 0.53, -0.17 ) ) ) );
+      float cb1 = sin( dot( xz, vec2( -1.7, 2.3 ) ) + 2.6 * sin( dot( xz, vec2( 1.13, 0.71 ) ) ) );
+      float cinza = smoothstep( -0.7, 1.0, ca * 0.65 + cb1 * 0.35 );
       // carvão não é preto puro: à noite, preto * luar = buraco sem detalhe (luma 0,14). Cinza-carvão com cinzas claras
       // pouco azul no albedo: a sombra do mundo é azul (#5262a8) e deixava o queimado azul-marinho, parecendo água
       vec3 carvao = mix( vec3( 0.105, 0.066, 0.030 ), vec3( 0.24, 0.175, 0.095 ), cinza * 0.7 );

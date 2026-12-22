@@ -4,6 +4,7 @@ import { estado } from '../../src/motor/nucleo/estado';
 import { lugar as getLugar, objeto as getObjeto } from '../../src/motor/nucleo/lugares';
 import { dentroColisor, fracaoRosto, problemaCamera, projetar } from '../../src/motor/camera/geometria';
 import { rotQuat } from '../../src/motor/nucleo/estado';
+import { OBJ } from '../cobertura';
 import { v3 } from '../../src/motor/nucleo/util';
 
 export interface Marca { tipo: string; de: number; ate: number; detalhe: string }
@@ -15,6 +16,7 @@ export const LIMITES = {
   maoLonge: 0.025,       // m entre a mão e a pega do objeto
   objetoChao: 0.06,      // m de folga para objeto apoiado
   objetoRosto: 1.0,      // HH mínimo entre a haste do objeto na mão e o centro da cabeça
+  objetoMin: 0.06,       // altura mínima (fração do quadro) do objeto citado na fala
   corpoMin: 0.16,        // altura mínima do corpo do foco, fração da altura do quadro (abaixo = boneco minúsculo)
   corpoVisivel: 0.6,     // fração mínima do corpo do foco dentro do quadro
   rostoMax: 0.36,        // fração da altura do quadro (o planejador mira 0,35)
@@ -72,7 +74,9 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       const f = fracaoRosto(c, p.cabeca, (p.desenho as { HH?: number }).HH ?? p.altura / 3.5);
       if (f != null && f > LIMITES.rostoMax) marca(q, 'rosto-grande', `${p.id} ${Math.round(f * 100)}% do quadro`);
     }
-    if (!emTransicao && e.personagens.length && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
+    // plano aéreo do fogo (foco só em marca, com chamas): o fogo é o assunto, não é cenário vazio
+    const planoDoFogo = !!tm && tm.foco.length > 0 && tm.foco.every(f => f.startsWith('marca:')) && e.efeitos.chamas.length > 0;
+    if (e.personagens.length && !planoDoFogo && !tm?.foco.some(f => f.startsWith('objeto:') && tm.foco.length === 1) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
     if (c.dof) comDof++;
     // personagens
     for (const p of e.personagens) {
@@ -105,8 +109,10 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
         }
       } else {
         const h = L.altura(o.pos[0], o.pos[2]);
-        const emVoo = plano.objetosCena.some(oc => oc.id === o.id && !!oc.alto) || plano.objetosCena.some(oc => oc.id === o.id && (oc.mov ?? []).some(m => t >= m.t0 && t < m.t1));
-        if (!emVoo && Math.abs(o.pos[1] - h) > LIMITES.objetoChao) marca(q, o.pos[1] > h ? 'objeto-flutua' : 'objeto-enterrado', `${o.id} ${(o.pos[1] - h).toFixed(2)} m`);
+        const emVoo = plano.objetosCena.some(oc => oc.id === o.id && (!!oc.alto || (oc.mov ?? []).some(m => t >= m.t0 && t < m.t1)));
+        // em cima ou dentro de um recipiente/mesa: não flutua
+        const apoiado = e.objetos.some(x => x !== o && ['caixa-grande', 'barril-aberto', 'mesa'].includes(x.tipo) && Math.abs(x.pos[0] - o.pos[0]) < 0.8 * x.escala && Math.abs(x.pos[2] - o.pos[2]) < 0.6 * x.escala && o.pos[1] - x.pos[1] <= getObjeto(x.tipo).tamanho[1] * x.escala + 0.05);
+        if (!emVoo && !apoiado && Math.abs(o.pos[1] - h) > LIMITES.objetoChao) marca(q, o.pos[1] > h ? 'objeto-flutua' : 'objeto-enterrado', `${o.id} ${(o.pos[1] - h).toFixed(2)} m`);
         for (const col of L.colisores) if (dentroColisor(v3.add(o.pos, [0, d.tamanho[1] / 2, 0]), col, -0.05)) marca(q, 'atravessa', `${o.id} dentro de ${col.nome ?? col.tipo}`);
       }
     }
@@ -117,6 +123,23 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
     }
     if (ant && v3.dist(ant.camera.pos, c.pos) + Math.abs(ant.camera.fov - c.fov) * 0.02 > 1e-4) movendo++;
     ant = e;
+  }
+  // fala cita um objeto → ele tem que estar DENTRO do quadro (projetado, com tamanho legível) perto da palavra, não só existir na cena
+  // objeto citado 2+ vezes é central na história (reprova); citado 1 vez só vira aviso leve
+  const citado = new Map<string, number>(); for (const w of plano.tempos.palavras) { const o = OBJ.find(([re]) => re.test(w.norm)); if (o) citado.set(o[2], (citado.get(o[2]) ?? 0) + 1); }
+  for (const w of plano.tempos.palavras) {
+    const o3 = OBJ.find(([re]) => re.test(w.norm)); if (!o3) continue;
+    let viu = false, maior = 0;
+    for (let q = Math.max(0, Math.round((w.s - 0.4) * fps)); q < Math.min(plano.quadros, Math.round((w.e + 1.6) * fps)) && !viu; q += 3) {
+      const e = estados[q] ?? estadoFn(plano, q / fps); const L = getLugar(e.lugar);
+      const cands = [...e.objetos.map(o => ({ tipo: o.tipo, pos: o.pos, esc: o.escala, mao: !!o.preso })), ...L.objetos.map(o => ({ tipo: o.tipo, pos: o.pos, esc: o.escala ?? 1, mao: false }))].filter(o => o3[1].includes(o.tipo));
+      for (const o of cands) {
+        const h = getObjeto(o.tipo).tamanho[1] * o.esc; const a = projetar(e.camera, o.pos), b = projetar(e.camera, v3.add(o.pos, [0, h, 0])); if (!a || !b) continue;
+        const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, tam = Math.abs(a[1] - b[1]);
+        if (cx > 0.02 && cx < 0.98 && cy > 0.02 && cy < 0.98) { maior = Math.max(maior, tam); if (tam >= (o.mao ? 0.03 : LIMITES.objetoMin)) { viu = true; break; } }
+      }
+    }
+    if (!viu) brutas.push({ q: Math.round(w.s * fps), tipo: (citado.get(o3[2]) ?? 0) >= 2 ? 'objeto-ausente' : 'objeto-ausente-leve', detalhe: `fala cita "${w.w}" e ${o3[2]} ${maior ? `aparece com só ${(maior * 100).toFixed(1)}% da altura` : 'não está no quadro'}` });
   }
   // primeira célula de cada fogo perto da origem
   if (plano.fogo) for (const [k, d] of plano.fogo.defs.entries()) {
@@ -155,7 +178,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       if (antes < LIMITES.gestoAntes[0] || antes > LIMITES.gestoAntes[1]) brutas.push({ q: qw, tipo: 'gesto-atrasado', detalhe: `${pp.id} ${g.gesto}: começa ${antes} q antes da palavra` });
     }
   }
-  const marcas = juntar(brutas);
+  const marcas = juntar(brutas).filter(m => m.tipo !== 'cena-vazia' || m.ate - m.de >= 9);   // passagem rápida de câmera (<0,3 s) não é cena vazia
   const porTipo: Record<string, number> = {};
   for (const m of marcas) porTipo[m.tipo] = (porTipo[m.tipo] ?? 0) + 1;
   const n = Math.ceil(plano.quadros / passo);

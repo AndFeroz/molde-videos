@@ -14,6 +14,8 @@ import { clamp, rnd } from '../nucleo/util';
 export const NUNCA = 1e9;
 export const QUEIMA_S = 4.5;      // tempo que uma célula fica em chamas
 const CRESCE_S = 3.0;             // o fogo nasce pequeno: escala sobe nesse tempo depois da ignição
+/** as chamas baixam juntas neste tempo antes de `apaga` */
+export const APAGA_S = 1.6;
 const SEMENTE_S = 1.4;            // a chaminha da origem (ponta da tocha) vive esse tempo
 /** folga entre o topo do combustível e a base da chama (m): a base nunca fica enterrada no trigo */
 export const FOLGA_BASE = 0.04;
@@ -160,10 +162,11 @@ export function chamasEm(f: FogoPlano, L: Lugar, t: number, maxChamas = 900): Ch
     const c = f.chegada[i]; if (c >= NUNCA || t < c || t > c + f.queima) continue;
     const d = f.defs[f.fonte[i]]; const idade = (t - c) / f.queima;
     const nasce = crescimento(d, t);
+    const morre = d.apaga == null ? 1 : clamp((d.apaga + 0.35 * rnd(i + 5) - t) / APAGA_S); if (!morre) continue;
     // cresce rápido (~0,4 s), fica alta e vai baixando até apagar
     const vida = clamp(idade / 0.09) ** 0.8 * (1 - clamp((idade - 0.45) / 0.55)) ** 0.9;
     const [x, z] = posCelula(f, i);
-    const tam = (0.55 + 0.5 * rnd(i + 3)) * d.escala * nasce * vida * Math.max(0.7, passo / 0.5);
+    const tam = (0.55 + 0.5 * rnd(i + 3)) * d.escala * nasce * vida * morre * Math.max(0.7, passo / 0.5);
     if (tam < 0.04) continue;
     const pos: Vec3 = [x, topoCelula(f, L, i, x, z), z];
     out.push({ pos, tam, fase: rnd(i + 11), fonte: f.fonte[i] });

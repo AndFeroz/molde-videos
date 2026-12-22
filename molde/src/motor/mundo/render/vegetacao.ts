@@ -49,6 +49,15 @@ function dossel(L: LugarMundo, c: Combustivel, passo: number) {
   return g;
 }
 
+function espiga() {
+  const pos: number[] = []; const poe = (g: THREE.BufferGeometry) => { const n = g.index ? g.toNonIndexed() : g; pos.push(...(n.attributes.position.array as Float32Array)); };
+  const haste = new THREE.CylinderGeometry(0.009, 0.012, 0.3, 3, 1, true); haste.translate(0, 0.08, 0); poe(haste);
+  for (let k = 0; k < 4; k++) { const g = new THREE.OctahedronGeometry(0.05 - k * 0.006, 0); g.scale(0.85, 1.35, 0.85); g.translate(k === 3 ? 0 : k % 2 ? 0.024 : -0.024, 0.22 + k * 0.062, 0); poe(g); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.scale(1.7, 1.45, 1.7);
+  // normal toda para cima: a espiga pega a luz do dossel e o contorno não vira um monte de risco preto de longe
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(pos.length).fill(0).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); return g;
+}
+
 export interface Vegetacao { grupo: THREE.Group; atualizar(t: number, fogo: FogoPlano | null): void; dispose(): void }
 
 export function construirVegetacao(L: LugarMundo): Vegetacao {
@@ -71,9 +80,9 @@ export function construirVegetacao(L: LugarMundo): Vegetacao {
       const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.castShadow = true; m.frustumCulled = false; grupo.add(m);
       descartar.push(geo, mat);
       // espigas: tufos que furam o dossel (silhueta)
-      const area = areaPoly(c.poligono); const n = Math.min(14000, Math.round(area / 0.25));
-      // espiga cartoon: bolinha alongada e macia (sem pico), meio enterrada no dossel
-      const tufo = new THREE.IcosahedronGeometry(0.065, 1); tufo.scale(1, 2.1, 1); tufo.translate(0, 0.07, 0);
+      const area = areaPoly(c.poligono); const n = Math.min(14000, Math.round(area / 0.6));
+      // espiga: haste fina + grãos empilhados em zigue-zague (lê como trigo de perto e de longe, e tem menos faces que a bolinha antiga)
+      const tufo = espiga();
       addInst(c, n, tufo, '#f4c040', (x, z) => L.altura(x, z) + c.altura * 0.9, 0.8, 1.15, 'trigo');
     } else {
       // mato/floresta: arbustos baixos
@@ -91,7 +100,8 @@ export function construirVegetacao(L: LugarMundo): Vegetacao {
     const verdes = tipo === 'mato' ? ['#78a83e', '#8db84a', '#6a9a38', '#9aae4c', '#a8a850'] : ['#f6c23c', '#ffd24e', '#eeb034', '#fbc845'];
     let k = 0, tent = 0;
     while (k < n && tent < n * 6) {
-      tent++; const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0); if (!dentro([x, z], c.poligono)) continue;
+      tent++; const beira = tipo === 'trigo' && tent % 14 === 0;   // fileira cheia na beira sul: esconde o corte reto do dossel
+      const x = x0 + r() * (x1 - x0), z = beira ? z1 - 0.02 - r() * 0.35 : z0 + r() * (z1 - z0); if (!dentro([x, z], c.poligono)) continue; if (tipo === 'trigo' && z < z1 - 9 && r() < 0.72) continue;   // longe: espigas ralas (de longe cada uma vira risco preto do contorno)
       const s = e0 + r() * (e1 - e0); const M = new THREE.Matrix4().compose(new THREE.Vector3(x, y(x, z), z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r() * 6.28, 0)), new THREE.Vector3(s, s * (0.8 + r() * 0.4), s));
       malha.setMatrixAt(k, M); const cc = new THREE.Color(verdes[Math.floor(r() * verdes.length)]); malha.setColorAt(k, cc);
       base.push(M); xz.push([x, z]); cores.push(cc); k++;

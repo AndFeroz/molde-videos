@@ -146,3 +146,7 @@ Lista curta do que o motor desenha (pessoa dentro de barril/caixa, gato, trem, c
 6. Histórias já usadas hoje (não repetir): Annie (barril), Davy Lamp (lâmpada de segurança), Box Brown, Garrafa 132, Lanternas, Nobel, Chile.
 
 7. **Enquadrar grupo (22/12):** `foco` aceita lista mista: `['erwin','objeto:caixa','objeto:gato']` ou com `'marca:x'`; a câmera centra e afasta para caber todos. Objetos aceitam `desloca: [dx, dz]` (m) para ficar perto do personagem (marcas ficam a 2,5-5 m, o que deixa tudo minúsculo). Sempre confira stills do vídeo todo: objeto da narração tem que aparecer ao lado do personagem. Regra de reserva: se não conseguir enquadrar, ponha o objeto na mão (`segura`), como no Canary.
+
+8. **Objeto que age (22/12, Schrodinger):** a história tem que ACONTECER na tela, não ser contada por boneco parado. `objetos` aceita `desloca: [dx,dz]`, `sobe` (altura em m: dentro/em cima de caixa-grande, barril-aberto, mesa) e `escala` (gato 1.8 fica legível). Nas batidas, `move: { gato: { desloca, sobe, dur, arco } }` faz pular para dentro da caixa, sumir (`sobe: 0`) e reaparecer. Modelo a copiar: `projects/schrodinger-gato/historia.ts`.
+9. **Portão novo:** `objeto-ausente` reprova objeto citado 2+ vezes na fala que não está no quadro em tamanho legível; citado 1 vez só avisa. `cena-vazia` vale também em transições acima de 0,3 s.
+10. **Antes de todo render:** `npm run stills`, monte UMA folha com todos os quadros e olhe. Se algum quadro não mostra o que a fala diz, conserte antes. Render só depois disso.

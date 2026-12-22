@@ -7,6 +7,8 @@ import { acaoEm } from '../personagens/acoes';
 import { segmentoEm } from '../nucleo/trilha';
 import type { CenaPlano, ChaveCamera, EstadoCamera, Lugar, Plano, TomadaPlano, Vec3 } from '../nucleo/tipos';
 import { lugar as getLugar, noChao } from '../nucleo/lugares';
+import { objeto as getObjeto } from '../nucleo/lugares';
+import { posObjeto } from '../nucleo/estado';
 import { posicaoNaTrilha, presenteEm } from '../nucleo/trilha';
 import { clamp, easeOut, hashStr, lerp, rnd, sss, v3 } from '../nucleo/util';
 import { CORPOS } from '../personagens/catalogo';
@@ -18,7 +20,7 @@ const FOV = 40;
 const TAN_V = Math.tan(FOV / 2 * deg);
 const TAN_H = TAN_V * 9 / 16;
 
-interface Alvo { chao: Vec3; olhos: Vec3; altura: number; id?: string; /** altura da cabeça (m; 0 = não é personagem) e limites de rosto do ritmo */ cabeca?: number; rostoClose?: number; rostoMax?: number; /** centro do prédio da marca: a câmera fica do lado oposto, de frente para ele */ predio?: Vec3 }
+interface Alvo { chao: Vec3; olhos: Vec3; altura: number; /** largura (m) para caber no plano de grupo */ largura?: number; id?: string; /** altura da cabeça (m; 0 = não é personagem) e limites de rosto do ritmo */ cabeca?: number; rostoClose?: number; rostoMax?: number; /** centro do prédio da marca: a câmera fica do lado oposto, de frente para ele */ predio?: Vec3 }
 interface Rig { pos: Vec3; alvo: Vec3; fov: number; rolagem: number }
 
 const alturaDe = (plano: Plano, id: string) => (CORPOS as Record<string, { altura: number }>)[plano.personagens[id]?.visual.corpo]?.altura ?? 1.75;
@@ -44,8 +46,10 @@ function alvoEm(plano: Plano, L: Lugar, foco: string, t: number): Alvo {
     return { chao, olhos: v3.add(chao, [0, h > 2 ? h * 0.5 : 1.4, 0]), altura: h, predio };
   }
   if (foco.startsWith('objeto:')) {
-    const o = plano.objetosCena.find(x => x.id === foco.slice(7)); const chao = o ? o.pos : noChao(L, L.marcas[L.centro]);
-    return { chao, olhos: v3.add(chao, [0, 0.8, 0]), altura: 1.2 };
+    const mesmos = plano.objetosCena.filter(x => x.id === foco.slice(7)); const o = mesmos.find(x => t >= x.t0 && t < x.t1) ?? mesmos[0];
+    if (!o) { const chao = noChao(L, L.marcas[L.centro]); return { chao, olhos: v3.add(chao, [0, 0.8, 0]), altura: 1.2 }; }
+    const p = posObjeto(o, t), chao = noChao(L, [p[0], p[2]]), tam = getObjeto(o.tipo).tamanho; const h = p[1] - chao[1] + tam[1] * o.escala;
+    return { chao, olhos: v3.add(chao, [0, Math.max(0.3, h - 0.2), 0]), altura: Math.max(0.7, h), largura: tam[0] * o.escala };
   }
   if (foco === 'fogo' && plano.fogo) {
     const ch = chamasEm(plano.fogo, L, t, 400);
@@ -61,14 +65,19 @@ function alvoEm(plano: Plano, L: Lugar, foco: string, t: number): Alvo {
 
 
 /** foco com várias coisas (personagens, marca:, objeto:): alvo no centro do grupo + maior separação entre elas (m) */
-function alvoGrupo(plano: Plano, L: Lugar, foco: string[], principal: string, t: number): { a: Alvo; sep: number } {
+function alvoGrupo(plano: Plano, L: Lugar, foco: string[], principal: string, t: number): { a: Alvo; sep: number; eixo: number } {
   const a = alvoEm(plano, L, principal, t);
   const todos = foco.map(f => alvoEm(plano, L, f, t)).filter(x => x);
-  if (todos.length < 2) return { a, sep: 0 };
+  if (todos.length < 2) return { a, sep: 0, eixo: NaN };
   const cx = todos.reduce((s, x) => s + x.chao[0], 0) / todos.length, cz = todos.reduce((s, x) => s + x.chao[2], 0) / todos.length;
-  let sep = 0; for (const x of todos) for (const y of todos) sep = Math.max(sep, Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]));
+  // ponta a ponta: distância entre centros + meia largura de cada um; `eixo` = direção da maior separação
+  let sep = 0, eixo = 0; for (const x of todos) for (const y of todos) {
+    const d = Math.hypot(x.chao[0] - y.chao[0], x.chao[2] - y.chao[2]); const s = d + ((x.largura ?? 0.7) + (y.largura ?? 0.7)) / 2;
+    if (x !== y && s > sep) { sep = s; eixo = d > 0.3 ? Math.atan2(y.chao[0] - x.chao[0], y.chao[2] - x.chao[2]) : NaN; }
+  }
+  const altura = Math.max(...todos.map(x => x.altura));
   const dx = cx - a.chao[0], dz = cz - a.chao[2];
-  return { a: { ...a, chao: [a.chao[0] + dx, a.chao[1], a.chao[2] + dz], olhos: [a.olhos[0] + dx, a.olhos[1], a.olhos[2] + dz], cabeca: sep > 0.8 ? undefined : a.cabeca }, sep };
+  return { eixo, a: { ...a, altura, chao: [a.chao[0] + dx, a.chao[1], a.chao[2] + dz], olhos: [a.olhos[0] + dx, a.olhos[1], a.olhos[2] + dz], cabeca: undefined }, sep };
 }
 
 /** câmera para um tipo de plano, olhando o alvo a partir do azimute `az` (0 = câmera em +Z do alvo) */
@@ -86,7 +95,7 @@ function enquadrar(tipo: string, a: Alvo, az: number, k: { dist?: number; alt?: 
     case 'gancho': d = Math.max(caber(a.altura * 1.05), caberL(larg * 1.3)); h = 0.75; alvo = v3.add(a.chao, [0, a.altura * 0.72, 0]); fov = 42; rol = -3; break;
     case 'sobre-o-ombro': d = Math.max(caber(a.altura * 0.9), 2.6); h = a.olhos[1] - a.chao[1] + 0.05; alvo = v3.add(a.olhos, [0, -0.25, 0]); fov = 38; break;
     case 'seguir': d = Math.max(caber(a.altura * 1.5), caberL(larg * 1.4)); h = 1.9; alvo = v3.add(a.chao, [0, a.altura * 0.6, 0]); break;
-    default: /* medio, aproximar-lento, chicote */ d = Math.max(caber(a.altura * 1.45), caberL(larg * 1.35), a.cabeca ? a.cabeca / ROSTO_MEDIO / (2 * TAN_V) : 0); h = 1.35; alvo = v3.add(a.chao, [0, a.altura * 0.55, 0]);
+    default: /* medio, aproximar-lento, chicote */ d = Math.max(caber(a.altura * 1.45), caberL(larg * 1.12), a.cabeca ? a.cabeca / ROSTO_MEDIO / (2 * TAN_V) : 0); h = 1.35; alvo = v3.add(a.chao, [0, a.altura * 0.55, 0]);
   }
   d *= k.dist ?? 1; h += k.alt ?? 0; if (k.mira) alvo = v3.add(alvo, [0, k.mira, 0]);
   // nenhum plano deixa o rosto passar do máximo (a câmera nunca chega mais perto que isso)
@@ -216,7 +225,9 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
       const rf = rumoFixo(plano, principal, tm);
       const rosto = rf == null ? 0 : (Math.cos(az - rf) > -0.1 ? Math.cos(az - rf) * 2.4 : -5);
       const pr = a0.predio ? Math.cos(az - Math.atan2(a0.chao[0] - a0.predio[0], a0.chao[2] - a0.predio[2])) * 4 : 0;
-      const s = fundo(L, a0.olhos, az) * 0.6 - ruim - cont + fr + rosto + pr + rnd(c.i * 31 + k) * 0.3;
+      // grupo: de lado para a linha entre eles (ninguém tapa ninguém e o plano fecha mais)
+      const lado = grupoSep && !Number.isNaN(g0.eixo) ? Math.abs(Math.sin(az - g0.eixo)) * 5 : 0;
+      const s = lado + fundo(L, a0.olhos, az) * 0.6 - ruim - cont + fr + rosto + pr + rnd(c.i * 31 + k) * 0.3;
       if (s > melhorS) { melhorS = s; melhor = az; }
     }
     if (c.camera?.lado != null) melhor = c.camera.lado * deg;   // lado pedido na história
@@ -236,7 +247,7 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
       if (tipo === 'close-reacao' && j % 2 === 1) tipoJ = 'medio';   // reação respira: close ↔ médio
       const obs = obstaculosPessoas(plano, L, tj + 0.15, foco);
       const alvos = [a.olhos];
-      const r = corrigir(L, tipoJ, a, melhor + varia.da, { mira: c.camera?.mira, dist: varia.dd * (c.camera?.dist ?? 1), alt: varia.dh + (c.camera?.alt ?? 0), grupo: grupoSep }, obs, alvos);
+      const r = corrigir(L, tipoJ, a, melhor + varia.da, { mira: c.camera?.mira, dist: (grupoSep && !c.camera ? Math.max(1, varia.dd) : varia.dd) * (c.camera?.dist ?? 1), alt: varia.dh + (c.camera?.alt ?? 0), grupo: grupoSep }, obs, alvos);
       if (r.aviso) avisos.push(r.aviso);
       const rig = r.rig; rig.rolagem += varia.rol;
       const rel = principal in plano.personagens && anda(principal) ? principal : undefined;
