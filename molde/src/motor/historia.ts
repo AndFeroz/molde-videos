@@ -53,6 +53,8 @@ export interface BatidaEntrada<E extends string> {
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
   /** objeto da cena que se move: voa/é carregado até a marca (arco = altura do pulo em m) */
   move?: Record<string, { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number }>;
+  /** troca a forma de um objeto da cena: tipo novo, ou sequência [tipo, atraso em s] para animar em passos (martelo descendo) */
+  vira?: Record<string, string | [string, number][]>;
   flash?: boolean;
   /** força da tremida 0..1 */
   tremida?: number;

@@ -265,6 +265,11 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       const de = ult ? ult.para : reg.pos;
       (reg.mov ??= []).push({ t0: t, t1: t + dur, de, para: noChao(L, [m[0] + (mv.desloca?.[0] ?? 0), m[1] + (mv.desloca?.[1] ?? 0)], mv.sobe ?? 0), arco: mv.arco ?? 0.6 });
     }
+    for (const [oid, v] of Object.entries(b.vira ?? {})) {
+      const reg = [...objetosCena].reverse().find(o => o.id === oid && o.lugar === C.lugar && o.t0 <= t);
+      if (!reg) { R.erros.push(`${onde}: vira "${oid}" precisa de objeto da cena`); continue; }
+      for (const [tipo, atraso] of typeof v === 'string' ? [[v, 0] as const] : v) if (nome('objeto', tipo, OBJETOS, onde)) (reg.vira ??= []).push({ t: t + atraso, tipo });
+    }
     const fxs = b.fx == null ? [] : Array.isArray(b.fx) ? b.fx : [b.fx];
     for (const f of fxs) {
       const [fx, alvo] = comAlvo(f); if (!nome('efeito pontual', fx, PONTUAIS, onde)) continue;
