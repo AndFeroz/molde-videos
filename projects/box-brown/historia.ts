@@ -1,0 +1,52 @@
+// Henry "Box" Brown: o homem que se enviou pelo correio para a liberdade (1849).
+import { historia } from '../../molde/src/motor/historia';
+
+export default historia({
+  titulo: 'Box Brown',
+  elenco: {
+    henry: { corpo: 'adulto', roupa: 'camisa-branca', cabelo: 'curto-preto', pele: '#6b4a32' },
+    samuel: { corpo: 'forte', roupa: 'casaco-marrom', chapeu: 'coco', bigode: true },
+    cocheiro: { corpo: 'magro-alto', roupa: 'xadrez-vermelho', chapeu: 'palha' },
+    amigo: { corpo: 'idoso', roupa: 'terno-cinza', chapeu: 'cartola', barba: true },
+    amiga: { corpo: 'adulto', roupa: 'vestido-azul', cabelo: 'coque-preto' },
+  },
+  falas: [
+    { de: 'How do', ate: 'gentlemen?', quem: 'henry' },
+  ],
+  musica: ['tensao', 'misterio', 'triunfo'],
+  cenas: [
+    { de: ['A', 1], lugar: 'vila', hora: 'manha', plano: 'medio', foco: ['henry', 'samuel'], objetos: { caixa: { tipo: 'caixa', em: 'frente' } },
+      quem: { henry: 'centro', samuel: 'esquerda' }, pose: { henry: 'agachado' }, rosto: { henry: 'determinado' }, olha: { henry: 'camera' } },
+    { de: 'You see', plano: 'medio', foco: 'henry', quem: { henry: 'centro' }, pose: { henry: 'ombros-caidos' }, rosto: { henry: 'cansado' } },
+    { de: 'So his', plano: 'aberto', foco: ['henry', 'samuel'], quem: { samuel: 'centro' }, rosto: { samuel: 'determinado' } },
+    { de: 'Henry curled', plano: 'aberto', foco: ['henry', 'samuel'], quem: { henry: 'centro', samuel: 'centro' }, segura: { henry: 'garrafa' }, rosto: { henry: 'nervoso' } },
+    { de: 'Samuel hammered', plano: 'aberto', foco: ['samuel', 'henry'], quem: { samuel: 'centro' }, segura: { samuel: 'martelo' }, pose: { henry: 'agachado' } },
+    { de: 'Then a', lugar: 'estrada', hora: 'tarde', plano: 'aberto', foco: 'cocheiro', objetos: { caixa: { tipo: 'caixa', em: 'carroca' }, carro: { tipo: 'carroca', em: 'centro' } },
+      quem: { cocheiro: 'carroca', samuel: 'esquerda' }, rosto: { cocheiro: 'entediado' } },
+    { de: 'Halfway', plano: 'seguir', foco: 'cocheiro', quem: { cocheiro: ['carroca', 'longe'] }, rosto: { cocheiro: 'cansado' } },
+    { de: 'Every bump', plano: 'aproximar-lento', foco: 'marca:carroca', hora: 'por-do-sol', quem: { cocheiro: 'carroca' } },
+    { de: 'Wait', lugar: 'rua', hora: 'noite', plano: 'medio', foco: 'cocheiro', objetos: { caixa: { tipo: 'caixa', em: 'esquina' } },
+      quem: { cocheiro: 'porta', amigo: 'esquerda' }, rosto: { cocheiro: 'confuso' }, olha: { cocheiro: 'camera' } },
+    { de: 'Well', plano: 'medio', foco: 'amigo', rosto: { amigo: 'cetico' } },
+    { de: 'So it', lugar: 'porto', hora: 'noite', plano: 'aberto', foco: 'marca:barco', fx: ['vaga_lumes'], objetos: { caixa: { tipo: 'caixa', em: 'cais' }, carro: { tipo: 'carroca', em: 'armazem' } }, quem: { cocheiro: 'pier' } },
+    { de: 'In Philadelphia', lugar: 'rua', hora: 'manha', plano: 'medio', foco: ['amigo', 'amiga'], objetos: { caixa: { tipo: 'caixa', em: 'frente' } },
+      quem: { amigo: 'centro', amiga: 'esquerda' }, rosto: { amigo: 'nervoso', amiga: 'receoso' } },
+    { de: 'Henry sat', plano: 'medio', foco: ['henry', 'amigo'], quem: { henry: 'centro' }, rosto: { henry: 'radiante' }, segura: { henry: null } },
+    { de: 'Then he', plano: 'medio', foco: 'henry', rosto: { henry: 'gargalhada' } },
+    { de: 'One cramped', plano: 'close-reacao', foco: 'henry', rosto: { henry: 'sereno' } },
+  ],
+  batidas: [
+    { em: 'mailed', gesto: { henry: 'aponta' }, flash: true },
+    { em: 'enslaved', rosto: { henry: 'triste' } },
+    { em: 'built', gesto: { samuel: 'mostra' } },
+    { em: 'hammered', acao: { samuel: 'martela:caixa' }, som: 'batida' },
+    { em: 'tossed', gesto: { cocheiro: 'abre-bracos' }, som: 'queda', fx: 'poeira' },
+    { em: ['rattled', 1], som: 'passos' },
+    { em: 'flipped', tremida: 0.5, flash: true, som: 'queda' },
+    { em: 'bump', tremida: 0.5, som: 'queda', fx: 'poeira' },
+    { em: 'Wait', extra: { cocheiro: 'interrogacao' } },
+    { em: 'steamboat', som: 'apito' },
+    { em: 'pried', acao: { amigo: 'puxa:caixa' }, fx: 'poeira', som: 'queda' },
+    { em: 'hymn', som: 'canto' },
+  ],
+});
