@@ -33,3 +33,5 @@ Só APROVE se não houver falha grave e o gancho for nota ≥ 8. Você é a 1ª 
 
 ## Regra extra (22/12, pedido do andre): olhe o vídeo INTEIRO
 Extraia 1 quadro a cada ~3 s (ffmpeg -ss antes do -i) e olhe todos, não só o gancho. Reprove (GRAVE) se, em qualquer trecho: o quadro não tem ninguém; o boneco é minúsculo (<15% da altura) num cenário vazio; o personagem está cortado/caído fora do quadro; a faísca/explosão/objeto central citado na fala não aparece; o mesmo boneco parado de frente por mais de ~8 s. Vídeo reprovado NÃO vai ao ar.
+
+Quadros temporários: crie pasta própria com `mktemp -d` e use só ela. Nunca apague pasta de /tmp que você não criou.

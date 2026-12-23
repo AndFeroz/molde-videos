@@ -209,7 +209,7 @@ export interface Plano {
   personagens: Record<string, PlanoPersonagem>;
   cenas: CenaPlano[];
   eventos: EventoPlano[];
-  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[] }[];
+  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
   fogo: FogoPlano | null;
   tomadas: TomadaPlano[];
   luz: { t: number; hora: string }[];    // arco de luz (troca com transição curta)
