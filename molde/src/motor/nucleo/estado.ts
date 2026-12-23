@@ -1,4 +1,5 @@
 // estado(plano, t): TUDO o que está na tela num instante. Função pura (roda no Node, sem render).
+import { anguloBalanco } from './balanco';
 import type { CenaPlano, Estado, EstadoLuz, EstadoObjeto, EstadoPersonagem, Plano, PresetHora, Vec3 } from './tipos';
 import { clamp, hex, lerp, toHex, v3, deg } from './util';
 import { hora as getHora, objeto as getObjeto } from './lugares';
@@ -138,8 +139,7 @@ export function estado(plano: Plano, t: number): Estado {
 /** giro do objeto + balanço amortecido (sino): cada badalada soma um impulso */
 function quatObjeto(o: Plano['objetosCena'][number], t: number): [number, number, number, number] {
   const sy = Math.sin(o.giro * deg / 2), cy = Math.cos(o.giro * deg / 2);
-  let a = 0; for (const b of o.balanca ?? []) { const d = t - b; if (d > 0 && d < 5) a += 0.62 * Math.exp(-d * 1.1) * Math.sin(d * 6.2); }
-  a = Math.max(-0.8, Math.min(0.8, a)); const sz = Math.sin(a / 2), cz = Math.cos(a / 2);
+  const a = anguloBalanco(o, t); const sz = Math.sin(a / 2), cz = Math.cos(a / 2);
   return [sy * sz, sy * cz, cy * sz, cy * cz];
 }
 

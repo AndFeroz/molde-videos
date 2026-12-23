@@ -307,6 +307,7 @@ export interface DadosAcao { descricao: string; dur: number; persiste?: boolean 
 export const ACOES = {
   anda: { descricao: 'anda até a marca (anda:<marca>)', dur: 0 },
   corre: { descricao: 'corre até a marca (corre:<marca>)', dur: 0 },
+  salta: { descricao: 'salta num arco até a marca, braços para cima (salta:<marca>, ex.: salta:bote); comece perto, a 1,5–2 m', dur: 0 },
   'encosta-tocha': { descricao: 'agacha e encosta a ponta da tocha no chão/combustível à frente (contato 0,12 s depois da palavra)', dur: 1.15 },
   pega: { descricao: 'abaixa e pega algo do chão', dur: 0.9 },
   solta: { descricao: 'abre a mão e deixa cair', dur: 0.6 },
@@ -320,7 +321,7 @@ export const ACOES = {
   levanta: { descricao: 'levanta (de sentado ou caído)', dur: 0.6 },
   agacha: { descricao: 'agacha e fica agachado até "levanta"', dur: 0.4, persiste: true },
   empurra: { descricao: 'empurra com as duas mãos', dur: 1.0 },
-  puxa: { descricao: 'puxa com as duas mãos', dur: 1.0 },
+  puxa: { descricao: 'puxa com as duas mãos (puxa:sino com o sino-navio: as mãos seguram a ponta da corda)', dur: 1.0 },
   cava: { descricao: 'cava (3 golpes)', dur: 1.8 },
   martela: { descricao: 'martela (3 golpes)', dur: 1.5 },
   joga: { descricao: 'arremessa por cima do ombro', dur: 0.8 },

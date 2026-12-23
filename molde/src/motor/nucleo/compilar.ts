@@ -223,19 +223,30 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       if (!ehPersonagem(id, onde)) continue; const [a, alvo] = comAlvo(v!);
       if (!nome('ação', a, ACOES, onde)) continue;
       const pp = P[id];
-      if (a === 'anda' || a === 'corre') {
+      if (a === 'anda' || a === 'corre' || a === 'salta') {
         const m = alvo ? resolveMarca(C.lugar, alvo, onde) : null; if (!m) { if (!alvo) R.erros.push(`${onde}: "${a}" precisa de marca ("${a}:<marca>")`); continue; }
         // corta o trecho atual e insere a caminhada
         const atual = posicaoNaTrilha(pp, t);
         const fimCena = C.t1;
+        // cenas seguintes: só quem continuaria no lugar antigo passa a ficar na marca nova (marca explícita depois continua valendo)
+        const antiga = pp.trilha.filter(s => s.t0 < fimCena && s.lugar === C.lugar).at(-1)?.para ?? atual; let segue = true;
         pp.trilha = pp.trilha.flatMap(s => {
           if (s.t1 <= t || s.lugar !== C.lugar) return [s];
-          if (s.t0 >= fimCena) return [{ ...s, de: m, para: m }];
+          if (s.t0 >= fimCena) {
+            if (segue && Math.hypot(s.de[0] - antiga[0], s.de[1] - antiga[1]) > 0.05) segue = false;
+            if (!segue) return [s];
+            if (s.modo !== 'parado') { segue = false; return [{ ...s, de: m }]; }
+            return [{ ...s, de: m, para: m }];
+          }
           const out = [] as typeof pp.trilha;
           if (s.t0 < t) out.push({ ...s, t1: t, para: s.modo === 'parado' ? s.de : atual });
           return out;
         });
-        const tw = caminhada(pp.trilha, getLugar(C.lugar), C.lugar, t, fimCena, atual, m, a);
+        let tw: number;
+        if (a === 'salta') {   // arco direto, sem desviar de nada: passa por cima da borda
+          tw = Math.min(fimCena - t, 0.42 + 0.1 * Math.hypot(m[0] - atual[0], m[1] - atual[1]));
+          pp.trilha.push({ t0: t, t1: t + tw, lugar: C.lugar, de: atual, para: m, modo: 'salta', suave: [false, false] });
+        } else tw = caminhada(pp.trilha, getLugar(C.lugar), C.lugar, t, fimCena, atual, m, a);
         if (t + tw < fimCena) pp.trilha.push({ t0: t + tw, t1: fimCena, lugar: C.lugar, de: m, para: m, modo: 'parado' });
         pp.trilha.sort((x, y) => x.t0 - y.t0);
         continue;

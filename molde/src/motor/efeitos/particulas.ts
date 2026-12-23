@@ -159,12 +159,14 @@ function chuva(e: Estado, L: Lugar, forca: number, out: Cartao[]) {
   }
 }
 
-function neve(e: Estado, forca: number, out: Cartao[]) {
+function neve(e: Estado, L: Lugar, forca: number, out: Cartao[]) {
   const c = frenteDaCamera(e, 7); const B = 20, H = 12, N = Math.round(650 * forca);
   for (let i = 0; i < N; i++) {
     const v = 0.8 + 0.5 * rnd(i * 1.7); const bx = rnd(i * 2.3) * 300, bz = rnd(i * 3.1) * 300, by = rnd(i * 4.9) * 300;
     const bal = 0.35 * Math.sin(e.t * (0.8 + rnd(i)) + i);
-    out.push(novo({ pos: [envolve(bx + bal + 0.3 * e.t, c[0], B), envolve(by - v * e.t, c[1], H), envolve(bz + 0.6 * Math.cos(e.t * 0.7 + i), c[2], B)], tam: 0.035 + 0.03 * rnd(i * 9.1), cor: C.neve, alfa: 0.95, forma: FORMA.bolha, contorno: 0 }));
+    const x = envolve(bx + bal + 0.3 * e.t, c[0], B), z = envolve(bz + 0.6 * Math.cos(e.t * 0.7 + i), c[2], B);
+    if (L.interior && x > L.limites[0] - 0.5 && z > L.limites[1] - 0.5 && x < L.limites[2] + 0.5 && z < L.limites[3] + 0.5) continue;   // dentro de casa não neva
+    out.push(novo({ pos: [x, envolve(by - v * e.t, c[1], H), z], tam: 0.035 + 0.03 * rnd(i * 9.1), cor: C.neve, alfa: 0.95, forma: FORMA.bolha, contorno: 0 }));
   }
 }
 
@@ -324,7 +326,7 @@ export function cartoesEm(plano: Plano, e: Estado, L: Lugar): Cartao[] {
   const out: Cartao[] = [];
   fogo(plano, L, e.t, out);
   if (e.efeitos.clima.chuva > 0) chuva(e, L, e.efeitos.clima.chuva, out);
-  if (e.efeitos.clima.neve > 0) neve(e, e.efeitos.clima.neve, out);
+  if (e.efeitos.clima.neve > 0) neve(e, L, e.efeitos.clima.neve, out);
   for (const f of e.cena.fx) {
     const [nome, alvo] = f.split(':');
     if (nome === 'brasas') brasasNoAr(e, out);

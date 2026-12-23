@@ -36,6 +36,7 @@ Falta no motor para histórias de ação: cena de barco com objeto à deriva, c�
 
 ## 22/12 noite — Schrodinger e o gato (projects/schrodinger-gato): NÃO renderizado
 História simples (cientista + caixa-grande + gato + frasco, rua). Portão ok (poucas marcas), mas nos quadros parados o gato e a caixa NUNCA aparecem no plano médio: a câmera enquadra só o personagem; marcas/objetos a 2,5 m não entram. Com plano aberto tudo fica minúsculo. Lacuna do motor: `foco` com objeto/marca junto do personagem não enquadra os dois (foco: ['erwin','marca:direita'] ignora a marca). Conserto necessário antes de histórias com personagem + objeto separados: enquadrar o grupo (personagem + objeto) com zoom calculado, ou colocar objeto a <1,2 m do personagem (marcas mais próximas por lugar). Não repetir essa história sem isso.
+- 2026-12-22 (refazer vídeos antigos, pedido do andre): backfire-molde AGENDADO YT 22/12 21:14 BRT; TikTok 22/12 22:48 BRT. v5 APROVADO nas 2 passagens (gancho 8)
 
 ## 22/12 noite — Schrodinger e o gato APROVADO 2x e agendado (v8)
 Agendado: TikTok 23/12 06:06, YouTube 23/12 06:59 (a vaga da noite de 22/12 ficou com o Backfire).
@@ -45,3 +46,5 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - 3 histórias feitas: lightning-ranger (APROVADO após 5 versões, 2 revisores OK), knocker-upper (reprovado 3x), dancing-plague (reprovado 2x). Só o lightning vai ao ar; os outros 2 ficam para a próxima rodada (ver dados/em-andamento.md).
 - NADA agendado nesta rodada (andre: só o dia seguinte, feito na noite anterior; 23/12 já tinha 3 no TikTok).
 - Lições: troca de rosto antes do corte/raio entrega a piada (agora `fixo`, quadro exato); `--remenda` reaproveita quadros antigos: cobrir TODO o trecho alterado até o fim; tubo/arma presos ao cenário furam o rosto; "cai" de personagem causa quadros vazios; revisor aprova defeitos de 1 quadro só se não forem o ponto central.
+- 2026-12-22 (refazer vídeos antigos, pedido do andre): eight-bells AGENDADO TikTok 23/12 14:29 BRT; YT 24/12 06:54 BRT. v4 APROVADO nas 2 passagens (gancho 8)
+- 2026-12-22 (refazer vídeos antigos, pedido do andre): curtains AGENDADO TikTok 23/12 22:21 BRT; YT 25/12 15:15 BRT. v3 APROVADO nas 2 passagens (gancho 8)

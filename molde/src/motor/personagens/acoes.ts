@@ -110,7 +110,7 @@ const PERSISTE = new Set(['cai', 'senta', 'agacha']);
 export function acaoEm(pp: PlanoPersonagem, t: number): AcaoAtiva | null {
   let achada: PlanoPersonagem['acoes'][number] | null = null; let persistente: PlanoPersonagem['acoes'][number] | null = null;
   for (const a of pp.acoes) {
-    if (a.acao === 'anda' || a.acao === 'corre' || !CHAVES[a.acao]) continue;
+    if (a.acao === 'anda' || a.acao === 'corre' || a.acao === 'salta' || !CHAVES[a.acao]) continue;
     const ch = CHAVES[a.acao];
     if (a.t + ch[0][0] > t) break;
     if (achada?.acao === 'levanta') persistente = null;   // já levantou: a queda antiga não volta depois de outra ação

@@ -47,7 +47,7 @@
 
 ### `navio` — convés de um veleiro em alto-mar, com mastros, velas, cabine e pórtico do sino
 - hora padrão: `manha` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `sino`, `sino-lado`, `sino-perto`, `bote`, `amurada`, `barril`, `junto-barril`, `mastro`, `cabine`, `popa`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `sino`, `sino-lado`, `sino-perto`, `bote`, `beira-bote`, `amurada`, `barril`, `junto-barril`, `mastro`, `cabine`, `popa`
 
 ## Horas e clima
 
@@ -159,6 +159,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 |---|---|
 | `anda` | anda até a marca (anda:<marca>) |
 | `corre` | corre até a marca (corre:<marca>) |
+| `salta` | salta num arco até a marca, braços para cima (salta:<marca>, ex.: salta:bote); comece perto, a 1,5–2 m |
 | `encosta-tocha` | agacha e encosta a ponta da tocha no chão/combustível à frente (contato 0,12 s depois da palavra) |
 | `pega` | abaixa e pega algo do chão |
 | `solta` | abre a mão e deixa cair |
@@ -172,7 +173,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `levanta` | levanta (de sentado ou caído) |
 | `agacha` | agacha e fica agachado até "levanta" |
 | `empurra` | empurra com as duas mãos |
-| `puxa` | puxa com as duas mãos |
+| `puxa` | puxa com as duas mãos (puxa:sino com o sino-navio: as mãos seguram a ponta da corda) |
 | `cava` | cava (3 golpes) |
 | `martela` | martela (3 golpes) |
 | `joga` | arremessa por cima do ombro |

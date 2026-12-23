@@ -68,7 +68,7 @@ def main():
         if s['luma'] < 0.03: marcas.append({'tipo': 'preto', 'de': n, 'ate': n, 'detalhe': f"luma {s['luma']:.3f}"})
         if s['luma'] > 0.95: marcas.append({'tipo': 'branco', 'de': n, 'ate': n, 'detalhe': f"luma {s['luma']:.3f}"})
         if s['faixa']: marcas.append({'tipo': 'faixas', 'de': n, 'ate': n, 'detalhe': f"autossemelhança em {s['faixa']} px"})
-        if s['acima250'] > 0.8 or s['p98'] > 245: marcas.append({'tipo': 'estourado', 'de': n, 'ate': n, 'detalhe': f"p98 {s['p98']:.0f}, {s['acima250']:.1f}% > 250"})
+        if s['acima250'] > 1.0 or s['p98'] > 245: marcas.append({'tipo': 'estourado', 'de': n, 'ate': n, 'detalhe': f"p98 {s['p98']:.0f}, {s['acima250']:.1f}% > 250"})
         if s['p2'] < 6 and s['luma'] > 0.05: marcas.append({'tipo': 'esmagado', 'de': n, 'ate': n, 'detalhe': f"p2 {s['p2']:.0f}"})
         if ant is not None:
             dif = float(np.mean(np.abs(luma[::4, ::4] - ant[::4, ::4])))

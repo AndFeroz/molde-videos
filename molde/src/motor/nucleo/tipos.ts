@@ -84,7 +84,7 @@ export interface PlanoPersonagem {
   id: string;
   visual: Visual;
   /** onde está: trechos contínuos no tempo. modo 'anda'/'corre' vai de 'de' até 'para' entre t0 e t1. */
-  trilha: { t0: number; t1: number; lugar: string; de: Vec2; para: Vec2; modo: 'parado' | 'anda' | 'corre'; rumo?: number;
+  trilha: { t0: number; t1: number; lugar: string; de: Vec2; para: Vec2; modo: 'parado' | 'anda' | 'corre' | 'salta'; rumo?: number;
     /** caminhada em vários trechos (contornando obstáculos): [acelera no início, freia no fim]; padrão [true, true] */
     suave?: [boolean, boolean] }[];
   /** t = instante da PALAVRA (o motor antecipa: a troca acontece 2–4 quadros antes, dentro de uma piscada) */
@@ -116,7 +116,7 @@ export interface EstadoPersonagem {
   expressao: string;
   extras: string[];
   falando: boolean;
-  modo: 'parado' | 'anda' | 'corre';
+  modo: 'parado' | 'anda' | 'corre' | 'salta';
   gesto: string | null;
   /** dados do desenho, privados do módulo personagens (esqueleto 2D, boca, piscada...) */
   desenho: Record<string, unknown>;

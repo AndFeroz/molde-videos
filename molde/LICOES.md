@@ -59,3 +59,12 @@
 - (22/12, knocker-upper) Gente na janela do 1º andar: lugar `beco`, marcas `quarto-1..3`, `vidro-N`, `mira-N`, `atira-N`. Sopro longo em tubo: pose `sopra-tubo` (gesto dura só 1,6 s).
 - (22/12) Correção depois da revisão: `npm run final <nome> -- --remenda a-b,c-d` refaz só essas faixas de quadros a partir do final.mp4 (serve mesmo se mexeu no motor). Compare as `tomadas` do plano.json velho e novo para achar as faixas.
 - (22/12) Ainda faltam no motor: moeda como objeto, palco que se desmonta, instrumentos de banda, montanha.
+- (22/12) Sino: `puxa:sino` (com 'sino-navio') prende as duas mãos na ponta da corda. Sem o alvo, a mão fica no ar e o revisor reprova. Quem toca fica em `sino-lado`; quem sai desse lugar vem ANTES no `quem` da cena, senão o novo é empurrado.
+- (22/12) Pulo citado na fala tem que ser visto: batida `acao: { x: 'salta:bote' }` saindo de `beira-bote`.
+- (22/12) `anda:`/`corre:`/`salta:` numa batida não apaga mais as marcas explícitas das cenas seguintes.
+- (22/12) Foco em `marca:` perto de mastro/prédio afasta a câmera para caber o prédio inteiro: para chão, use só o personagem.
+- (22/12) Na virada, mostre quem fala; não corte para a nuca de outro personagem.
+- (22/12) Corte que muda a pessoa de lugar: o pé ficava preso no lugar antigo (perna virava vara). Corrigido no motor, e o checar acusa `perna-esticada`.
+- (22/12) `fx: ['neve']` agora vale em lugar interior: neva só lá fora, visto pela janela.
+- (22/12) Trecho ruim num vídeo já bom: `npm run remendo <nome> -- --de Q --ate Q` refaz só esses quadros (1 a 2 min) e mantém o som. Use os limites das cenas.
+- (22/12) Câmera com `lado` grande no navio sai do convés e mostra o casco: fique entre -25 e 25 perto da amurada.

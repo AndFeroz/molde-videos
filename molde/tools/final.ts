@@ -157,6 +157,24 @@ export async function final(nome: string, dirP: string, plano: Plano, o: { conco
   return { saida, tempos, segRender, qdir };
 }
 
+/** remendo: re-renderiza só os quadros de..ate e troca no final.mp4 que já existe (o som não muda) */
+export async function remendar(nome: string, dirP: string, plano: Plano, de: number, ate: number, log: (s: string) => void) {
+  const cfg = config(); const final_ = path.join(dirP, 'final.mp4');
+  if (!fs.existsSync(final_)) throw new Error('não há final.mp4 para remendar: rode "final"');
+  const qdir = path.join(TMP, 'molde-quadros', nome + '-remendo'); fs.rmSync(qdir, { recursive: true, force: true }); fs.mkdirSync(qdir, { recursive: true });
+  await obterBundle();
+  const n = process.platform === 'win32' ? 1 : 4, passo = Math.ceil((ate - de + 1) / n); const faixas: [number, number][] = [];
+  for (let i = de; i <= ate; i += passo) faixas.push([i, Math.min(ate, i + passo - 1)]);
+  await Promise.all(faixas.map(f => renderQuadros(plano, nome, qdir, { concorrencia: 1, faixa: f, progresso: log })));
+  for (const f of fs.readdirSync(qdir)) { const q = Number(f.replace(/\D/g, '')); fs.renameSync(path.join(qdir, f), path.join(qdir, `r-${String(q - de).padStart(5, '0')}.jpeg`)); }
+  if (fs.readdirSync(qdir).length !== ate - de + 1) throw new Error('faltam quadros no remendo');
+  const novo = path.join(dirP, 'final-remendo.mp4'), fps = plano.fps;
+  ff(['-i', final_, '-framerate', String(fps), '-i', path.join(qdir, 'r-%05d.jpeg'),
+    '-filter_complex', `[1:v]setpts=PTS+${de}/${fps}/TB[r];[0:v][r]overlay=enable='between(n,${de},${ate})':eof_action=pass,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a:0',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', String(cfg.crf), '-r', String(fps), '-c:a', 'copy', '-movflags', '+faststart', novo]);
+  fs.renameSync(novo, final_); fs.rmSync(qdir, { recursive: true, force: true });
+}
+
 /** loudnorm em 2 passos: -14 LUFS integrado, pico verdadeiro ≤ -1 dBTP */
 export function normalizar(entrada: string, saida: string) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-i', entrada, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
