@@ -22,6 +22,11 @@ Se algo falhar aqui, anote em `dados/rodadas.md` e pare (não invente vídeo).
 ## 0b. PRIMEIRO: postar vídeo aprovado que já está pronto (urgente, andre quer hoje)
 Se `dados/fila-postar.md` listar vídeo `pendente`: NÃO faça vídeo novo antes. Link raw do ramo `publicar` (curl 200), Buffer `upload_asset` + `create_post` TikTok+YouTube (legenda/hashtags no arquivo, #WaitWhatTales), **postar o mais cedo possível** (agora, `shareNow`/primeiro horário livre; o dia foi perdido), log em `dados/posts.jsonl`, marcar `postado` no arquivo e push em main. Só depois siga para o vídeo da rodada.
 
+## Regras fixas novas (andre, 23/12)
+- **TODO vídeo termina com "FOLLOW FOR MORE"** (cartão de 2,2 s + ding). É automático em `bash nuvem/publicavel.sh <nome>` (chama `nuvem/outro.sh`; não duplica). Se o vídeo foi publicado por outro caminho, rode `bash nuvem/outro.sh entrada.mp4 saida.mp4` antes de subir. **lightning-ranger** (já no ramo `publicar`, sem o final): antes de agendar, baixe o mp4, rode `outro.sh` e republique no ramo `publicar` com o mesmo nome.
+- **Reaproveitar o que já existe**: antes de escrever `historia.ts`, leia `molde/CATALOGO.md` e copie personagens (`elenco`), lugares, objetos e trechos de `projects/*/historia.ts` parecidos. Só crie peça nova se faltar, seguindo o LEIAME (dados no motor, `npm run testar`).
+- **Aprimorar aos poucos**: em cada rodada, melhore UMA coisa visual barata e reutilizável no motor (mais detalhe num lugar, expressão, roupa, objeto) e anote uma linha em `molde/LICOES.md`. Sem reforma grande.
+
 ## 1. Estudar antes de escrever (≈5 min)
 1. Leia `dados/aprendizados.md` (o que funcionou e o que não) e as últimas 15 linhas de `dados/posts.jsonl`.
 2. Pelo conector **Buffer**, puxe as métricas dos posts publicados há mais de 24 h que ainda não têm números em `dados/posts.jsonl` (views, curtidas, comentários, compartilhamentos e, se vier, tempo médio assistido). Grave os números na linha do post.
