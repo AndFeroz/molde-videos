@@ -165,7 +165,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
         pos[lg][id] = w[1];
       } else P[id].trilha.push({ t0: C.t0, t1: C.t1, lugar: lg, de: pos[lg][id], para: pos[lg][id], modo: 'parado' });
     }
-    for (const [id, v] of Object.entries(c.rosto ?? {})) if (ehPersonagem(id, onde) && nome('expressão', v, EXPRESSOES, onde)) P[id].rostos.push({ t: Math.max(0, C.t0 - 0.13), expressao: v! });  // já pronto no corte
+    for (const [id, v] of Object.entries(c.rosto ?? {})) if (ehPersonagem(id, onde) && nome('expressão', v, EXPRESSOES, onde)) P[id].rostos.push({ t: C.t0, expressao: v!, fixo: true });  // troca no quadro do corte, nunca antes (senão aparece na cena anterior)
     for (const [id, v] of Object.entries(c.pose ?? {})) if (ehPersonagem(id, onde) && nome('pose', v, POSES, onde)) P[id].poses.push({ t: C.t0, pose: v! });
     for (const [id, v] of Object.entries(c.olha ?? {})) if (ehPersonagem(id, onde)) P[id].olhares.push({ t: C.t0, alvo: v! });
     for (const [id, v] of Object.entries(c.segura ?? {})) if (ehPersonagem(id, onde) && (v === null || nome('objeto', v, OBJETOS, onde))) P[id].segura.push({ t: C.t0, objeto: v ?? null, mao: 'dir', aceso: v ? !!getObjeto(v).luz : false });
@@ -210,7 +210,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     const onde = `batida ${k + 1} (${textoAncora(b.em)})`;
     const t = T(b.em, onde); if (t == null) continue;
     const C = cenaEm(t);
-    for (const [id, v] of Object.entries(b.rosto ?? {})) if (ehPersonagem(id, onde) && nome('expressão', v, EXPRESSOES, onde)) P[id].rostos.push({ t, expressao: v! });
+    for (const [id, v] of Object.entries(b.rosto ?? {})) if (ehPersonagem(id, onde) && nome('expressão', v, EXPRESSOES, onde)) P[id].rostos.push({ t, expressao: v!, fixo: /^chamuscado/.test(v!) });
     for (const [id, v] of Object.entries(b.pose ?? {})) if (ehPersonagem(id, onde) && nome('pose', v, POSES, onde)) P[id].poses.push({ t, pose: v! });
     for (const [id, v] of Object.entries(b.extra ?? {})) if (ehPersonagem(id, onde) && nome('extra', v, EXTRAS, onde)) P[id].extras.push({ t, t1: Math.min(C.t1, t + 2.2), extra: v! });
     for (const [id, v] of Object.entries(b.olha ?? {})) if (ehPersonagem(id, onde)) P[id].olhares.push({ t, alvo: v! });
@@ -261,14 +261,14 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
         for (const dt of GOLPES[a].tempos) eventos.push({ t: t + dt, tipo: 'fx', valor: GOLPES[a].fx, pos: ponto, ancora: textoAncora(b.em) });
       }
     }
-    for (const [oid, mv] of Object.entries(b.move ?? {})) {
+    for (const [oid, mv0] of Object.entries(b.move ?? {})) for (const mv of Array.isArray(mv0) ? mv0 : [mv0]) {
       const reg = [...objetosCena].reverse().find(o => o.id === oid && o.lugar === C.lugar && o.t0 <= t);
       const m = mv.para ? resolveMarca(C.lugar, mv.para, onde) : reg?.marca;
       if (!reg || !m) { R.erros.push(`${onde}: move "${oid}" precisa de objeto da cena e marca válida`); continue; }
       const L = getLugar(C.lugar); const dur = mv.dur ?? 0.8;
       const ult = reg.mov?.length ? reg.mov[reg.mov.length - 1] : null;
       const de = ult ? ult.para : reg.pos;
-      (reg.mov ??= []).push({ t0: t, t1: t + dur, de, para: noChao(L, [m[0] + (mv.desloca?.[0] ?? 0), m[1] + (mv.desloca?.[1] ?? 0)], mv.sobe ?? 0), arco: mv.arco ?? 0.6 });
+      (reg.mov ??= []).push({ t0: t + (mv.espera ?? 0), t1: t + (mv.espera ?? 0) + dur, de, para: noChao(L, [m[0] + (mv.desloca?.[0] ?? 0), m[1] + (mv.desloca?.[1] ?? 0)], mv.sobe ?? 0), arco: mv.arco ?? 0.6 });
     }
     if (b.balanca) {
       const reg = [...objetosCena].reverse().find(o => o.id === b.balanca && o.lugar === C.lugar && o.t0 <= t);
@@ -333,6 +333,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     }
     pp.rostos.sort((a, b) => a.t - b.t);
     for (const k of ['poses', 'gestos', 'olhares', 'segura', 'acoes', 'extras', 'falas'] as const) (pp[k] as { t?: number; t0?: number }[]).sort((a, b) => (a.t ?? a.t0!) - (b.t ?? b.t0!));
+    { const fg = pp.extras.filter(x => x.extra === 'cabelo-fogo'); for (let i = 1; i < fg.length; i++) if (fg[i].t - fg[i - 1].t1 < 0.1 && fg[i].t >= fg[i - 1].t1) fg[i - 1].t1 = fg[i].t; }  // fogo contínuo através de um corte
   }
 
   // ── plano parcial ──

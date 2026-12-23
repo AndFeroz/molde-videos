@@ -303,7 +303,7 @@ function pontual(p: Estado['efeitos']['pontuais'][number], e: Estado, L: Lugar, 
 
 /** recipiente de água virado de boca para baixo (gesto "derrama"): jato até a cabeça, respingo no cabelo e gotas escorrendo */
 function aguaNaCabeca(e: Estado, out: Cartao[]) {
-  for (const o of e.objetos) {
+  for (const o of e.objetos ?? []) {
     if (!o.preso || o.tipo !== 'galao' || !o.ponta) continue;
     const ep = e.personagens.find(p => p.id === o.preso); if (!ep || ep.gesto !== 'derrama') continue;
     const vazao = ss(0.15, 0.55, (o.pos[1] - o.ponta[1]) / 0.4); if (vazao <= 0) continue;

@@ -15,7 +15,7 @@ const tralha = (n: number, tipo: 'barril' | 'caixa' | 'saco', x: number, giro = 
 const fundo = { f1: tralha(1, 'barril', 1.1), f2: tralha(2, 'caixa', 1.0, 4), f3: tralha(3, 'caixa', 0.85, -4), f4: tralha(3, 'saco', 1.5) };
 const luzes = { l1: lamp(1), l2: lamp(2), l3: lamp(3), ...fundo };
 /** a ervilha voa até a janela n; depois cai na calçada */
-const voa = (n: number, x = 0) => ({ para: `mira-${n}`, desloca: [x, 0] as [number, number], sobe: 3.7, dur: 0.22, arco: 0.1 });
+const voa = (n: number, x = 0) => [{ para: `mira-${n}`, desloca: [x, 0] as [number, number], sobe: 3.7, dur: 0.22, arco: 0.1 }, { para: `mira-${n}`, desloca: [x, 0.9] as [number, number], sobe: 0.02, dur: 0.4, arco: 0.2, espera: 0.26 }];
 const caiu = (n: number, x = 0) => ({ para: `mira-${n}`, desloca: [x, 0.9] as [number, number], sobe: 0.02, dur: 0.4, arco: 0.2 });
 
 export default historia({
@@ -48,7 +48,7 @@ export default historia({
     { de: 'and nobody', hora: 'noite', plano: 'medio', foco: ['mary', 'joe'], transicao: 'corte', camera: { lado: 4, dist: 0.98, mira: 0.6 }, rosto: { mary: 'contente' } },
     { de: 'And she', hora: 'noite', plano: 'medio', foco: ['mary', 'joe'], transicao: 'corte', fx: ['chuva'], camera: { lado: 0, dist: 1.0 }, tira: ['z', 'e1', 'e2'], quem: { mary: 'atira-2', joe: 'porta-2' }, segura: { mary: null }, olha: { joe: 'mary', mary: 'joe' }, rosto: { mary: 'contente', joe: 'contente' }, pose: { mary: 'parado' } },
     { de: 'in the rain', hora: 'noite', plano: 'medio', foco: 'mary', transicao: 'corte', fx: ['chuva'], camera: { lado: 6, dist: 1.35, mira: 0.7 }, sai: ['joe'], quem: { mary: ['atira-1', 'atira-3'] }, rosto: { mary: 'cansado' } },
-    { de: 'Thousands', hora: 'manha', plano: 'medio', foco: ['joe', 'ruth', 'ned', 'bill'], transicao: 'corte', camera: { lado: 0, dist: 0.8, mira: 0.6 }, sai: ['mary', 'menino'], quem: { joe: 'centro', ned: 'porta-2', bill: 'direita', ruth: 'porta-3' }, segura: { joe: 'martelo', ned: 'pa', bill: 'balde' }, rosto: { joe: 'feliz', ned: 'feliz', bill: 'feliz', ruth: 'feliz' } },
+    { de: 'Thousands', hora: 'manha', plano: 'medio', foco: ['joe', 'ruth', 'ned', 'bill'], transicao: 'corte', camera: { lado: 0, dist: 0.9, mira: 0.6 }, olha: { joe: 'camera', ned: 'camera', bill: 'camera', ruth: 'camera' }, sai: ['mary', 'menino'], quem: { joe: 'centro', ned: 'porta-2', bill: 'direita', ruth: 'porta-3' }, segura: { joe: 'martelo', ned: 'pa', bill: 'balde' }, rosto: { joe: 'feliz', ned: 'feliz', bill: 'feliz', ruth: 'feliz' } },
     { de: "But here's", lugar: 'interior-casa', hora: 'noite', plano: 'medio', foco: 'marca:na-cabeceira', rostoFixo: true, transicao: 'corte', camera: { lado: 10, dist: 1.0, mira: -0.45 }, sai: ['joe', 'ned', 'bill', 'menino', 'ruth'], quem: { mary: 'na-cama' }, segura: { mary: null }, olha: { mary: 'camera' }, rosto: { mary: 'sonolento' } },
     { de: 'In some', lugar: 'beco', hora: 'noite', plano: 'medio', foco: ['bill', 'mary'], transicao: 'corte', camera: { lado: 0, dist: 0.92, mira: 0.75 }, objetos: { vd1: vid(1), vd3: vid(3), ...luzes, z: tubo(2), e1: erv(2), e2: erv(2) }, quem: { bill: 'atira-2', mary: 'quarto-2' }, segura: { mary: null, bill: null }, olha: { bill: 'marca:olhar-2', mary: 'camera' }, rosto: { bill: 'focado', mary: 'sonolento' }, pose: { bill: 'sopra-tubo' } },
     { de: 'And who', hora: 'noite', plano: 'medio', foco: 'bill', transicao: 'corte', camera: { lado: -8, dist: 1.25, mira: 0.3 }, tira: ['z', 'e1', 'e2'], sai: ['mary'], quem: { bill: 'centro' }, segura: { bill: 'tubo' }, olha: { bill: 'camera' }, rosto: { bill: 'nervoso' }, pose: { bill: 'parado' } },
@@ -57,18 +57,18 @@ export default historia({
   ],
   batidas: [
     { em: 'shoots', move: { e1: voa(2) }, som: 'pop' },
-    { em: 'windows', move: { e1: caiu(2), e2: voa(2, 0.25) }, som: ['vidro', 'tic'] },
-    { em: ['morning', 1], move: { e2: caiu(2, 0.25), e3: voa(2, -0.25) }, som: 'pop' },
-    { em: ['pay', 1], move: { e3: caiu(2, -0.25) }, som: 'moeda' },
+    { em: 'windows', move: { e2: voa(2, 0.25) }, som: ['vidro', 'tic'] },
+    { em: ['morning', 1], move: { e3: voa(2, -0.25) }, som: 'pop' },
+    { em: ['pay', 1], som: 'moeda' },
     { em: ['clock', 1], gesto: { ned: 'mostra' }, som: 'tic' },
     { em: 'much', gesto: { joe: 'ombros' }, rosto: { joe: 'desanimado' } },
     { em: ['three', 1], extra: { mary: 'lagrima' }, som: 'tic' },
     { em: 'grabs', segura: { mary: 'tubo' }, rosto: { mary: 'determinado' }, som: 'whoosh' },
     { em: ['peas', 1], acao: { mary: 'pega' }, som: 'tic' },
     { em: 'fires', move: { e1: voa(2) }, som: 'pop' },
-    { em: ['Tink', 1], move: { e1: caiu(2), e2: voa(2, 0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
-    { em: ['Tink', 2], move: { e2: caiu(2, 0.25), e3: voa(2, -0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
-    { em: ['Tink', 3], move: { e3: caiu(2, -0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
+    { em: ['Tink', 1], move: { e2: voa(2, 0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
+    { em: ['Tink', 2], move: { e3: voa(2, -0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
+    { em: ['Tink', 3], som: ['vidro', 'tic'], tremida: 0.1 },
     { em: ['Tink', 2], acao: { joe: 'cai' } },
     { em: 'falls', rosto: { joe: 'apavorado' }, som: 'grito' },
     { em: 'bed', som: 'queda', tremida: 0.3 },
@@ -77,7 +77,7 @@ export default historia({
     { em: 'waves', gesto: { joe: 'acena-esq', mary: 'positivo' }, rosto: { mary: 'contente' } },
     { em: 'No', gesto: { mary: 'nega' } },
     { em: 'More', move: { e1: voa(3) }, som: 'pop' },
-    { em: ['peas', 2], move: { e1: caiu(3), e2: voa(3, 0.1) }, rosto: { ruth: 'chocado' }, extra: { ruth: 'estrelas' }, fx: 'estrelas:ruth', som: ['tic', 'pulo'] },
+    { em: ['peas', 2], move: { e2: voa(3, 0.1) }, rosto: { ruth: 'chocado' }, extra: { ruth: 'estrelas' }, fx: 'estrelas:ruth', som: ['tic', 'pulo'] },
     { em: ['peas', 3], gesto: { menino: 'ombros' } },
     { em: 'bang', acao: { menino: 'bate:porta-2' }, som: 'batida' },
     { em: 'banging', acao: { menino: 'bate:porta-2' }, som: ['batida', 'boom'], tremida: 0.3 },
@@ -85,7 +85,7 @@ export default historia({
     { em: 'free', rosto: { ned: 'radiante', joe: 'radiante', ruth: 'radiante' }, gesto: { ned: 'acena', joe: 'positivo', ruth: 'acena' } },
     { em: 'terrible', gesto: { mary: 'nega' }, som: 'wahwah' },
     { em: 'message', move: { e1: voa(2) }, som: 'pop' },
-    { em: ['One', 2], move: { e1: caiu(2) }, rosto: { joe: 'atento' }, extra: { joe: 'exclamacao' }, som: 'ding' },
+    { em: ['One', 2], rosto: { joe: 'atento' }, extra: { joe: 'exclamacao' }, som: 'ding' },
     { em: 'customer', gesto: { joe: 'positivo' }, rosto: { joe: 'contente' } },
     { em: ['And she', 1], segura: { joe: 'medalha' } },
     { em: 'pennies', fx: 'brilho:joe', acao: { joe: 'entrega:mary' }, gesto: { mary: 'mostra' }, som: 'moeda' },
@@ -94,7 +94,7 @@ export default historia({
     { em: "But here's", acao: { mary: 'cai' }, som: 'queda' },
     { em: 'In some', acao: { mary: 'levanta' } },
     { em: ['another', 1], move: { e1: voa(2) }, som: 'pop' },
-    { em: 'upper', move: { e1: caiu(2) }, rosto: { mary: 'chocado' }, extra: { mary: 'estrelas' }, som: ['tic', 'pulo'] },
+    { em: 'upper', rosto: { mary: 'chocado' }, extra: { mary: 'estrelas' }, som: ['tic', 'pulo'] },
     { em: 'him', gesto: { bill: 'coca-cabeca' }, extra: { bill: 'interrogacao' } },
     { em: ['Nobody', 2], gesto: { bill: 'ombros' }, som: 'wahwah' },
     { em: 'slept', acao: { bill: 'cai' }, som: 'queda' },

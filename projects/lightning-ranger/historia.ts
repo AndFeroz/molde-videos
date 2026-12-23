@@ -64,7 +64,7 @@ export default historia({
     { em: 'outruns', som: 'whoosh' },
     { em: 'proud', move: vai(0.05, 1.0), gesto: { roy: 'positivo' } },
     { em: 'Boom', fx: 'raio-curto:roy', som: ['trovao', 'boom'], extra: { roy: 'cabelo-fogo' }, rosto: { roy: 'chamuscado' }, flash: true, tremida: 0.5 },
-    { em: 'Again', rosto: { roy: 'chamuscado-bravo' }, gesto: { roy: 'ombros' } },
+    { em: 'Again', rosto: { roy: 'chamuscado-bravo' }, gesto: { roy: 'ombros' }, extra: { roy: 'cabelo-fogo' } },
     { em: 'Good', extra: { roy: 'cabelo-fogo' } },
     { em: 'thing', gesto: { roy: 'derrama' } },
     { em: 'packed', som: 'agua' },
@@ -83,6 +83,6 @@ export default historia({
     { em: 'clothes', gesto: { roy: 'mostra' } },
     { em: 'Oh,', move: vai(0.05, 0.9, 2.1, -0.2), som: 'vento' },
     { em: 'tried', rosto: { roy: 'desanimado' } },
-    { em: ['inside.', 2], fx: 'raio-baixo:roy', som: ['trovao', 'boom'], extra: { roy: 'cabelo-fogo' }, rosto: { roy: 'chamuscado', esposa: 'chocado' }, tremida: 0.4 },
+    { em: ['inside.', 2], fx: 'raio-baixo:roy', som: ['trovao', 'boom'], extra: { roy: 'cabelo-fogo' }, rosto: { roy: 'chamuscado', esposa: 'chamuscado' }, tremida: 0.4 },
   ],
 });

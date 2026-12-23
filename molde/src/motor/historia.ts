@@ -11,6 +11,8 @@ import type { NomeClima, NomeSom } from './som/catalogo';
 export type { Ancora };
 export type ComAlvo<N extends string> = N | `${N}:${string}`;
 
+/** movimento de objeto; uma lista encadeia movimentos (espera = segundos depois da palavra) */
+export interface MovObj { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number; espera?: number }
 export interface VisualEntrada {
   corpo: NomeCorpo; roupa?: NomeRoupa; chapeu?: NomeChapeu; cabelo?: NomeCabelo;
   bigode?: boolean; barba?: boolean; oculos?: boolean; pele?: string;
@@ -58,7 +60,7 @@ export interface BatidaEntrada<E extends string> {
   /** efeito pontual: "explosao" (no foco) ou "explosao:<personagem|marca>" */
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];
   /** objeto da cena que se move: voa/é carregado até a marca (arco = altura do pulo em m) */
-  move?: Record<string, { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number }>;
+  move?: Record<string, MovObj | MovObj[]>;
   /** balança um objeto pendurado (sino) a partir desta palavra */
   balanca?: string;
   flash?: boolean;

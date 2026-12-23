@@ -20,7 +20,7 @@ export function rostoEm(pp: PlanoPersonagem, t: number): EstadoRosto {
   const q = quadroDe(t);
   let nome = 'neutro', troca = -999;
   for (const r of pp.rostos) {
-    const qt = quadroDe(r.t) - ADIANTA_EXPR;
+    const qt = r.fixo ? Math.ceil(r.t * FPS - 1e-6) : quadroDe(r.t) - ADIANTA_EXPR;
     if (qt <= q) { nome = r.expressao; troca = qt; } else break;
   }
   const dados = (EXPRESSOES as Record<string, DadosExpressao>)[nome] ?? EXPRESSOES.neutro;
@@ -33,7 +33,7 @@ export function piscadaEm(pp: PlanoPersonagem, t: number): number {
   const curva = (d: number) => (d === 0 || d === 3 ? 0.55 : d === 1 || d === 2 ? 1 : 0);
   let v = 0;
   for (const r of pp.rostos) {
-    const qt = quadroDe(r.t) - ADIANTA_EXPR; const d = q - (qt - 2);
+    const qt = r.fixo ? Math.ceil(r.t * FPS - 1e-6) : quadroDe(r.t) - ADIANTA_EXPR; const d = q - (qt - 2);
     if (d >= 0 && d < 4) v = Math.max(v, curva(d));
     if (qt - 2 > q) break;
   }
