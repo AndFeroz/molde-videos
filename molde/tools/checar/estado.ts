@@ -81,7 +81,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
     }
     // plano aéreo do fogo (foco só em marca, com chamas): o fogo é o assunto, não é cenário vazio
     const planoDoFogo = !!tm && tm.foco.length > 0 && tm.foco.every(f => f.startsWith('marca:')) && e.efeitos.chamas.length > 0;
-    if (e.personagens.length && !planoDoFogo && !(tm?.foco.length && tm.foco.every(f => f.startsWith('objeto:'))) && !e.personagens.some(p => { const q2 = projetar(c, p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
+    if (e.personagens.length && !planoDoFogo && !(tm?.foco.length && tm.foco.every(f => f.startsWith('objeto:'))) && !e.personagens.some(p => { const deitado = Math.abs((p.desenho as { giro?: number }).giro ?? 0) > 0.8; const g = (p.desenho as { giro?: number }).giro ?? 0, dx = c.pos[0] - p.pos[0], dz = c.pos[2] - p.pos[2], n = Math.hypot(dx, dz) || 1; const q2 = projetar(c, deitado ? [p.pos[0] - Math.sign(g) * dz / n, p.pos[1] + 0.2, p.pos[2] + Math.sign(g) * dx / n] : p.cabeca); return !!q2 && q2[0] > 0 && q2[0] < 1 && q2[1] > 0 && q2[1] < 1; })) marca(q, 'cena-vazia', 'nenhum personagem no quadro');
     if (c.dof) comDof++;
     // personagens
     for (const p of e.personagens) {

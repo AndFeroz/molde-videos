@@ -458,6 +458,16 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
     }
   }
 
+  // despejar na própria cabeça: o objeto vai para cima da cabeça, de boca para baixo (o jato sai dele: efeitos/particulas)
+  if (segura && gestoAtivo(pp, t)?.nome === 'derrama') {
+    const w = gestoUsa(pp, t, segura.mao); const b = bracos[segura.mao]; const k = ladoMao(segura.mao);
+    const alvo = v3.add(cabB, [0.12 * HH, k * 0.72 * HH, 0.9 * HH]);
+    const [Ei] = ik3(b.S, alvo, M.braco1, M.braco2, [-0.1, k, 0.1]);
+    b.E = v3.lerp(b.E, Ei, w); b.H = v3.lerp(b.H, alvo, w);
+    const a = 2.25 * w;   // gira pelo lado de fora: nunca passa pelo rosto
+    b.eixo = v3.norm([0, -k * Math.sin(a), Math.cos(a)]);
+  }
+
   // pés (mundo) e pernas
   let pes = loc.pes.map(p => [...p] as Vec3) as [Vec3, Vec3];
   let apoio: [boolean, boolean] = [...loc.apoio] as [boolean, boolean];

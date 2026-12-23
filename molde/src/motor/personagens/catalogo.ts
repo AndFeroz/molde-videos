@@ -265,6 +265,7 @@ export const POSES = {
   'punhos-cerrados': { dir: B(0.15, 0.3, 0.7, 1), esq: B(0.15, 0.3, 0.7, 1), incF: 0.1, ombros: 0.04 },
   relaxado: { dir: B(0.02, 0.1, 0.1), esq: B(0.1, 0.95, 0.1, 1, -0.75), incL: 0.05, cabL: -0.06 },
   'maos-no-bolso': { dir: B(0.0, 0.22, 0.25, 1, -0.25), esq: B(0.0, 0.22, 0.25, 1, -0.25), ombros: 0.02 },
+  'sopra-tubo': { dir: B(1.25, -0.1, 1.0, 1, -0.5), esq: B(1.1, 0.0, 1.3, 1, -0.6), incF: 0.04, cabF: -0.06 },
   'braco-levantado': { dir: B(2.9, 0.2, 0.1, 1), esq: BRACO_SOLTO },
   agachado: { agacha: 0.45, incF: 0.35, dir: B(0.6, 0.2, 0.5), esq: B(0.6, 0.2, 0.5) },
   // luto/respeito: cabeça baixa, mãos cruzadas na frente

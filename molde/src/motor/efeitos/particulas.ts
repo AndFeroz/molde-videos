@@ -301,6 +301,24 @@ function pontual(p: Estado['efeitos']['pontuais'][number], e: Estado, L: Lugar, 
   }
 }
 
+/** recipiente de água virado de boca para baixo (gesto "derrama"): jato até a cabeça, respingo no cabelo e gotas escorrendo */
+function aguaNaCabeca(e: Estado, out: Cartao[]) {
+  for (const o of e.objetos) {
+    if (!o.preso || o.tipo !== 'galao' || !o.ponta) continue;
+    const ep = e.personagens.find(p => p.id === o.preso); if (!ep || ep.gesto !== 'derrama') continue;
+    const vazao = ss(0.15, 0.55, (o.pos[1] - o.ponta[1]) / 0.4); if (vazao <= 0) continue;
+    const cam = v3.norm(v3.sub(e.camera.pos, ep.cabeca)); const frente = v3.mul(cam, 0.12);
+    const topo = v3.add(ep.cabeca, v3.add([0, 0.2, 0], frente)); const boca = v3.add(o.ponta, frente);
+    const dir = v3.norm(v3.cross(v3.mul(cam, -1), [0, 1, 0])); const d = v3.sub(topo, boca); const c = Math.hypot(...d);
+    for (const [larg, cor] of [[0.15, C.agua], [0.06, C.branco]] as const) out.push(novo({ pos: v3.mul(v3.add(boca, topo), 0.5), dir: d, tam: larg * vazao, estica: (c * 0.6) / (larg * vazao), cor, emissao: 1, alfa: 1, forma: FORMA.risco }));
+    for (let j = 0; j < 16; j++) {   // respinga do alto da cabeça e cai pelos lados
+      const u = (e.t * 1.7 + rnd(j * 7)) % 1; const lado = j % 2 ? 1 : -1; const v = 0.55 + 0.75 * rnd(j + 3); const a = u * 0.6;
+      const pos = v3.add(topo, v3.add(v3.mul(dir, lado * v * a), [0, (1.2 + rnd(j)) * a - 4.9 * a * a, 0]));
+      out.push(novo({ pos, dir: v3.add(v3.mul(dir, lado * v), [0, 1.2 + rnd(j) - 9.8 * a, 0]), tam: 0.05 * vazao, estica: 1.5, cor: C.agua, emissao: 1, alfa: 1 - ss(0.75, 1, u), forma: FORMA.gota, contorno: 1 }));
+    }
+  }
+}
+
 /** todos os cartões 2D de efeito do quadro (puro) */
 export function cartoesEm(plano: Plano, e: Estado, L: Lugar): Cartao[] {
   const out: Cartao[] = [];
@@ -315,6 +333,7 @@ export function cartoesEm(plano: Plano, e: Estado, L: Lugar): Cartao[] {
     else if (nome === 'fumaca' && alvo) colunaFumaca(e, L, alvo, out);
   }
   for (const p of e.efeitos.pontuais) pontual(p, e, L, out);
+  aguaNaCabeca(e, out);
   if (out.length > MAX_CARTOES) out.length = MAX_CARTOES;
   return out;
 }

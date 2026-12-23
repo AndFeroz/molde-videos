@@ -21,6 +21,8 @@ export interface Relatorio { erros: string[]; avisos: string[] }
 export class ErroCompilar extends Error { constructor(public relatorio: Relatorio) { super(relatorio.erros.join('\n')); } }
 
 const VELOC = { anda: 1.35, corre: 3.6 };
+/** do gesto "derrama" até a água encostar no cabelo (s) */
+const ATRASO_AGUA = 0.15;
 /** golpes das ações de ferramenta: instante de cada contato (s depois da palavra) e o efeito no ponto */
 const GOLPES: Record<string, { tempos: number[]; fx: string }> = { cava: { tempos: [0.22, 0.72, 1.22], fx: 'poeira' }, martela: { tempos: [0.14, 0.56, 0.98], fx: 'estrelas' } };
 const ACAO_SOM: Record<string, string> = { 'encosta-tocha': 'acende', bate: 'batida', pula: 'pulo', cai: 'queda', entrega: 'whoosh', pega: 'pop' };
@@ -287,6 +289,13 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     if (b.tremida) eventos.push({ t, tipo: 'tremida', valor: 'impacto', forca: b.tremida, ancora: textoAncora(b.em) });
     for (const s of b.som == null ? [] : Array.isArray(b.som) ? b.som : [b.som]) if (nome('som', s, SONS, onde)) eventos.push({ t, tipo: 'som', valor: s, ancora: textoAncora(b.em) });
     if (b.evento) eventos.push({ t, tipo: 'evento', valor: b.evento, ancora: textoAncora(b.em) });
+  }
+  // água na cabeça apaga o cabelo em chamas no instante em que o jato encosta; sobra fumaça
+  for (const p of Object.values(P)) for (const g of p.gestos.filter(g => g.gesto === 'derrama')) {
+    const toca = g.t + ATRASO_AGUA;
+    for (const x of p.extras.filter(x => x.extra === 'cabelo-fogo' && x.t < toca && x.t1 > toca)) {
+      p.extras.push({ t: toca, t1: Math.max(x.t1, toca + 1.4), extra: 'fumaca' }); x.t1 = toca;
+    }
   }
   // objeto que acompanha alguém (com): amostra a caminhada dele a 15 Hz e vira trechos de movimento
   for (const s of seguem) {
