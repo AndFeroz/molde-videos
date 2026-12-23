@@ -58,3 +58,7 @@
 - (22/12) `anda:`/`corre:`/`salta:` numa batida não apaga mais as marcas explícitas das cenas seguintes.
 - (22/12) Foco em `marca:` perto de mastro/prédio afasta a câmera para caber o prédio inteiro: para chão, use só o personagem.
 - (22/12) Na virada, mostre quem fala; não corte para a nuca de outro personagem.
+- (22/12) Corte que muda a pessoa de lugar: o pé ficava preso no lugar antigo (perna virava vara). Corrigido no motor, e o checar acusa `perna-esticada`.
+- (22/12) `fx: ['neve']` agora vale em lugar interior: neva só lá fora, visto pela janela.
+- (22/12) Trecho ruim num vídeo já bom: `npm run remendo <nome> -- --de Q --ate Q` refaz só esses quadros (1 a 2 min) e mantém o som. Use os limites das cenas.
+- (22/12) Câmera com `lado` grande no navio sai do convés e mostra o casco: fique entre -25 e 25 perto da amurada.
