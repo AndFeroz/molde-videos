@@ -280,6 +280,7 @@ export const GESTOS = {
   aponta: { alvo: { dir: B(1.25, 0.95, 0.05, 1), cabF: -0.04, incF: 0.04 }, segura: 0.8 },
   'aponta-cima': { alvo: { dir: B(2.7, 0.25, 0.05, 1), cabF: -0.15 }, segura: 0.7 },
   acena: { alvo: { dir: B(2.5, 0.55, 0.7), cabL: 0.08 }, segura: 0.9, repete: 3, vai: 0.35 },
+  'acena-esq': { alvo: { esq: B(2.5, 0.55, 0.7), cabL: -0.08 }, segura: 0.9, repete: 3, vai: 0.35 },
   'levanta-mao': { alvo: { dir: B(2.9, 0.15, 0.15), cabF: -0.05 }, segura: 0.8 },
   ombros: { alvo: { dir: B(0.3, 0.6, 1.4, 0, 0.9), esq: B(0.3, 0.6, 1.4, 0, 0.9), ombros: 0.08, cabL: 0.14 }, segura: 0.5 },
   'coca-cabeca': { alvo: { dir: B(0.9, 1.1, 1.75, 1, -0.9), cabL: -0.12, cabF: 0.05 }, segura: 0.9, repete: 3, vai: 0.12 },

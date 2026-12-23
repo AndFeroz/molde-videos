@@ -287,7 +287,7 @@ function pontual(p: Estado['efeitos']['pontuais'][number], e: Estado, L: Lugar, 
       for (let j = 0; j < N; j++) seg(pts[j], pts[j + 1], 0.17 * k, C.expAmarelo, 1.5);
       for (let j = 0; j < N; j++) seg(pts[j], pts[j + 1], 0.07 * k, C.branco, 1.9);
       if (!curto) for (const j of [2, 4]) { const a = pts[j], b = v3.add(a, v3.add(v3.mul(dir, (j % 4 ? 1 : -1) * 1.1), [0, -1.1, 0])); seg(a, b, 0.1 * k, C.expAmarelo, 1.5); }
-      out.push(novo({ pos: base, tam: 0.55 * k * easeBack(clamp(u / 0.15)) * (1 - ss(0.4, 0.8, u)), cor: C.expAmarelo, emissao: 1.2, forma: FORMA.explosao, contorno: 1, giro: rnd(sem) * 6.28, alfa: 1 }));
+      out.push(novo({ pos: v3.add(base, v3.mul(fwd, 0.3)), tam: 0.55 * k * easeBack(clamp(u / 0.15)) * (1 - ss(0.4, 0.8, u)), cor: C.expAmarelo, emissao: 1.2, forma: FORMA.explosao, contorno: 1, giro: rnd(sem) * 6.28, alfa: 1 }));
       break;
     }
     case 'velocidade': {

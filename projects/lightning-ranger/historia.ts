@@ -19,7 +19,7 @@ export default historia({
   cenas: [
     { de: ['Lightning', 1], lugar: 'estrada', hora: 'tarde', plano: 'medio', foco: 'roy', camera: { lado: 8, dist: 1.36, mira: 0.8 }, objetos: { feno: { tipo: 'fardo-feno', em: 'centro', desloca: [-3.1, -5.2], giro: 25 }, cx: { tipo: 'caixa', em: 'centro', desloca: [3.0, -5.5], giro: 20 }, nv: nuvem('centro') }, quem: { roy: 'centro' }, segura: { roy: 'galao' }, olha: { roy: 'camera' }, rosto: { roy: 'apavorado' } },
     { de: 'You see', hora: 'manha', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', tira: ['nv'], camera: { lado: 4, dist: 0.9, mira: 0.8 }, objetos: { nv: nuvem('centro', 1.5, -1.8) }, quem: { roy: 'centro' }, segura: { roy: null }, olha: { roy: 'camera' }, rosto: { roy: 'orgulhoso' } },
-    { de: 'The first', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:torre'], transicao: 'corte', camera: { lado: 0, dist: 0.75 }, tira: ['nv'], objetos: { torre: { tipo: 'torre-vigia', em: 'fundo', desloca: [0.4, -4] } }, quem: { roy: ['fundo', 'meio', 'corre'] }, olha: { roy: 'frente' }, rosto: { roy: 'apavorado' } },
+    { de: 'The first', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:torre'], transicao: 'corte', camera: { lado: 0, dist: 0.78 }, tira: ['nv'], objetos: { torre: { tipo: 'torre-vigia', em: 'fundo', desloca: [0.4, -4] } }, quem: { roy: ['fundo', 'meio', 'corre'] }, olha: { roy: 'frente' }, rosto: { roy: 'apavorado' } },
     { de: 'The next', hora: 'tarde', plano: 'medio', foco: ['roy', 'objeto:carro'], transicao: 'corte', camera: { lado: 14, dist: 1.75, mira: 0.7 }, tira: ['torre'], objetos: { carro: { tipo: 'camionete', em: 'centro', giro: 90 } }, quem: { roy: 'centro' }, olha: { roy: 'camera' }, rosto: { roy: 'contente' } },
     { de: 'Then it gets', lugar: 'vila', hora: 'manha', plano: 'medio', foco: ['roy', 'objeto:nv'], transicao: 'corte', camera: { lado: 6, dist: 0.85, mira: 0.7 }, objetos: { barr: { tipo: 'barril', em: 'casa', desloca: [-1.6, -1.7], giro: 0 }, sc: { tipo: 'saco', em: 'casa', desloca: [-2.3, -1.5], giro: 20 }, nv: nuvem('casa', 2.6) }, quem: { roy: 'casa' }, segura: { roy: 'xicara' }, olha: { roy: 'camera' }, rosto: { roy: 'contente' } },
     { de: 'Fine', lugar: 'interior-casa', hora: 'tarde', plano: 'medio', foco: 'roy', transicao: 'corte', camera: { lado: -6, dist: 1.35, mira: 0.3 }, quem: { roy: ['porta', 'direita'] }, segura: { roy: null }, rosto: { roy: 'irritado' } },
@@ -77,7 +77,7 @@ export default historia({
     { em: 'wet', fx: 'respingo:menino', acao: { menino: 'comemora' }, rosto: { menino: 'gargalhada' } },
     { em: 'laundry', gesto: { esposa: 'mostra' } },
     { em: 'rolls', move: vai(1.0, 0.8), som: 'trovao' },
-    { em: 'misses', move: vai(1.5, 0.5, 2.75, -1.95), gesto: { roy: 'recua' } },
+    { em: 'misses', move: vai(2.3, 0.5, 2.75, -1.95), gesto: { roy: 'recua' } },
     { em: 'hits', fx: 'raio-curto:esposa', som: ['trovao', 'boom'], rosto: { esposa: 'chamuscado', roy: 'chocado' }, extra: { esposa: 'cabelo-fogo' }, flash: true, tremida: 0.5 },
     { em: 'survives', gesto: { esposa: 'sacode-punho' } },
     { em: 'clothes', gesto: { roy: 'mostra' } },
