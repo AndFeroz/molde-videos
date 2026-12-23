@@ -169,6 +169,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
       if (qm < 0) continue; // personagem fora de cena nesse momento
       if (qm === Math.max(0, qw - 12)) continue; // já estava com essa cara: não houve troca
       if (plano.cenas.some(c => c.t0 >= r.t - 0.05 && c.t0 <= r.t + 0.2)) continue; // cara de começo de cena: pronta no corte
+      if (/^chamuscado/.test(r.expressao)) continue; // vem junto do raio (sem antecipação de propósito)
       const antes = qw - qm;
       if (antes < LIMITES.expressaoAntes[0] || antes > LIMITES.expressaoAntes[1]) brutas.push({ q: qw, tipo: antes < LIMITES.expressaoAntes[0] ? 'expressao-atrasada' : 'expressao-adiantada', detalhe: `${pp.id} ${r.expressao}: ${antes} q antes da palavra` });
     }

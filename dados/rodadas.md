@@ -41,3 +41,7 @@ História simples (cientista + caixa-grande + gato + frasco, rua). Portão ok (p
 Agendado: TikTok 23/12 06:06, YouTube 23/12 06:59 (a vaga da noite de 22/12 ficou com o Backfire).
 O que cada versão ensinou: v2 mecanismo do veneno não aparecia; v3 gato cortado na borda; v4 engenhoca pulava em vez de o martelo bater; v5 frasco quebrava antes do suspense; v6 martelo parava no ar e tampa voava sozinha; v7 gato atravessava a borda da caixa (arco baixo); v8 ok.
 Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 57% do tempo, gato pula em pose de sentado. Próxima história: variar lugar e plano.
+## 22/12 noite -> 23/12 madrugada (rodada 20:07 BRT)
+- 3 histórias feitas: lightning-ranger (APROVADO após 5 versões, 2 revisores OK), knocker-upper (reprovado 3x), dancing-plague (reprovado 2x). Só o lightning vai ao ar; os outros 2 ficam para a próxima rodada (ver dados/em-andamento.md).
+- NADA agendado nesta rodada (andre: só o dia seguinte, feito na noite anterior; 23/12 já tinha 3 no TikTok).
+- Lições: troca de rosto antes do corte/raio entrega a piada (agora `fixo`, quadro exato); `--remenda` reaproveita quadros antigos: cobrir TODO o trecho alterado até o fim; tubo/arma presos ao cenário furam o rosto; "cai" de personagem causa quadros vazios; revisor aprova defeitos de 1 quadro só se não forem o ponto central.

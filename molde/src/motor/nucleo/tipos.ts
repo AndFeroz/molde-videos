@@ -88,7 +88,7 @@ export interface PlanoPersonagem {
     /** caminhada em vários trechos (contornando obstáculos): [acelera no início, freia no fim]; padrão [true, true] */
     suave?: [boolean, boolean] }[];
   /** t = instante da PALAVRA (o motor antecipa: a troca acontece 2–4 quadros antes, dentro de uma piscada) */
-  rostos: { t: number; expressao: string; auto?: boolean }[];
+  rostos: { t: number; expressao: string; auto?: boolean; fixo?: boolean }[];
   extras: { t: number; t1: number; extra: string }[];
   poses: { t: number; pose: string }[];
   /** gesto: 5–6 quadros, termina 0–3 quadros ANTES de t */
