@@ -11,19 +11,23 @@
 
 ### `vila` — vila de casinhas em volta de um largo com poço, horta e celeiro
 - hora padrão: `manha` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `poco`, `porta-casa`, `casa`, `celeiro`, `horta`, `carroca`, `estrada`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `poco`, `porta-casa`, `casa`, `varal`, `celeiro`, `horta`, `carroca`, `estrada`
 
 ### `interior-casa` — sala-cozinha de madeira com lareira, mesa, estante e janelas
 - hora padrão: `tarde` · interior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `mesa-a`, `mesa-b`, `tampo-mesa`, `vidro-1`, `vidro-2`, `vidro-3`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `mesa`, `lareira`, `janela`, `porta`, `cama`, `na-cama`, `na-cabeceira`, `chao-cama`, `ao-pe-da-cama`, `estante`, `fora-1`, `fora-2`, `fora-3`, `fora-4`, `junto-janela`, `mesa-a`, `mesa-b`, `tampo-mesa`, `vidro-1`, `vidro-2`, `vidro-3`
 
 ### `praca` — praça calçada com chafariz, igreja ao fundo, feira e bancos
 - hora padrão: `tarde` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `fonte`, `igreja`, `banco`, `barraca`, `poste`, `feira`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `fonte`, `igreja`, `banco`, `barraca`, `poste`, `feira`, `roda-1`, `roda-2`, `roda-3`, `roda-4`, `roda-5`, `roda-6`, `roda-7`, `roda-8`, `santuario`, `santuario-2`, `santuario-3`
 
 ### `mercado` — praça de mercado antiga com palco de tábuas, barracas e igreja ao fundo
 - hora padrão: `tarde` · exterior · centro: `centro`
 - marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `igreja`, `barraca`, `palco-1`, `palco-2`, `palco-3`, `palco-4`, `palco-5`, `palco-6`, `palco-7`, `chao-1`, `chao-2`, `chao-3`, `chao-4`, `musico`, `musico-2`
+
+### `beco` — rua de sobrados de tijolo de frente para a câmera, com janelas de cima que abrem (Londres antiga)
+- hora padrão: `noite` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `longe`, `quarto-1`, `vidro-1`, `mira-1`, `atira-1`, `olhar-1`, `porta-1`, `quarto-2`, `vidro-2`, `mira-2`, `atira-2`, `olhar-2`, `porta-2`, `quarto-3`, `vidro-3`, `mira-3`, `atira-3`, `olhar-3`, `porta-3`
 
 ### `rua` — rua de pedra entre sobrados, com calçadas e postes
 - hora padrão: `tarde` · exterior · centro: `centro`
@@ -39,7 +43,7 @@
 
 ### `estrada` — estrada de terra no interior, entre pastos, cercas e plantações
 - hora padrão: `tarde` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `placa`, `curva`, `carroca`, `arvore`, `longe`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `meio`, `placa`, `curva`, `carroca`, `arvore`, `longe`
 
 ### `navio` — convés de um veleiro em alto-mar, com mastros, velas, cabine e pórtico do sino
 - hora padrão: `manha` · exterior · centro: `centro`
@@ -114,6 +118,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `punhos-cerrados` |  |
 | `relaxado` |  |
 | `maos-no-bolso` |  |
+| `sopra-tubo` |  |
 | `braco-levantado` |  |
 | `agachado` |  |
 | `cabeca-baixa` |  |
@@ -127,6 +132,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `aponta` |  |
 | `aponta-cima` |  |
 | `acena` |  |
+| `acena-esq` |  |
 | `levanta-mao` |  |
 | `ombros` |  |
 | `coca-cabeca` |  |
@@ -207,6 +213,9 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
 | `gato-fantasma` | 0.30×0.62×0.45 |  | gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar) |
 | `engenhoca` | 0.62×0.75×0.30 |  | engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m) |
+| `engenhoca-meio` | 0.62×0.75×0.30 |  | a engenhoca com o martelo no meio da descida (quadro de passagem) |
+| `engenhoca-ameaca` | 0.62×0.75×0.30 |  | a engenhoca com o martelo encostado no frasco inteiro (engenhoca → meio → ameaca com `atraso` para o martelo bater de leve) |
+| `tampa-caixa` | 1.50×0.12×1.16 |  | tampa da caixa-grande: mesma escala da caixa, sobe = 1.25 x escala para fechar |
 | `engenhoca-disparada` | 0.62×0.75×0.30 |  | a engenhoca depois do disparo: martelo caído e frasco quebrado com poça (troque com a engenhoca na palavra da batida) |
 | `lousa-atomo` | 1.10×1.75×0.40 |  | lousa verde em cavalete com um átomo desenhado e duas setas opostas (dois estados ao mesmo tempo), 1,75 m |
 | `trem` | 2.60×3.80×9.00 |  | locomotiva a vapor preta e vermelha com chaminé, cabine e vagão de carvão (9 m; para a fumaça use fx fumaca na mesma marca) |
@@ -222,9 +231,14 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `sino-navio` | 0.60×0.70×0.60 |  | sino GRANDE de latão pendurado (0,6 m); a origem é o eixo no alto: use em navio na marca sino com alto 2.3 e batida balanca |
 | `navio` | 9.60×14.00×24.90 |  | veleiro inteiro (casco, convés, mastros, cabine): peça do lugar navio |
 | `galao` | 0.34×0.46×0.20 | sim | galão de metal azul de água com alça e uma gota branca pintada (0,42 m) |
-| `camionete` | 1.90×1.85×4.60 |  | caminhonete antiga verde de guarda-parque (4,6 m), frente para +Z |
+| `camionete` | 1.90×2.00×4.60 |  | caminhonete antiga verde de guarda-parque (4,6 m), frente para +Z; cabine aberta dos lados: quem está na mesma marca aparece dirigindo (use com) |
 | `torre-vigia` | 2.60×6.50×2.60 |  | torre de vigia de incêndio de madeira (6,5 m) com cabine no alto |
+| `nuvem` | 2.60×1.10×1.30 |  | nuvem de tempestade escura e zangada (2,6 m): ponha com alto 2.75 em cima de alguém; use com `com` para perseguir |
+| `aspersor` | 2.20×1.60×0.40 |  | aspersor de jardim com leque de água permanente (1,6 m) |
 | `varal` | 3.40×1.95×0.20 |  | varal com dois postes e roupas penduradas (3,4 m) |
+| `zarabatana-cima` | 0.07×0.75×0.85 |  | a zarabatana inclinada 40° para cima, mirando uma janela do andar de cima; alto na boca de quem sopra |
+| `sobrado` | 4.50×7.20×0.40 |  | sobrado de tijolo com a janela do andar de cima ABERTA e o quarto iluminado atrás: peça do lugar beco (quem está em quarto-N aparece na janela) |
+| `vidraca` | 1.20×1.40×0.08 |  | vidraça fechada da janela do sobrado: ponha em vidro-N com alto 2.95; abre subindo com move (sobe 4.4, arco 0) |
 | `zarabatana` | 0.07×0.07×1.10 |  | tubo comprido preto de soprar ervilhas (1,1 m), deitado ao longo de +Z; ponha com alto na altura da boca |
 | `tubo` | 0.07×1.10×0.07 | sim | o mesmo tubo de soprar ervilhas, em pé, para levar na mão |
 | `ervilha` | 0.13×0.13×0.13 |  | ervilha seca gigante de desenho (12 cm), para voar com move |
@@ -297,6 +311,8 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `puff` | puff de fumaça |
 | `respingo` | respingo de água |
 | `raio` | relâmpago cartoon amarelo que desce do céu até o alvo (junte flash e tremida) |
+| `raio-curto` | relâmpago curto que sai da nuvem logo acima da cabeça (use com o objeto nuvem) |
+| `raio-baixo` | o raio-curto para dentro de casa (nuvem a 2,1 m do chão) |
 | `velocidade` | linhas de velocidade |
 
 ## Sons (`som` na batida)
