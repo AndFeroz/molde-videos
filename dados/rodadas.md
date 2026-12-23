@@ -48,3 +48,6 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - Lições: troca de rosto antes do corte/raio entrega a piada (agora `fixo`, quadro exato); `--remenda` reaproveita quadros antigos: cobrir TODO o trecho alterado até o fim; tubo/arma presos ao cenário furam o rosto; "cai" de personagem causa quadros vazios; revisor aprova defeitos de 1 quadro só se não forem o ponto central.
 - 2026-12-22 (refazer vídeos antigos, pedido do andre): eight-bells AGENDADO TikTok 23/12 14:29 BRT; YT 24/12 06:54 BRT. v4 APROVADO nas 2 passagens (gancho 8)
 - 2026-12-22 (refazer vídeos antigos, pedido do andre): curtains AGENDADO TikTok 23/12 22:21 BRT; YT 25/12 15:15 BRT. v3 APROVADO nas 2 passagens (gancho 8)
+
+## Rodada 23/12 20:07 BRT
+- lightning-ranger (com FOLLOW FOR MORE) AGENDADO 24/12: TikTok 14:00 (Buffer), YouTube 17:00 (Windsor). Taisly: restam 2 posts. Próximo: knocker-upper e dancing-plague (+1 tentativa cada).
