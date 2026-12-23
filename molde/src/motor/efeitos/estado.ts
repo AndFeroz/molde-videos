@@ -64,13 +64,14 @@ export function luzesDasChamas(chamas: Chama[], t: number): EstadoEfeitos['luzes
   });
 }
 
+const lugarEm = (plano: Plano, t: number) => (plano.cenas.find(c => t >= c.t0 && t < c.t1) ?? plano.cenas[plano.cenas.length - 1]).lugar;
 export function estadoEfeitos(plano: Plano, t: number, lugar: string): EstadoEfeitos {
   const L = getLugar(lugar);
   const cena = plano.cenas.find(c => t >= c.t0 && t < c.t1) ?? plano.cenas[plano.cenas.length - 1];
   const chamas = chamasDoPlano(plano, L, t);
   const luzesFogo = luzesDasChamas(chamas, t);
   const pontuais: EstadoEfeitos['pontuais'] = [];
-  for (const e of plano.eventos) if (e.tipo === 'fx' && e.pos) {
+  for (const e of plano.eventos) if (e.tipo === 'fx' && e.pos && (e.t >= cena.t0 - 1e-6 || lugarEm(plano, e.t) === cena.lugar)) {   // efeito de outro lugar não vaza no corte
     const dur = (PONTUAIS as Record<string, { dur: number }>)[e.valor]?.dur ?? 0.8;
     if (t >= e.t && t < e.t + dur) pontuais.push({ tipo: e.valor, pos: e.pos, t0: e.t, idade: (t - e.t) / dur, escala: e.forca ?? 1 });
   }
