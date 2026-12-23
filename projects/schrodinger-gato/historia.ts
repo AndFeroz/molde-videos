@@ -56,11 +56,11 @@ export default historia({
     { em: 'Wait', extra: { colega: 'interrogacao' }, acao: { colega: 'pula' } },
     { em: 'ridiculous', rosto: { erwin: 'gargalhada' }, som: 'risada' },
     { em: 'sized', move: { gato: { desloca: [0.98, 0.25], sobe: 0.8, dur: 0.45, arco: 0.35 } } },
-    { em: 'relax', move: { fantasma: { desloca: [1.52, 0.25], sobe: -0.5, dur: 0.4, arco: 0 }, gato: { desloca: [0.65, 1.05], dur: 0.7, arco: 0.5 } }, gesto: { erwin: 'pede-calma' } },
+    { em: 'relax', move: { fantasma: { desloca: [1.52, 0.25], sobe: -0.5, dur: 0.4, arco: 0 }, gato: { desloca: [0.65, 1.05], dur: 0.7, arco: 0.95 } }, gesto: { erwin: 'pede-calma' } },
     { em: 'But the', move: { gato: { desloca: [0.98, 0.25], sobe: 0, dur: 0.01, arco: 0 } } },
     { em: 'backfired', move: { fantasma: { desloca: [1.52, 0.25], sobe: 0.8, dur: 0.4, arco: 0.4 }, gato: { desloca: [0.98, 0.25], sobe: 0.8, dur: 0.6, arco: 0.6 } }, som: 'wahwah' },
     { em: 'explains', gesto: { colega: 'aponta' } },
-    { em: 'Honestly', move: { gato: { desloca: [0.65, 1.05], dur: 0.6, arco: 0.5 }, fantasma: { desloca: [1.52, 0.25], sobe: -0.5, dur: 0.3, arco: 0 } } },
+    { em: 'Honestly', move: { gato: { desloca: [0.65, 1.05], dur: 0.6, arco: 0.95 }, fantasma: { desloca: [1.52, 0.25], sobe: -0.5, dur: 0.3, arco: 0 } } },
     { em: 'never', gesto: { erwin: 'ombros' } },
   ],
 });

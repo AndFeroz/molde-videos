@@ -113,7 +113,7 @@ async function final(nome: string, resto: string[]) {
   log(`tempos: render ${r.tempos.render} · faixas ${r.tempos.faixas} · som ${r.tempos.som} · junção ${r.tempos.juncao}`);
   await checar(nome, [], plano);
   try { await folha(nome); } catch (e) { log('aviso: folha de imagens falhou (o vídeo está ok): ' + String(e).split('\n')[0]); }
-  if (!resto.includes('--manter-quadros')) fs.rmSync(r.qdir, { recursive: true, force: true });
+  if (process.platform === 'win32' ? !resto.includes('--manter-quadros') : resto.includes('--limpar-quadros')) fs.rmSync(r.qdir, { recursive: true, force: true });
   log(`final: ${path.relative(VIDEO, r.saida)} — total ${ms(T0)}`);
 }
 
