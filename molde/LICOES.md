@@ -70,3 +70,4 @@
 - (22/12) Câmera com `lado` grande no navio sai do convés e mostra o casco: fique entre -25 e 25 perto da amurada.
 - (23/12) Todo vídeo termina com cartão FOLLOW FOR MORE (nuvem/outro.sh, via publicavel.sh). Reaproveitar elenco/lugares/objetos do CATALOGO e de projects/*/historia.ts; aprimorar 1 visual por rodada.
 - (23/12) Falta no catálogo um celular/balão de mensagem: em knocker-upper, "text message" ficou só com a ervilha voando até a janela.
+- (23/12) Personagem deitado em `na-cama`/'cai' PISCA (some em ~1/3 dos quadros) e o portão não pega: conferir quadros exatos em cenas de cama; tubo de zarabatana sai na bochecha, não na boca. knocker-upper abandonado após 4 versões.

@@ -51,3 +51,4 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 
 ## Rodada 23/12 20:07 BRT
 - lightning-ranger (com FOLLOW FOR MORE) AGENDADO 24/12: TikTok 14:00 (Buffer), YouTube 17:00 (Windsor). Taisly: restam 2 posts. Próximo: knocker-upper e dancing-plague (+1 tentativa cada).
+- knocker-upper ADIADO/abandonado (4 versões reprovadas: pisca na cama, tubo na bochecha). dancing-plague é o vídeo 2 de 24/12.
