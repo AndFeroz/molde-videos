@@ -54,3 +54,8 @@
 - (22/12) `camera: { lado, dist, alt, mira }` por cena resolve enquadramento; confira com `stills <nome> --quadros a,b,c --escala 0.2` antes do render inteiro. O revisor custa ~55 mil tokens por passagem: só chame depois de conferir a folha do vídeo inteiro.
 - (22/12) Objeto preso na parede/pendurado: `alto` (não conta como flutuando); em cima de caixa/mesa: `sobe`. Trocar de marca durante um glide faz o personagem atravessar o quadro: use `transicao: 'corte'`.
 - (22/12, lightning-ranger) Faltou no motor um lugar/objeto de MONTANHA ("on a mountain"): `estrada` só tem colinas baixas ao fundo.
+- (22/12, lightning-ranger v1) Água/líquido: o revisor reprova se o jato não SAI do recipiente e ENCOSTA no alvo, ou se o fogo some sozinho. Gesto `derrama` com `galao` na mão agora vira o galão sobre a cabeça, solta o jato e apaga `cabelo-fogo` na palavra (sobra fumaça). Marque `derrama` na palavra em que a água encosta.
+- (22/12) Gesto de braço (`mostra`, `levanta-mao`) com objeto na mão joga o objeto para fora do quadro: só segure o objeto.
+- (22/12, knocker-upper) Gente na janela do 1º andar: lugar `beco`, marcas `quarto-1..3`, `vidro-N`, `mira-N`, `atira-N`. Sopro longo em tubo: pose `sopra-tubo` (gesto dura só 1,6 s).
+- (22/12) Correção depois da revisão: `npm run final <nome> -- --remenda a-b,c-d` refaz só essas faixas de quadros a partir do final.mp4 (serve mesmo se mexeu no motor). Compare as `tomadas` do plano.json velho e novo para achar as faixas.
+- (22/12) Ainda faltam no motor: moeda como objeto, palco que se desmonta, instrumentos de banda, montanha.

@@ -156,3 +156,5 @@ Lista curta do que o motor desenha (pessoa dentro de barril/caixa, gato, trem, c
 13. **Ação em passos:** objeto que muda de forma usa a batida `vira` (ex.: engenhoca → meio → ameaca, com atrasos). Ferramenta tem que ENCOSTAR no alvo; nada voa sozinho (tampa, porta) sem alguém ou algo que mova. Não mostrar o desfecho antes do suspense da fala.
 14. **Pulo para dentro ou fora de caixa/barril:** `arco` de 0,8 ou mais, senão atravessa a borda. Conferir quadro a quadro antes do render.
 15. **Correção pequena é barata:** o `final` guarda os quadros e refaz só os que mudaram (mesmo container, sem mexer em `molde/src`). Cerca de 4 min em vez de 12.
+16. **Limite do YouTube no Buffer (22/12):** só 1 post de YouTube por dia neste canal (o 2º do mesmo dia é recusado). Veja `list_posts` (status scheduled) e use o primeiro dia sem YouTube, no melhor horário da grade daquele dia. O TikTok aceita 3 por dia.
+17. **Correção com mudança no motor:** `npm run final <nome> -- --remenda a-b,c-d` refaz só as faixas de quadros pedidas a partir do final.mp4 (o reaproveitamento automático só vale sem mexer em `molde/src`).
