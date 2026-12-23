@@ -258,6 +258,8 @@ export const POSES = {
   'maos-no-bolso': { dir: B(0.0, 0.22, 0.25, 1, -0.25), esq: B(0.0, 0.22, 0.25, 1, -0.25), ombros: 0.02 },
   'braco-levantado': { dir: B(2.9, 0.2, 0.1, 1), esq: BRACO_SOLTO },
   agachado: { agacha: 0.45, incF: 0.35, dir: B(0.6, 0.2, 0.5), esq: B(0.6, 0.2, 0.5) },
+  // luto/respeito: cabeça baixa, mãos cruzadas na frente
+  'cabeca-baixa': { dir: B(0.38, 0.05, 0.95, 1, -0.95), esq: B(0.38, 0.05, 0.95, 1, -0.95), incF: 0.16, cabF: 0.5, ombros: -0.03 },
   'maos-juntas': { dir: B(0.45, 0.08, 0.95, 1, -0.95), esq: B(0.45, 0.08, 0.95, 1, -0.95), cabF: 0.05 },
   'pernas-abertas': { pernas: 0.12, dir: B(0.1, 0.35, 0.3, 1), esq: B(0.1, 0.35, 0.3, 1), peito: 0.04 },
 } satisfies Record<string, PoseParcial>;
@@ -292,6 +294,7 @@ export interface DadosAcao { descricao: string; dur: number; persiste?: boolean 
 export const ACOES = {
   anda: { descricao: 'anda até a marca (anda:<marca>)', dur: 0 },
   corre: { descricao: 'corre até a marca (corre:<marca>)', dur: 0 },
+  salta: { descricao: 'salta num arco até a marca, braços para cima (salta:<marca>, ex.: salta:bote); comece perto, a 1,5–2 m', dur: 0 },
   'encosta-tocha': { descricao: 'agacha e encosta a ponta da tocha no chão/combustível à frente (contato 0,12 s depois da palavra)', dur: 1.15 },
   pega: { descricao: 'abaixa e pega algo do chão', dur: 0.9 },
   solta: { descricao: 'abre a mão e deixa cair', dur: 0.6 },
@@ -305,7 +308,7 @@ export const ACOES = {
   levanta: { descricao: 'levanta (de sentado ou caído)', dur: 0.6 },
   agacha: { descricao: 'agacha e fica agachado até "levanta"', dur: 0.4, persiste: true },
   empurra: { descricao: 'empurra com as duas mãos', dur: 1.0 },
-  puxa: { descricao: 'puxa com as duas mãos', dur: 1.0 },
+  puxa: { descricao: 'puxa com as duas mãos (puxa:sino com o sino-navio: as mãos seguram a ponta da corda)', dur: 1.0 },
   cava: { descricao: 'cava (3 golpes)', dur: 1.8 },
   martela: { descricao: 'martela (3 golpes)', dur: 1.5 },
   joga: { descricao: 'arremessa por cima do ombro', dur: 0.8 },

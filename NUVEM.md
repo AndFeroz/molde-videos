@@ -112,6 +112,8 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - Horários: a grade 14h/19h/22h é o ponto de partida; ajuste para os melhores horários conforme as métricas (`dados/aprendizados.md`), anotando a mudança.
 - Tudo roda na nuvem (render, revisão, Buffer, `publicar`): não use o PC do andre. Teste local só se ele pedir.
 - Buffer grátis aceita até 10 posts agendados por conta: respeite o teto do passo 4.
+- **Ordem de postagem (decisão do andre, 23/12: só opções grátis, sempre postar):** (1) TikTok: todos pelo Buffer (aceita 3 por dia). (2) YouTube: 1 vídeo por dia pelo Buffer (grátis = 1 por dia; o pago permite 3). (3) YouTube dos outros vídeos do dia: serviços grátis conectados que ainda tiverem saldo: Taisly agora (`taisly_auth_status` mostra `postLimit` restante: 5 no total, restam 3 em 23/12), Windsor e Metricool quando o andre conectar. (4) Acabou o saldo grátis: YouTube fica com 1 por dia e TikTok com 3. Sempre agende só para o DIA SEGUINTE (pedido do andre, 23/12) e nunca poste o mesmo vídeo duas vezes no mesmo canal (se mudar de serviço, apague o agendamento do antigo só depois de o novo ser aceito).
+- Taisly: `taisly_posts_create` com `confirmed: true`, link raw público (`https://raw.githubusercontent.com/AndFeroz/molde-videos/<SHA do commit>/publicar/<arquivo>`), `scheduled` com offset -03:00 e título em `settings.YouTube.title`; confira com `taisly_posts_list`. Plano Pro do Buffer (3 YouTube por dia) é opção paga, só com ordem dele.
 
 ## Uma rodada por dia, 3 vídeos (andre, 22/12)
 - A tarefa agendada roda **1 vez por dia, 20:07 Brasília**, e faz os 3 vídeos do dia seguinte em sequência (mínimo 2). Onde este arquivo diz "a rodada faz 1 vídeo", leia "cada vídeo da rodada".

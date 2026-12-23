@@ -81,7 +81,7 @@ function alvoGrupo(plano: Plano, L: Lugar, foco: string[], principal: string, t:
 }
 
 /** câmera para um tipo de plano, olhando o alvo a partir do azimute `az` (0 = câmera em +Z do alvo) */
-function enquadrar(tipo: string, a: Alvo, az: number, k: { dist?: number; alt?: number; grupo?: number } = {}): Rig {
+function enquadrar(tipo: string, a: Alvo, az: number, k: { dist?: number; alt?: number; grupo?: number; mira?: number } = {}): Rig {
   const dir: Vec3 = [Math.sin(az), 0, Math.cos(az)];
   const larg = k.grupo ?? 0;                                  // separação entre focos (m)
   const caber = (alturaQuadro: number) => alturaQuadro / (2 * TAN_V);
@@ -97,7 +97,7 @@ function enquadrar(tipo: string, a: Alvo, az: number, k: { dist?: number; alt?: 
     case 'seguir': d = Math.max(caber(a.altura * 1.5), caberL(larg * 1.4)); h = 1.9; alvo = v3.add(a.chao, [0, a.altura * 0.6, 0]); break;
     default: /* medio, aproximar-lento, chicote */ d = Math.max(caber(a.altura * 1.45), caberL(larg * 1.12), a.cabeca ? a.cabeca / ROSTO_MEDIO / (2 * TAN_V) : 0); h = 1.35; alvo = v3.add(a.chao, [0, a.altura * 0.55, 0]);
   }
-  d *= k.dist ?? 1; h += k.alt ?? 0;
+  d *= k.dist ?? 1; h += k.alt ?? 0; if (k.mira) alvo = v3.add(alvo, [0, k.mira, 0]);
   // nenhum plano deixa o rosto passar do máximo (a câmera nunca chega mais perto que isso)
   if (a.cabeca) d = Math.max(d, a.cabeca / ((a.rostoMax ?? 0.35) * 0.96) / (2 * tanM(fov)));
   const pos: Vec3 = [a.chao[0] + dir[0] * d, a.chao[1] + h, a.chao[2] + dir[2] * d];
@@ -217,7 +217,7 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
     for (let k = 0; k < 24; k++) {
       let az = k * 15 * deg;
       if (ombro) { const o = alvoEm(plano, L, ombro, tm); az = Math.atan2(o.chao[0] - a0.chao[0], o.chao[2] - a0.chao[2]) + (k % 2 ? 18 : -18) * deg; if (k > 1) break; }
-      const rig = enquadrar(tipo, a0, az, { grupo: grupoSep });
+      const rig = enquadrar(tipo, a0, az, { grupo: grupoSep, dist: c.camera?.dist, alt: c.camera?.alt });
       const ruim = problemaCamera(L, rig.pos, [a0.olhos], obstaculosPessoas(plano, L, tm, foco)) ? 6 : 0;
       const cont = azAnt != null && ant?.lugar === c.lugar ? Math.abs(Math.atan2(Math.sin(az - azAnt), Math.cos(az - azAnt))) / Math.PI * 2.2 : 0;
       const fr = frente ? (Math.sin(az) * frente[0] + Math.cos(az) * frente[2]) * 1.6 : 0;
@@ -230,6 +230,7 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
       const s = lado + fundo(L, a0.olhos, az) * 0.6 - ruim - cont + fr + rosto + pr + rnd(c.i * 31 + k) * 0.3;
       if (s > melhorS) { melhorS = s; melhor = az; }
     }
+    if (c.camera?.lado != null) melhor = c.camera.lado * deg;   // lado pedido na história
 
     const chaves: ChaveCamera[] = [];
     inicios.forEach((tj, j) => {
@@ -246,7 +247,7 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
       if (tipo === 'close-reacao' && j % 2 === 1) tipoJ = 'medio';   // reação respira: close ↔ médio
       const obs = obstaculosPessoas(plano, L, tj + 0.15, foco);
       const alvos = [a.olhos];
-      const r = corrigir(L, tipoJ, a, melhor + varia.da, { dist: grupoSep ? Math.max(1, varia.dd) : varia.dd, alt: varia.dh, grupo: grupoSep }, obs, alvos);
+      const r = corrigir(L, tipoJ, a, melhor + varia.da, { mira: c.camera?.mira, dist: (grupoSep && !c.camera ? Math.max(1, varia.dd) : varia.dd) * (c.camera?.dist ?? 1), alt: varia.dh + (c.camera?.alt ?? 0), grupo: grupoSep }, obs, alvos);
       if (r.aviso) avisos.push(r.aviso);
       const rig = r.rig; rig.rolagem += varia.rol;
       // grupo: todos os focos inteiros no quadro durante a composição (perspectiva e pulos contam); recentra de lado e recua até caber

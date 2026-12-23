@@ -11,6 +11,7 @@
     "folha": "tsx tools/cli.ts folha",
     "stills": "tsx tools/cli.ts stills",
     "clipe": "tsx tools/cli.ts clipe",
+    "remendo": "tsx tools/cli.ts remendo",
     "final": "tsx tools/cli.ts final",
     "catalogo": "tsx tools/cli.ts catalogo",
     "testar": "tsx tools/cli.ts testar",

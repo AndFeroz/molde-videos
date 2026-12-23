@@ -5,6 +5,7 @@
 import type { EstadoCamera, EstadoPersonagem, Lugar, Plano, PlanoPersonagem, Vec2, Vec3 } from '../nucleo/tipos';
 import { lugar as getLugar, objeto as getObjeto } from '../nucleo/lugares';
 import { fracao, posicaoNaTrilha, segmentoEm, type Segmento } from '../nucleo/trilha';
+import { pontaDaCorda } from '../nucleo/balanco';
 import { angNorm, clamp, lerp, rnd, ruido1, sss, v3 } from '../nucleo/util';
 import { BRACO_SOLTO, CORPOS, PELES, POSES, type Braco, type DadosCorpo, type PoseParcial } from './catalogo';
 import { acaoEm, type CanaisAcao } from './acoes';
@@ -53,7 +54,7 @@ function posturaParada(pp: PlanoPersonagem, t: number, L: Lugar, M: Medidas, rum
   // fim de caminhada recente (mesmo lugar, até 0,6 s): pés onde pousaram
   if (s) {
     const i = pp.trilha.indexOf(s); const ant = i > 0 ? pp.trilha[i - 1] : null;
-    if (ant && movendo(ant) && ant.lugar === s.lugar && t - s.t0 < 0.6 && Math.abs(ant.t1 - s.t0) < 1e-3) {
+    if (ant && movendo(ant) && ant.lugar === s.lugar && t - s.t0 < 0.6 && Math.abs(ant.t1 - s.t0) < 1e-3 && Math.hypot(ant.para[0] - s.de[0], ant.para[1] - s.de[1]) < 0.3) {
       const D = Math.hypot(ant.para[0] - ant.de[0], ant.para[1] - ant.de[1]);
       const dm: Vec3 = [(ant.para[0] - ant.de[0]) / D, 0, (ant.para[1] - ant.de[1]) / D]; const rt = direitaDe(dm);
       const pes = [1, -1].map(k => { const x = ant.para[0] + rt[0] * lat * k, z = ant.para[1] + rt[2] * lat * k; return [x, L.altura(x, z), z] as Vec3; }) as [Vec3, Vec3];
@@ -65,6 +66,11 @@ function posturaParada(pp: PlanoPersonagem, t: number, L: Lugar, M: Medidas, rum
   return { chave: `q${bin}:${p[0].toFixed(3)},${p[1].toFixed(3)}`, pes };
 }
 
+/** altura do corpo durante um 'salta': da altura de onde saiu à de onde pousa, com um arco por cima */
+function alturaNoSalto(s: Segmento, L: Lugar, t: number): number {
+  const u = fracao(s, t), a = L.altura(s.de[0], s.de[1]), b = L.altura(s.para[0], s.para[1]);
+  return lerp(a, b, u) + 4 * u * (1 - u) * 0.75;
+}
 function locomocao(ctx: Ctx, t: number, girando: boolean): Loc {
   const { pp, L, M } = ctx;
   const s = segmentoEm(pp, t);
@@ -72,6 +78,12 @@ function locomocao(ctx: Ctx, t: number, girando: boolean): Loc {
     const a = posturaParada(pp, t, L, M, rumoDosPes(ctx, t)), b = posturaParada(pp, t - DT, L, M, rumoDosPes(ctx, t - DT));
     const firme = !girando && a.chave === b.chave;
     return { pes: a.pes, apoio: [firme, firme], bob: 0, fase: 0, andando: false, corre: false, dirMov: null, ritmo: 0 };
+  }
+  if (s.modo === 'salta') {   // salto: os dois pés no ar, encolhidos no alto do arco
+    const u = fracao(s, t), p = posicaoNaTrilha(pp, t), y = alturaNoSalto(s, L, t), rt = direitaDe(dirDe(rumoDosPes(ctx, t)));
+    const enc = 0.3 * M.HH * Math.sin(Math.PI * u), lat = 0.2 * M.W;
+    const pes = [1, -1].map(k => [p[0] + rt[0] * lat * k, y + enc * (k > 0 ? 1 : 0.6), p[1] + rt[2] * lat * k] as Vec3) as [Vec3, Vec3];
+    return { pes, apoio: [false, false], bob: 0, fase: 0, andando: false, corre: false, dirMov: null, ritmo: 0 };
   }
   const corre = s.modo === 'corre';
   const D = Math.hypot(s.para[0] - s.de[0], s.para[1] - s.de[1]);
@@ -83,7 +95,9 @@ function locomocao(ctx: Ctx, t: number, girando: boolean): Loc {
   const latM = 0.13 * M.W;
   const alt = (corre ? 0.32 : 0.16) * M.HH;
   // pés antes do 1º passo: onde estavam parados (sem pulo no começo da caminhada)
-  const i0 = pp.trilha.indexOf(s); const antS = i0 > 0 ? pp.trilha[i0 - 1] : null;
+  const i0 = pp.trilha.indexOf(s); const ant0 = i0 > 0 ? pp.trilha[i0 - 1] : null;
+  // corte que muda a pessoa de lugar: os pés não vêm de onde ela estava antes (perna esticada atravessando o quadro)
+  const antS = ant0 && Math.hypot(ant0.para[0] - s.de[0], ant0.para[1] - s.de[1]) < 0.3 ? ant0 : null;
   let inicio: Vec3[] | null = antS && !movendo(antS) && antS.lugar === s.lugar ? posturaParada(pp, s.t0 - 1e-4, L, M, rumoDosPes(ctx, s.t0 - 1e-4)).pes : null;
   if (antS && movendo(antS) && antS.lugar === s.lugar && Math.abs(antS.t1 - s.t0) < 1e-3) {
     // caminhada emendada: começa de onde os pés pousaram no fim do trecho anterior
@@ -237,6 +251,15 @@ function poseEm(ctx: Ctx, t: number, loc: Loc): PoseFinal & { gesto: string | nu
     P.esq = { ...P.esq, p: P.esq.p + amp * sw, c: P.esq.c + (loc.corre ? 1.3 : 0.2) * k };
     P.cabF -= 0.03 * k; P.incL += 0.025 * Math.sin(Math.PI * loc.fase) * k;
   }
+  const sg = segmentoEm(pp, t);
+  if (sg?.modo === 'salta') {
+    const k = Math.sin(Math.PI * clamp(fracao(sg, t), 0, 1));
+    P.dir = mixB(P.dir, { p: 2.5, a: 0.7, c: 0.2, f: 0 }, k); P.esq = mixB(P.esq, { p: 2.4, a: 0.8, c: 0.2, f: 0 }, k);
+    P.incF += 0.15 * k; P.estica += 0.05 * k;
+  } else {
+    const ps = pp.trilha.find(x => x.modo === 'salta' && t >= x.t1 && t < x.t1 + 0.35);   // amortece ao pousar
+    if (ps) { const k = Math.sin(Math.PI * (t - ps.t1) / 0.35); P.agacha += 0.4 * k; P.incF += 0.12 * k; }
+  }
   // gesto: a cabeça puxa (2 q antes), braço direito no tempo, esquerdo e tronco 1 q depois
   const g = gestoAtivo(pp, t);
   const qf = t * FPS;
@@ -321,12 +344,22 @@ function pontoToque(ctx: Ctx, alvoPos: Vec3 | undefined, ta: number, pos: Vec3, 
   return { G: [gx, L.altura(gx, gz) + 0.02 + sobe, gz], dA, sobe };
 }
 
+/** quem está com 'puxa:<sino-navio>' segura a corda de um pouco antes até 1,1 s depois da palavra */
+function cordaEm(plano: Plano, pp: PlanoPersonagem, t: number): { ponta: Vec3; peso: number } | null {
+  let peso = 0, alvo = '';
+  for (const a of pp.acoes) if (a.acao === 'puxa' && a.alvo) {
+    const w = sss(a.t - 0.45, a.t - 0.2, t) * (1 - sss(a.t + 1.1, a.t + 1.35, t)); if (w > peso) { peso = w; alvo = a.alvo; }
+  }
+  if (peso <= 0) return null;
+  const o = plano.objetosCena.find(x => x.id === alvo && x.tipo === 'sino-navio' && t >= x.t0 && t < x.t1);
+  return o ? { ponta: pontaDaCorda(o, t), peso } : null;
+}
 // ───────────────────────── principal ─────────────────────────
 export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, cam: EstadoCamera | null): EstadoPersonagem {
   const s = segmentoEm(pp, t)!; const L = getLugar(s.lugar);
   const M = medidas(pp.visual.corpo); const { HH, W } = M;
   const p2 = posicaoNaTrilha(pp, t);
-  const pos: Vec3 = [p2[0], L.altura(p2[0], p2[1]), p2[1]];
+  const pos: Vec3 = [p2[0], s.modo === 'salta' ? alturaNoSalto(s, L, t) : L.altura(p2[0], p2[1]), p2[1]];
   const camPos: Vec3 = cam ? cam.pos : v3.add(pos, [0, 1.5, 6]);
   const ctx: Ctx = { plano, pp, L, M, camPos, semCam: !cam };
   const sm = semente(pp.id);
@@ -437,6 +470,15 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
       }
       b.mundo = w > 0.01;
     }
+  }
+
+  // tocar o sino: as duas mãos seguram a ponta da corda e vão com ela no balanço
+  const corda = cordaEm(plano, pp, t);
+  if (corda) for (const m of ['dir', 'esq'] as const) {
+    if (segura?.mao === m) continue;
+    const b = bracos[m], k = ladoMao(m), alvoB = mundoParaCorpo(v3.add(corda.ponta, [0, m === 'dir' ? 0.1 : 0.02, 0]));
+    const [Ei, Hi] = ik3(b.S, alvoB, M.braco1, M.braco2, [-0.3, k * 0.8, -0.6]);
+    b.E = v3.lerp(b.E, Ei, corda.peso); b.H = v3.lerp(b.H, Hi, corda.peso); b.mundo = corda.peso > 0.5;
   }
 
   // objeto na mão longe do rosto: se a haste (pega → ponta) passa a menos de 1,25 HH do centro da cabeça

@@ -84,7 +84,7 @@ export interface PlanoPersonagem {
   id: string;
   visual: Visual;
   /** onde está: trechos contínuos no tempo. modo 'anda'/'corre' vai de 'de' até 'para' entre t0 e t1. */
-  trilha: { t0: number; t1: number; lugar: string; de: Vec2; para: Vec2; modo: 'parado' | 'anda' | 'corre'; rumo?: number;
+  trilha: { t0: number; t1: number; lugar: string; de: Vec2; para: Vec2; modo: 'parado' | 'anda' | 'corre' | 'salta'; rumo?: number;
     /** caminhada em vários trechos (contornando obstáculos): [acelera no início, freia no fim]; padrão [true, true] */
     suave?: [boolean, boolean] }[];
   /** t = instante da PALAVRA (o motor antecipa: a troca acontece 2–4 quadros antes, dentro de uma piscada) */
@@ -116,7 +116,7 @@ export interface EstadoPersonagem {
   expressao: string;
   extras: string[];
   falando: boolean;
-  modo: 'parado' | 'anda' | 'corre';
+  modo: 'parado' | 'anda' | 'corre' | 'salta';
   gesto: string | null;
   /** dados do desenho, privados do módulo personagens (esqueleto 2D, boca, piscada...) */
   desenho: Record<string, unknown>;
@@ -142,7 +142,9 @@ export interface DefFogo {
   velocidade: number;         // m/s base
   vento: Vec2;                // direção+força (0..1) para onde o fogo corre mais
   escala: number;             // altura da chama (1 = normal; 3 = incêndio)
-  chega?: { pos: Vec2; t: number }; // calibra a velocidade para chegar nesse ponto nesse instante
+  faixa?: { ate: number; em: number }; // acende uma linha em x: até ± metros, em tantos segundos
+  apaga?: number;                   // instante em que as chamas deste fogo terminam de morrer (sem combustível)
+  chega?: { pos: Vec2; t: number; corre?: number }; // calibra a velocidade para chegar nesse ponto nesse instante
   combustivel?: string;       // nome do combustível em que nasce (ou qualquer)
 }
 export interface FogoPlano {
@@ -183,6 +185,7 @@ export interface CenaPlano {
   fx: string[];
   dof: boolean | null;                   // null = automático
   ancora: string;                        // texto da âncora (para relatórios)
+  camera?: { lado?: number; dist?: number; alt?: number; mira?: number }; // direção manual (lado em graus)
 }
 export interface EventoPlano {
   t: number;
@@ -206,7 +209,7 @@ export interface Plano {
   personagens: Record<string, PlanoPersonagem>;
   cenas: CenaPlano[];
   eventos: EventoPlano[];
-  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; t0: number; t1: number; escala: number; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
+  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
   fogo: FogoPlano | null;
   tomadas: TomadaPlano[];
   luz: { t: number; hora: string }[];    // arco de luz (troca com transição curta)
@@ -228,7 +231,7 @@ export interface Estado {
   flash: number;                          // 0..1 (branco por cima)
   tremida: Vec2;                          // deslocamento em fração da tela
   dissolve: number;                       // 0..1 mistura com a cena anterior (render)
-  legenda: { palavra: string; idade: number } | null;
+  legenda: { palavra: string; idade: number; /** centro da palavra (0..1 da altura do quadro), escolhido por cena para não tapar rosto */ y?: number } | null;
 }
 
 // ───────────────────────── Interfaces de render (browser) ─────────────────────────

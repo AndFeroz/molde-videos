@@ -14,6 +14,10 @@ export const TOM = {
   uQueimaGrade: { value: new THREE.Vector4(0, 0, 1, 1) },   // x0, z0, largura, profundidade (m)
   uTemQueima: { value: 0 },
   uTempo: { value: 0 },
+  /** neve acumulada (0..1): embranquece o que olha para cima */
+  uNeve: { value: 0 },
+  /** sala (x0, z0, x1, z1) onde não neva: em lugar interior a neve só pega lá fora, visto pela janela */
+  uSala: { value: new THREE.Vector4(1, 1, 0, 0) },
 };
 
 const LFB = THREE.ShaderChunk.lights_fragment_begin
@@ -34,6 +38,9 @@ const DUAS_CORES = /* glsl */ `
   float skyK = mix( uLado, 1.0, 0.5 + 0.5 * dot( geometryNormal, upV ) );
   vec3 luz = uLuz * mix( 1.0, ndl, uLambert );
   vec3 alb = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat ), 0.0 );
+  float paraCima = dot( inverseTransformDirection( geometryNormal, viewMatrix ), vec3( 0.0, 1.0, 0.0 ) );
+  float foraDaSala = ( vMundo.x > uSala.x && vMundo.z > uSala.y && vMundo.x < uSala.z && vMundo.z < uSala.w ) ? 0.0 : 1.0;
+  alb = mix( alb, vec3( 0.80, 0.86, 0.95 ), uNeve * foraDaSala * smoothstep( 0.45, 0.75, paraCima ) );
   reflectedLight.directDiffuse += alb * mix( uSombra, luz, sunTerm ) * skyK;
   reflectedLight.indirectDiffuse = vec3( 0.0 );
 }
@@ -48,7 +55,7 @@ float queimaEm( vec3 p ) {
 }`;
 const DECL = `#include <common>
 uniform vec3 uLuz; uniform vec3 uSombra; uniform float uLambert; uniform float uLado; uniform float uTerm; uniform float uSat;
-uniform float uTempo;
+uniform float uTempo; uniform float uNeve; uniform vec4 uSala;
 ${DECL_QUEIMA}`;
 
 export interface OpcoesTom {
@@ -80,6 +87,6 @@ export function duasCores<T extends THREE.MeshLambertMaterial>(m: T, op: OpcoesT
       .replace('#include <lights_fragment_begin>', 'float sunVis = 1.0;\n' + LFB)
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + DUAS_CORES);
   };
-  m.customProgramCacheKey = () => 'duasCores2_' + op.chave;
+  m.customProgramCacheKey = () => 'duasCores4_' + op.chave;
   return m;
 }

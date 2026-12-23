@@ -129,7 +129,7 @@ export const construirLugar: ConstruirLugar = (nome, plano) => {
   const L = (LUGARES as Record<string, LugarMundo>)[nome]; if (!L) throw new Error(`lugar inexistente: ${nome}`);
   const grupo = new THREE.Group(); grupo.name = 'lugar:' + nome;
   const descartar: { dispose(): void }[] = [];
-  const terreno = construirTerreno(L); grupo.add(terreno.malha); descartar.push(terreno);
+  const terreno = construirTerreno(L); terreno.malha.visible = !L.semTerreno; grupo.add(terreno.malha); descartar.push(terreno);
   // peças: fundidas por material
   const baldes = new Map<Mat, THREE.BufferGeometry[]>();
   const luzes: { luz: THREE.PointLight; base: number; noturna: boolean; fase: number }[] = [];
@@ -151,7 +151,7 @@ export const construirLugar: ConstruirLugar = (nome, plano) => {
     }
   });
   if (L.sala) { const m = new Montador(); construirSala(L, m); junta(fundir(m.partes)); }
-  if (L.agua) {
+  if (L.agua && !L.semTerreno) {
     // muro do cais (pedra) e estacas do píer
     const m = new Montador();
     const [x0, , x1] = L.limites; const larg = (x1 - x0) + 200;
@@ -184,10 +184,12 @@ export const construirLugar: ConstruirLugar = (nome, plano) => {
     atualizar(e: Estado) {
       TOM.uTempo.value = e.t;
       const noite = THREE.MathUtils.smoothstep(e.luz.escuridao, 0.4, 0.62);
-      NOITE.value = noite;
+      NOITE.value = e.cena.fx.includes('janelas-escuras') ? 0 : noite;
+      TOM.uNeve.value = e.cena.fx.includes('neve') ? 0.92 : 0;
+      if (L.interior) TOM.uSala.value.set(L.limites[0] - 0.5, L.limites[1] - 0.5, L.limites[2] + 0.5, L.limites[3] + 0.5); else TOM.uSala.value.set(1, 1, 0, 0);
       for (const l of luzes) {
         const tremor = 0.85 + 0.15 * Math.sin(e.t * 9.1 + l.fase) * Math.sin(e.t * 5.3 + l.fase * 2);
-        l.luz.intensity = l.base * Math.PI * (l.noturna ? noite * 2.2 : (0.8 + noite * 1.6) * tremor);
+        l.luz.intensity = l.base * Math.PI * (l.noturna ? NOITE.value * 2.2 : (0.8 + noite * 1.6) * tremor);
       }
       queimado.preparar(fogoAqui); queimado.atualizar(e.t);
       vege.atualizar(e.t, fogoAqui);

@@ -94,7 +94,9 @@ async function stills() {
   if (pedidos) quadros = pedidos.split(',').map(Number);
   else { quadros = []; for (const c of plano.cenas) { const a = Math.round((c.t0 + 0.25) * 30), b = Math.round(((c.t0 + c.t1) / 2) * 30); quadros.push(a); if (c.t1 - c.t0 > 1.6) quadros.push(b); } }
   rot = quadros.map(q => { const c = plano.cenas.find(x => q / 30 >= x.t0 && q / 30 < x.t1); return `q${q} c${(c?.i ?? 0) + 1} ${c?.plano ?? ''}`; });
-  const dir = path.join(d, 'relatorios', 'stills');
+  const parte = flag('--parte');   // --parte 1/3: divide os quadros entre processos em paralelo
+  if (parte) { const [i, n] = String(parte).split('/').map(Number); const ok = quadros.map((_, k) => k % n === i - 1); rot = rot.filter((_, k) => ok[k]); quadros = quadros.filter((_, k) => ok[k]); }
+  const dir = path.join(d, 'relatorios', 'stills' + (parte ? '-' + String(parte).split('/')[0] : ''));
   fs.rmSync(dir, { recursive: true, force: true });
   const fs_ = await rs(plano, nome, quadros, dir, Number(flag('--escala') ?? 0.5));
   await fecharNavegador();
@@ -117,7 +119,19 @@ async function clipe() {
   console.log(`clipe: quadros ${de}–${ate} → ${path.relative(VIDEO, saida)} — ${ms(t0)}`);
 }
 
-const comandos: Record<string, () => Promise<unknown>> = { novo, voz, validar, stills, clipe };
+/** conserta um trecho do final.mp4 sem renderizar tudo: npm run remendo <nome> -- --de 846 --ate 989 */
+async function remendo() {
+  const d = dirProjeto(nome); const t0 = Date.now();
+  const { plano, relatorio } = await compilarProjeto(d);
+  if (!plano) { console.log(relatorio.erros.join('\n')); process.exitCode = 1; return; }
+  const { remendar } = await import('./final');
+  const de = Number(flag('--de')), ate = Math.min(plano.quadros - 1, Number(flag('--ate')));
+  if (!(de >= 0 && ate >= de)) { console.log('uso: npm run remendo <nome> -- --de <quadro> --ate <quadro>'); process.exitCode = 1; return; }
+  await remendar(nome, d, plano, de, ate, s => console.log('  ' + s));
+  console.log(`remendo: quadros ${de}–${ate} trocados em final.mp4 — ${ms(t0)}`);
+}
+
+const comandos: Record<string, () => Promise<unknown>> = { novo, voz, validar, stills, clipe, remendo };
 (async () => {
   const f = comandos[cmd];
   if (!f) {
