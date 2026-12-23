@@ -53,14 +53,14 @@ export class Mundo3D {
     for (const [id, m] of this.personagens) if (!vivos.has(id)) m.grupo.visible = false;
     const objs = new Set<string>();
     for (const eo of e.objetos) {
-      let m = this.objetos.get(eo.id);
-      if (!m) { m = criarObjeto(eo.tipo, this.ctx); this.objetos.set(eo.id, m); this.cena.add(m.grupo); }
+      const chave = `${eo.id}|${eo.tipo}`; let m = this.objetos.get(chave);
+      if (!m) { m = criarObjeto(eo.tipo, this.ctx); this.objetos.set(chave, m); this.cena.add(m.grupo); }
       const g = m.grupo; g.visible = true;
       g.position.set(...eo.pos); g.quaternion.set(...eo.quat); g.scale.setScalar(eo.escala);
       if (eo.preso) { // objeto na mão fica 4 cm à frente do cartão (a mão do cartão é desenhada por cima)
         const d = new THREE.Vector3(...e.camera.pos).sub(g.position).setY(0).normalize().multiplyScalar(0.04); g.position.add(d);
       }
-      m.atualizar(eo, e); objs.add(eo.id);
+      m.atualizar(eo, e); objs.add(chave);
     }
     for (const [id, m] of this.objetos) if (!objs.has(id)) m.grupo.visible = false;
     this.efeitos.atualizar(e, this.plano, this.camera);

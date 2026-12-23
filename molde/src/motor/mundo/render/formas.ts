@@ -543,7 +543,7 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.bolha('liso', '#8fb0c8', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
       m.toro('liso', '#ffd84a', 0.08, 0.014, [0, 0.6, 0.08], [PI / 2.4, 0, 0], PI * 2, 16);
       return true;
-    case 'engenhoca': case 'engenhoca-disparada': {
+    case 'engenhoca': case 'engenhoca-meio': case 'engenhoca-ameaca': case 'engenhoca-disparada': {
       const bateu = tipo === 'engenhoca-disparada';
       m.caixa('madeira', '#7a4a2a', [0.62, 0.06, 0.3], [0, 0.03, 0]);
       // frasco de veneno
@@ -554,13 +554,20 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       }
       // poste e martelo armado por cima do frasco
       m.caixa('metal', FERRO, [0.04, 0.6, 0.04], [0.06, 0.35, -0.05]);
-      if (!bateu) { m.caixa('madeira', '#c08a50', [0.3, 0.035, 0.035], [-0.05, 0.58, 0.02], [0, 0, -0.45]); m.caixa('metal', '#c7362c', [0.1, 0.17, 0.1], [-0.18, 0.62, 0.02], [0, 0, -0.45]); }
+      if (tipo === 'engenhoca-ameaca') { m.caixa('madeira', '#c08a50', [0.3, 0.035, 0.035], [-0.055, 0.465, 0.02], [0, 0, 0.335]); m.caixa('metal', '#c7362c', [0.1, 0.17, 0.1], [-0.17, 0.42, 0.02], [0, 0, 0.335]); }
+      else if (tipo === 'engenhoca-meio') { m.caixa('madeira', '#c08a50', [0.3, 0.035, 0.035], [-0.06, 0.54, 0.02], [0, 0, -0.1]); m.caixa('metal', '#c7362c', [0.1, 0.17, 0.1], [-0.19, 0.55, 0.02], [0, 0, -0.1]); }
+      else if (!bateu) { m.caixa('madeira', '#c08a50', [0.3, 0.035, 0.035], [-0.05, 0.58, 0.02], [0, 0, -0.45]); m.caixa('metal', '#c7362c', [0.1, 0.17, 0.1], [-0.18, 0.62, 0.02], [0, 0, -0.45]); }
       else { m.caixa('madeira', '#c08a50', [0.42, 0.035, 0.035], [-0.05, 0.31, 0.02], [0, 0, 1.0]); m.caixa('metal', '#c7362c', [0.1, 0.17, 0.1], [-0.17, 0.15, 0.02], [0, 0, 1.0]); }
       // mostrador meio verde, meio vermelho, com o átomo em cima
       m.caixa('liso', '#4fae5a', [0.12, 0.2, 0.06], [0.14, 0.2, 0.06]); m.caixa('liso', '#d8453a', [0.12, 0.2, 0.06], [0.26, 0.2, 0.06]);
       m.caixa('liso', '#1e1a1f', [0.02, 0.17, 0.02], [0.2, 0.21, 0.1]);
       m.bolha('liso', '#ffd84a', 0.045, [0.2, 0.44, 0.06], [1, 1, 1], 1);
       for (const r of [0, PI / 3, -PI / 3]) m.toro('metal', '#3a6fd0', 0.12, 0.011, [0.2, 0.44, 0.06], [PI / 2.6, r, 0], PI * 2, 18);
+      return true;
+    }
+    case 'tampa-caixa': {
+      for (const z of [-0.4, 0, 0.4]) m.caixa('madeira', '#a8703e', [1.5, 0.07, 0.39], [0, 0.035, z]);
+      for (const x of [-0.5, 0.5]) m.caixa('madeira', '#7a4a2a', [0.1, 0.05, 1.16], [x, 0.09, 0]);
       return true;
     }
     case 'lousa-atomo': {

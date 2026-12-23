@@ -61,6 +61,8 @@ export interface BatidaEntrada<E extends string> {
   move?: Record<string, { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number }>;
   /** balança um objeto pendurado (sino) a partir desta palavra */
   balanca?: string;
+  /** troca a forma de um objeto da cena: tipo novo, ou sequência [tipo, atraso em s] para animar em passos (martelo descendo) */
+  vira?: Record<string, string | [string, number][]>;
   flash?: boolean;
   /** força da tremida 0..1 */
   tremida?: number;

@@ -274,6 +274,11 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       const reg = [...objetosCena].reverse().find(o => o.id === b.balanca && o.lugar === C.lugar && o.t0 <= t);
       if (reg) (reg.balanca ??= []).push(t); else R.erros.push(`${onde}: balanca "${b.balanca}" não é objeto da cena`);
     }
+    for (const [oid, v] of Object.entries(b.vira ?? {})) {
+      const reg = [...objetosCena].reverse().find(o => o.id === oid && o.lugar === C.lugar && o.t0 <= t);
+      if (!reg) { R.erros.push(`${onde}: vira "${oid}" precisa de objeto da cena`); continue; }
+      for (const [tipo, atraso] of typeof v === 'string' ? [[v, 0] as const] : v) if (nome('objeto', tipo, OBJETOS, onde)) (reg.vira ??= []).push({ t: t + atraso, tipo });
+    }
     const fxs = b.fx == null ? [] : Array.isArray(b.fx) ? b.fx : [b.fx];
     for (const f of fxs) {
       const [fx, alvo] = comAlvo(f); if (!nome('efeito pontual', fx, PONTUAIS, onde)) continue;
