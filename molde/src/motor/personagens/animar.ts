@@ -474,7 +474,7 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
   if (s.modo !== 'parado' && s.t1 > s.t0 && Math.hypot(s.para[0] - s.de[0], s.para[1] - s.de[1]) / (s.t1 - s.t0) > 6) apoio = [false, false];
 
   // ── projeção para o cartão ──
-  const giro = P.giro * (lado >= 0 ? 1 : -1);
+  const giro = P.giro * (lado >= -0.3 ? 1 : -1);   // de frente para a câmera cai sempre para o mesmo lado (sem virar de um quadro para o outro)
   const pivo: P2 = [0, 0];
   const rot2 = (p: P2): P2 => { if (!giro) return p; const c = Math.cos(giro), s = Math.sin(giro); return [pivo[0] + p[0] * c - p[1] * s, pivo[1] + p[0] * s + p[1] * c]; };
   const P2c = (b: Vec3) => rot2(pc(b));

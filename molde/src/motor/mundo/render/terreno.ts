@@ -78,7 +78,7 @@ export function construirTerreno(L: LugarMundo): { malha: THREE.Mesh; dispose():
     const seg = Math.min(300, Math.round(T / 1.6));
     geo = new THREE.PlaneGeometry(T, T, seg, seg); geo.rotateX(-Math.PI / 2); geo.translate(cx, 0, cz);
     const p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setY(i, L.altura(p.getX(i), p.getZ(i)));
+    for (let i = 0; i < p.count; i++) p.setY(i, (L.alturaTerreno ?? L.altura)(p.getX(i), p.getZ(i)));
     geo.computeVertexNormals();
   }
   // rocha nas encostas íngremes (mina, morros)

@@ -19,7 +19,7 @@ const pecas: Peca[] = [
   ['barraca', -9, -12, 15, 'barraca'], ['barraca', -5.5, -13.2, 5], ['barraca', 9, -12, -15],
   ['caixa', -10.4, -10.4, 10], ['caixa', -9.8, -10.2, 40], ['saco', -7.6, -10.6], ['barril', 10.6, -10.5], ['saco', 8, -10.4],
   ['barril', -4.6, -3.4], ['barril', -5.1, -2.8], ['cesta-paes', 4.6, -3.2], ['caixa', 5.0, -2.8, 20], ['fardo-feno', 6.2, -4, 20],
-  ['arvore', -15, 22], ['arvore', 15, 22], ['arvore', -16, -14.5], ['arvore', 16, -14.5], ['arbusto', -3, 12], ['arbusto', 3.5, 12.4],
+  ['arvore', -15, 22], ['arvore', 15, 22], ['arvore', -16, -14.5], ['arvore', 16, -14.5], ['arbusto', -8, 13], ['arbusto', 8.5, 13.4],
   ['carroca', -13, 14, 70], ['placa', 9, 16, -20],
   ['pinheiro', -42, -40], ['pinheiro', 44, -38], ['arvore', -40, 30], ['arvore', 42, 30],
 ];

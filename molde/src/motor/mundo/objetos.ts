@@ -56,6 +56,9 @@ export const OBJETOS = {
   nuvem: { descricao: 'nuvem de tempestade escura e zangada (2,6 m): ponha com alto 2.75 em cima de alguém; use com `com` para perseguir', tamanho: [2.6, 1.1, 1.3], portatil: false },
   aspersor: { descricao: 'aspersor de jardim com leque de água permanente (1,6 m)', tamanho: [2.2, 1.6, 0.4], portatil: false },
   varal: { descricao: 'varal com dois postes e roupas penduradas (3,4 m)', tamanho: [3.4, 1.95, 0.2], portatil: false },
+  'zarabatana-cima': { descricao: 'a zarabatana inclinada 40° para cima, mirando uma janela do andar de cima; alto na boca de quem sopra', tamanho: [0.07, 0.75, 0.85], portatil: false },
+  sobrado: { descricao: 'sobrado de tijolo com a janela do andar de cima ABERTA e o quarto iluminado atrás: peça do lugar beco (quem está em quarto-N aparece na janela)', tamanho: [4.5, 7.2, 0.4], portatil: false },
+  vidraca: { descricao: 'vidraça fechada da janela do sobrado: ponha em vidro-N com alto 2.95; abre subindo com move (sobe 4.4, arco 0)', tamanho: [1.2, 1.4, 0.08], portatil: false },
   zarabatana: { descricao: 'tubo comprido preto de soprar ervilhas (1,1 m), deitado ao longo de +Z; ponha com alto na altura da boca', tamanho: [0.07, 0.07, 1.1], portatil: false },
   tubo: { descricao: 'o mesmo tubo de soprar ervilhas, em pé, para levar na mão', tamanho: [0.07, 1.1, 0.07], pega: [0, 0.35, 0], ponta: [0, 1.1, 0], portatil: true },
   ervilha: { descricao: 'ervilha seca gigante de desenho (12 cm), para voar com move', tamanho: [0.13, 0.13, 0.13], portatil: false },
@@ -115,7 +118,7 @@ export type FormaColisor = { caixa: [number, number, number, number, number, num
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
   'barril-aberto': [], 'caixa-grande': [],
-  zarabatana: [], nuvem: [], aspersor: [], camionete: [], ervilha: [], palco: [], varal: [],
+  'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], ervilha: [], palco: [], varal: [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],
   navio: [{ caixa: [0, 1.4, -11.4, 2.6, 1.4, 1.6] }, { caixa: [0, 6.5, -6, 0.22, 6.5, 0.22] }, { caixa: [0, 6.5, 7, 0.22, 6.5, 0.22] }, { caixa: [0, 7.6, -5.7, 3.4, 2.6, 0.12] }],

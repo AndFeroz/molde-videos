@@ -140,6 +140,34 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('liso', '#f4eee2', 0.012, 0.012, 3.2, [0, 1.82, 0], 6, [0, 0, PI / 2]);
       for (const [x, cor] of [[-1.05, '#e2453c'], [0.0, '#f3f1ea'], [1.05, '#f2c53d']] as const) { m.caixa('tecido', cor, [0.5, 0.62, 0.04], [x, 1.48, 0]); for (const k of [-1, 1]) m.caixa('tecido', cor, [0.24, 0.2, 0.04], [x + k * 0.32, 1.66, 0], [0, 0, k * -0.5]); for (const k of [-0.16, 0.16]) m.caixa('madeira', '#c99560', [0.03, 0.1, 0.06], [x + k, 1.82, 0]); }
       return true;
+    case 'zarabatana-cima': {
+      const A = 40 * PI / 180, em = (d: number): [number, number, number] => [0, d * Math.sin(A), d * Math.cos(A)];
+      m.cil('liso', '#2e2a33', 0.034, 0.034, 1.1, em(0.55), 12, [PI / 2 - A, 0, 0]); for (const d of [0.02, 1.08]) m.cil('liso', '#d8453a', 0.042, 0.042, 0.06, em(d), 12, [PI / 2 - A, 0, 0]);
+      return true;
+    }
+    case 'sobrado': {   // frente em z = 0; vão da janela de cima: x ±0,6, y 2,95 a 4,35
+      const tj = ['#e0967a', '#d99a86', '#e6a988', '#cf8f86'][Math.floor(v() * 4)], porta = ['#2f6b58', '#3f5f9a', '#a8392f', '#7a4a86'][Math.floor(v() * 4)], branco = '#f2eadb';
+      m.caixa('tijolo', tj, [4.5, 3.35, 0.3], [0, 1.275, -0.15]); m.caixa('tijolo', tj, [4.5, 1.3, 0.3], [0, 5.0, -0.15]);
+      for (const x of [-1, 1]) { m.caixa('tijolo', tj, [1.65, 1.4, 0.3], [x * 1.425, 3.65, -0.15]); m.caixa('tijolo', tj, [0.2, 6, 3.7], [x * 2.15, 2.6, -2.1]); }
+      m.caixa('tijolo', tj, [4.5, 6, 0.2], [0, 2.6, -3.9]); m.telhado('telhado', '#5e6b80', 4.6, 4.6, 1.5, [0, 5.6, -2.0], 0);
+      m.caixa('tijolo', tj, [0.7, 1.7, 0.7], [1.6, 6.7, -2.0]); for (const x of [1.43, 1.77]) m.cil('liso', '#d98a5a', 0.1, 0.12, 0.35, [x, 7.7, -2.0], 8);
+      // quarto aceso
+      m.caixa('chama', '#c98f52', [2.7, 2.8, 0.06], [0, 3.5, -2.0]); for (const x of [-1, 1]) m.caixa('chama', '#a9713f', [0.06, 2.8, 1.7], [x * 1.32, 3.5, -1.15]);
+      m.caixa('chama', '#8f5d34', [2.7, 0.06, 1.7], [0, 4.85, -1.15]); m.caixa('chama', '#7a4a2a', [2.7, 0.06, 1.7], [0, 2.12, -1.15]);
+      m.caixa('chama', '#f2dba6', [0.5, 0.4, 0.04], [0.75, 4.0, -1.95]); m.caixa('chama', '#5b86a8', [0.4, 0.3, 0.04], [0.75, 4.0, -1.92]);
+      // moldura da janela, porta, janela de baixo fechada, cornija
+      for (const x of [-0.66, 0.66]) m.caixa('liso', branco, [0.13, 1.5, 0.08], [x, 3.65, 0.03]); m.caixa('liso', branco, [1.45, 0.14, 0.1], [0, 4.4, 0.04]); m.caixa('liso', branco, [1.6, 0.12, 0.24], [0, 2.89, 0.1]);
+      m.caixa('madeira', porta, [0.95, 2.1, 0.08], [-1.35, 1.05, 0.03]); for (const x of [-1.87, -0.83]) m.caixa('liso', branco, [0.1, 2.2, 0.1], [x, 1.1, 0.04]); m.caixa('liso', branco, [1.14, 0.12, 0.12], [-1.35, 2.22, 0.05]);
+      m.bolha('metal', '#e8b83a', 0.045, [-1.02, 1.05, 0.1], [1, 1, 1], 1); m.caixa('pedra', '#c9bca8', [1.2, 0.14, 0.4], [-1.35, 0.05, 0.2]);
+      m.caixa('liso', '#33455f', [1.2, 1.2, 0.06], [0.85, 1.6, 0.0]); for (const x of [0.22, 1.48]) m.caixa('liso', branco, [0.1, 1.35, 0.1], [x, 1.6, 0.04]); for (const y of [0.95, 1.6, 2.25]) m.caixa('liso', branco, [1.36, 0.09, 0.1], [0.85, y, 0.04]);
+      for (const x of [-0.3, 0.3]) m.caixa('tecido', '#d9c9a0', [0.5, 1.1, 0.03], [0.85 + x, 1.6, 0.02]);
+      m.caixa('pedra', '#c9bca8', [4.6, 0.22, 0.42], [0, 5.55, -0.1]);
+      return true;
+    }
+    case 'vidraca':
+      m.caixa('liso', '#4d6d92', [1.12, 1.34, 0.03], [0, 0.7, 0]); for (const y of [0.04, 0.7, 1.36]) m.caixa('liso', '#f4eee2', [1.2, 0.07, 0.07], [0, y, 0]); for (const x of [-0.565, 0, 0.565]) m.caixa('liso', '#f4eee2', [0.07, 1.4, 0.07], [x, 0.7, 0]);
+      for (const [x, y] of [[-0.3, 1.05], [0.28, 0.4]] as const) m.caixa('liso', '#b9d3e6', [0.05, 0.42, 0.012], [x, y, 0.02], [0, 0, -0.7]);
+      return true;
     case 'zarabatana':
       m.cil('liso', '#2e2a33', 0.034, 0.034, 1.1, [0, 0.035, 0.55], 12, [PI / 2, 0, 0]); for (const z of [0.02, 1.08]) m.cil('liso', '#d8453a', 0.042, 0.042, 0.06, [0, 0.035, z], 12, [PI / 2, 0, 0]);
       return true;

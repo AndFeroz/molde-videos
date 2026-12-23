@@ -79,7 +79,7 @@ export function cobertura(p: Plano, roteiro: string) {
     const ant = pals.slice(Math.max(0, k - 3), k).map(x => x.norm);
     if (RE_FUMACA.test(n) && !cobreFumaca(p, j))
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" mas não há fumaça na imagem`, conserto: `cena com fx 'fumaca:<marca>' (marca com fonte: lareira/chaminé/fogueira/fogo) ou batida fx 'puff'/'explosao' na palavra "${w.w}"; se a fonte for fogo, ponha a fonte em quadro` });
-    if (RE_FOGO.test(n) && !['tower', 'truck', 'station'].includes(pals[k + 1]?.norm) && !cabeloEmFogo(p, j) && !cobreFumaca(p, j) && !objetosVisiveis(p, j).has('tocha') && !objetosVisiveis(p, j).has('lareira'))
+    if (RE_FOGO.test(n) && !(n === 'fires' && ['and', 'she', 'he'].includes(ant.at(-1) ?? '')) && !['tower', 'truck', 'station'].includes(pals[k + 1]?.norm) && !cabeloEmFogo(p, j) && !cobreFumaca(p, j) && !objetosVisiveis(p, j).has('tocha') && !objetosVisiveis(p, j).has('lareira'))
       add({ grave: true, tipo: 'fala', t: w.s, palavra: w.w, problema: `fala cita "${w.w}" mas não há fogo na imagem`, conserto: `fx 'incendio:<marca>' na cena, ação 'encosta-tocha' ou fogos: { nasce }` });
     const objs = OBJ.find(([re]) => re.test(n));
     if (objs && ![...objetosVisiveis(p, j)].some(o => objs[1].includes(o)))

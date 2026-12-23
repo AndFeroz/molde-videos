@@ -53,3 +53,4 @@
 - (22/12, Curtains v2) Fala que descreve ação ("fechou", "abriu", "foram embora", "ninguém pisca") precisa da ação NA palavra: peça que se move com `move` (cortina-meia), gente com `quem: ['a','b']`, e `rostoFixo: true` para o motor não trocar a expressão sozinho. Primeiro quadro com conflito visível (rosto furioso no vidro) em vez de personagem sorrindo.
 - (22/12) `camera: { lado, dist, alt, mira }` por cena resolve enquadramento; confira com `stills <nome> --quadros a,b,c --escala 0.2` antes do render inteiro. O revisor custa ~55 mil tokens por passagem: só chame depois de conferir a folha do vídeo inteiro.
 - (22/12) Objeto preso na parede/pendurado: `alto` (não conta como flutuando); em cima de caixa/mesa: `sobe`. Trocar de marca durante um glide faz o personagem atravessar o quadro: use `transicao: 'corte'`.
+- (22/12, lightning-ranger) Faltou no motor um lugar/objeto de MONTANHA ("on a mountain"): `estrada` só tem colinas baixas ao fundo.

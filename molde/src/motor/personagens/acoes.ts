@@ -113,6 +113,7 @@ export function acaoEm(pp: PlanoPersonagem, t: number): AcaoAtiva | null {
     if (a.acao === 'anda' || a.acao === 'corre' || !CHAVES[a.acao]) continue;
     const ch = CHAVES[a.acao];
     if (a.t + ch[0][0] > t) break;
+    if (achada?.acao === 'levanta') persistente = null;   // já levantou: a queda antiga não volta depois de outra ação
     achada = a;
     if (PERSISTE.has(a.acao)) persistente = a; else if (a.acao === 'levanta') { /* mantém a persistente para a volta */ }
   }

@@ -1,30 +1,97 @@
-// HISTÓRIA EM BRANCO — copie com `npm run novo <nome>`. Consulte molde/CATALOGO.md para os nomes.
-// Regras: tudo ancora em PALAVRAS do roteiro.txt; palavra repetida precisa do número: ["big", 2] (1 = primeira vez).
+// Mary Smith, a "knocker upper": despertador humano de Londres, 1931. Acordava gente soprando ervilhas na janela.
 import { historia } from '../../molde/src/motor/historia';
 
+type Obj = { tipo: 'zarabatana-cima' | 'ervilha' | 'vidraca' | 'lampiao'; em: string; desloca?: [number, number]; alto?: number; giro?: number };
+/** tubo na boca de quem está em atira-n (mirando a janela n) e 3 ervilhas dentro dele */
+const tubo = (n: number): Obj => ({ tipo: 'zarabatana-cima', em: `atira-${n}`, desloca: [0.24, -0.04], alto: 1.33, giro: 113 });
+const erv = (n: number): Obj => ({ tipo: 'ervilha', em: `atira-${n}`, desloca: [0.7, -0.24], alto: 1.68 });
+const vid = (n: number): Obj => ({ tipo: 'vidraca', em: `vidro-${n}`, alto: 2.95 });
+/** lampião pendurado ao lado da porta n */
+const lamp = (n: number): Obj => ({ tipo: 'lampiao', em: `porta-${n}`, desloca: [0.95, -0.55], alto: 2.3 });
+const luzes = { l1: lamp(1), l2: lamp(2), l3: lamp(3) };
+/** a ervilha voa até a janela n; depois cai na calçada */
+const voa = (n: number, x = 0) => ({ para: `mira-${n}`, desloca: [x, 0] as [number, number], sobe: 3.7, dur: 0.22, arco: 0.1 });
+const caiu = (n: number, x = 0) => ({ para: `mira-${n}`, desloca: [x, 0.9] as [number, number], sobe: 0.02, dur: 0.4, arco: 0.2 });
+
 export default historia({
-  titulo: 'Título do vídeo',
-
-  // personagem = combinação de dados (corpo + roupa + chapéu + cabelo + bigode/barba/óculos)
+  titulo: 'The Human Alarm Clock',
   elenco: {
-    tom: { corpo: 'adulto', roupa: 'macacao-azul', chapeu: 'palha' },
+    mary: { corpo: 'idoso', roupa: 'vestido-amarelo', cabelo: 'coque', oculos: true },
+    joe: { corpo: 'forte', roupa: 'xadrez-azul', cabelo: 'curto-preto', bigode: true },
+    ruth: { corpo: 'gordo', roupa: 'vestido-florido', cabelo: 'coque' },
+    ned: { corpo: 'magro-alto', roupa: 'camisa-amarela', cabelo: 'curto-ruivo' },
+    menino: { corpo: 'crianca', roupa: 'camiseta-verde', chapeu: 'boina' },
+    bill: { corpo: 'idoso', roupa: 'terno-cinza', chapeu: 'boina', barba: true },
   },
-
-  // falas entre aspas do roteiro: quem fala mexe a boca só aqui
-  falas: [
-    // { de: "Are", ate: "crazy?", quem: 'vizinha' },
-  ],
-
-  // cada cena vai da sua palavra até a próxima cena. Omitidos: lugar/quem herdam; plano e hora são automáticos.
+  musica: ['comico', 'aventura', 'comico'],
   cenas: [
-    { de: 'He', lugar: 'campo', plano: 'gancho', foco: 'tom', quem: { tom: 'centro' }, rosto: { tom: 'neutro' } },
-    // { de: 'You see', plano: 'aberto' },
-    // { de: ['fire', 2], plano: 'close-reacao', foco: 'tom', rosto: { tom: 'feliz' } },
+    { de: 'This old', lugar: 'beco', hora: 'noite', plano: 'medio', foco: ['mary', 'objeto:vd2'], camera: { lado: 0, dist: 0.8 }, objetos: { vd1: vid(1), vd2: vid(2), vd3: vid(3), ...luzes, z: tubo(2), e1: erv(2), e2: erv(2), e3: erv(2) }, quem: { mary: 'atira-2' }, olha: { mary: 'marca:olhar-2' }, rosto: { mary: 'focado' } },
+    { de: 'You see', hora: 'manha', plano: 'medio', foco: ['ned', 'joe'], transicao: 'corte', camera: { lado: 0, dist: 1.0 }, tira: ['z', 'e1', 'e2', 'e3'], sai: ['mary'], quem: { ned: 'esquerda', joe: 'centro' }, segura: { ned: 'despertador' }, olha: { ned: 'joe', joe: 'camera' }, rosto: { ned: 'convencido', joe: 'triste' } },
+    { de: 'So Mary', lugar: 'interior-casa', hora: 'noite', plano: 'medio', foco: 'mary', transicao: 'corte', camera: { lado: 8, dist: 1.35, mira: 0.4 }, objetos: { luz: { tipo: 'lampiao', em: 'junto-janela', desloca: [-0.8, 0.5] }, saco: { tipo: 'saco', em: 'junto-janela', desloca: [0.85, 0.3] } }, quem: { mary: 'junto-janela' }, olha: { mary: 'camera' }, rosto: { mary: 'sonolento' } },
+    { de: 'She stops', lugar: 'beco', hora: 'noite', plano: 'medio', foco: 'mary', transicao: 'corte', camera: { lado: 5, dist: 1.5, mira: 0.9 }, objetos: { vd1: vid(1), vd2: vid(2), vd3: vid(3), ...luzes }, quem: { mary: ['porta-1', 'atira-2'] }, segura: { mary: 'tubo' }, rosto: { mary: 'determinado' } },
+    { de: 'takes aim', hora: 'noite', plano: 'medio', foco: ['mary', 'objeto:vd2'], transicao: 'corte', camera: { lado: 0, dist: 0.72 }, objetos: { z: tubo(2), e1: erv(2), e2: erv(2), e3: erv(2) }, quem: { mary: 'atira-2' }, segura: { mary: null }, olha: { mary: 'marca:olhar-2' }, rosto: { mary: 'focado' } },
+    { de: ['Tink', 1], hora: 'noite', plano: 'medio', foco: 'objeto:vd2', transicao: 'corte', camera: { lado: -12, dist: 1.0 } },
+    { de: 'Inside', lugar: 'interior-casa', hora: 'noite', plano: 'medio', foco: 'marca:na-cabeceira', rostoFixo: true, transicao: 'corte', camera: { lado: 16, dist: 1.0, mira: -0.45 }, quem: { joe: 'na-cama' }, rosto: { joe: 'sonolento' } },
+    { de: 'falls', hora: 'noite', plano: 'medio', foco: 'marca:cama', transicao: 'corte', camera: { lado: 6, dist: 1.15 }, quem: { joe: 'chao-cama' }, rosto: { joe: 'apavorado' } },
+    { de: 'And Mary', lugar: 'beco', hora: 'noite', plano: 'medio', foco: ['mary', 'joe'], transicao: 'corte', camera: { lado: 0, dist: 0.92, mira: 0.75 }, objetos: { vd1: vid(1), vd2: vid(2), vd3: vid(3), ...luzes }, quem: { mary: 'atira-2', joe: 'quarto-2' }, segura: { mary: 'tubo' }, pose: { mary: 'maos-na-cintura' }, olha: { mary: 'marca:olhar-2', joe: 'camera' }, rosto: { mary: 'cetico', joe: 'sonolento' } },
+    { de: 'No wave', hora: 'noite', plano: 'medio', foco: ['mary', 'ruth'], transicao: 'corte', camera: { lado: 0, dist: 0.92, mira: 0.75 }, sai: ['joe'], tira: ['vd3'], objetos: { z: tubo(3), e1: erv(3), e2: erv(3), e3: erv(3) }, quem: { mary: 'atira-3', ruth: 'quarto-3' }, segura: { mary: null }, olha: { mary: 'marca:olhar-3', ruth: 'camera' }, rosto: { mary: 'determinado', ruth: 'sonolento' } },
+    { de: ['But', 1], hora: 'noite', plano: 'medio', foco: ['menino', 'mary'], transicao: 'corte', camera: { lado: 0, dist: 0.8, mira: 0.4 }, sai: ['ruth'], tira: ['z', 'e1', 'e2', 'e3'], quem: { menino: 'porta-2', mary: 'centro' }, segura: { mary: 'tubo' }, olha: { menino: 'camera', mary: 'menino' }, rosto: { menino: 'confuso', mary: 'entediado' } },
+    { de: ['Well', 1], hora: 'noite', plano: 'medio', foco: ['joe', 'ruth', 'ned'], transicao: 'corte', camera: { lado: 0, dist: 0.68 }, tira: ['vd1', 'vd2'], sai: ['mary'], quem: { menino: 'porta-2', ned: 'quarto-1', joe: 'quarto-2', ruth: 'quarto-3' }, olha: { menino: 'marca:olhar-2', ned: 'camera', joe: 'camera', ruth: 'camera' }, rosto: { menino: 'determinado', ned: 'chocado', joe: 'irritado', ruth: 'espantado' } },
+    { de: "That's", hora: 'noite', plano: 'medio', foco: 'mary', transicao: 'corte', camera: { lado: 8, dist: 1.2, mira: 0.3 }, sai: ['menino'], quem: { mary: 'centro' }, segura: { mary: 'tubo' }, olha: { mary: 'camera' }, rosto: { mary: 'emburrado', ned: 'radiante', joe: 'radiante', ruth: 'radiante' } },
+    { de: 'A pea', hora: 'noite', plano: 'medio', foco: ['mary', 'joe'], transicao: 'corte', camera: { lado: -4, dist: 0.92, mira: 0.75 }, sai: ['ned', 'ruth'], objetos: { vd1: vid(1), vd3: vid(3), z: tubo(2), e1: erv(2), e2: erv(2) }, quem: { mary: 'atira-2', joe: 'quarto-2' }, segura: { mary: null }, olha: { mary: 'marca:olhar-2', joe: 'camera' }, rosto: { mary: 'focado', joe: 'sonolento' } },
+    { de: 'And she', hora: 'noite', plano: 'medio', foco: ['mary', 'joe'], transicao: 'corte', fx: ['chuva'], camera: { lado: 0, dist: 1.0 }, tira: ['z', 'e1', 'e2'], quem: { mary: 'esquerda', joe: 'centro' }, segura: { mary: 'tubo' }, olha: { joe: 'mary', mary: 'joe' }, rosto: { mary: 'contente', joe: 'contente' } },
+    { de: 'in the rain', hora: 'noite', plano: 'medio', foco: 'mary', transicao: 'corte', fx: ['chuva'], camera: { lado: 6, dist: 1.35, mira: 0.7 }, sai: ['joe'], quem: { mary: ['atira-1', 'atira-3'] }, rosto: { mary: 'cansado' } },
+    { de: 'Thousands', hora: 'manha', plano: 'medio', foco: ['joe', 'ned', 'bill'], transicao: 'corte', camera: { lado: 0, dist: 0.8, mira: 0.5 }, sai: ['mary'], quem: { joe: ['porta-1', 'direita'], ned: ['porta-2', 'longe'], bill: ['atira-2', 'porta-3'], menino: ['esquerda', 'longe'] }, segura: { joe: 'martelo', ned: 'pa', bill: 'balde' }, rosto: { joe: 'feliz', ned: 'feliz', bill: 'feliz', menino: 'feliz' } },
+    { de: "But here's", lugar: 'interior-casa', hora: 'noite', plano: 'medio', foco: 'marca:na-cabeceira', rostoFixo: true, transicao: 'corte', camera: { lado: 10, dist: 1.0, mira: -0.45 }, sai: ['joe', 'ned', 'bill', 'menino'], quem: { mary: 'na-cama' }, segura: { mary: null }, olha: { mary: 'camera' }, rosto: { mary: 'sonolento' } },
+    { de: 'In some', lugar: 'beco', hora: 'noite', plano: 'medio', foco: ['bill', 'mary'], transicao: 'corte', camera: { lado: 0, dist: 0.92, mira: 0.75 }, objetos: { vd1: vid(1), vd3: vid(3), ...luzes, z: tubo(2), e1: erv(2), e2: erv(2) }, quem: { bill: 'atira-2', mary: 'quarto-2' }, segura: { mary: null, bill: null }, olha: { bill: 'marca:olhar-2', mary: 'camera' }, rosto: { bill: 'focado', mary: 'sonolento' } },
+    { de: 'And who', hora: 'noite', plano: 'medio', foco: 'bill', transicao: 'corte', camera: { lado: -8, dist: 1.25, mira: 0.3 }, tira: ['z', 'e1', 'e2'], sai: ['mary'], quem: { bill: 'centro' }, segura: { bill: 'tubo' }, olha: { bill: 'camera' }, rosto: { bill: 'nervoso' } },
+    { de: 'slept', lugar: 'interior-casa', hora: 'manha', plano: 'medio', foco: 'marca:na-cabeceira', rostoFixo: true, transicao: 'corte', camera: { lado: 20, dist: 1.0, mira: -0.45 }, quem: { bill: 'na-cama' }, segura: { bill: null }, rosto: { bill: 'sonolento' } },
+    { de: 'So the', lugar: 'beco', hora: 'manha', plano: 'medio', foco: 'mary', transicao: 'corte', camera: { lado: 5, dist: 1.25, mira: 0.5 }, sai: ['bill'], quem: { mary: 'centro' }, segura: { mary: 'despertador' }, olha: { mary: 'camera' }, rosto: { mary: 'convencido' } },
   ],
-
-  // acontecimentos numa palavra: ação, gesto, rosto, olhar, efeito, flash, tremida, som
   batidas: [
-    // { em: 'torch', acao: { tom: 'encosta-tocha:trigo' }, som: 'acende' },
-    // { em: ['big', 1], fx: 'explosao', flash: true, tremida: 0.5, som: 'boom' },
+    { em: 'shoots', gesto: { mary: 'assopra' }, move: { e1: voa(2) }, som: 'pop' },
+    { em: 'windows', move: { e1: caiu(2), e2: voa(2, 0.25) }, som: ['vidro', 'tic'] },
+    { em: ['morning', 1], move: { e2: caiu(2, 0.25), e3: voa(2, -0.25) }, som: 'pop' },
+    { em: ['pay', 1], move: { e3: caiu(2, -0.25) }, som: 'moeda' },
+    { em: ['clock', 1], gesto: { ned: 'mostra' }, som: 'tic' },
+    { em: 'much', gesto: { joe: 'ombros' }, rosto: { joe: 'desanimado' } },
+    { em: ['three', 1], extra: { mary: 'lagrima' }, som: 'tic' },
+    { em: 'grabs', segura: { mary: 'tubo' }, rosto: { mary: 'determinado' }, som: 'whoosh' },
+    { em: ['peas', 1], acao: { mary: 'pega' }, som: 'tic' },
+    { em: 'fires', gesto: { mary: 'assopra' }, move: { e1: voa(2) }, som: 'pop' },
+    { em: ['Tink', 1], move: { e1: caiu(2), e2: voa(2, 0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
+    { em: ['Tink', 2], move: { e2: caiu(2, 0.25), e3: voa(2, -0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
+    { em: ['Tink', 3], move: { e3: caiu(2, -0.25) }, som: ['vidro', 'tic'], tremida: 0.1 },
+    { em: ['Tink', 2], acao: { joe: 'cai' } },
+    { em: 'falls', acao: { joe: 'cai' }, rosto: { joe: 'apavorado' }, som: 'grito' },
+    { em: 'bed', som: 'queda', fx: 'poeira:joe', tremida: 0.3 },
+    { em: 'And Mary', acao: { joe: 'levanta' } },
+    { em: 'comes', move: { vd2: { sobe: 4.42, dur: 0.3, arco: 0 } }, som: 'porta', rosto: { joe: 'cansado' } },
+    { em: 'waves', gesto: { joe: 'acena', mary: 'positivo' }, rosto: { mary: 'contente' } },
+    { em: 'No', gesto: { mary: 'nega' } },
+    { em: 'More', gesto: { mary: 'assopra' }, move: { e1: voa(3) }, som: 'pop' },
+    { em: ['peas', 2], move: { e1: caiu(3), e2: voa(3, 0.1) }, rosto: { ruth: 'chocado' }, extra: { ruth: 'estrelas' }, fx: 'estrelas:ruth', som: ['tic', 'pulo'] },
+    { em: ['peas', 3], gesto: { menino: 'ombros' } },
+    { em: 'bang', acao: { menino: 'bate:atira-2' }, som: 'batida' },
+    { em: 'banging', acao: { menino: 'bate:atira-2' }, som: ['batida', 'boom'], tremida: 0.3 },
+    { em: ['wakes', 1], som: 'batida', extra: { joe: 'exclamacao', ruth: 'exclamacao', ned: 'exclamacao' }, tremida: 0.2 },
+    { em: 'free', rosto: { ned: 'radiante', joe: 'radiante', ruth: 'radiante' }, gesto: { ned: 'acena', joe: 'positivo', ruth: 'acena' } },
+    { em: 'terrible', gesto: { mary: 'nega' }, som: 'wahwah' },
+    { em: 'message', gesto: { mary: 'assopra' }, move: { e1: voa(2) }, som: 'pop' },
+    { em: ['One', 1], move: { e1: caiu(2) }, rosto: { joe: 'atento' }, extra: { joe: 'exclamacao' }, som: 'ding' },
+    { em: 'customer', gesto: { joe: 'positivo' }, rosto: { joe: 'contente' } },
+    { em: 'pennies', acao: { joe: 'entrega:mary' }, gesto: { mary: 'mostra' }, som: 'moeda' },
+    { em: 'dark', extra: { mary: 'gotas' }, som: 'agua' },
+    { em: 'time', som: 'sino' },
+    { em: "But here's", acao: { mary: 'cai' }, som: 'queda' },
+    { em: ['up', 3], rosto: { mary: 'pensativo' } },
+    { em: 'In some', acao: { mary: 'levanta' } },
+    { em: ['another', 1], gesto: { bill: 'assopra' }, move: { e1: voa(2) }, som: 'pop' },
+    { em: 'upper', move: { e1: caiu(2) }, rosto: { mary: 'chocado' }, extra: { mary: 'estrelas' }, som: ['tic', 'pulo'] },
+    { em: 'him', gesto: { bill: 'coca-cabeca' }, extra: { bill: 'interrogacao' } },
+    { em: ['Nobody', 2], gesto: { bill: 'ombros' }, som: 'wahwah' },
+    { em: 'slept', acao: { bill: 'cai' }, som: 'queda' },
+    { em: 'needed', gesto: { mary: 'mostra' } },
+    { em: ['clock', 3], som: ['ding', 'sino'], tremida: 0.2, rosto: { mary: 'piscadela' } },
   ],
 });

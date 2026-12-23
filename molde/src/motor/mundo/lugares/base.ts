@@ -11,6 +11,8 @@ export interface Piso { tipo: TipoPiso; pontos: Vec2[]; largura?: number }
 export interface Sala { x0: number; z0: number; x1: number; z1: number; altura: number; janelas: { parede: 'n' | 's' | 'l' | 'o'; centro: number; largura: number; base: number; alto: number }[]; portas: { parede: 'n' | 's' | 'l' | 'o'; centro: number }[] }
 /** dados extras do mundo (além do contrato): só o render e os testes usam */
 export interface ExtrasMundo {
+  /** chão desenhado, quando difere de altura() (andar de cima de uma casa: a pessoa sobe, o terreno não) */
+  alturaTerreno?: (x: number, z: number) => number;
   /** piso de base (o resto do chão) */
   pisoBase: TipoPiso;
   pisos: Piso[];

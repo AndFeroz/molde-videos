@@ -32,7 +32,7 @@ export const estrada = montar({
   nome: 'estrada', descricao: 'estrada de terra no interior, entre pastos, cercas e plantações',
   limites: [-14, -55, 14, 40], horaPadrao: 'tarde', altura,
   marcas: {
-    centro: [0, 6], esquerda: [-1.8, 6], direita: [2, 6], frente: [0.5, 15], fundo: [-2, -8],
+    centro: [0, 6], esquerda: [-1.8, 6], direita: [2, 6], frente: [0.5, 15], fundo: [-2, -8], meio: [-0.8, -2.5],
     placa: [2.3, 5.2], curva: [-2.8, -12], carroca: [-3, -16], arvore: [-5.5, 0], longe: [4, -50],
   },
   caminhos: { estrada: EIXO },

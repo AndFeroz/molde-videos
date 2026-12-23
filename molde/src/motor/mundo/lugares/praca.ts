@@ -18,7 +18,7 @@ const pecas: Peca[] = [
   ['caixa', -10.4, -10.4, 10], ['caixa', -9.8, -10.2, 40], ['saco', -7.6, -10.6], ['barril', 10.6, -10.5], ['saco', 8, -10.4],
   ['banco', -6.5, 4.5, 140], ['banco', 6.5, 4.5, -140], ['banco', -6.5, -4.5, 40], ['banco', 6.5, -4.5, -40],
   ['poste', -12, 8], ['poste', 12, 8], ['poste', -12, -8], ['poste', 12, -8],
-  ['arvore', -15, 22], ['arvore', 15, 22], ['arvore', -16, -14.5], ['arvore', 16, -14.5], ['arbusto', -3, 12], ['arbusto', 3.5, 12.4],
+  ['arvore', -15, 22], ['arvore', 15, 22], ['arvore', -16, -14.5], ['arvore', 16, -14.5], ['arbusto', -8, 13], ['arbusto', 8.5, 13.4],
   ['carroca', -13, 14, 70], ['placa', 9, 16, -20],
   ['pinheiro', -42, -40], ['pinheiro', 44, -38], ['arvore', -40, 30], ['arvore', 42, 30],
 ];
@@ -28,7 +28,7 @@ export const praca = montar({
   limites: [-28, -28, 28, 30], horaPadrao: 'tarde', altura,
   marcas: {
     centro: [0, 4], esquerda: [-4.5, 3], direita: [4.5, 3], frente: [0, 10], fundo: [0, -9.5],
-    fonte: [0, 2.6], igreja: [0, -19.5], banco: [-5.2, 6], barraca: [-7.5, -9.4], poste: [11, 9.5], feira: [0, -10.5],
+    fonte: [0, 2.6], igreja: [0, -19.5], banco: [-5.2, 6], barraca: [-7.5, -9.4], poste: [11, 9.5], feira: [0, -10.5], 'roda-1': [-1.1, 8], 'roda-2': [1.1, 8], 'roda-3': [-2.0, 9.2], 'roda-4': [2.0, 9.2], 'roda-5': [-0.8, 6.7], 'roda-6': [0.9, 6.5], 'roda-7': [-2.3, 6.3], 'roda-8': [2.5, 6.3], santuario: [-0.8, -12.5], 'santuario-2': [0.9, -12.5], 'santuario-3': [2.4, -13.6],
   },
   caminhos: { volta: [[0, 4], [4, 0], [0, -4], [-4, 0], [0, 4]], entrada: [[0, 30], [0, 4]] },
   pecas,

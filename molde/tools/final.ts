@@ -53,14 +53,29 @@ export function arquivoQuadro(dir: string, q: number): string | null {
   return fs.existsSync(f) ? f : null;
 }
 
-export async function final(nome: string, dirP: string, plano: Plano, o: { concorrencia?: number; log: (s: string) => void }) {
+export async function final(nome: string, dirP: string, plano: Plano, o: { concorrencia?: number; log: (s: string) => void; /** remendo: só estas faixas são renderizadas; o resto vem do final.mp4 anterior (mesma voz e mesma duração) */ remenda?: [number, number][] }) {
   const cfg = config(); const conc = o.concorrencia ?? cfg.concorrencia;
   const tempos: Record<string, string> = {};
   const qdir = path.join(TMP, 'molde-quadros', nome); fs.rmSync(qdir, { recursive: true, force: true }); fs.mkdirSync(qdir, { recursive: true });
   let t = Date.now();
   // Linux sem GPU: o SwiftShader usa 1 núcleo por navegador → vários navegadores, cada um com uma faixa
   const paralelos = process.platform === 'win32' ? 1 : Math.max(1, (cfg as any).paralelosNuvem ?? 4);
-  if (paralelos > 1) {
+  if (o.remenda) {
+    const novo = qdir + '-novo'; fs.rmSync(novo, { recursive: true, force: true }); fs.mkdirSync(novo, { recursive: true });
+    ff(['-i', path.join(dirP, 'final.mp4'), '-start_number', '0', '-q:v', '1', '-qmin', '1', path.join(qdir, 'element-%04d.jpeg')]);
+    await obterBundle();
+    const qs = o.remenda.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i)); const passo = Math.ceil(qs.length / paralelos);
+    const partes: [number, number][][] = [];
+    for (let i = 0; i < qs.length; i += passo) {
+      const fs_: [number, number][] = [];
+      for (const q of qs.slice(i, i + passo)) { const u = fs_.at(-1); if (u && u[1] === q - 1) u[1] = q; else fs_.push([q, q]); }
+      partes.push(fs_);
+    }
+    await Promise.all(partes.map(async p => { for (const f of p) await renderQuadros(plano, nome, novo, { concorrencia: 1, faixa: f }); }));
+    for (const f of fs.readdirSync(novo)) { const m = /^element-(\d+)\.jpeg$/.exec(f); if (m) fs.copyFileSync(path.join(novo, f), path.join(qdir, `element-${String(Number(m[1])).padStart(4, '0')}.jpeg`)); }
+    fs.rmSync(novo, { recursive: true, force: true });
+    o.log(`remendo: ${qs.length} quadros novos`);
+  } else if (paralelos > 1) {
     await obterBundle(); // um bundle só, antes dos navegadores (senão o webpack corre consigo mesmo)
     const n = plano.quadros, passo = Math.ceil(n / paralelos);
     const faixas: [number, number][] = [];

@@ -109,7 +109,7 @@ async function final(nome: string, resto: string[]) {
   log(`estado: ${est.marcas.length} marca(s) (detalhe em relatorios/checar.txt)`);
   const { final: fz } = await import('./final');
   const conc = flag(resto, '--concorrencia');
-  const r = await fz(nome, d, plano, { concorrencia: conc ? Number(conc) : undefined, log });
+  const r = await fz(nome, d, plano, { concorrencia: conc ? Number(conc) : undefined, log, remenda: flag(resto, '--remenda')?.split(',').map(f => f.split('-').map(Number) as [number, number]) });
   log(`tempos: render ${r.tempos.render} · faixas ${r.tempos.faixas} · som ${r.tempos.som} · junção ${r.tempos.juncao}`);
   await checar(nome, [], plano);
   try { await folha(nome); } catch (e) { log('aviso: folha de imagens falhou (o vídeo está ok): ' + String(e).split('\n')[0]); }
