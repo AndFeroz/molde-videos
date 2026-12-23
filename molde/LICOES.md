@@ -68,3 +68,4 @@
 - (22/12) `fx: ['neve']` agora vale em lugar interior: neva só lá fora, visto pela janela.
 - (22/12) Trecho ruim num vídeo já bom: `npm run remendo <nome> -- --de Q --ate Q` refaz só esses quadros (1 a 2 min) e mantém o som. Use os limites das cenas.
 - (22/12) Câmera com `lado` grande no navio sai do convés e mostra o casco: fique entre -25 e 25 perto da amurada.
+- (23/12) Todo vídeo termina com cartão FOLLOW FOR MORE (nuvem/outro.sh, via publicavel.sh). Reaproveitar elenco/lugares/objetos do CATALOGO e de projects/*/historia.ts; aprimorar 1 visual por rodada.
