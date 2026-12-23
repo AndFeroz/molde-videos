@@ -43,8 +43,8 @@ export default historia({
     { de: 'His is', hora: 'manha', plano: 'medio', rostoFixo: true, foco: ['capitao', 'objeto:lampiao'], camera: { lado: 5, dist: 1.15 }, olha: { capitao: 'marca:barril' }, rosto: { capitao: 'magoado' } },
     { de: 'Sailors still', transicao: 'corte', hora: 'manha', plano: 'medio', rostoFixo: true, foco: ['capitao', 'novato'], camera: { lado: -20, dist: 1.0, alt: 0.3 }, quem: { capitao: 'direita', novato: 'centro', marujo: 'esquerda' }, pose: { novato: 'cabeca-baixa', capitao: 'cabeca-baixa', marujo: 'cabeca-baixa' }, olha: { capitao: 'camera', novato: 'camera', marujo: 'camera' }, rosto: { capitao: 'triste', novato: 'choroso' } },
     { de: 'they ring', transicao: 'corte', hora: 'manha', plano: 'medio', rostoFixo: true, foco: ['novato', 'objeto:sino'], camera: { lado: 20, dist: 1.1, mira: 0.35 }, quem: { capitao: 'mastro', novato: 'sino-lado' }, olha: { novato: 'marca:sino' }, rosto: { novato: 'determinado' } },
-    { de: ['It means', 2], hora: 'por-do-sol', plano: 'medio', rostoFixo: true, foco: ['novato', 'objeto:sino'], camera: { lado: -10, dist: 1.05, mira: 0.35 }, olha: { novato: 'camera' }, rosto: { novato: 'sereno' } },
-    { de: "We'll", transicao: 'corte', hora: 'por-do-sol', plano: 'medio', rostoFixo: true, foco: ['novato', 'objeto:lampiao'], camera: { lado: 15, dist: 1.0 }, quem: { novato: 'junto-barril' }, olha: { novato: 'marca:barril' }, rosto: { novato: 'determinado' } },
+    { de: ['It means', 2], hora: 'por-do-sol', plano: 'medio', rostoFixo: true, foco: ['novato', 'objeto:sino'], camera: { lado: -10, dist: 1.05, mira: 0.35 }, olha: { novato: 'camera' }, rosto: { novato: 'triste' } },
+    { de: "We'll", transicao: 'corte', hora: 'por-do-sol', plano: 'medio', rostoFixo: true, foco: ['novato', 'objeto:lampiao'], camera: { lado: 15, dist: 1.0 }, quem: { novato: 'junto-barril' }, olha: { novato: 'marca:barril' }, rosto: { novato: 'triste' } },
   ],
   batidas: [
     { em: ['bell', 1], acao: { capitao: 'puxa:sino' }, balanca: 'sino', som: 'sino' },
@@ -70,6 +70,6 @@ export default historia({
     { em: 'looks', gesto: { capitao: 'aponta:barril' }, som: 'vento' },
     { em: 'Sailors still', extra: { novato: 'lagrima', capitao: 'lagrima' } },
     { em: 'ring', acao: { novato: 'puxa:sino' }, balanca: 'sino', som: 'sino' },
-    { em: 'here', gesto: { novato: 'assente' }, fx: 'brilho:barril' },
+    { em: 'here', gesto: { novato: 'assente' } },
   ],
 });
