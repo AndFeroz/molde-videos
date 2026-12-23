@@ -112,6 +112,7 @@ Escreva 3 linhas em `dados/rodadas.md`: data, vídeo, tempo de cada etapa, e o q
 - Horários: a grade 14h/19h/22h é o ponto de partida; ajuste para os melhores horários conforme as métricas (`dados/aprendizados.md`), anotando a mudança.
 - Tudo roda na nuvem (render, revisão, Buffer, `publicar`): não use o PC do andre. Teste local só se ele pedir.
 - Buffer grátis aceita até 10 posts agendados por conta: respeite o teto do passo 4.
+- **YouTube pelo Buffer: só 1 post por dia** (testado 22/12: o 2º do mesmo dia é recusado). TikTok aceitou 3 no mesmo dia. Vídeo extra: TikTok hoje, YouTube no próximo dia livre.
 
 ## Uma rodada por dia, 3 vídeos (andre, 22/12)
 - A tarefa agendada roda **1 vez por dia, 20:07 Brasília**, e faz os 3 vídeos do dia seguinte em sequência (mínimo 2). Onde este arquivo diz "a rodada faz 1 vídeo", leia "cada vídeo da rodada".
@@ -153,3 +154,6 @@ Lista curta do que o motor desenha (pessoa dentro de barril/caixa, gato, trem, c
 
 11. **Limite do plano acabou no meio (andre, 22/12): continue depois que ele voltar.** Faça commit e push a cada etapa (roteiro, stills aprovados, render, revisão, agendamento) e mantenha `dados/em-andamento.md` com: história, etapa feita, próximo passo. Toda rodada lê esse arquivo PRIMEIRO e termina o que ficou pela metade antes de começar história nova. O mp4 não vai para o git: se a máquina for outra, rode `voz` e `final` de novo. Ao terminar, deixe escrito "nada pendente".
 12. **Grupo inteiro no quadro:** a câmera de grupo recentra e recua até caber todo mundo, e o portão reprova `objeto-cortado`. Se der essa marca numa troca de cena, use `transicao: 'corte'`. Não deixe o mesmo personagem em foco por mais de ~8 s: intercale quem reage.
+13. **Ação em passos:** objeto que muda de forma usa a batida `vira` (ex.: engenhoca → meio → ameaca, com atrasos). Ferramenta tem que ENCOSTAR no alvo; nada voa sozinho (tampa, porta) sem alguém ou algo que mova. Não mostrar o desfecho antes do suspense da fala.
+14. **Pulo para dentro ou fora de caixa/barril:** `arco` de 0,8 ou mais, senão atravessa a borda. Conferir quadro a quadro antes do render.
+15. **Correção pequena é barata:** o `final` guarda os quadros e refaz só os que mudaram (mesmo container, sem mexer em `molde/src`). Cerca de 4 min em vez de 12.

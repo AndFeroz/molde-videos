@@ -6,7 +6,7 @@ Regra: escolha a 1ª história ainda não postada (veja `dados/posts.jsonl`). An
 1. **Backfire (FEITA 22/12: v5 aprovada e agendada)** (`projects/backfire-molde`, o andre gostou). Rode `npm run voz backfire-molde` (o voz.wav não está no git) e `npm run final backfire-molde`; depois 2b. Pode trocar o gancho se o revisor pedir (sem zoom no rosto).
 2. **Canary v2** (`projects/canary-in-the-mine`). O revisor exigiu: (a) gancho novo, ex. "For a hundred years, miners trusted their lives to a bird that died first." (b) sempre alguém em quadro, nada de entrada vazia (cenas 'You see', 'Then one', 'Well'); (c) pés no chão do novato (cenas 'Every morning', 'The men'); (d) gaiola presa pela mão e reta (`segura`), contradição de 22 s; (e) cena 'Joe digs' com câmera legível; (f) fecho com close/virada mais forte. Refaça `roteiro.txt` + `voz` + `historia.ts`.
 
-## ADIADA 21/12: Eight Bells (projects/eight-bells, reprovada 4x: história de explicação, sem ação visual; ver rodadas.md)
+## FEITA 22/12 (v4 aprovada e agendada): Eight Bells (projects/eight-bells, reprovada 4x: história de explicação, sem ação visual; ver rodadas.md)
 
 ## Ideias novas (fatos reais; confirme e cite fontes em fontes.md)
 3. **O Nobel dissolvido** (1940, George de Hevesy): escondeu duas medalhas de ouro do Nobel dissolvendo-as em ácido numa garrafa na prateleira do laboratório, com os invasores em Copenhague; depois recuperou o ouro e as medalhas foram refeitas. Lugar `interior-casa` (`estante`, `mesa`), objetos `garrafa`, `medalha`, `estante`. Soldados sem insígnias nem símbolos.

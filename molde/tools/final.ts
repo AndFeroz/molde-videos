@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { renderFrames } from '@remotion/renderer';
+import crypto from 'node:crypto';
 import type { Plano } from '../src/motor/nucleo/tipos';
+import { estado } from '../src/motor/nucleo/estado';
 import { MOLDE, PY, TMP, VIDEO, ms } from './comum';
 import { BEXE, CHROMIUM, fecharNavegador, fecharSeguro, obterBundle, publicarPlano } from './render';
 import { openBrowser, selectComposition } from '@remotion/renderer';
@@ -53,14 +55,42 @@ export function arquivoQuadro(dir: string, q: number): string | null {
   return fs.existsSync(f) ? f : null;
 }
 
+/** impressão do código que desenha: mudou qualquer arquivo de src/, nenhum quadro velho serve */
+function hashCodigo(): string {
+  const h = crypto.createHash('sha1'); const src = path.join(MOLDE, 'src');
+  for (const f of (fs.readdirSync(src, { recursive: true }) as string[]).sort()) { const a = path.join(src, f); if (fs.statSync(a).isFile()) h.update(f).update(fs.readFileSync(a)); }
+  return h.digest('hex');
+}
+/** quadros que mudaram desde o último render inteiro (null = render inteiro). Só reaproveita se código e tudo fora de objetos/câmera/som forem iguais. */
+function quadrosMudados(plano: Plano, qdir: string): number[] | null {
+  const marca = path.join(qdir, 'base.json'); if (!fs.existsSync(marca)) return null;
+  const b = JSON.parse(fs.readFileSync(marca, 'utf8')) as { codigo: string; plano: Plano };
+  if (b.codigo !== hashCodigo() || b.plano.quadros !== plano.quadros) return null;
+  if (fs.readdirSync(qdir).filter(f => f.startsWith('element-')).length !== plano.quadros) return null;
+  const resto = (p: Plano) => JSON.stringify({ ...p, objetosCena: 0, tomadas: 0, eventos: p.eventos.filter(e => e.tipo !== 'som') });
+  if (resto(b.plano) !== resto(JSON.parse(JSON.stringify(plano)))) return null;
+  const tipos = (p: Plano) => p.objetosCena.map(o => `${o.id}|${o.tipo}|${o.lugar}`).join(); if (tipos(b.plano) !== tipos(plano)) return null;
+  const mud: number[] = []; for (let q = 0; q < plano.quadros; q++) if (JSON.stringify(estado(plano, q / plano.fps)) !== JSON.stringify(estado(b.plano, q / plano.fps))) mud.push(q);
+  return mud;
+}
+
 export async function final(nome: string, dirP: string, plano: Plano, o: { concorrencia?: number; log: (s: string) => void }) {
   const cfg = config(); const conc = o.concorrencia ?? cfg.concorrencia;
   const tempos: Record<string, string> = {};
-  const qdir = path.join(TMP, 'molde-quadros', nome); fs.rmSync(qdir, { recursive: true, force: true }); fs.mkdirSync(qdir, { recursive: true });
+  const qdir = path.join(TMP, 'molde-quadros', nome); fs.mkdirSync(qdir, { recursive: true });
+  const mud = quadrosMudados(plano, qdir); // só refaz o que mudou
+  if (!mud) { fs.rmSync(qdir, { recursive: true, force: true }); fs.mkdirSync(qdir, { recursive: true }); }
+  else { fs.rmSync(path.join(qdir, 'base.json')); o.log(`reaproveitando: só ${mud.length} de ${plano.quadros} quadros mudaram`); }
   let t = Date.now();
   // Linux sem GPU: o SwiftShader usa 1 núcleo por navegador → vários navegadores, cada um com uma faixa
   const paralelos = process.platform === 'win32' ? 1 : Math.max(1, (cfg as any).paralelosNuvem ?? 4);
-  if (paralelos > 1) {
+  if (mud) {
+    for (const q of mud) { const a = arquivoQuadro(qdir, q); if (a) fs.rmSync(a); }
+    const faixas: [number, number][] = []; for (const q of mud) { const u = faixas[faixas.length - 1]; if (u && u[1] === q - 1 && u[1] - u[0] < 119) u[1] = q; else faixas.push([q, q]); }
+    await obterBundle(); const fila = [...faixas];
+    await Promise.all(Array.from({ length: Math.min(paralelos, fila.length) }, async () => { for (let f = fila.shift(); f; f = fila.shift()) await renderQuadros(plano, nome, qdir, { concorrencia: 1, faixa: f }); }));
+    o.log(`refeitos: ${mud.length} quadros`);
+  } else if (paralelos > 1) {
     await obterBundle(); // um bundle só, antes dos navegadores (senão o webpack corre consigo mesmo)
     const n = plano.quadros, passo = Math.ceil(n / paralelos);
     const faixas: [number, number][] = [];
@@ -90,6 +120,7 @@ export async function final(nome: string, dirP: string, plano: Plano, o: { conco
     o.log(`faixas: ${qs.length} quadro(s) quebrado(s) → renderizando de novo`);
     await renderQuadros(plano, nome, qdir, { concorrencia: 1, quadros: qs });
   }
+  fs.writeFileSync(path.join(qdir, 'base.json'), JSON.stringify({ codigo: hashCodigo(), plano }));
   tempos.faixas = ms(t);
   // som
   t = Date.now();
