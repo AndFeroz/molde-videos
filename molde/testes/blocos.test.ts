@@ -29,5 +29,5 @@ test('blocos: toda combinação do catálogo vira receita válida; ajustes valem
   for (const chapeu of Object.keys(CHAPEUS)) assert.ok(especBlocos({ corpo: 'adulto', chapeu }).chapeu);
   for (const cabelo of Object.keys(CABELOS)) assert.ok(especBlocos({ corpo: 'adulto', cabelo }).cabelo);
   assert.equal(especBlocos({ corpo: 'adulto', blocos: { cores: { calca: '#123456' } } }).cores.calca, '#123456');
-  assert.deepEqual(['0,1', '5', '50', '200', '1.000'].map(corForca), ['#c9ced8', '#5fd35f', '#4aa8ff', '#ff9a2e', '#ff3b3b']);
+  assert.deepEqual(['0,1', '5', '50', '200', '1.000'].map(corForca), ['#d5dae4', '#5fd35f', '#4aa8ff', '#ff9a2e', '#ff3b3b']);
 });

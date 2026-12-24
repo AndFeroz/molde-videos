@@ -23,7 +23,7 @@ export const POS = {
   /** alvo da média geométrica da luminância linear (antes do tone map) e quanto a exposição automática corrige (0..1) */
   exposicao: { alvo: 0.13, forca: 0.7, min: 0.6, max: 1.15, alvoSat: 0.27, forcaSat: 1.0 },
   /** só em cenas com boneco de blocos (estilo 'blocos'): mais claro e com as cores inteiras; as demais cenas não mudam */
-  blocos: { alvo: 0.22, alvoSat: 0.45, levanta: 0.035 },
+  blocos: { alvo: 0.26, alvoSat: 0.5, levanta: 0.025, /** desfoque mínimo do fundo (px a 1080) */ fundo: 13 },
   grade: { joelho: 0.8, teto: 0.95, levanta: 0.075, contraste: 1.06, saturacao: 1.0, vinheta: 0.12, vinhetaR0: 0.45 },
 };
 
@@ -388,6 +388,7 @@ export const criarCompositor: CriarCompositor = (renderer, ctx) => {
   const mDesce = fs(DESCE_FRAG, { tCor: { value: null }, texel: { value: new THREE.Vector2() } });
   const mSobe = fs(SOBE_FRAG, { tCor: { value: null }, tNivel: { value: null }, texel: { value: new THREE.Vector2() }, raio: { value: P.bloom.raio } });
   const mCopiaA = fs(COPIA_A_FRAG, { tCor: { value: null } });
+  const mCopia = fs('uniform sampler2D tCor;\nvarying vec2 vUv;\nvoid main() { gl_FragColor = texture2D(tCor, vUv); }', { tCor: { value: null } });
   const mLum0 = fs(LUM0_FRAG, { tCor: { value: null }, expo: { value: 1 } });
   const mLumN = fs(LUMN_FRAG, { tCor: { value: null }, n: { value: 64 } });
   const G = P.grade, E = P.exposicao;
@@ -462,11 +463,14 @@ export const criarCompositor: CriarCompositor = (renderer, ctx) => {
       const fog = cena.fog as THREE.Fog | null;
       if (fog && fog.isFog) { (u.fogRange.value as THREE.Vector2).set(fog.near, fog.far); (u.fogColor.value as THREE.Color).copy(fog.color); }
       else (u.fogRange.value as THREE.Vector2).set(0, 0);
-      desenhar(mTinta, rtA);
+      // cena com boneco de blocos: sem contorno de tinta e fundo levemente desfocado, para o cenário combinar com o boneco
+      const heroi = e.personagens.filter(p => p.visivel && p.desenho.esq3d), blocos = heroi.length > 0;
+      if (blocos) { mCopia.uniforms.tCor.value = rtCena.texture; desenhar(mCopia, rtA); } else desenhar(mTinta, rtA);
       let atual = rtA, livre = rtB;
 
       // 5) lente (só quando a câmera pede)
-      const dof = e.camera.dof;
+      let dof = e.camera.dof;
+      if (blocos && (!dof || dof.forca < P.blocos.fundo)) { const c = e.camera.pos; dof = { foco: dof?.foco ?? Math.min(...heroi.map(p => Math.hypot(p.cabeca[0] - c[0], p.cabeca[1] - c[1], p.cabeca[2] - c[2]))), forca: P.blocos.fundo }; }
       if (dof && dof.forca >= 0.25) {
         for (const m of [mLentePre, mLente]) {
           const lu = m.uniforms; lu.tCor.value = atual.texture; lu.cNear.value = camera.near; lu.cFar.value = camera.far;
@@ -499,13 +503,12 @@ export const criarCompositor: CriarCompositor = (renderer, ctx) => {
       fu.tCor.value = atual.texture; fu.expo.value = expo; fu.sat.value = G.saturacao * e.luz.saturacao;
       // à noite a exposição automática pode subir mais (cena escura + chão queimado não vira buraco preto)
       fu.eMax.value = E.max + 0.5 * (e.luz.escuridao ?? 0);
-      const blocos = e.personagens.some(p => p.visivel && p.desenho.esq3d);
       fu.alvo.value = blocos ? P.blocos.alvo : E.alvo; fu.alvoSat.value = blocos ? P.blocos.alvoSat : E.alvoSat; fu.levanta.value = blocos ? P.blocos.levanta : G.levanta;
       desenhar(mFinal, null);
     },
     dispose() {
       for (const r of [rtCena, rtNormal, rtCob, rtMasc, rtA, rtB, ...desce, ...sobe, ...lumRT]) { r.depthTexture?.dispose(); r.dispose(); }
-      for (const m of [mCopiaA, mNormal, mTinta, mLentePre, mLente, mBrilho, mDesce, mSobe, mLum0, mLumN, mFinal]) m.dispose();
+      for (const m of [mCopia, mCopiaA, mNormal, mTinta, mLentePre, mLente, mBrilho, mDesce, mSobe, mLum0, mLumN, mFinal]) m.dispose();
       quad.geometry.dispose();
     },
   };

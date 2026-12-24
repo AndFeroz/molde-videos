@@ -28,6 +28,6 @@ export interface Desenho {
 }
 /** esqueleto antes da projeção, no espaço do corpo: [frente, direita do personagem, cima] em metros. Índice 0 = direita, 1 = esquerda */
 export interface Esqueleto3D {
-  quadril: Vec3; base: Vec3; queixo: Vec3; eixoCabeca: Vec3; cabGiro: number; olhar: Vec3; seg: number;
+  quadril: Vec3; base: Vec3; queixo: Vec3; eixoCabeca: Vec3; cabGiro: number; olhar: Vec3; senta: number; estica: number;
   bracos: { ombro: Vec3; cotovelo: Vec3; mao: Vec3 }[]; pes: Vec3[];
 }
