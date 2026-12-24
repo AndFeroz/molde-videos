@@ -57,3 +57,8 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - knocker-upper: 4 versões reprovadas (pisca na cama, tubo na bochecha). Abandonado.
 - dancing-plague: v4 reprovada (revisor 1ª passagem): martelo do ferreiro/médico não acerta o alvo na altura certa, tábuas do palco pairando em 'tears it all down', carroça com fardos colados e sem puxador, padeiro cai fora do quadro. Motor consertado nesta rodada (queda de lado fixo e acima do piso, piso do palco opaco). O revisor ainda acusa a queda afundada, mas meus quadros extraídos mostram corpo inteiro acima do piso (conferir de novo). Não postado.
 - Próxima rodada: escolher história NOVA e simples (1 lugar, 1-2 personagens, objeto agindo); dancing-plague só se sobrar tempo, corrigindo: martelo (alvo na altura do golpe), tábuas caindo até o chão antes do corte, carroça sem fardos e com puxador, padeiro no centro.
+## Continuação 24/12 (pedido do coordenador)
+- dancing-plague v5d APROVADO por 2 revisores (v5/v5b/v5c reprovaram só pela carroça; solução: sacos grandes na frente das rodas escondem as pernas, `remendo` e não `final -- --remenda`, que não aplicou). AGENDADO 24/12: TikTok 17:27 (Buffer), YouTube 21:00 (Taisly; restam 1 post grátis lá).
+- Windsor: limite de 1 upload de YouTube por dia (usado pelo lightning-ranger, 14:00/17:00). Buffer YouTube 24/12 já tem Eight Bells 06:54.
+- Resultado 24/12: 2 vídeos (lightning-ranger, dancing-plague). Faltou o 3º.
+- Lição: revisor às vezes reprova sobre quadros antigos; extrair do final.mp4 atual. Cena com personagem "dentro" de veículo: esconder pernas com objetos de carga.
