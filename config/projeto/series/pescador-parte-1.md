@@ -73,21 +73,9 @@ Numa vila à beira do lago, todo mundo tem um número de força em cima da cabe�
 - **TREINAR NO LAGO:** abre com o Tico já debaixo do píer, ao lado do monstro que dorme. Cresce devagar: 0,4 → 0,8 → 1,6 → 3,2.
 - **COMER O PEIXE DOURADO:** abre com o número pulando de 0,4 para 100 e o Bocarra virando a cabeça para a vila.
 
-## Visual do teste (aguardando aprovação do dono) (Tico em blocos)
-`estilo: blocos`, camisa `#ffc928`, calça azul viva, pele `media`, sardas. Ajustes completos da imagem de teste:
+## Visual do teste do Tico em blocos (aguardando aprovação do dono)
+`estilo: blocos`, camisa `#ffc928`, calça azul viva, pele `media`, sardas. Elenco usado na imagem de teste:
 
 ```ts
   elenco: { tico: { corpo: 'magro-alto', roupa: 'camisa-amarela', chapeu: 'touca-vermelha', cabelo: 'cacheado', pele: 'media', estilo: 'blocos', forca: '0,1', blocos: { manga: 'curta', sardas: true, cores: { calca: '#2f68b8', camisa: '#ffc928' } } } },
-  cenas: [
-    { de: 'one', lugar: 'porto', hora: 'tarde', plano: 'medio', foco: t, quem: { tico: 'cais' }, rosto: { tico: 'feliz' }, olha: { tico: 'camera' }, rostoFixo: true, transicao: 'corte', camera: { lado: 24, dist: 1.12, alt: -0.35, mira: 0.3 } },
-    { de: 'two', plano: 'medio', hora: 'tarde', foco: t, rosto: { tico: 'apavorado' }, rostoFixo: true, transicao: 'corte', camera: { lado: 22, dist: 0.96, alt: -0.35, mira: 0.26 } },
-    { de: 'three', plano: 'close-reacao', hora: 'tarde', foco: t, camera: { lado: 14 }, rosto: { tico: 'neutro' }, rostoFixo: true, transicao: 'corte' },
-    { de: 'four', plano: 'close-reacao', hora: 'tarde', foco: t, camera: { lado: 14 }, rosto: { tico: 'feliz' }, rostoFixo: true, transicao: 'corte' },
-    { de: 'five', plano: 'close-reacao', hora: 'tarde', foco: t, camera: { lado: 14 }, rosto: { tico: 'assustado' }, rostoFixo: true, transicao: 'corte' },
-    { de: 'six', plano: 'close-reacao', hora: 'tarde', foco: t, camera: { lado: 14 }, rosto: { tico: 'bravo' }, rostoFixo: true, transicao: 'corte' },
-    { de: 'seven', plano: 'medio', hora: 'tarde', foco: t, rosto: { tico: 'neutro' }, rostoFixo: true, transicao: 'corte', camera: { lado: 0, dist: 1.25, mira: 0.2 } },
-    { de: 'eight', plano: 'medio', hora: 'tarde', foco: t, quem: { tico: ['cais', 'pier'] }, segura: { tico: 'balde' }, rosto: { tico: 'cansado' }, transicao: 'corte', camera: { lado: 60 } },
-  ],
-  batidas: [{ em: ['wave', 1], gesto: { tico: 'aponta-cima' } }, { em: ['wave', 2], gesto: { tico: 'recua' } }],
-});
 ```
