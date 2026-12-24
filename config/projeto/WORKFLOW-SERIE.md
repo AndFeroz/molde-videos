@@ -110,3 +110,9 @@ Preparar tudo sem criar vídeo. Série com 5 a 8 partes (planejada: 6). Quando e
 - Falta para gerar: ordem do dono; voz escolhida (hoje `pm_alex`, 1,0); Whisper, bloqueado nesta rede (huggingface.co, 403). Depois: `npm run voz pescador-parte-1`, `validar`, `stills`, `final`, rever quadros.
 - `revisar.py` ainda exige `fontes.md`, mesmo em ficção.
 - A rever: legenda sobre o rosto (linhas 22 e 23), Tico na beirada (13), Tico e peixe pequenos (17), linha 1 sem queda e barco pouco visível.
+
+## Estado em 24/12/2026, fim do dia (vale sobre o bloco anterior)
+- Partes 1 a 6 montadas (`projects/pescador-parte-1`, `pescador-parte-N-a`/`-b`), só conferidas em stills com tempos fictícios. Nenhum vídeo criado.
+- Voz: o dono achou a voz de IA artificial. Preferido: ele gravar (`projects/<nome>/narracao.m4a`, texto em `series/roteiro-para-gravar.md`).
+- Existe alinhamento sem Whisper (usado na gravação se o Whisper falhar; `--alinhador comparar` na voz de IA), então dá para gerar na nuvem. Testado só com áudio do Kokoro, não com voz humana.
+- No computador (a partir de 4/jan/2027): `config/projeto/NO-COMPUTADOR.md`.
