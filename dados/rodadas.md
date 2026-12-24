@@ -64,4 +64,4 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - Lição: revisor às vezes reprova sobre quadros antigos; extrair do final.mp4 atual. Cena com personagem "dentro" de veículo: esconder pernas com objetos de carga.
 
 ## Rodada 24/12 20:07
-- NUVEM.md na principal diz PAUSADO (pedido do andre, 24/12): nenhum vídeo criado ou agendado. Retomar só quando ele mandar.
+- Pausa de 12:00 foi revogada pelo andre às 17:28 ("volta a criar esses vídeos até eu voltar"). Aviso removido do NUVEM.md; rodada refeita em seguida.

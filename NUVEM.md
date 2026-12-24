@@ -1,5 +1,3 @@
-> **PAUSADO em 24/12/2026 (pedido do andre). Não criar, renderizar nem agendar vídeo novo, em nenhum lugar, até ele mandar.**
-> A tarefa agendada diária foi desativada. O que já estava agendado segue. Formato novo e próximos passos: `config/projeto/WORKFLOW-SERIE.md`.
 
 # Rodada automática na nuvem: 1 Short por rodada
 
