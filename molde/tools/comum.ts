@@ -9,8 +9,8 @@ import { compilar, type Relatorio } from '../src/motor/nucleo/compilar';
 export const MOLDE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const VIDEO = path.resolve(MOLDE, '..');
 export const PROJETOS = path.join(VIDEO, 'projects');
-export const PY = process.platform === 'win32' ? path.join(VIDEO, '.voz', 'venv', 'Scripts', 'python.exe') : (process.env.MOLDE_PY || 'python3');
-export const TMP = process.platform === 'win32' ? 'D:/remotion-tmp' : (process.env.MOLDE_TMP || '/tmp/remotion-tmp');
+export const PY = process.env.MOLDE_PY || (process.platform === 'win32' ? path.join(VIDEO, '.voz', 'venv', 'Scripts', 'python.exe') : 'python3');
+export const TMP = process.env.MOLDE_TMP || (process.platform === 'win32' ? 'D:/remotion-tmp' : '/tmp/remotion-tmp');
 fs.mkdirSync(TMP, { recursive: true });
 process.env.TEMP = TMP; process.env.TMP = TMP;
 

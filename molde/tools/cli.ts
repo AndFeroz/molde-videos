@@ -41,6 +41,15 @@ function escolherVoz(h: { idioma?: string; voz?: { nome?: string; velocidade?: n
   return { idioma: idioma as 'en' | 'pt', voz, velocidade: h?.voz?.velocidade ?? cfg.velocidade ?? 1.15 };
 }
 
+const AUDIOS = ['.wav', '.mp3', '.m4a', '.aac', '.ogg', '.opus', '.flac'];
+/** gravação do dono: projects/<nome>/narracao.<ext>. Se existir, é ela que vira a voz (--ia ignora). */
+function acharNarracao(d: string): string | undefined {
+  if (flag('--ia')) return undefined;
+  const fs_ = fs.readdirSync(d).filter(f => /^narracao\./i.test(f) && AUDIOS.includes(path.extname(f).toLowerCase()));
+  if (fs_.length > 1) throw new Error(`há mais de uma narração (${fs_.join(', ')}): deixe só uma`);
+  return fs_[0] && path.join(d, fs_[0]);
+}
+
 async function voz() {
   const d = dirProjeto(nome); const t0 = Date.now();
   const rot = fs.readFileSync(path.join(d, 'roteiro.txt'), 'utf8');
@@ -53,17 +62,24 @@ async function voz() {
     frases: frases.map((f, i) => ({ texto: f, palavras: palavras.filter(p => p.frase === i).map(p => [p.w, p.norm]) })),
     voz: esc.voz, idioma: esc.idioma, velocidade: Number(flag('--velocidade') ?? esc.velocidade), whisper: cfg.whisper ?? 'small',
     modelos: path.join(VIDEO, '.voz', 'modelos'), wav: undefined as string | undefined,
+    narracao: acharNarracao(d), pausa: cfg.pausa ?? 0.4, alinhador: undefined as string | undefined,
   };
+  entrada.alinhador = flag('--alinhador') ?? cfg.alinhador ?? (entrada.narracao ? 'auto' : 'whisper');
+  if (!['whisper', 'comparar', 'auto'].includes(entrada.alinhador!)) throw new Error('--alinhador: use whisper, comparar ou auto');
   const env = lerEnv();
-  if (env.ELEVENLABS_API_KEY) entrada.wav = await elevenlabs(rot, env, d);
+  if (env.ELEVENLABS_API_KEY && !entrada.narracao) entrada.wav = await elevenlabs(rot, env, d);
   const ent = path.join(relDir(d), 'voz-entrada.json'); fs.writeFileSync(ent, JSON.stringify(entrada));
   const out = py([path.join(MOLDE, 'tools', 'voz.py'), ent, d], { HF_HOME: path.join(VIDEO, '.voz', 'hf') });
   const r = JSON.parse(out.split('\n').pop()!);
   fs.writeFileSync(path.join(relDir(d), 'voz.json'), JSON.stringify(r, null, 1));
-  console.log(`voz: ${r.duracao}s, ${r.palavras} palavras (${r.pps}/s), alinhamento ${Math.round(r.cobertura * 100)}%, maior pausa ${r.maiorPausa}s, whisper ${r.whisper} — ${ms(t0)}`);
+  console.log(`voz: ${r.duracao}s, ${r.palavras} palavras (${r.pps}/s), alinhamento ${r.metodo === 'comparar' ? 'por comparação (sem Whisper)' : Math.round(r.cobertura * 100) + '%'}, maior pausa ${r.maiorPausa}s, whisper ${r.whisper} — ${ms(t0)}`);
+  if (entrada.narracao) console.log(`narração gravada: ${path.basename(entrada.narracao)}, limpa em ${r.limpeza.lufs} LUFS`);
+  if (r.metodo === 'comparar' && r.erroWhisper) console.log(`AVISO: Whisper não abriu (${r.erroWhisper}); tempos por comparação, confira a legenda`);
+  if (r.metodo === 'whisper' && entrada.narracao && r.cobertura < 0.9) console.log('AVISO: menos de 90% das palavras bateram com o roteiro: confira se a gravação segue o texto');
+  for (const f of r.avisosFrase as number[]) console.log(`AVISO: frase ${f + 1} pode estar faltando, repetida ou diferente: "${frases[f]}"`);
   if (r.maiorPausa > 0.8) console.log('AVISO: pausa > 0,8 s');
   const [rmin, rmax] = RITMO[esc.idioma];
-  if (r.pps < rmin || r.pps > rmax) console.log(`AVISO: ritmo ${r.pps} palavras/s fora de ${String(rmin).replace('.', ',')}–${String(rmax).replace('.', ',')} (use --velocidade)`);
+  if (r.pps < rmin || r.pps > rmax) console.log(`AVISO: ritmo ${r.pps} palavras/s fora de ${String(rmin).replace('.', ',')}–${String(rmax).replace('.', ',')} ${entrada.narracao ? '(regrave mais rápido ou mais devagar)' : '(use --velocidade)'}`);
 }
 function lerEnv(): Record<string, string> {
   const f = path.join(MOLDE, '.env'); if (!fs.existsSync(f)) return {};
