@@ -62,3 +62,6 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - Windsor: limite de 1 upload de YouTube por dia (usado pelo lightning-ranger, 14:00/17:00). Buffer YouTube 24/12 já tem Eight Bells 06:54.
 - Resultado 24/12: 2 vídeos (lightning-ranger, dancing-plague). Faltou o 3º.
 - Lição: revisor às vezes reprova sobre quadros antigos; extrair do final.mp4 atual. Cena com personagem "dentro" de veículo: esconder pernas com objetos de carga.
+
+## Rodada 24/12 20:07
+- NUVEM.md na principal diz PAUSADO (pedido do andre, 24/12): nenhum vídeo criado ou agendado. Retomar só quando ele mandar.
