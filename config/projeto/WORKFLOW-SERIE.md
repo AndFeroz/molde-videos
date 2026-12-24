@@ -104,3 +104,9 @@ Hoje `molde/src/render/Video.tsx` só desenha o 3D, o flash e a legenda. Os iten
 
 ## Pedido do dono em 24/12/2026 (vale para a próxima visita)
 Preparar tudo sem criar vídeo. Série com 5 a 8 partes (planejada: 6). Quando ele voltar: mostrar o pacote de revisão (roteiros, imagens, amostras de voz), corrigir o que ele apontar e só então criar o vídeo.
+
+## Estado em 24/12/2026 (pacote de revisão)
+- Parte 1 montada: `molde/src/historias/pescador/parte-1/historia.ts`. Conferida só com tempos fictícios.
+- Falta para gerar: ordem do dono; voz escolhida (hoje `pm_alex`, 1,0); Whisper, bloqueado nesta rede (huggingface.co, 403). Depois: `npm run voz pescador-parte-1`, `validar`, `stills`, `final`, rever quadros.
+- `revisar.py` ainda exige `fontes.md`, mesmo em ficção.
+- A rever: legenda sobre o rosto (linhas 22 e 23), Tico na beirada (13), Tico e peixe pequenos (17), linha 1 sem queda e barco pouco visível.
