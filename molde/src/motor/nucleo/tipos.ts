@@ -79,7 +79,7 @@ export interface Visual {
   bigode?: boolean; barba?: boolean; oculos?: boolean;
   pele?: string;            // cor de pele (padrão: branco do estilo)
   estilo?: 'blocos';        // omitido = cartão 2D; 'blocos' = boneco 3D (personagens/blocos)
-  forca?: string;           // só blocos: número fixo sobre a cabeça ("0,1")
+  forca?: string; liga?: [string | Vec3, string | Vec3]; folga?: number;           // só blocos: número fixo sobre a cabeça ("0,1")
   blocos?: Record<string, unknown>;   // só blocos: ajustes de cores/proporções (AjustesBlocos)
 }
 export type Mao = 'dir' | 'esq';
@@ -88,7 +88,7 @@ export interface PlanoPersonagem {
   id: string;
   visual: Visual;
   /** onde está: trechos contínuos no tempo. modo 'anda'/'corre' vai de 'de' até 'para' entre t0 e t1. */
-  trilha: { t0: number; t1: number; lugar: string; de: Vec2; para: Vec2; modo: 'parado' | 'anda' | 'corre' | 'salta'; rumo?: number;
+  trilha: { t0: number; t1: number; lugar: string; de: Vec2; para: Vec2; modo: 'parado' | 'anda' | 'corre' | 'salta' | 'desliza'; /** altura absoluta (m) em vez do chão */ nivel?: number; rumo?: number;
     /** caminhada em vários trechos (contornando obstáculos): [acelera no início, freia no fim]; padrão [true, true] */
     suave?: [boolean, boolean] }[];
   /** t = instante da PALAVRA (o motor antecipa: a troca acontece 2–4 quadros antes, dentro de uma piscada) */
@@ -99,7 +99,7 @@ export interface PlanoPersonagem {
   gestos: { t: number; gesto: string; alvo?: string }[];
   olhares: { t: number; alvo: string }[];          // id de personagem, marca, 'camera' ou 'frente'
   segura: { t: number; objeto: string | null; mao: Mao; aceso?: boolean }[];
-  acoes: { t: number; acao: string; alvo?: string; alvoPos?: Vec3 }[];
+  acoes: { t: number; acao: string; alvo?: string; alvoPos?: Vec3; /** a ação some neste instante (corte para cena isolada) */ fim?: number; /** só vale a partir daqui (já estava assim quando a cena abriu) */ ini?: number }[];
   falas: { t0: number; t1: number }[];
   presente: { t0: number; t1: number }[];          // cenas em que aparece
 }
@@ -120,7 +120,7 @@ export interface EstadoPersonagem {
   expressao: string;
   extras: string[];
   falando: boolean;
-  modo: 'parado' | 'anda' | 'corre' | 'salta';
+  modo: 'parado' | 'anda' | 'corre' | 'salta' | 'desliza';
   gesto: string | null;
   /** dados do desenho, privados do módulo personagens (esqueleto 2D, boca, piscada...) */
   desenho: Record<string, unknown>;
@@ -134,7 +134,7 @@ export interface EstadoObjeto {
   escala: number;
   preso?: string;            // id do personagem que segura
   aceso?: boolean;
-  forca?: string;            // só cenário em blocos: número sobre o objeto (gato, monstro)
+  forca?: string; liga?: [string | Vec3, string | Vec3]; folga?: number;            // só cenário em blocos: número sobre o objeto (gato, monstro)
   ponta?: Vec3;              // ponta no mundo (se o objeto tiver)
 }
 
@@ -190,7 +190,7 @@ export interface CenaPlano {
   fx: string[];
   dof: boolean | null;                   // null = automático
   ancora: string;                        // texto da âncora (para relatórios)
-  camera?: { lado?: number; dist?: number; alt?: number; mira?: number }; // direção manual (lado em graus)
+  camera?: { fixa?: { pos: Vec3; alvo: Vec3; fov?: number; rolagem?: number }; lado?: number; dist?: number; alt?: number; mira?: number }; // direção manual (lado em graus)
 }
 export interface EventoPlano {
   t: number;
@@ -214,7 +214,7 @@ export interface Plano {
   personagens: Record<string, PlanoPersonagem>;
   cenas: CenaPlano[];
   eventos: EventoPlano[];
-  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; forca?: string; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
+  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; forca?: string; liga?: [string | Vec3, string | Vec3]; folga?: number; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
   fogo: FogoPlano | null;
   tomadas: TomadaPlano[];
   luz: { t: number; hora: string }[];    // arco de luz (troca com transição curta)

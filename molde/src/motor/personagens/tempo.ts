@@ -31,19 +31,20 @@ export function rostoEm(pp: PlanoPersonagem, t: number): EstadoRosto {
 export function piscadaEm(pp: PlanoPersonagem, t: number): number {
   const q = quadroDe(t);
   const curva = (d: number) => (d === 0 || d === 3 ? 0.55 : d === 1 || d === 2 ? 1 : 0);
-  let v = 0;
+  let v = 0; const blocos = pp.visual.estilo === 'blocos';   // rosto de blocos: pisca menos e nunca no corte (olho fechado parado parece defeito)
   for (const r of pp.rostos) {
+    if (blocos && r.fixo) continue;
     const qt = r.fixo ? Math.ceil(r.t * FPS - 1e-6) : quadroDe(r.t) - ADIANTA_EXPR; const d = q - (qt - 2);
     if (d >= 0 && d < 4) v = Math.max(v, curva(d));
     if (qt - 2 > q) break;
   }
   // piscadas soltas (semente do personagem); a sequência é refeita do zero a cada quadro
   const s = semente(pp.id);
-  let tb = 0.3 + rnd(s) * 1.2, k = 0;
+  let tb = (blocos ? 1.1 : 0.3) + rnd(s) * 1.2, k = 0;
   while (tb <= t + 0.2 && k < 5000) {
     const qb = quadroDe(tb); const d = q - qb;
     if (d >= 0 && d < 4) v = Math.max(v, curva(d));
-    k++; tb += 0.5 + 1.8 * rnd(s * 7 + k);
+    k++; tb += (blocos ? 2.2 : 0.5) + 1.8 * rnd(s * 7 + k);
   }
   return v;
 }

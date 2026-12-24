@@ -138,10 +138,12 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
   h.cenas.forEach((c, i) => {
     const C = cenas[i]; const lg = C.lugar; const onde = `cena ${i + 1} (${C.ancora})`;
     pos[lg] ??= {};
+    if (c.isolada && lg === lugarAnt) { presentes.clear(); for (const o of objetosLugar) o.t1 = C.t0; objetosLugar = []; }
     if (lg !== lugarAnt) { presentes.clear(); for (const o of objetosLugar) o.t1 = C.t0; objetosLugar = []; }
     lugarAnt = lg;
     for (const s of c.sai ?? []) presentes.delete(s);
-    const andando: Record<string, [Vec2, Vec2, 'anda' | 'corre']> = {};
+    const andando: Record<string, [Vec2, Vec2, 'anda' | 'corre' | 'desliza']> = {}, nivel: Record<string, number | undefined> = {};
+    if (c.isolada) for (const id of Object.keys(c.quem ?? {})) if (id in P) { P[id].poses.push({ t: C.t0, pose: 'parado' }); P[id].olhares.push({ t: C.t0, alvo: 'camera' }); P[id].segura.push({ t: C.t0, objeto: null, mao: 'dir' }); }
     for (const [id, q] of Object.entries(c.quem ?? {})) {
       if (!ehPersonagem(id, onde) || q == null) continue;
       presentes.add(id);
@@ -153,7 +155,8 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
         }
         return m;
       };
-      if (typeof q === 'string') { const m = resolveMarca(lg, q, onde); if (m) pos[lg][id] = livre(m); }
+      if (typeof q === 'object' && 'x' in q) { pos[lg][id] = [q.x, q.z]; nivel[id] = q.nivel; if (q.ate) andando[id] = [[q.x, q.z], q.ate, q.modo ?? 'anda']; }
+      else if (typeof q === 'string') { const m = resolveMarca(lg, q, onde); if (m) pos[lg][id] = livre(m); }
       else { const a = resolveMarca(lg, q[0], onde), b = resolveMarca(lg, q[1], onde); if (a && b) { const b2 = livre(b); andando[id] = [a, b2, q[2] === 'corre' ? 'corre' : 'anda']; pos[lg][id] = a; } }
     }
     for (const id of presentes) {
@@ -161,21 +164,24 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       P[id].presente.push({ t0: C.t0, t1: C.t1 });
       const w = andando[id];
       if (w) {
-        const tw = caminhada(P[id].trilha, getLugar(lg), lg, C.t0, C.t1, w[0], w[1], w[2]);
+        if (w[2] === 'desliza') P[id].trilha.push({ t0: C.t0, t1: C.t1, lugar: lg, de: w[0], para: w[1], modo: 'desliza', suave: [false, false] });
+        const n0 = P[id].trilha.length, tw = w[2] === 'desliza' ? C.t1 - C.t0 : caminhada(P[id].trilha, getLugar(lg), lg, C.t0, C.t1, w[0], w[1], w[2]);
         if (C.t0 + tw < C.t1) P[id].trilha.push({ t0: C.t0 + tw, t1: C.t1, lugar: lg, de: w[1], para: w[1], modo: 'parado' });
-        pos[lg][id] = w[1];
-      } else P[id].trilha.push({ t0: C.t0, t1: C.t1, lugar: lg, de: pos[lg][id], para: pos[lg][id], modo: 'parado' });
+        pos[lg][id] = w[1]; if (nivel[id] != null) for (const s of P[id].trilha.slice(w[2] === 'desliza' ? n0 - 1 : n0)) s.nivel = nivel[id];
+      } else P[id].trilha.push({ t0: C.t0, t1: C.t1, lugar: lg, de: pos[lg][id], para: pos[lg][id], modo: 'parado', ...(nivel[id] != null ? { nivel: nivel[id] } : {}) });
     }
     for (const [id, v] of Object.entries(c.rosto ?? {})) if (ehPersonagem(id, onde) && nome('expressão', v, EXPRESSOES, onde)) P[id].rostos.push({ t: C.t0, expressao: v!, fixo: true });  // troca no quadro do corte, nunca antes (senão aparece na cena anterior)
+    for (const [id, v] of Object.entries(c.ja ?? {})) if (ehPersonagem(id, onde) && nome('ação', v, ACOES, onde)) P[id].acoes.push({ t: C.t0 - 2, acao: v!, ini: C.t0 });
     for (const [id, v] of Object.entries(c.pose ?? {})) if (ehPersonagem(id, onde) && nome('pose', v, POSES, onde)) P[id].poses.push({ t: C.t0, pose: v! });
     for (const [id, v] of Object.entries(c.olha ?? {})) if (ehPersonagem(id, onde)) P[id].olhares.push({ t: C.t0, alvo: v! });
     for (const [id, v] of Object.entries(c.segura ?? {})) if (ehPersonagem(id, onde) && (v === null || nome('objeto', v, OBJETOS, onde))) P[id].segura.push({ t: C.t0, objeto: v ?? null, mao: 'dir', aceso: v ? !!getObjeto(v).luz : false });
     for (const x of c.tira ?? []) { const o = objetosLugar.find(y => y.id === x); if (o) { o.t1 = C.t0; objetosLugar = objetosLugar.filter(y => y !== o); } else R.erros.push(`${onde}: tira "${x}" não está na cena`); }
     for (const [oid, o] of Object.entries(c.objetos ?? {})) {
       if (!nome('objeto', o.tipo, OBJETOS, onde)) continue;
-      const m = resolveMarca(lg, o.em, onde); if (!m) continue;
+      const m = o.em === 'origem' ? [0, 0] as Vec2 : resolveMarca(lg, o.em, onde); if (!m) continue;
       const L = getLugar(lg);
-      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, [m[0] + (o.desloca?.[0] ?? 0), m[1] + (o.desloca?.[1] ?? 0)], o.alto ?? o.sobe ?? 0), giro: o.giro ?? 0, ...(o.alto ? { alto: o.alto } : {}), escala: o.escala ?? 1, ...(o.forca ? { forca: o.forca } : {}), marca: m, t0: C.t0, t1: fim };
+      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, [m[0] + (o.desloca?.[0] ?? 0), m[1] + (o.desloca?.[1] ?? 0)], o.alto ?? o.sobe ?? 0), giro: o.giro ?? 0, ...(o.alto ? { alto: o.alto } : {}), escala: o.escala ?? 1, ...(o.forca ? { forca: o.forca } : {}), ...(o.liga ? { liga: o.liga, folga: o.folga } : {}), marca: m, t0: C.t0, t1: fim };
+      if (o.nivel != null) reg.pos[1] = o.nivel;
       objetosCena.push(reg); objetosLugar.push(reg);
       if (o.com && ehPersonagem(o.com, onde)) seguem.push({ reg, quem: o.com, dx: o.desloca?.[0] ?? 0, dz: o.desloca?.[1] ?? 0, sobe: o.alto ?? o.sobe ?? 0, atraso: o.atraso ?? 0 });
     }
@@ -275,12 +281,13 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     }
     for (const [oid, mv0] of Object.entries(b.move ?? {})) for (const mv of Array.isArray(mv0) ? mv0 : [mv0]) {
       const reg = [...objetosCena].reverse().find(o => o.id === oid && o.lugar === C.lugar && o.t0 <= t);
-      const m = mv.para ? resolveMarca(C.lugar, mv.para, onde) : reg?.marca;
+      const m = mv.para === 'origem' ? [0, 0] as Vec2 : mv.para ? resolveMarca(C.lugar, mv.para, onde) : reg?.marca;
       if (!reg || !m) { R.erros.push(`${onde}: move "${oid}" precisa de objeto da cena e marca válida`); continue; }
       const L = getLugar(C.lugar); const dur = mv.dur ?? 0.8;
       const ult = reg.mov?.length ? reg.mov[reg.mov.length - 1] : null;
       const de = ult ? ult.para : reg.pos;
-      (reg.mov ??= []).push({ t0: t + (mv.espera ?? 0), t1: t + (mv.espera ?? 0) + dur, de, para: noChao(L, [m[0] + (mv.desloca?.[0] ?? 0), m[1] + (mv.desloca?.[1] ?? 0)], mv.sobe ?? 0), arco: mv.arco ?? 0.6 });
+      const para = noChao(L, [m[0] + (mv.desloca?.[0] ?? 0), m[1] + (mv.desloca?.[1] ?? 0)], mv.sobe ?? 0); if (mv.nivel != null) para[1] = mv.nivel;
+      (reg.mov ??= []).push({ t0: t + (mv.espera ?? 0), t1: t + (mv.espera ?? 0) + dur, de, para, arco: mv.arco ?? 0.6 });
     }
     if (b.balanca) {
       const reg = [...objetosCena].reverse().find(o => o.id === b.balanca && o.lugar === C.lugar && o.t0 <= t);
@@ -296,7 +303,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       const [fx, alvo] = comAlvo(f); if (!nome('efeito pontual', fx, PONTUAIS, onde)) continue;
       const L = getLugar(C.lugar); let p: Vec3 | undefined;
       const alvoFinal = alvo ?? C.foco.find(x => ids.includes(x));
-      if (alvoFinal && ids.includes(alvoFinal)) p = noChao(L, posicaoNaTrilha(P[alvoFinal], t), 1.0);
+      if (alvoFinal && ids.includes(alvoFinal)) { p = noChao(L, posicaoNaTrilha(P[alvoFinal], t), 1.0); const nv = P[alvoFinal].trilha.find(s => t >= s.t0 && t < s.t1)?.nivel; if (nv != null) p[1] = nv + 1; }
       else if (alvoFinal && objetosCena.some(o => o.id === alvoFinal && o.lugar === C.lugar && o.t0 <= t)) { const o = [...objetosCena].reverse().find(x => x.id === alvoFinal && x.lugar === C.lugar && x.t0 <= t)!; const q = posObjeto(o, t + 0.05); p = [q[0], q[1] + 0.3, q[2]]; }
       else if (alvoFinal && alvoFinal in L.marcas) p = noChao(L, L.marcas[alvoFinal], 0.3);
       else p = noChao(L, L.marcas[L.centro], 0.5);
@@ -307,6 +314,8 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     for (const s of b.som == null ? [] : Array.isArray(b.som) ? b.som : [b.som]) if (nome('som', s, SONS, onde)) eventos.push({ t, tipo: 'som', valor: s, ancora: textoAncora(b.em) });
     if (b.evento) eventos.push({ t, tipo: 'evento', valor: b.evento, ancora: textoAncora(b.em) });
   }
+  // cena isolada: ação que persiste (sentado, caído) não atravessa o corte
+  h.cenas.forEach((c, i) => { if (c.isolada) for (const p of Object.values(P)) for (const a of p.acoes) if ((a.ini ?? a.t) < cenas[i].t0 - 0.02 && a.fim == null) a.fim = cenas[i].t0; });
   // água na cabeça apaga o cabelo em chamas no instante em que o jato encosta; sobra fumaça
   for (const p of Object.values(P)) for (const g of p.gestos.filter(g => g.gesto === 'derrama')) {
     const toca = g.t + ATRASO_AGUA;

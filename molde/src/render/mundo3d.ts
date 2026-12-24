@@ -51,6 +51,7 @@ export class Mundo3D {
     for (const [n, l] of this.lugares) l.grupo.visible = n === e.lugar;
     const L = this.lugar(e.lugar); L.grupo.visible = true; L.atualizar(e, this.plano);
     this.ambiente.atualizar(e);
+    const nb = L.grupo.userData.neblina as { cor: string; perto: number; longe: number } | undefined, fog = this.cena.fog as THREE.Fog | null; if (nb && fog) { fog.color.set(nb.cor); fog.near = nb.perto; fog.far = nb.longe; }   // debaixo d'água, dentro da boca
     if (this.blocos) this.ceuPintado!.visible = !L.grupo.name.startsWith('lugar-blocos');   // nuvens próprias no cenário em blocos
     const vivos = new Set<string>();
     for (const ep of e.personagens) {

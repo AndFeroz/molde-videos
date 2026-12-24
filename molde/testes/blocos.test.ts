@@ -51,3 +51,24 @@ test('pescador parte 1: 23 cenas compilam com tempos fictícios, e as peças das
   assert.ok(plano!.interface!.botoes && plano!.interface!.cartoes.length === 5 && plano!.interface!.dividida!.length === 1);
   for (const t of ['bolota', 'gaiola-grande', 'gaiola-aberta', 'chave', 'corda', 'corda-rolo', 'rede', 'rede-cheia', 'pier-quebrado', 'farol', 'porta-ferro', 'porta-ferro-aberta', 'lampiao', 'quepe', 'bigorna']) assert.ok(PECAS[t], t);
 });
+test('pescador partes 2 a 6: as duas aberturas compilam, e o roteiro.txt de cada projeto é o mesmo das cenas', async () => {
+  const fs = await import('node:fs');
+  for (const n of [2, 3, 4, 5, 6]) {
+    const m = await import(`../src/historias/pescador/parte-${n}/historia.ts`);
+    for (const ab of ['A', 'B'] as const) {
+      const { historia: h, roteiro } = m.montar(ab), onde = `parte ${n}${ab}`;
+      assert.equal(fs.readFileSync(new URL(`../../projects/pescador-parte-${n}-${ab.toLowerCase()}/roteiro.txt`, import.meta.url), 'utf8').trim(), roteiro.trim(), onde);
+      const palavras = roteiro.split(/\s+/).length; assert.ok(palavras >= 165 && palavras <= 170, `${onde}: ${palavras} palavras`);
+      const { plano, relatorio } = compilar(h, temposFalsos(roteiro, 0.34)); assert.deepEqual(relatorio.erros, [], onde);
+      assert.ok(plano!.interface!.vencedor && !!plano!.interface!.botoes === (n < 6), onde);
+      for (const o of plano!.objetosCena) if (!['linha', 'corda-viva', 'vara-pesca', 'bocarra-olhos'].includes(o.tipo)) assert.ok(PECAS[o.tipo], `${onde}: falta a peça ${o.tipo}`);
+    }
+  }
+});
+test('cena isolada: quem estava sentado na cena anterior aparece em pé depois do corte, e "ja" abre a cena no meio da ação', () => {
+  const h = historia({ titulo: 'x', elenco: { a: { corpo: 'adulto', estilo: 'blocos' } }, cenas: [
+    { de: 'one', lugar: 'porto', quem: { a: { x: 0, z: -10, nivel: 2 } }, ja: { a: 'senta' } }, { de: 'five', isolada: true, transicao: 'corte', quem: { a: { x: 1, z: -8 } } }] });
+  const { plano, relatorio } = compilar(h, temposFalsos('One two three four five six seven eight.')); assert.deepEqual(relatorio.erros, []);
+  const p = (t: number) => estado(plano!, t).personagens[0]; assert.equal(p(0.05).pos[1], 2); assert.equal(p(1.5).pos[1], 0);
+  assert.ok(p(0.05).cabeca[1] - 2 < 1.2 && p(1.6).cabeca[1] > 1.3);
+});

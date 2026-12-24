@@ -10,6 +10,7 @@ import { distLinha } from '../lugares/base';
 import { criarNumero, texGrao } from '../../personagens/blocos/boneco';
 import { comLuzMacia, LUZ_BLOCOS, Obra, sorteio } from './obra';
 import { PECAS, casinha } from './pecas';
+import { LUGARES_PESCADOR, linhaViva } from './lugares-pescador';
 
 export const usaBlocos = (p: Plano) => Object.values(p.personagens).some(x => x.visual.estilo === 'blocos');
 
@@ -122,7 +123,7 @@ function farolDentro(): ModuloLugar {
   };
 }
 
-function agua(nivel: number) {
+export function agua(nivel: number) {
   const g = new THREE.PlaneGeometry(900, 900); g.rotateX(-Math.PI / 2); g.translate(0, nivel, -150);
   const m = comLuzMacia(new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true }), 'agua', `{
     float d = length( vMundoB.xz - cameraPosition.xz );
@@ -150,7 +151,7 @@ function agua(nivel: number) {
   const malha = new THREE.Mesh(g, m); malha.receiveShadow = true; malha.renderOrder = 1; return malha;
 }
 /** reflexo barato: o próprio cenário espelhado sob a água, ondulando (sem renderizar a cena duas vezes) */
-function espelhar(malhas: THREE.Mesh[], nivel: number) {
+export function espelhar(malhas: THREE.Mesh[], nivel: number) {
   const m = comLuzMacia(new THREE.MeshLambertMaterial({ vertexColors: true, map: texGrao(true), color: '#d5e4f2' }), 'reflexo', `if ( vMundoB.y > ${(nivel - 0.02).toFixed(3)} ) discard;   // a parte que fica embaixo d'água, espelhada, sairia para cima
 `, '', 'transformed.x += sin( position.y * 2.6 + uTempo * 1.6 ) * 0.05 * clamp( position.y + 1.0, 0.0, 4.0 );');
   const g = new THREE.Group(); g.scale.y = -1; g.position.y = 2 * nivel; for (const x of malhas) { const c = new THREE.Mesh(x.geometry, m); c.receiveShadow = false; g.add(c); } return { g, m };
@@ -159,7 +160,7 @@ function espelhar(malhas: THREE.Mesh[], nivel: number) {
 /** direção da lua (por cima do lago, à esquerda) */
 const LUA = new THREE.Vector3(-0.24, 0.27, -0.93).normalize();
 /** nuvens de blocos arredondados, brancas, em volta do lugar; devagar com o vento */
-function nuvens() {
+export function nuvens() {
   const r = sorteio(17), grupo = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
   for (let i = 0; i < 20; i++) {
     const o = new Obra(r, 3), n = 4 + Math.floor(r() * 3);
@@ -175,6 +176,7 @@ function nuvens() {
 
 export function construirLugarBlocos(nome: string, _plano: Plano, _ctx: ContextoRender): ModuloLugar | null {
   if (nome === 'farol-dentro') return farolDentro();
+  if (LUGARES_PESCADOR[nome]) return LUGARES_PESCADOR[nome]((LUGARES as Record<string, LugarMundo>)[nome]);
   if (nome !== 'porto' && nome !== 'vila') return null;
   const L = (LUGARES as Record<string, LugarMundo>)[nome], grupo = new THREE.Group(); grupo.name = 'lugar-blocos:' + nome;
   const { malhas, postes, ponta = [] } = nome === 'porto' ? porto(L, _plano) : { ...vila(L), ponta: [] as THREE.Mesh[] }, ceu = nuvens(); grupo.add(...malhas, ceu.grupo, ceu.lua);
@@ -217,11 +219,12 @@ function vara(envergada: boolean): ModuloObjeto {
   };
 }
 /** altura do número sobre os objetos que têm força */
-const ALTO_NUM: Record<string, [number, number]> = { gato: [1.42, 0.95], 'peixe-dourado': [1.2, 0.9], bolota: [1.5, 0.9], bocarra: [9.6, 5], 'bocarra-olhos': [6.5, 5] };
+const ALTO_NUM: Record<string, [number, number]> = { gato: [1.42, 0.95], 'peixe-dourado': [1.2, 0.9], bolota: [1.5, 0.9], bocarra: [9.6, 5], 'bocarra-aberta': [11.8, 5], 'bocarra-medo': [11.8, 5], 'bocarra-triste': [9.6, 5], 'bocarra-fechado': [9.6, 5], 'bocarra-olhos': [6.5, 5] };
 
 export function criarObjetoBlocos(tipo: string): ModuloObjeto | null {
   if (tipo === 'vara-pesca' || tipo === 'vara-dobrada') return vara(tipo === 'vara-dobrada');
-  const monstro = tipo.startsWith('bocarra'), f = PECAS[monstro ? 'bocarra' : tipo]; if (!f) return null;
+  if (tipo === 'linha' || tipo === 'corda-viva') return linhaViva(tipo === 'corda-viva');
+  const monstro = tipo.startsWith('bocarra'), f = PECAS[tipo === 'bocarra-olhos' ? 'bocarra' : tipo]; if (!f) return null;
   const o = new Obra(sorteio(hashStr(tipo) % 9973), monstro ? 4 : 2); f(o, 0); const malhas = o.malhas(), grupo = new THREE.Group(), corpo = new THREE.Group(); grupo.name = 'objeto-blocos:' + tipo; corpo.add(...malhas); grupo.add(corpo);
   if (tipo === 'bocarra-olhos') corpo.position.y = -3.3;
   let numero: THREE.Sprite | null = null, luz: THREE.PointLight | null = null, espuma: THREE.Group | null = null;
@@ -234,6 +237,8 @@ export function criarObjetoBlocos(tipo: string): ModuloObjeto | null {
     grupo,
     atualizar(eo, e) {
       if (eo.preso) corpo.rotation.y = e.personagens.find(x => x.id === eo.preso)?.rumo ?? 0;   // objeto na mão vira junto com a pessoa
+      if (tipo === 'redemoinho') corpo.rotation.y = -e.t * 2.2;
+      if (tipo === 'bolota') { corpo.position.y = 0.03 * Math.abs(Math.sin(e.t * 5)); corpo.rotation.z = 0.05 * Math.sin(e.t * 5); }
       if (tipo === 'peixe-dourado') { corpo.position.y = 0.05 * Math.sin(e.t * 2.4); corpo.rotation.z = 0.05 * Math.sin(e.t * 1.7); luz!.intensity = 0.6 + 2.2 * e.luz.escuridao; }
       if (monstro) { corpo.rotation.z = 0.015 * Math.sin(e.t * 1.1); const ag = (LUGARES as Record<string, LugarMundo>)[e.lugar].agua; espuma!.visible = !!ag; if (ag) espuma!.position.y = (ag.nivel - eo.pos[1]) / eo.escala + 0.05 * Math.sin(e.t * 2); }
       if (eo.forca && !numero) { const [y, w] = ALTO_NUM[tipo] ?? [1.5, 0.9]; numero = criarNumero(eo.forca, w); numero.position.y = y; grupo.add(numero); }

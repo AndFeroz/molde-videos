@@ -14,7 +14,7 @@ export type { Ancora };
 export type ComAlvo<N extends string> = N | `${N}:${string}`;
 
 /** movimento de objeto; uma lista encadeia movimentos (espera = segundos depois da palavra) */
-export interface MovObj { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; dur?: number; arco?: number; espera?: number }
+export interface MovObj { /** marca de destino; sem ela, fica na marca onde nasceu */ para?: string; desloca?: [number, number]; sobe?: number; /** altura absoluta (m) no lugar de `sobe` */ nivel?: number; dur?: number; arco?: number; espera?: number }
 export interface VisualEntrada {
   corpo: NomeCorpo; roupa?: NomeRoupa; chapeu?: NomeChapeu; cabelo?: NomeCabelo;
   bigode?: boolean; barba?: boolean; oculos?: boolean; pele?: string;
@@ -27,6 +27,9 @@ export interface VisualEntrada {
 }
 type PorPersonagem<E extends string, V> = Partial<Record<NoInfer<E>, V>>;
 
+/** posição livre: x/z em metros no lugar. nivel = altura absoluta (m) em vez do chão (nadando, no barco, pendurado). ate = para onde vai durante a cena */
+export interface PosLivre { x: number; z: number; nivel?: number; ate?: [number, number]; modo?: 'anda' | 'corre' | /** anda sem mexer as pernas: esqui, arrastado, nado */ 'desliza' }
+
 export interface CenaEntrada<E extends string> {
   /** palavra em que a cena começa (vai até a próxima cena) */
   de: Ancora;
@@ -36,16 +39,20 @@ export interface CenaEntrada<E extends string> {
   /** quem a câmera mostra: personagem(ns), "marca:<nome>", "objeto:<id>" ou "fogo" */
   foco?: NoInfer<E> | (NoInfer<E> | `marca:${string}` | `objeto:${string}`)[] | `marca:${string}` | `objeto:${string}` | 'fogo';
   /** onde cada um está: marca, ou [de, para] para andar durante a cena. Omitido: herda. */
-  quem?: PorPersonagem<E, string | [string, string] | [string, string, 'corre']>;
+  quem?: PorPersonagem<E, string | [string, string] | [string, string, 'corre'] | PosLivre>;
+  /** a cena não herda nada da anterior: pessoas, objetos, poses, ações e olhares recomeçam (cada cena descreve tudo) */
+  isolada?: boolean;
+  /** já está no meio desta ação quando a cena abre (deitado: 'cai', sentado: 'senta', 'agacha') */
+  ja?: PorPersonagem<E, NomeAcao>;
   /** tira personagens da cena */
   sai?: NoInfer<E>[];
   segura?: PorPersonagem<E, NomeObjeto | null>;
   rosto?: PorPersonagem<E, NomeExpressao>;
   pose?: PorPersonagem<E, NomePose>;
-  olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
+  olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}` | `objeto:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** só em blocos: número de força sobre o objeto, ex. "0,3" */ forca?: string; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number; /** acompanha este personagem quando ele anda (caminhonete que ele dirige, nuvem que o persegue) */ com?: NoInfer<E>; /** atraso (s) ao acompanhar */ atraso?: number }>;
+  objetos?: Record<string, { tipo: NomeObjeto; /** marca, ou 'origem' (x/z = desloca) */ em: string; giro?: number; /** altura absoluta (m) no lugar de `sobe` */ nivel?: number; /** só linha e corda-viva: os dois pontos ligados (personagem, "objeto:<id>" ou [x, y, z]) */ liga?: [string | [number, number, number], string | [number, number, number]]; /** barriga da linha (m) */ folga?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** só em blocos: número de força sobre o objeto, ex. "0,3" */ forca?: string; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number; /** acompanha este personagem quando ele anda (caminhonete que ele dirige, nuvem que o persegue) */ com?: NoInfer<E>; /** atraso (s) ao acompanhar */ atraso?: number }>;
   /** ninguém troca de expressão sozinho nesta cena (vale só o `rosto` pedido): multidão encarando, momento triste */
   rostoFixo?: boolean;
   /** tira objetos desta cena em diante */
@@ -53,7 +60,7 @@ export interface CenaEntrada<E extends string> {
   transicao?: 'corte' | 'chicote' | 'dissolve' | 'glide';
   dof?: boolean;
   /** direção manual da câmera: lado = graus (0 = câmera ao sul olhando para o norte, 90 = a leste, 180 = ao norte), dist = multiplica a distância, alt = sobe/desce (m) */
-  camera?: { lado?: number; dist?: number; alt?: number; /** sobe o ponto mirado (m): gente mais embaixo no quadro, mais fundo em cima */ mira?: number };
+  camera?: { /** câmera parada num ponto (m), com aproximação lenta; vale sobre todo o resto */ fixa?: { pos: [number, number, number]; alvo: [number, number, number]; fov?: number; rolagem?: number }; lado?: number; dist?: number; alt?: number; /** sobe o ponto mirado (m): gente mais embaixo no quadro, mais fundo em cima */ mira?: number };
 }
 
 export interface BatidaEntrada<E extends string> {
@@ -63,7 +70,7 @@ export interface BatidaEntrada<E extends string> {
   gesto?: PorPersonagem<E, ComAlvo<NomeGesto>>;
   pose?: PorPersonagem<E, NomePose>;
   extra?: PorPersonagem<E, NomeExtra>;
-  olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
+  olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}` | `objeto:${string}`>;
   segura?: PorPersonagem<E, NomeObjeto | null>;
   /** efeito pontual: "explosao" (no foco) ou "explosao:<personagem|marca>" */
   fx?: ComAlvo<NomePontual> | ComAlvo<NomePontual>[];

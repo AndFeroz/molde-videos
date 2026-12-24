@@ -123,7 +123,7 @@ export function estado(plano: Plano, t: number): Estado {
   const objetos: EstadoObjeto[] = [];
   for (const ep of personagens) { const o = objetoNaMao(ep); if (o) objetos.push(o); }
   for (const o of plano.objetosCena) if (o.lugar === cena.lugar && t >= o.t0 && t < o.t1)
-    objetos.push({ id: o.id, tipo: o.vira?.reduce((a, v) => t >= v.t ? v.tipo : a, o.tipo) ?? o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: quatObjeto(o, t), escala: o.escala, ...(o.forca ? { forca: o.forca } : {}), aceso: !!getObjeto(o.tipo).luz });
+    objetos.push({ id: o.id, tipo: o.vira?.reduce((a, v) => t >= v.t ? v.tipo : a, o.tipo) ?? o.tipo, lugar: o.lugar, pos: posObjeto(o, t), quat: quatObjeto(o, t), escala: o.escala, ...(o.forca ? { forca: o.forca } : {}), ...(o.liga ? { liga: o.liga, folga: o.folga } : {}), aceso: !!getObjeto(o.tipo).luz });
   const ant = plano.cenas[cena.i - 1];
   const dissolve = cena.transicao === 'dissolve' && ant ? clamp(1 - (t - cena.t0) / 0.22) : 0;
   const efeitos = estadoEfeitos(plano, t, cena.lugar);

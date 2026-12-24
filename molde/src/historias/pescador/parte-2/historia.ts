@@ -1,0 +1,107 @@
+// O PESCADOR DE FORÇA 0,1 · PARTE 2: o monstro que procura. Roteiro e regras: config/projeto/series/pescador-parte-2.md.
+// Abertura A (venceu TREINAR NO LAGO) = projects/pescador-parte-2-a · B (venceu COMER O PEIXE DOURADO) = projects/pescador-parte-2-b.
+import { BRASA, TICO } from '../elenco';
+import { cam, linha, montarParte, ob, vai, type Abertura, type Linha, type Parte } from '../serie';
+
+const P = { lugar: 'porto', hora: 'noite' } as const, T = { lugar: 'porto', hora: 'tempestade', fx: ['chuva'] as 'chuva'[] } as const, L = { lugar: 'fundo-lago', hora: 'tarde' } as const;
+const tabua = { tipo: 'tabua', em: 'origem', com: 'tico', sobe: 2.05, giro: 68 } as never;
+
+const A: Linha[] = [
+  { fala: 'Vocês escolheram: treinar no lago!', vencedor: { opcao: 'TREINAR NO LAGO', cor: 'verde', estoura: 'treinar' },
+    cena: { ...P, quem: { tico: { x: 0.2, z: -26.4, nivel: 0.55, ate: [0.2, -28.4], modo: 'desliza' } }, pose: { tico: 'carrega-alto' }, rosto: { tico: 'determinado' }, ...cam(0.1, -27.4, 205, 6.4, 0.1, 1.95) },
+    batidas: [{ em: 'treinar', som: ['pop', 'pulo'], tremida: 0.3 }, { em: 'lago', fx: 'velocidade:tico', som: 'whoosh' }] },
+  { fala: 'O Tico soltou o peixe e mergulhou.',
+    cena: { ...L, quem: { tico: { x: 1.1, z: 1.2, nivel: 0.9, ate: [0.35, 1.9], modo: 'desliza' } }, pose: { tico: 'nadando' }, rosto: { tico: 'surpreso' }, olha: { tico: 'objeto:peixe' }, objetos: { peixe: ob('peixe-dourado', -0.6, 2.5, 1.35, { giro: 30, forca: '???' }) }, ...cam(0.05, 1.9, 8, 6.4, 1.9, 1.55) },
+    batidas: [{ em: 'soltou', move: { peixe: vai(-0.7, 2.7, 1.5, 1.4) }, som: 'agua' }] },
+  { fala: 'O monstro estava logo ali, dormindo de olho aberto!',
+    cena: { ...L, hora: 'noite', quem: { tico: { x: -0.62, z: 1.5, nivel: 0.15 } }, pose: { tico: 'encolhido' }, rosto: { tico: 'apavorado' }, objetos: { bocarra: ob('bocarra', 2.35, -3.4, -3.5, { forca: '1.000' }), ronco: ob('gota-sono', 0.7, 0.4, 0.2, { escala: 0.7 }) }, ...cam(0, 0, 0, 7, 1.9, 1.9) },
+    batidas: [{ em: 'logo ali', som: 'boom', tremida: 0.4, gesto: { tico: 'recua' } }, { em: 'dormindo', move: { ronco: vai(0.95, 0.4, 2.6, 2.2) } }] },
+  { fala: 'Ele nadou contra a corrente: zero vírgula oito!', forca: [['tico', '0,8', 'zero']],
+    cena: { ...L, quem: { tico: { x: 0.15, z: 1.9, nivel: 0.35, ate: [-0.25, 1.95], modo: 'desliza' } }, pose: { tico: 'nadando' }, rosto: { tico: 'determinado' }, ...cam(0, 1.9, -14, 6, 1.6, 1.4) },
+    batidas: [{ em: 'nadou', fx: 'velocidade:tico', extra: { tico: 'veia' }, som: 'whoosh' }, { em: 'zero', fx: 'brilho:tico', som: 'ding' }] },
+  { fala: 'Arrastou uma âncora: um vírgula seis!', forca: [['tico', '1,6', 'um']],
+    cena: { ...L, quem: { tico: { x: -0.4, z: 2.2, ate: [-0.6, 2.3], modo: 'desliza' } }, pose: { tico: 'puxando' }, rosto: { tico: 'furioso' }, olha: { tico: 'objeto:anc' }, objetos: { anc: ob('ancora', 1.25, 1.7, 0, { giro: -25, escala: 1.15 }), corda: linha('tico', 'objeto:anc', 0.05, 'corda-viva') }, ...cam(0.1, 1.9, -22, 6.8, 1.5, 1.2) },
+    batidas: [{ em: 'Arrastou', move: { anc: vai(0.85, 1.8, 0, 2) }, fx: 'poeira:anc', som: 'whoosh' }, { em: 'um', fx: 'brilho:tico', som: 'ding' }] },
+  { fala: 'Levantou a âncora na cabeça: três vírgula dois!', forca: [['tico', '3,2', 'três']],
+    cena: { ...L, quem: { tico: { x: 0, z: 2 } }, pose: { tico: 'carrega-alto' }, rosto: { tico: 'furioso' }, objetos: { anc: ob('ancora', 0, 2.02, 2.15, { escala: 0.85 }) }, ...cam(0, 2, 8, 7.2, 1.1, 1.3) },
+    batidas: [{ em: 'Levantou', extra: { tico: 'veia' }, som: 'grito' }, { em: 'três', fx: ['brilho:tico', 'poeira:tico'], tremida: 0.35, som: 'ding' }] },
+];
+
+const B: Linha[] = [
+  { fala: 'Vocês escolheram: comer o peixe dourado!', vencedor: { opcao: 'COMER O PEIXE DOURADO', cor: 'amarelo', estoura: 'comer' },
+    cena: { ...P, quem: { tico: { x: 0.1, z: -23.8 } }, rosto: { tico: 'boquiaberto' }, objetos: { peixe: ob('peixe-dourado', -1, -23.2, 1.05, { giro: 82, escala: 0.75 }) }, ...cam(-0.15, -23.8, 6, 4.8, 1.5, 1.2) },
+    batidas: [{ em: 'comer', move: { peixe: vai(-0.42, -23.32, 1.13, 0.5, 0.2) }, som: ['pop', 'whoosh'] }, { em: 'dourado', som: 'mastiga', tremida: 0.25 }] },
+  { fala: 'O Tico engoliu, e a força pulou para cem!', forca: [['tico', '100', 'pulou']],
+    cena: { ...P, quem: { tico: { x: 0, z: -23.8 } }, rosto: { tico: 'chocado' }, pose: { tico: 'pernas-abertas' }, ...cam(0, -23.8, -8, 5.2, 1.2, 1.2) },
+    batidas: [{ em: 'pulou', fx: 'brilho:tico', som: 'moeda' }, { em: 'cem', fx: ['brilho:tico', 'estrelas:tico'], tremida: 0.5, som: 'boom', gesto: { tico: 'punho' } }] },
+  { fala: 'Um soco, e o lago abriu!',
+    cena: { ...P, quem: { tico: { x: 0, z: -24.6 } }, pose: { tico: 'pernas-abertas' }, rosto: { tico: 'confiante' }, objetos: { p1: ob('parede-agua', -3.3, -32.5, -1.2, { escala: 1.3 }), p2: ob('parede-agua', 3.3, -32.5, -1.2, { giro: 180, escala: 1.3 }), chao: ob('leito', 0, -31.6, -1.05) }, ...cam(0, -25, 0, 6.6, 2.3, 1.55, 46) },
+    batidas: [{ em: 'soco', acao: { tico: 'bate' }, som: 'batida', tremida: 0.6 }, { em: 'abriu', gesto: { tico: 'punho' }, fx: ['respingo:p1', 'respingo:p2'], som: ['boom', 'agua'], tremida: 0.5 }] },
+  { fala: 'Logo caiu para três vírgula dois.', forca: [['tico', '3,2', 'três']],
+    cena: { ...P, quem: { tico: { x: 0, z: -24 } }, pose: { tico: 'encolhido' }, rosto: { tico: 'chocado' }, objetos: { p1: ob('parede-agua', -1.6, -26.6, -0.6, { giro: -75 }), p2: ob('parede-agua', 1.7, -26.8, -0.2, { giro: -105 }) }, ...cam(0, -24, 6, 5.4, 1.5, 1.35) },
+    batidas: [{ em: 'Logo', move: { p1: vai(-1, -25.6, -2.4, 1.2), p2: vai(1, -25.7, -2.2, 1.3) }, extra: { tico: 'gotas' }, fx: 'respingo:tico', som: 'agua' }, { em: 'três', som: 'wahwah' }] },
+  { fala: 'Da barriga, o peixe riu: "Eu disse na hora, não para sempre!"',
+    cena: { ...P, quem: { tico: { x: 0, z: -23.8 } }, pose: { tico: 'maos-juntas' }, rosto: { tico: 'confuso' }, ...cam(0, -23.8, -10, 4.6, 1.5, 1.1) },
+    batidas: [{ em: 'barriga', gesto: { tico: 'coca-cabeca' }, som: 'risada' }, { em: 'hora', acao: { tico: 'treme' } }, { em: 'sempre', rosto: { tico: 'enjoado' } }] },
+  { fala: 'O Tico arrotou, e o peixe pulou fora!',
+    cena: { ...P, quem: { tico: { x: 0.45, z: -23.8 } }, pose: { tico: 'pernas-abertas' }, rosto: { tico: 'boquiaberto' }, objetos: { peixe: ob('peixe-dourado', 0.35, -23.3, 1.05, { giro: 15, escala: 0.85, forca: '???' }) }, ...cam(-0.1, -23.8, 8, 5.6, 1.5, 1.2) },
+    batidas: [{ em: 'arrotou', som: 'pop', tremida: 0.4, move: { peixe: vai(-0.8, -23.2, 1.1, 0.9, 0.7) } }, { em: 'pulou', fx: 'respingo:peixe', som: 'pulo' }] },
+];
+
+const corpo: Linha[] = [
+  { fala: 'Aí o monstro acordou de vez.',
+    cena: { ...T, quem: { tico: { x: -0.55, z: -22.4 } }, pose: { tico: 'encolhido' }, rosto: { tico: 'nervoso' }, objetos: { bocarra: ob('bocarra', 0.5, -33.5, -4.6, { forca: '1.000' }) }, ...cam(0, -31, 0, 14, 1.8, 2.3, 46) },
+    batidas: [{ em: 'acordou', move: { bocarra: vai(0.4, -32.5, -3.3, 0.9) }, fx: 'respingo:bocarra', tremida: 0.6, som: 'trovao' }] },
+  { fala: 'Bocarra, força mil!', cartao: { nome: 'BOCARRA', cargo: 'monstro do lago', dura: 1.4 },
+    cena: { ...T, objetos: { bocarra: ob('bocarra', 0, -33, -2.5, { forca: '1.000' }) }, ...cam(0, -31, 0, 13, 0.7, 2.5, 48) },
+    batidas: [{ em: 'mil', som: 'trovao', tremida: 0.5 }] },
+  { fala: 'A boca dele abriu maior que uma casa!', dividida: { quem: ['tico', 'objeto:bocarra'], dura: 1.5 },
+    cena: { ...T, quem: { tico: { x: -0.4, z: -23.2 } }, pose: { tico: 'encolhido' }, rosto: { tico: 'apavorado' }, objetos: { bocarra: ob('bocarra', 0.2, -31.5, -3, { forca: '1.000' }) }, ...cam(0, -31, 0, 13, 1, 2.8, 50) },
+    batidas: [{ em: 'abriu', vira: { bocarra: 'bocarra-aberta' }, som: 'boom', tremida: 0.6 }] },
+  { fala: 'O Tico jogou a linha e laçou um dente.',
+    cena: { ...T, quem: { tico: { x: 0, z: -24.4 } }, pose: { tico: 'puxando' }, rosto: { tico: 'determinado' }, objetos: { dentes: ob('dentes-laco', 0.4, -27, 2.4, { giro: 180 }), fio: linha('tico', [-0.4, 2.5, -27], 0.06) }, ...cam(0, -25, 180, 5.6, 1.35, 1.35) },
+    batidas: [{ em: 'jogou', acao: { tico: 'joga' }, som: 'whoosh' }, { em: 'laçou', som: 'batida', tremida: 0.3 }] },
+  { fala: 'O Bocarra disparou, e o Tico foi esquiando atrás!',
+    cena: { ...T, quem: { tico: { x: -1.5, z: -34.4, nivel: -0.8, ate: [0.6, -33.6], modo: 'desliza' } }, pose: { tico: 'puxando' }, rosto: { tico: 'apavorado' }, objetos: { tabua, bocarra: ob('bocarra', 7.5, -39, -3.6), fio: linha('tico', 'objeto:bocarra', -0.2) }, ...cam(0.5, -34, 14, 7.5, 0.1, 0.55) },
+    batidas: [{ em: 'disparou', move: { bocarra: vai(9.5, -38, -3.6, 2) }, fx: ['velocidade:tico', 'respingo:tico'], som: 'whoosh' }, { em: 'esquiando', fx: ['velocidade:tico', 'respingo:tico'], som: 'agua', gesto: { tico: 'recua' } }] },
+  { fala: 'Ele não largou a linha: seis vírgula quatro!', forca: [['tico', '6,4', 'seis']],
+    cena: { ...T, quem: { tico: { x: -0.4, z: -34, nivel: -0.8, ate: [0.3, -33.8], modo: 'desliza' } }, pose: { tico: 'puxando' }, rosto: { tico: 'determinado' }, olha: { tico: 'camera' }, objetos: { tabua: { ...(tabua as object), giro: 15 } as never, fio: linha('tico', [3.6, 0.5, -31.5], 0.02) }, ...cam(0, -33.9, 14, 5.6, 0.7, 0.45) },
+    batidas: [{ em: 'largou', extra: { tico: 'veia' }, fx: 'respingo:tico', som: 'agua' }, { em: 'seis', fx: 'brilho:tico', som: 'ding', tremida: 0.3 }] },
+  { fala: 'Foi aí que ele viu uma coisa estranha.',
+    cena: { ...T, quem: { tico: { x: 0, z: -34, nivel: -0.8 } }, rosto: { tico: 'desconfiado' }, objetos: { tabua: { ...(tabua as object), giro: 0 } as never, dentes: ob('dentes', 0.3, -31.4, 1.75) }, ...cam(0, -34, -6, 4.7, 0.9, 0.55) },
+    batidas: [{ em: 'viu', gesto: { tico: 'mao-na-testa' }, som: 'ding' }] },
+  { fala: 'O barco dele estava na boca do monstro, inteirinho.',
+    cena: { lugar: 'boca-bocarra', hora: 'noite', objetos: { barco: ob('barco', 0.1, 0.4, 0.02, { giro: 38, escala: 0.95 }) }, ...cam(0.1, 0, 0, 9.4, 2.7, 1.9, 44) },
+    batidas: [{ em: 'barco', fx: 'brilho:barco', som: 'ding' }] },
+  { fala: 'O Bocarra não queria comer ninguém.',
+    cena: { lugar: 'boca-bocarra', hora: 'noite', objetos: { barco: ob('barco', 0.9, 1.6, 0.02, { giro: 24, escala: 0.85 }), b2: ob('barco-azul', -1.8, -1.2, 0.02, { giro: -32, escala: 0.85 }), b3: ob('barco-verde', 1.5, -3.4, 0.02, { giro: 58, escala: 0.85 }), b4: ob('barco-azul', -0.4, -5.6, 0.02, { giro: 12, escala: 0.8 }) }, ...cam(0, -1, 5, 10.2, 3.3, 1.6, 46) },
+    batidas: [{ em: 'ninguém', fx: 'brilho:b2', som: 'pop' }] },
+  { fala: 'Ele estava procurando alguma coisa!',
+    cena: { ...T, objetos: { bocarra: ob('bocarra-triste', 0.3, -33.5, -2.9, { forca: '1.000' }), pedra: ob('pedra', -1.5, -28.2, -1.2, { escala: 2 }) }, ...cam(-0.1, -31, -8, 13.5, 1.2, 2, 46) },
+    batidas: [{ em: 'procurando', move: { pedra: vai(-1.6, -28.6, 1.5, 0.8) }, fx: 'respingo:pedra', som: 'agua' }, { em: 'coisa', som: 'wahwah' }] },
+  { fala: 'O sol nasceu, e o monstro afundou.',
+    cena: { lugar: 'porto', hora: 'manha', quem: { tico: { x: 1.25, z: -22.4 } }, pose: { tico: 'ombros-caidos' }, rosto: { tico: 'atento' }, olha: { tico: 'objeto:bocarra' }, objetos: { bocarra: ob('bocarra-triste', 0.8, -34, -4.2) }, ...cam(0.1, -30, 12, 13, 2.4, 1.7, 44) },
+    batidas: [{ em: 'afundou', move: { bocarra: vai(0.8, -34, -7.4, 1.3) }, fx: 'respingo:bocarra', som: 'agua' }] },
+  { fala: '"Ele volta hoje à noite", avisou o peixe.', cartao: { em: 'avisou', nome: 'MESTRE ESCAMA', cargo: 'peixe', dura: 1.3 },
+    cena: { lugar: 'porto', hora: 'manha', quem: { tico: { x: -1.45, z: -23.9 } }, pose: { tico: 'agachado' }, rosto: { tico: 'nervoso' }, olha: { tico: 'objeto:peixe' }, objetos: { peixe: ob('peixe-dourado', -3.1, -21.6, -1.05, { giro: -10, escala: 1.15, forca: '???' }) }, ...cam(-2.6, -22, -16, 5.4, 0.7, 0.25) },
+    batidas: [{ em: 'Ele', move: { peixe: vai(-3.1, -21.6, -0.95, 0.3) }, fx: 'respingo:peixe', som: 'agua' }] },
+  { fala: '"E você me deve um favor."',
+    cena: { lugar: 'porto', hora: 'manha', quem: { tico: { x: 0.45, z: -23.8 } }, rosto: { tico: 'nervoso' }, objetos: { peixe: ob('peixe-dourado', -0.65, -22.9, 0.9, { giro: 14, forca: '???' }) }, ...cam(-0.1, -23.5, 4, 5.4, 1.5, 1.25) },
+    batidas: [{ em: 'favor', extra: { tico: 'suor' }, som: 'boom', gesto: { tico: 'recua' } }] },
+  { fala: 'Na margem, o capitão escondia um balde cheio de peixe.',
+    cena: { lugar: 'porto', hora: 'manha', quem: { brasa: { x: -2.6, z: 3.1 } }, segura: { brasa: 'balde-peixes' }, rosto: { brasa: 'desconfiado' }, ...cam(-2.6, 3.1, 24, 5.8, 1.5, 1.2) },
+    batidas: [{ em: 'escondia', gesto: { brasa: 'recua' }, som: 'passos' }] },
+  { fala: 'Para quem era aquela comida?',
+    cena: { lugar: 'porto', hora: 'manha', quem: { tico: { x: 0.55, z: 1.6 } }, rosto: { tico: 'confuso' }, objetos: { balde: ob('balde-peixes', -0.5, 3.4, 0, { escala: 2 }) }, ...cam(-0.05, 2.4, 4, 6, 1.5, 1.05) },
+    batidas: [{ em: 'aquela', gesto: { tico: 'coca-cabeca' }, extra: { tico: 'interrogacao' }, som: 'pop' }] },
+  { fala: 'Contar para a vila ou seguir o capitão?', botoes: ['CONTAR PARA A VILA', 'SEGUIR O CAPITÃO'],
+    cena: { lugar: 'porto', hora: 'manha', quem: { tico: { x: -0.25, z: 3 }, brasa: { x: 1.1, z: 1.4, ate: [1.7, -1.6] } }, rosto: { tico: 'pensativo', brasa: 'desconfiado' }, segura: { brasa: 'balde-peixes' }, ...cam(0.1, 3, 0, 6.5, 1.5, 0.55) },
+    batidas: [{ em: 'seguir', som: 'pop' }] },
+  { fala: 'Comenta: a mais votada vira a parte três!',
+    cena: { lugar: 'porto', hora: 'manha', quem: { tico: { x: -0.1, z: 3 }, brasa: { x: 1.5, z: -1.4, ate: [1.6, -4.4] } }, rosto: { tico: 'confiante', brasa: 'desconfiado' }, segura: { brasa: 'balde-peixes' }, ...cam(0.1, 3, 4, 6.2, 1.5, 0.58) },
+    batidas: [{ em: 'Comenta', gesto: { tico: 'aponta' }, som: 'pop' }] },
+];
+
+export const PARTE: Parte = { parte: 2, elenco: { tico: TICO, brasa: BRASA }, musica: ['tensao', 'aventura', 'misterio'], forcaTico: '0,4', aberturas: { A, B }, corpo };
+export const montar = (ab: Abertura) => montarParte(PARTE, ab);
+export default montar('A').historia;

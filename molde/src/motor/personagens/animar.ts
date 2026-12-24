@@ -5,6 +5,7 @@
 import type { EstadoCamera, EstadoPersonagem, Lugar, Plano, PlanoPersonagem, Vec2, Vec3 } from '../nucleo/tipos';
 import { lugar as getLugar, objeto as getObjeto } from '../nucleo/lugares';
 import { fracao, posicaoNaTrilha, segmentoEm, type Segmento } from '../nucleo/trilha';
+import { posObjeto } from '../nucleo/estado';
 import { pontaDaCorda } from '../nucleo/balanco';
 import { angNorm, clamp, lerp, rnd, ruido1, sss, v3 } from '../nucleo/util';
 import { BRACO_SOLTO, CORPOS, PELES, POSES, type Braco, type DadosCorpo, type PoseParcial } from './catalogo';
@@ -85,6 +86,11 @@ function locomocao(ctx: Ctx, t: number, girando: boolean): Loc {
     const pes = [1, -1].map(k => [p[0] + rt[0] * lat * k, y + enc * (k > 0 ? 1 : 0.6), p[1] + rt[2] * lat * k] as Vec3) as [Vec3, Vec3];
     return { pes, apoio: [false, false], bob: 0, fase: 0, andando: false, corre: false, dirMov: null, ritmo: 0 };
   }
+  if (s.modo === 'desliza') {   // vai junto com o chão (esqui, arrastado, nado): pés sempre embaixo do corpo
+    const p = posicaoNaTrilha(pp, t), rt0 = direitaDe(dirDe(rumoDosPes(ctx, t)));
+    const pes = [1, -1].map(k => [p[0] + rt0[0] * 0.13 * M.W * k, L.altura(p[0], p[1]), p[1] + rt0[2] * 0.13 * M.W * k] as Vec3) as [Vec3, Vec3];
+    return { pes, apoio: [false, false], bob: 0, fase: 0, andando: false, corre: false, dirMov: null, ritmo: 0 };
+  }
   const corre = s.modo === 'corre';
   const D = Math.hypot(s.para[0] - s.de[0], s.para[1] - s.de[1]);
   const dm: Vec3 = [(s.para[0] - s.de[0]) / D, 0, (s.para[1] - s.de[1]) / D]; const rt = direitaDe(dm);
@@ -136,11 +142,12 @@ interface Ctx { plano: Plano; pp: PlanoPersonagem; L: Lugar; M: Medidas; camPos:
 function cabecaDe(ctx: Ctx, id: string, t: number): Vec3 | null {
   const o = ctx.plano.personagens[id]; if (!o) return null;
   const p = posicaoNaTrilha(o, t); const m = medidas(o.visual.corpo);
-  return [p[0], ctx.L.altura(p[0], p[1]) + m.altura - m.HH * 0.5, p[1]];
+  return [p[0], (segmentoEm(o, t)?.nivel ?? ctx.L.altura(p[0], p[1])) + m.altura - m.HH * 0.5, p[1]];
 }
 function pontoAlvo(ctx: Ctx, alvo: string, t: number, pos: Vec3, rumoFrente: number, semCamera: boolean): Vec3 {
   if (alvo === 'camera') return semCamera ? v3.add(pos, v3.mul(dirDe(rumoFrente), 5)) : ctx.camPos;
   if (alvo === 'frente') return v3.add(pos, v3.mul(dirDe(rumoFrente), 5));
+  if (alvo.startsWith('objeto:')) { const o = ctx.plano.objetosCena.find(x => x.id === alvo.slice(7) && t >= x.t0 && t < x.t1); return o ? posObjeto(o, t) : ctx.camPos; }
   const a = alvo.startsWith('marca:') ? alvo.slice(6) : alvo;
   if (a in ctx.L.marcas) { const m = ctx.L.marcas[a]; return [m[0], ctx.L.altura(m[0], m[1]) + 1.4, m[1]]; }
   return cabecaDe(ctx, a, t) ?? ctx.camPos;
@@ -154,7 +161,7 @@ function rumoFrente(pp: PlanoPersonagem, t: number): number {
 function rumoAlvo(ctx: Ctx, t: number, semCamera: boolean): number {
   const { pp } = ctx;
   const s = segmentoEm(pp, t);
-  if (s && movendo(s)) return Math.atan2(s.para[0] - s.de[0], s.para[1] - s.de[1]);
+  if (s && movendo(s) && (s.modo !== 'desliza' || !ultimo(pp.olhares, t))) return Math.atan2(s.para[0] - s.de[0], s.para[1] - s.de[1]);
   const p2 = posicaoNaTrilha(pp, t); const pos: Vec3 = [p2[0], 0, p2[1]];
   const rf = rumoFrente(pp, t);
   const ac = acaoEm(pp, t);
@@ -356,7 +363,7 @@ function cordaEm(plano: Plano, pp: PlanoPersonagem, t: number): { ponta: Vec3; p
 }
 // ───────────────────────── principal ─────────────────────────
 export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, cam: EstadoCamera | null): EstadoPersonagem {
-  const s = segmentoEm(pp, t)!; const L = getLugar(s.lugar);
+  const s = segmentoEm(pp, t)!, L0 = getLugar(s.lugar), L: Lugar = s.nivel == null ? L0 : { ...L0, altura: () => s.nivel! };
   const M = medidas(pp.visual.corpo); const { HH, W } = M;
   const p2 = posicaoNaTrilha(pp, t);
   const pos: Vec3 = [p2[0], s.modo === 'salta' ? alturaNoSalto(s, L, t) : L.altura(p2[0], p2[1]), p2[1]];

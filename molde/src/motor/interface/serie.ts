@@ -5,10 +5,16 @@ import type { Ancora } from '../nucleo/palavras';
 import type { PlanoPersonagem } from '../nucleo/tipos';
 
 /** muda o número a partir da palavra `em`; com `por`, volta ao anterior depois de tantos segundos (número de promessa) */
-export interface MudaForca { em: Ancora; valor: string; por?: number }
+export interface MudaForca { em: Ancora; valor: string; por?: number; /** muda sem abrir o contador grande */ quieto?: boolean }
 export interface InterfaceEntrada<E extends string> {
   /** etiqueta no topo, nos primeiros `dura` s (padrão 3) */
-  serie?: { nome: string; parte: number; dura?: number };
+  serie?: { nome: string; parte: number; /** no lugar de "PARTE N" (ex.: "FINAL") */ rotulo?: string; dura?: number };
+  /** abertura: o botão mais votado aparece e estoura em pedaços na palavra `estoura` (padrão 1,3 s depois de `em`) */
+  vencedor?: { em: Ancora; opcao: string; cor: 'verde' | 'amarelo'; estoura?: Ancora };
+  /** tela preta por `dura` s: só os números continuam acesos */
+  escuro?: { em: Ancora; dura?: number }[];
+  /** os números de `quem` correm até o de `para` e viram um só (padrão 0,9 s); o valor novo entra por `forcas` */
+  juntar?: { em: Ancora; quem: E[]; para: E; dura?: number };
   /** número sobre a cabeça: fixo ("50") ou lista ["0,1", { em, valor }]. Vale para personagem (2D ou blocos) e "objeto:<id>".
    *  Quem já tem `forca` no elenco ou no objeto da cena entra sozinho; a lista pode trazer só as mudanças. */
   forcas?: Partial<Record<E | `objeto:${string}`, string | (string | MudaForca)[]>>;
@@ -21,9 +27,12 @@ export interface InterfaceEntrada<E extends string> {
   botoes?: { em: Ancora; opcoes: [string, string] };
 }
 
-export interface NumeroPlano { id: string; base: string | null; mudancas: { t: number; valor: string; t1?: number }[] }
+export interface NumeroPlano { id: string; base: string | null; mudancas: { t: number; valor: string; t1?: number; quieto?: boolean }[] }
 export interface PlanoInterface {
-  serie?: { nome: string; parte: number; t1: number };
+  serie?: { nome: string; parte: number; rotulo?: string; t1: number };
+  vencedor?: { t0: number; estoura: number; opcao: string; cor: 'verde' | 'amarelo' };
+  escuro?: { t0: number; t1: number }[];
+  juntar?: { t0: number; t1: number; /** depois disto os números voltam (outras cenas) */ fim: number; quem: string[]; para: string };
   numeros: NumeroPlano[];
   contador?: { quem: string; titulo: string; dura: number };
   cartoes: { t0: number; t1: number; nome: string; cargo?: string }[];
@@ -52,13 +61,13 @@ export function compilarInterface(
     const n = nums[id] ??= { id, base: null, mudancas: [] };
     for (const x of typeof v === 'string' ? [v] : v ?? []) {
       if (typeof x === 'string') { n.base = x; continue; }
-      const t = T(x.em, onde); if (t != null) n.mudancas.push({ t, valor: x.valor, ...(x.por ? { t1: t + x.por } : {}) });
+      const t = T(x.em, onde); if (t != null) n.mudancas.push({ t, valor: x.valor, ...(x.por ? { t1: t + x.por } : {}), ...(x.quieto ? { quieto: true } : {}) });
     }
     n.mudancas.sort((a, b) => a.t - b.t);
     for (const x of [n.base, ...n.mudancas.map(m => m.valor)]) if (x != null && lerForca(x) == null && !/^\?+$/.test(x)) erros.push(`${onde}: "${x}" não é número (use "0,1", "50", "1.000" ou "???")`);
   }
   const out: PlanoInterface = { numeros: Object.values(nums), cartoes: [] };
-  if (h.serie) out.serie = { nome: h.serie.nome, parte: h.serie.parte, t1: h.serie.dura ?? 3 };
+  if (h.serie) out.serie = { nome: h.serie.nome, parte: h.serie.parte, ...(h.serie.rotulo ? { rotulo: h.serie.rotulo } : {}), t1: h.serie.dura ?? 3 };
   if (h.contador) {
     if (!nums[h.contador.quem]) erros.push(`interface.contador: "${h.contador.quem}" não tem número de força`);
     out.contador = { quem: h.contador.quem, titulo: h.contador.titulo, dura: h.contador.dura ?? 1.8 };
@@ -71,6 +80,9 @@ export function compilarInterface(
     for (const q of d.quem) if (q.startsWith('objeto:') ? !objetos.some(o => o.id === q.slice(7)) : !(q in P)) erros.push(`interface.dividida: "${q}" não existe`);
     const t = T(d.em, 'interface.dividida'); if (t != null) (out.dividida ??= []).push({ t0: t, t1: Math.min(fim, t + (d.dura ?? 2)), quem: d.quem });
   }
+  if (h.vencedor) { const v = h.vencedor, t = T(v.em, 'interface.vencedor'), b = v.estoura ? T(v.estoura, 'interface.vencedor') : null; if (t != null) out.vencedor = { t0: t, estoura: b ?? t + 1.3, opcao: v.opcao, cor: v.cor }; }
+  for (const x of h.escuro ?? []) { const t = T(x.em, 'interface.escuro'); if (t != null) (out.escuro ??= []).push({ t0: t, t1: Math.min(fim, t + (x.dura ?? 1)) }); }
+  if (h.juntar) { const j = h.juntar, t = T(j.em, 'interface.juntar'); for (const q of [...j.quem, j.para]) if (!nums[q]) erros.push(`interface.juntar: "${q}" não tem número de força`); if (t != null) out.juntar = { t0: t, t1: t + (j.dura ?? 0.9), fim: t + 4.5, quem: j.quem, para: j.para }; }
   if (h.botoes) { const t = T(h.botoes.em, 'interface.botoes'); if (t != null) out.botoes = { t0: t, opcoes: h.botoes.opcoes }; }
   return out;
 }
@@ -104,7 +116,7 @@ export function contadorEm(p: PlanoInterface, t: number): { titulo: string; valo
   const c = p.contador; const n = c && p.numeros.find(x => x.id === c.quem); if (!c || !n || botoesEm(p, t)) return null;
   let antes = n.base ?? '0';
   let atual: { antes: string; valor: string; t: number } | null = null;
-  for (const m of n.mudancas) { if (m.t1 != null) continue; if (t >= m.t) atual = { antes, valor: m.valor, t: m.t }; antes = m.valor; }
+  for (const m of n.mudancas) { if (m.t1 != null) continue; if (t >= m.t && !m.quieto) atual = { antes, valor: m.valor, t: m.t }; antes = m.valor; }
   if (!atual || t >= atual.t + c.dura) return null;
   const idade = t - atual.t, a = lerForca(atual.antes), b = lerForca(atual.valor), k = Math.min(1, idade / 0.5);
   const valor = a == null || b == null || k >= 1 ? atual.valor : escreverForca(a + (b - a) * k, Math.max(casasDe(atual.antes), casasDe(atual.valor)));

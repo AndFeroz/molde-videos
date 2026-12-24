@@ -218,7 +218,7 @@ function colunaFumaca(e: Estado, L: Lugar, marca: string, out: Cartao[]) {
 // ───────────────────────── pontuais ─────────────────────────
 function pontual(p: Estado['efeitos']['pontuais'][number], e: Estado, L: Lugar, out: Cartao[]) {
   const sem = hashStr(p.tipo + Math.round(p.t0 * 1000)) % 10007; const u = clamp(p.idade); const k = p.escala;
-  const [px, py, pz] = p.pos; const chao = L.altura(px, pz);
+  const [px, py, pz] = p.pos; const agua = (L as { agua?: { nivel: number } }).agua, chao = p.tipo === 'respingo' && agua ? Math.max(L.altura(px, pz), agua.nivel) : L.altura(px, pz);
   const fwd = v3.norm(v3.sub(e.camera.alvo, e.camera.pos)); const dir = v3.norm(v3.cross(fwd, [0, 1, 0]));
   const radial = (n: number, j: number) => { const a = (j / n) * 6.283 + rnd(sem + j) * 0.6; return [Math.cos(a), Math.sin(a)] as const; };
   switch (p.tipo) {

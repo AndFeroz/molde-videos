@@ -31,7 +31,7 @@ const ROSTO_MEDIO = 0.17;
 
 function alvoEm(plano: Plano, L: Lugar, foco: string, t: number): Alvo {
   if (foco in plano.personagens) {
-    const h = alturaDe(plano, foco); const chao = noChao(L, posicaoNaTrilha(plano.personagens[foco], t));
+    const h = alturaDe(plano, foco); const chao = noChao(L, posicaoNaTrilha(plano.personagens[foco], t)); const nv = segmentoEm(plano.personagens[foco], t)?.nivel; if (nv != null) chao[1] = nv;
     return { chao, olhos: v3.add(chao, [0, h * 0.84, 0]), altura: h, id: foco, cabeca: cabecaDe(plano, foco), rostoClose: plano.ritmo.rostoClose, rostoMax: plano.ritmo.rostoMax };
   }
   if (foco.startsWith('marca:')) {
@@ -232,7 +232,8 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
     }
     if (c.camera?.lado != null) melhor = c.camera.lado * deg;   // lado pedido na história
 
-    const chaves: ChaveCamera[] = [];
+    const chaves: ChaveCamera[] = [], fixa = c.camera?.fixa;
+    if (fixa) { chaves.push({ t: c.t0, pos: fixa.pos, alvo: fixa.alvo, fov: fixa.fov ?? FOV, rolagem: fixa.rolagem ?? 0, corte: true, dur: 0, creep: 0.0022, creepAte: 0.1 }); inicios.length = 0; }
     inicios.forEach((tj, j) => {
       if (foco.length > 1 && j > 0 && j % 2 === 1 && tipo !== 'aberto') principal = foco[(j >> 1) % foco.length]; // alterna entre focos
       const a = alvoGrupo(plano, L, foco, principal, tj + 0.15).a;
@@ -303,7 +304,7 @@ export function planejarTomadas(plano: Plano): TomadaPlano[] {
       chaves.push(ch);
       if (j === 0) azAnt = r.az;
     });
-    if (tipo === 'crash-zoom' && chaves.length === 1) { const a = alvoEm(plano, L, principal, c.t0); const r0 = { pos: chaves[0].pos, alvo: chaves[0].alvo, fov: chaves[0].fov, rolagem: 0 }; chaves.push({ ...chaves[0], t: c.t0 + Math.min(0.35, dur / 3), dur: 5 / plano.fps, ease: 'out', fov: fovCrash(plano, a, r0), creepAte: 0 }); }
+    if (!fixa && tipo === 'crash-zoom' && chaves.length === 1) { const a = alvoEm(plano, L, principal, c.t0); const r0 = { pos: chaves[0].pos, alvo: chaves[0].alvo, fov: chaves[0].fov, rolagem: 0 }; chaves.push({ ...chaves[0], t: c.t0 + Math.min(0.35, dur / 3), dur: 5 / plano.fps, ease: 'out', fov: fovCrash(plano, a, r0), creepAte: 0 }); }
 
     // transição para esta cena
     let tr: TomadaPlano['transicao'];

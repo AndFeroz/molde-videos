@@ -70,6 +70,20 @@ function topoNaTela(plano: Plano, e: Estado, id: string): { x: number; y: number
   return { x: (b[0] - e.tremida[0]) * 1080, y: (b[1] - e.tremida[1]) * 1920, ref: Math.abs(a[1] - b[1]) * 1920 };
 }
 
+/** botão mais votado da parte anterior: aparece, pulsa e estoura em pedaços */
+const Vencedor: React.FC<{ v: NonNullable<Plano['interface']>['vencedor'] & {}; t: number; u: number }> = ({ v, t, u }) => {
+  const d = t - v.estoura, i = v.cor === 'verde' ? 0 : 1, cor = i ? AMARELO : VERDE, y = 700;
+  if (d < 0) return (
+    <Faixa y={y} u={u} estilo={{ width: 860 * u, boxSizing: 'border-box', padding: `${42 * u}px ${20 * u}px`, borderRadius: 44 * u, background: cor, border: `${10 * u}px solid #fff`, boxShadow: `0 ${14 * u}px 0 rgba(0,0,0,0.45)`, transform: `scale(${1 + 0.05 * Math.sin((t - v.t0) * 14) + 0.12 * Math.max(0, 1 + d / 0.15)})` }}>
+      <div style={texto(Math.min(68, 1080 / v.opcao.length), i ? TINTA : '#fff', i ? 0 : 10, u)}>{v.opcao}</div>
+    </Faixa>
+  );
+  return <>{Array.from({ length: 24 }, (_, k) => {
+    const c = k % 8, l = Math.floor(k / 8), vx = (c - 3.5) * 210 + ((k * 37) % 90 - 45), vy = -620 + l * 330 - ((k * 53) % 200), g = 2600, x = 540 + (c - 3.5) * 105 + vx * d * 1.6, yy = y + (l - 1) * 50 + vy * d * 1.3 + g * d * d / 2;
+    return <Faixa key={k} x={x} y={yy} u={u} estilo={{ width: 86 * u, height: 48 * u, borderRadius: 12 * u, background: k % 5 === 0 ? '#fff' : cor, border: `${5 * u}px solid #fff`, opacity: Math.min(1, (0.5 - d) / 0.15), transform: `rotate(${(k * 71 % 360) + d * 500 * (k % 2 ? 1 : -1)}deg)` }}>{null}</Faixa>;
+  })}</>;
+};
+
 export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number; partida?: { estados: [Estado, Estado]; quem: [string, string] } }> = ({ plano, e, escala: u, partida }) => {
   const p = plano.interface!; const t = e.t;
   const cont = contadorEm(p, t), cartao = cartaoEm(p, t), bot = botoesEm(p, t);
@@ -78,6 +92,7 @@ export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number;
   const legY = (e.legenda?.y ?? 1130 / 1920) * 1920;
   return (
     <AbsoluteFill>
+      {p.escuro?.some(x => t >= x.t0 && t < x.t1) && <AbsoluteFill style={{ backgroundColor: '#05060c' }} />}
       {p.numeros.map(n => {
         const lado = partida ? partida.quem.indexOf(n.id) : -1; if (partida && lado < 0) return null;
         const v = numeroEm(n, t), pos = topoNaTela(plano, partida ? partida.estados[lado] : e, n.id); if (!v || !pos) return null;
@@ -86,6 +101,11 @@ export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number;
         if (pos.x < 0 || pos.x > 1080 || pos.y > 1920) return null;   // fora do quadro
         const min = etiqueta ? 485 : 330;                          // close: o número desce para não sair da área segura
         const [px, py] = posto(pos, tam, v.valor, min);
+        const j = p.juntar, alvo = j && !partida && j.quem.includes(n.id) && t >= j.t0 && t < j.fim ? topoNaTela(plano, e, j.para) : null;
+        if (j && alvo) { // o número corre em arco até o do herói e some dentro dele
+          const k = Math.min(1, (t - j.t0) / (j.t1 - j.t0)) ** 2; if (k >= 1) return null;
+          return <Faixa key={n.id} x={px + dx * tam + (alvo.x - px) * k} y={py + dy * tam + (alvo.y - tam * 0.6 - py) * k - 160 * Math.sin(Math.PI * k)} u={u} estilo={texto(tam * (1 - 0.4 * k), corForca(v.valor), tam * 0.2, u)}>{v.valor}</Faixa>;
+        }
         const s = v.idade < 0.25 ? 1 + 0.45 * (1 - v.idade / 0.25) : 1;
         return <Faixa key={n.id} x={px + dx * tam} y={py + dy * tam} u={u} estilo={{ ...texto(tam, corForca(v.valor), tam * 0.2, u), textShadow: `0 0 ${tam * 0.35 * u}px rgba(14,22,60,.55)`, transform: `scale(${s})` }}>{v.valor}</Faixa>;
       })}
@@ -93,7 +113,7 @@ export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number;
       {etiqueta && (
         <Faixa y={330} u={u} estilo={{ opacity: Math.min(1, (etiqueta.t1 - t) / 0.2), background: 'rgba(23,20,28,0.82)', borderRadius: 26 * u, padding: `${14 * u}px ${34 * u}px` }}>
           <div style={texto(Math.min(46, 1150 / etiqueta.nome.length), '#fff', 0, u)}>{etiqueta.nome}</div>
-          <div style={texto(46, AMARELO, 0, u)}>PARTE {etiqueta.parte}</div>
+          <div style={texto(46, AMARELO, 0, u)}>{etiqueta.rotulo ?? `PARTE ${etiqueta.parte}`}</div>
         </Faixa>
       )}
       {cont && (
@@ -110,6 +130,7 @@ export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number;
           {cartao.cargo && <div style={{ ...texto(Math.min(40, 1100 / cartao.cargo.length), '#5b5666', 0, u) }}>{cartao.cargo}</div>}
         </Faixa>
       )}
+      {p.vencedor && t >= p.vencedor.t0 && t < p.vencedor.estoura + 0.5 && <Vencedor v={p.vencedor} t={t} u={u} />}
       {bot && <AbsoluteFill style={{ backgroundColor: '#000', opacity: 0.58 * entra(bot.idade, 0.3) }} />}
       {bot && bot.opcoes.map((o, i) => {
         const idade = bot.idade - i * 0.15; if (idade < 0) return null;

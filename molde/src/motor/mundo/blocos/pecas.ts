@@ -1,5 +1,6 @@
 // PEÇAS EM BLOCOS (mesma origem, frente e tamanho dos objetos do catálogo: servem às mesmas marcas e colisores).
 import { Obra } from './obra';
+import { PECAS_PESCADOR } from './pecas-pescador';
 
 const MAD = '#a8623a', MAD_ESC = '#6f3f28', MAD_CLARA = '#c98455', CREME = '#fff3e2', FERRO = '#3e4660', VIDRO = '#8fdcff';
 const PAREDES = ['#ff9f8a', '#8fd3f5', '#f7f1e6', '#b9a4f0', '#9fe0c0', '#ffb7c9'], TELHADOS = ['#d8433a', '#2f62c4', '#e0633a', '#7a48b8', '#2a8f8a', '#c23a5a'];
@@ -127,23 +128,6 @@ export const PECAS: Record<string, F> = {
     }
     o.bloco('#ff9d6b', [0.2, 0.09, 0.07], [0, 0.215, 0.4], { canto: 0.03 }).bloco(T, [0.15, 0.022, 0.03], [0, 0.215, 0.43], { canto: 0.01 });
   },
-  bocarra: o => { // origem no fundo (3 m abaixo do píer); linha d'água em y = 2
-    const c = '#24499c', e = '#17306f', l = '#4a7fd0', D = '#fff6df', A = ['#3fbf5a', '#2a9a52', '#7ad84f'];
-    o.bloco(c, [7, 7.6, 5.4], [0, 2.9, -0.6], { canto: 1.3, ao: 0.45 }).bloco(c, [6, 2, 4.4], [0, 6.4, -0.7], { canto: 0.9, ao: 0.1 });
-    // boca: céu escuro, língua, lábios e dentes
-    o.bloco('#3b0f2e', [5.5, 2.3, 1], [0, 3.55, 1.85], { canto: 0.4, ao: 0.6 }).bloco('#ff5a78', [2.8, 0.5, 1.2], [0, 2.75, 2.05], { canto: 0.22 });
-    o.bloco(l, [6.5, 0.9, 1.5], [0, 2.15, 2.1], { canto: 0.4, ao: 0.4 }).bloco(c, [6.6, 0.8, 1.2], [0, 4.85, 1.95], { canto: 0.38, ao: 0.4 }); for (const x of [-1, 1]) o.bloco(c, [0.75, 2.9, 1.2], [x * 2.95, 3.5, 1.85], { canto: 0.34 });
-    for (let i = 0; i < 7; i++) { const x = -2.25 + i * 0.75, g = i % 2 ? 0.62 : 0.95; o.bloco(D, [0.5, g, 0.4], [x, 4.5 - g / 2, 2.35], { canto: 0.12, ao: 0.1 }); if (i < 6) o.bloco(D, [0.46, i % 2 ? 0.8 : 0.5, 0.4], [x + 0.37, 2.55 + (i % 2 ? 0.4 : 0.25), 2.5], { canto: 0.12, ao: 0.1 }); }
-    for (const x of [-1, 1]) {
-      o.bloco(e, [2.3, 2.1, 1.3], [x * 1.65, 6.2, 1.55], { canto: 0.6 }).bloco('#ffd21f', [1.8, 1.65, 0.5], [x * 1.65, 6.15, 2.1], { canto: 0.24, brilho: true, ao: 0.25, varia: 0 }).bloco('#1a0d14', [0.42, 1.25, 0.2], [x * 1.55, 6.05, 2.33], { canto: 0.09, ao: 0 }).bloco('#ffffff', [0.26, 0.26, 0.1], [x * 1.55 + 0.3, 6.5, 2.35], { canto: 0.05, brilho: true, ao: 0 });
-      o.bloco(e, [2.5, 0.75, 1], [x * 1.65, 7.08, 1.95], { rot: [0, 0, x * 0.24], canto: 0.32 });
-      o.bloco(c, [1.5, 0.9, 2.4], [x * 4.1, 2.1, 1.1], { rot: [0.1, x * 0.35, -x * 0.3], canto: 0.4 }); for (let i = -1; i <= 1; i++) o.bloco(D, [0.28, 0.32, 0.6], [x * 4.45 + i * 0.42, 2, 2.35], { canto: 0.12 });
-      for (let i = 0; i < 3; i++) o.bloco(l, [0.2, 0.5, 0.5], [x * 3.45, 5.2 - i * 0.9, -0.2 - (i % 2) * 0.9], { canto: 0.09 });
-    }
-    for (let i = 0; i < 4; i++) o.bloco('#7a52d8', [0.45, 1.5 - i * 0.2, 1.1], [0, 7.7 - i * 0.7, -0.6 - i * 1], { rot: [-0.35, 0, 0], canto: 0.2 });
-    // algas na cabeça
-    for (let i = 0; i < 15; i++) { const x = -3 + i * 0.43, n = Math.abs(x) < 0.5 || Math.abs(x) > 2.5 ? 5 : 2 + (i * 7) % 2; for (let q = 0; q < n; q++) o.bloco(A[(i + q) % 3], [0.36, 0.5, 0.26], [x + Math.sin(q * 1.7 + i) * 0.1, 8.15 - q * 0.44 - Math.abs(x) * 0.13, 2.35 + (i % 3) * 0.12 + (q ? 0.12 : 0)], { canto: 0.11 }); o.bloco(A[i % 3], [0.62, 0.5, 3], [x * 0.95, 8.1 - Math.abs(x) * 0.13, 0.95], { canto: 0.14 }); }
-  },
   // ── partes 2 a 6 ──
   bolota: o => { // filhote do Bocarra: mesmo desenho, redondo, olhos grandes e molhados
     const c = '#3f74d8', l = '#9cc4ff', e = '#2450ac', A = ['#3fbf5a', '#7ad84f'];
@@ -181,6 +165,14 @@ export const PECAS: Record<string, F> = {
   bigorna: o => { o.bloco('#8a5236', [0.56, 0.5, 0.5], [0, 0.25, 0], { canto: 0.08 }).bloco('#4b5676', [0.44, 0.14, 0.4], [0, 0.56, 0]).bloco('#4b5676', [0.28, 0.16, 0.26], [0, 0.69, 0]).bloco('#5f6c92', [0.74, 0.18, 0.36], [0, 0.84, 0]).bloco('#5f6c92', [0.28, 0.12, 0.2], [0.46, 0.86, 0]).bloco('#ff8a2a', [0.44, 0.06, 0.1], [-0.12, 0.96, 0.02], { brilho: true, ao: 0 }); },
   quepe: o => { o.bloco('#3a2233', [0.6, 0.13, 0.56], [0, 0.07, 0]).bloco('#8a4a30', [0.72, 0.18, 0.66], [0, 0.21, 0], { canto: 0.07 }).bloco('#3a2233', [0.5, 0.05, 0.22], [0, 0.04, 0.36]).bloco('#ffcf3f', [0.12, 0.12, 0.04], [0, 0.17, 0.34]); },
 };
+
+// peças da série: as que são "peça básica + algo" entram aqui
+for (const [n, f] of Object.entries(PECAS_PESCADOR)) {
+  const base = ({ 'balde-peixes': 'balde', 'gato-linha': 'gato', 'porta-espia': 'porta-ferro' } as Record<string, string>)[n];
+  PECAS[n] = base ? (o, v) => { PECAS[base](o, v); f(o, v); } : f;
+}
+PECAS['barco-azul'] = o => PECAS.barco(o, 1); PECAS['barco-verde'] = o => PECAS.barco(o, 2);
+PECAS['gato-quepe'] = (o, v) => { PECAS.gato(o, v); PECAS.quepe(o.em([0, 0.96, 0.03], 0, 0.72), v); o.em([0, 0, 0]); };
 
 function gaiola(o: Obra, aberta: boolean) {
   const F = '#59658a', L = 1.7, A = 1.6; o.bloco(MAD_ESC, [L + 0.2, 0.16, L + 0.2], [0, 0.08, 0]).bloco(F, [L + 0.16, 0.13, L + 0.16], [0, A + 0.1, 0]).bloco('#d8433a', [0.5, 0.12, 0.5], [0, A + 0.22, 0]).bloco('#ffcf3f', [0.26, 0.07, 0.07], [0, A + 0.4, 0]); for (const x of [-1, 1]) o.bloco('#ffcf3f', [0.07, 0.18, 0.07], [x * 0.11, A + 0.32, 0]);
