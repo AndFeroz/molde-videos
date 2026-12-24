@@ -195,8 +195,8 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       for (const x of [-0.09, 0.09]) { m.bolha('liso', '#d62f2a', 0.085, [x, 0.07, 0.05], [0.9, 0.75, 1.6], 1); m.cil('liso', '#d62f2a', 0.06, 0.07, 0.1, [x, 0.13, -0.05], 10); m.caixa('liso', '#4a2a22', [0.13, 0.03, 0.27], [x, 0.012, 0.04]); m.caixa('liso', '#f2c53d', [0.06, 0.03, 0.02], [x, 0.11, 0.14]); m.cil('tecido', '#f4eee2', 0.006, 0.006, 0.24, [x * 0.5, 0.29, -0.04], 4, [0, 0, x > 0 ? 0.4 : -0.4]); }
       return true;
     case 'palco':
-      m.caixa('madeira', '#7a4a2a', [6.7, 0.44, 3.7], [0, 0.22, 0]);
-      for (let i = 0; i < 12; i++) m.caixa('madeira', i % 2 ? '#c08a50' : '#b07a44', [6.8 / 12 - 0.02, 0.07, 3.8], [-3.4 + (i + 0.5) * 6.8 / 12, 0.465, 0]);
+      m.caixa('madeira', '#7a4a2a', [6.7, 0.5, 3.7], [0, 0.25, 0]);
+      for (let i = 0; i < 12; i++) m.caixa('madeira', i % 2 ? '#c08a50' : '#b07a44', [6.8 / 12 - 0.02, 0.1, 3.8], [-3.4 + (i + 0.5) * 6.8 / 12, 0.5, 0]);
       for (let i = 0; i < 14; i++) m.caixa('tecido', ['#c8372f', '#f2c53d', '#3f6fc0'][i % 3], [0.34, 0.26, 0.02], [-3.2 + i * 0.49, 0.26, 1.9]);
       return true;
     case 'tocha':
