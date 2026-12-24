@@ -5,6 +5,9 @@ import { compilar } from '../src/motor/nucleo/compilar';
 import { estado } from '../src/motor/nucleo/estado';
 import { corForca, especBlocos } from '../src/motor/personagens/blocos/spec';
 import { CABELOS, CHAPEUS, CORPOS, ROUPAS } from '../src/motor/personagens/catalogo';
+import { usaBlocos } from '../src/motor/mundo/blocos/cenario';
+import { PECAS } from '../src/motor/mundo/blocos/pecas';
+import { LUGARES } from '../src/motor/mundo/catalogo';
 import { temposFalsos } from './ajuda';
 
 const montar = (estilo?: 'blocos') => {
@@ -30,4 +33,8 @@ test('blocos: toda combinação do catálogo vira receita válida; ajustes valem
   for (const cabelo of Object.keys(CABELOS)) assert.ok(especBlocos({ corpo: 'adulto', cabelo }).cabelo);
   assert.equal(especBlocos({ corpo: 'adulto', blocos: { cores: { calca: '#123456' } } }).cores.calca, '#123456');
   assert.deepEqual(['0,1', '5', '50', '200', '1.000'].map(corForca), ['#d5dae4', '#5fd35f', '#4aa8ff', '#ff9a2e', '#ff3b3b']);
+});
+test('blocos: cenário em blocos só liga com personagem em blocos, e o porto tem todas as peças', () => {
+  assert.equal(usaBlocos(montar()), false); assert.equal(usaBlocos(montar('blocos')), true);
+  for (const o of LUGARES.porto.objetos) assert.ok(PECAS[o.tipo], o.tipo);
 });

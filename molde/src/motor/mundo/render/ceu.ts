@@ -42,7 +42,7 @@ export const criarAmbiente: CriarAmbiente = (cena) => {
   ceu.layers.set(CAMADA_SEM_TINTA); // fundo: sem contorno de tinta
   grupo.add(ceu);
   // nuvens (3 tons pintados; tingidas pela hora)
-  const nuvens = new THREE.Group(); const r = semente(77);
+  const nuvens = new THREE.Group(); nuvens.name = 'nuvens'; const r = semente(77);
   const nuvMats: THREE.SpriteMaterial[] = [];
   for (let i = 0; i < 14; i++) {
     const m = new THREE.SpriteMaterial({ map: texNuvem(i % 5), fog: false, depthWrite: false, transparent: true });

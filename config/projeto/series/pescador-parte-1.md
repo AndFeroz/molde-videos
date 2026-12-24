@@ -79,3 +79,6 @@ Numa vila à beira do lago, todo mundo tem um número de força em cima da cabe�
 ```ts
   elenco: { tico: { corpo: 'magro-alto', roupa: 'camisa-amarela', chapeu: 'touca-vermelha', cabelo: 'cacheado', pele: 'media', estilo: 'blocos', forca: '0,1', blocos: { manga: 'curta', sardas: true, cores: { calca: '#2f68b8', camisa: '#ffc928' } } } },
 ```
+
+## Gancho: enquadramento testado
+`camera: { lado: 14, dist: 1.14, alt: -0.5, mira: 0.22 }` (porto em blocos, mãos e pés no quadro).

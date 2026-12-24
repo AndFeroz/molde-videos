@@ -464,13 +464,13 @@ export const criarCompositor: CriarCompositor = (renderer, ctx) => {
       if (fog && fog.isFog) { (u.fogRange.value as THREE.Vector2).set(fog.near, fog.far); (u.fogColor.value as THREE.Color).copy(fog.color); }
       else (u.fogRange.value as THREE.Vector2).set(0, 0);
       // cena com boneco de blocos: sem contorno de tinta e fundo levemente desfocado, para o cenário combinar com o boneco
-      const heroi = e.personagens.filter(p => p.visivel && p.desenho.esq3d), blocos = heroi.length > 0;
+      const heroi = e.personagens.filter(p => p.visivel && p.desenho.esq3d), blocos = !!cena.userData.blocos;
       if (blocos) { mCopia.uniforms.tCor.value = rtCena.texture; desenhar(mCopia, rtA); } else desenhar(mTinta, rtA);
       let atual = rtA, livre = rtB;
 
       // 5) lente (só quando a câmera pede)
       let dof = e.camera.dof;
-      if (blocos && (!dof || dof.forca < P.blocos.fundo)) { const c = e.camera.pos; dof = { foco: dof?.foco ?? Math.min(...heroi.map(p => Math.hypot(p.cabeca[0] - c[0], p.cabeca[1] - c[1], p.cabeca[2] - c[2]))), forca: P.blocos.fundo }; }
+      if (blocos && (!dof || dof.forca < P.blocos.fundo)) { const c = e.camera.pos; dof = { foco: dof?.foco ?? Math.min(...(heroi.length ? heroi.map(p => p.cabeca) : [e.camera.alvo]).map(q => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]))), forca: P.blocos.fundo }; }
       if (dof && dof.forca >= 0.25) {
         for (const m of [mLentePre, mLente]) {
           const lu = m.uniforms; lu.tCor.value = atual.texture; lu.cNear.value = camera.near; lu.cFar.value = camera.far;

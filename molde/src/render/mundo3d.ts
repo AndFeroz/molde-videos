@@ -6,6 +6,7 @@ import type { Compositor, ModuloAmbiente, ModuloEfeitos, ModuloLugar, ModuloObje
 import { construirLugar, criarAmbiente, criarObjeto } from '../motor/mundo/render';
 import { criarPersonagem } from '../motor/personagens/render';
 import { criarPersonagemBlocos } from '../motor/personagens/blocos/render';
+import { construirLugarBlocos, criarObjetoBlocos, usaBlocos } from '../motor/mundo/blocos/cenario';
 import { criarEfeitos } from '../motor/efeitos/render';
 import { criarCompositor } from '../motor/efeitos/pos';
 
@@ -21,6 +22,10 @@ export class Mundo3D {
   personagens = new Map<string, ModuloPersonagem>();
   objetos = new Map<string, ModuloObjeto>();
 
+  /** história com boneco de blocos: cenário e objetos também saem em blocos (quando existe a versão) */
+  blocos: boolean;
+  private ceuPintado?: THREE.Object3D;
+
   constructor(canvas: HTMLCanvasElement, public plano: Plano, largura: number, altura: number) {
     this.ctx = { escalaPx: altura / 1920, largura, altura };
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -31,13 +36,14 @@ export class Mundo3D {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.camera.layers.enable(CAMADA_SEM_TINTA);
     this.ambiente = criarAmbiente(this.cena, this.ctx); this.cena.add(this.ambiente.grupo);
+    this.blocos = usaBlocos(plano); this.cena.userData.blocos = this.blocos; this.ceuPintado = this.ambiente.grupo.getObjectByName('nuvens');
     this.efeitos = criarEfeitos(plano, this.ctx); this.cena.add(this.efeitos.grupo);
     this.compositor = criarCompositor(this.renderer, this.ctx);
   }
 
   private lugar(nome: string) {
     let l = this.lugares.get(nome);
-    if (!l) { l = construirLugar(nome, this.plano, this.ctx); this.lugares.set(nome, l); this.cena.add(l.grupo); }
+    if (!l) { l = (this.blocos && construirLugarBlocos(nome, this.plano, this.ctx)) || construirLugar(nome, this.plano, this.ctx); this.lugares.set(nome, l); this.cena.add(l.grupo); }
     return l;
   }
 
@@ -45,6 +51,7 @@ export class Mundo3D {
     for (const [n, l] of this.lugares) l.grupo.visible = n === e.lugar;
     const L = this.lugar(e.lugar); L.grupo.visible = true; L.atualizar(e, this.plano);
     this.ambiente.atualizar(e);
+    if (this.blocos) this.ceuPintado!.visible = !L.grupo.name.startsWith('lugar-blocos');   // nuvens próprias no cenário em blocos
     const vivos = new Set<string>();
     for (const ep of e.personagens) {
       let m = this.personagens.get(ep.id);
@@ -55,7 +62,7 @@ export class Mundo3D {
     const objs = new Set<string>();
     for (const eo of e.objetos) {
       const chave = `${eo.id}|${eo.tipo}`; let m = this.objetos.get(chave);
-      if (!m) { m = criarObjeto(eo.tipo, this.ctx); this.objetos.set(chave, m); this.cena.add(m.grupo); }
+      if (!m) { m = (this.blocos && criarObjetoBlocos(eo.tipo)) || criarObjeto(eo.tipo, this.ctx); this.objetos.set(chave, m); this.cena.add(m.grupo); }
       const g = m.grupo; g.visible = true;
       g.position.set(...eo.pos); g.quaternion.set(...eo.quat); g.scale.setScalar(eo.escala);
       const dono = eo.preso ? this.personagens.get(eo.preso) : undefined;

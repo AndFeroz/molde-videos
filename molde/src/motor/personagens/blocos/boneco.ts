@@ -25,7 +25,7 @@ function sorteio(s: number) { let a = (s * 2654435761) >>> 0 || 1; return () => 
 
 /** granulado de feltro/plástico fosco: manchinhas claras e escuras; repete a cada 0,6 m */
 const graos: (THREE.Texture | undefined)[] = [];
-function texGrao(leve = false): THREE.Texture {
+export function texGrao(leve = false): THREE.Texture {
   let grao = graos[+leve]; if (grao) return grao; const f = leve ? 0.16 : 0.42;
   const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')!, r = sorteio(41);
   g.fillStyle = '#f0f0f0'; g.fillRect(0, 0, N, N);
@@ -39,8 +39,8 @@ function texGrao(leve = false): THREE.Texture {
 }
 
 /** caixa de cantos redondos com malha subdividida: dobra sem emenda e aceita sombra por vértice */
-function caixaMacia(w: number, h: number, d: number, r: number, div: [number, number, number]): THREE.BufferGeometry {
-  const N = 4, dim = [w, h, d], seg = div.map(m => m + 2 * N);
+export function caixaMacia(w: number, h: number, d: number, r: number, div: [number, number, number], N = 4): THREE.BufferGeometry {
+  const dim = [w, h, d], seg = div.map(m => m + 2 * N);
   const tab = dim.map((a, e) => { const c = a / 2 - r, t: number[] = [];
     for (let i = N; i > 0; i--) t.push(-c - r * Math.tan(Math.PI / 4 * i / N)); for (let i = 0; i <= div[e]; i++) t.push(-c + 2 * c * i / div[e]); for (let i = 1; i <= N; i++) t.push(c + r * Math.tan(Math.PI / 4 * i / N)); return t; });
   const g = new THREE.BoxGeometry(1, 1, 1, seg[0], seg[1], seg[2]), p = g.attributes.position, n = g.attributes.normal, v = new THREE.Vector3(), q = new THREE.Vector3();
