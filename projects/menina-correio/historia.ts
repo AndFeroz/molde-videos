@@ -1,0 +1,46 @@
+// May Pierstorff, 1914: menina "enviada" pelo correio de trem. Molde Canary/Lightning: 1 menina + objetos grandes + lugares simples.
+import { historia } from '../../molde/src/motor/historia';
+
+export default historia({
+  titulo: 'Mailed Girl',
+  elenco: {
+    may: { corpo: 'crianca', roupa: 'vestido-azul', cabelo: 'trancas' },
+    mae: { corpo: 'adulto', roupa: 'vestido-florido', cabelo: 'coque-preto' },
+    pai: { corpo: 'forte', roupa: 'xadrez-vermelho', chapeu: 'palha', bigode: true },
+    carteiro: { corpo: 'magro-alto', roupa: 'terno-cinza', chapeu: 'quepe', oculos: true },
+    primo: { corpo: 'adulto', roupa: 'terno-marrom', chapeu: 'quepe', bigode: true },
+    vovo: { corpo: 'idoso', roupa: 'vestido-amarelo', cabelo: 'coque' },
+  },
+  falas: [{ de: 'Wait,', ate: 'kid?', quem: 'carteiro' }],
+  musica: ['comico', 'aventura', 'comico'],
+  cenas: [
+    { de: ['In', 1], lugar: 'vila', hora: 'manha', plano: 'medio', foco: ['may', 'objeto:bal'], camera: { lado: 6, dist: 1.5, mira: 0.7 }, objetos: { bal: { tipo: 'balanca', em: 'centro' }, s1: { tipo: 'saco', em: 'centro', desloca: [1.0, -0.6] } }, quem: { may: 'centro', carteiro: 'direita' }, olha: { may: 'camera', carteiro: 'may' }, rosto: { may: 'feliz', carteiro: 'atento' } },
+    { de: 'You see', plano: 'medio', foco: ['may', 'mae'], transicao: 'corte', tira: ['bal', 's1'], camera: { lado: -6, dist: 1.1, mira: 0.6 }, quem: { may: 'centro', mae: 'direita' }, sai: ['carteiro'], olha: { may: 'mae', mae: 'may' }, rosto: { may: 'sorridente', mae: 'contente' } },
+    { de: 'A train', lugar: 'estrada', hora: 'tarde', plano: 'medio', foco: ['pai', 'objeto:tr'], transicao: 'corte', camera: { lado: 10, dist: 1.8, mira: 1.0 }, fx: ['fumaca:fundo'], objetos: { tr: { tipo: 'trem', em: 'fundo', giro: 90 } }, quem: { pai: 'centro' }, sai: ['may', 'mae'], olha: { pai: 'camera' }, rosto: { pai: 'chocado' } },
+    { de: 'So her', lugar: 'vila', hora: 'manha', plano: 'medio', foco: ['may', 'mae', 'pai'], transicao: 'corte', camera: { lado: 0, dist: 1.4, mira: 0.7 }, quem: { may: 'centro', mae: 'esquerda', pai: 'direita' }, olha: { mae: 'may', pai: 'may', may: 'camera' }, rosto: { may: 'confuso', mae: 'determinado', pai: 'orgulhoso' } },
+    { de: 'The mailman', plano: 'medio', foco: ['may', 'objeto:bal'], transicao: 'corte', camera: { lado: 8, dist: 1.5, mira: 0.7 }, objetos: { bal: { tipo: 'balanca', em: 'centro' } }, quem: { may: 'centro', carteiro: 'direita' }, sai: ['mae', 'pai'], olha: { carteiro: 'may', may: 'carteiro' }, rosto: { carteiro: 'focado', may: 'atento' } },
+    { de: ['Wait', 1], plano: 'medio', foco: ['carteiro', 'may'], transicao: 'corte', camera: { lado: -6, dist: 1.2 }, olha: { carteiro: 'camera', may: 'carteiro' }, rosto: { carteiro: 'chocado', may: 'confuso' } },
+    { de: 'Well', plano: 'medio', foco: ['carteiro', 'objeto:cx'], transicao: 'corte', camera: { lado: 8, dist: 1.2, mira: 0.7 }, objetos: { cx: { tipo: 'caixa', em: 'esquerda', desloca: [0.4, -1.2] }, s2: { tipo: 'saco', em: 'esquerda', desloca: [1.2, -1.0] } }, quem: { carteiro: 'esquerda', may: 'centro' }, olha: { carteiro: 'camera', may: 'carteiro' }, rosto: { carteiro: 'pensativo', may: 'atento' } },
+    { de: 'So the', plano: 'medio', foco: ['carteiro', 'objeto:s3'], transicao: 'corte', tira: ['cx', 's2'], camera: { lado: 5, dist: 1.1, mira: 0.6 }, objetos: { s3: { tipo: 'saco', em: 'centro', desloca: [0.9, -0.6] }, s4: { tipo: 'saco', em: 'centro', desloca: [1.5, -0.4] }, s5: { tipo: 'saco', em: 'centro', desloca: [1.2, -1.0] } }, quem: { carteiro: 'centro', may: 'esquerda' }, olha: { carteiro: 'camera', may: 'carteiro' }, rosto: { carteiro: 'debochado', may: 'contente' } },
+    { de: 'May rides', lugar: 'estrada', hora: 'tarde', plano: 'medio', foco: ['may', 'objeto:vg'], transicao: 'corte', camera: { lado: 8, dist: 1.8, mira: 0.9 }, objetos: { vg: { tipo: 'vagao', em: 'centro', giro: 90 }, s6: { tipo: 'saco', em: 'centro', desloca: [0.5, 0.4] }, s7: { tipo: 'saco', em: 'centro', desloca: [-1.0, 0.4] } }, quem: { may: 'centro' }, sai: ['carteiro'], olha: { may: 'camera' }, rosto: { may: 'radiante' } },
+    { de: ['And the', 2], plano: 'medio', foco: ['primo', 'may'], transicao: 'corte', camera: { lado: 6, dist: 1.2, mira: 0.7 }, quem: { primo: 'direita', may: 'centro' }, olha: { primo: 'camera', may: 'primo' }, rosto: { primo: 'malicioso', may: 'sorridente' } },
+    { de: 'At the', lugar: 'vila', hora: 'tarde', plano: 'medio', foco: ['vovo', 'may'], transicao: 'corte', camera: { lado: -6, dist: 1.2, mira: 0.7 }, quem: { vovo: 'direita', may: 'centro', primo: 'esquerda' }, olha: { vovo: 'may', may: 'vovo', primo: 'vovo' }, rosto: { vovo: 'radiante', may: 'feliz', primo: 'orgulhoso' } },
+    { de: 'Soon after', plano: 'medio', foco: 'carteiro', transicao: 'corte', camera: { lado: 8, dist: 1.2, mira: 0.6 }, objetos: { mu: { tipo: 'multa', em: 'centro', desloca: [0.5, -0.4] } }, quem: { carteiro: 'centro' }, sai: ['vovo', 'may', 'primo'], olha: { carteiro: 'camera' }, rosto: { carteiro: 'bravo' } },
+    { de: 'Which is', plano: 'medio', foco: ['may', 'carteiro'], transicao: 'corte', tira: ['mu'], camera: { lado: 6, dist: 1.2, mira: 0.7 }, quem: { may: 'centro', carteiro: 'direita' }, olha: { may: 'camera', carteiro: 'camera' }, rosto: { may: 'radiante', carteiro: 'sem-graca' } },
+  ],
+  batidas: [
+    { em: 'mailed', gesto: { carteiro: 'mostra' } },
+    { em: 'five', gesto: { may: 'acena' } },
+    { em: 'far', gesto: { mae: 'aponta' } },
+    { em: 'ticket', gesto: { pai: 'ombros' } },
+    { em: 'stamp', gesto: { pai: 'aponta' } },
+    { em: 'pin', gesto: { mae: 'mostra' }, som: 'ding' },
+    { em: 'coat', gesto: { may: 'mostra' } },
+    { em: 'Forty-eight', extra: { carteiro: 'exclamacao' } },
+    { em: 'sacks', gesto: { carteiro: 'mostra' }, som: 'whoosh' },
+    { em: 'rides', som: 'apito' },
+    { em: 'cousin', gesto: { primo: 'acena' } },
+    { em: 'signs', gesto: { vovo: 'positivo' } },
+    { em: 'banned', gesto: { carteiro: 'nega' } },
+  ],
+});
