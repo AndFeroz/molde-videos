@@ -52,3 +52,8 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 ## Rodada 23/12 20:07 BRT
 - lightning-ranger (com FOLLOW FOR MORE) AGENDADO 24/12: TikTok 14:00 (Buffer), YouTube 17:00 (Windsor). Taisly: restam 2 posts. Próximo: knocker-upper e dancing-plague (+1 tentativa cada).
 - knocker-upper ADIADO/abandonado (4 versões reprovadas: pisca na cama, tubo na bochecha). dancing-plague é o vídeo 2 de 24/12.
+## Rodada 23/12 20:07 BRT, resultado (24/12 ~02:00 UTC)
+- Agendado para 24/12: SÓ lightning-ranger (TikTok 14:00 Buffer, YouTube 17:00 Windsor). Mínimo de 2 NÃO atingido.
+- knocker-upper: 4 versões reprovadas (pisca na cama, tubo na bochecha). Abandonado.
+- dancing-plague: v4 reprovada (revisor 1ª passagem): martelo do ferreiro/médico não acerta o alvo na altura certa, tábuas do palco pairando em 'tears it all down', carroça com fardos colados e sem puxador, padeiro cai fora do quadro. Motor consertado nesta rodada (queda de lado fixo e acima do piso, piso do palco opaco). O revisor ainda acusa a queda afundada, mas meus quadros extraídos mostram corpo inteiro acima do piso (conferir de novo). Não postado.
+- Próxima rodada: escolher história NOVA e simples (1 lugar, 1-2 personagens, objeto agindo); dancing-plague só se sobrar tempo, corrigindo: martelo (alvo na altura do golpe), tábuas caindo até o chão antes do corte, carroça sem fardos e com puxador, padeiro no centro.
