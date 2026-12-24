@@ -73,7 +73,7 @@ Numa vila à beira do lago, todo mundo tem um número de força em cima da cabe�
 - **TREINAR NO LAGO:** abre com o Tico já debaixo do píer, ao lado do monstro que dorme. Cresce devagar: 0,4 → 0,8 → 1,6 → 3,2.
 - **COMER O PEIXE DOURADO:** abre com o número pulando de 0,4 para 100 e o Bocarra virando a cabeça para a vila.
 
-## Visual do teste do Tico em blocos (aguardando aprovação do dono)
+## Visual do Tico em blocos (APROVADO pelo dono em 24/12/2026)
 `estilo: blocos`, camisa `#ffc928`, calça azul viva, pele `media`, sardas. Elenco usado na imagem de teste:
 
 ```ts
