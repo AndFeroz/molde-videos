@@ -101,3 +101,6 @@ Hoje `molde/src/render/Video.tsx` só desenha o 3D, o flash e a legenda. Os iten
 | Explosão em cubos | não tem; há `explosao`, `estrelas` e `puff`. A parte 1 não usa | `molde/src/motor/efeitos/particulas.ts`, `efeitos/catalogo.ts` | P2 |
 
 **Já existe:** arco dia/noite (`hora`), tremida, flash, respingo, objeto que se move (`move`), música, volume em -14 LUFS no `npm run final` e tempo por palavra.
+
+## Pedido do dono em 24/12/2026 (vale para a próxima visita)
+Preparar tudo sem criar vídeo. Série com 5 a 8 partes (planejada: 6). Quando ele voltar: mostrar o pacote de revisão (roteiros, imagens, amostras de voz), corrigir o que ele apontar e só então criar o vídeo.
