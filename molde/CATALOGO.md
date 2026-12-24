@@ -53,6 +53,22 @@
 - hora padrão: `noite` · interior · centro: `centro`
 - marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `gaiola`, `janela`, `porta`
 
+### `farol-fora` — alto do morro do farol velho, com a torre listrada, trilha de terra e o lago em volta
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `porta`, `beira`
+
+### `fundo-lago` — debaixo d'água, no fundo do lago, com areia, algas, bolhas, raios de luz e as estacas do píer
+- hora padrão: `tarde` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `ancora`, `pier`
+
+### `boca-bocarra` — dentro da boca do Bocarra: língua, céu da boca, garganta escura e dentes na frente
+- hora padrão: `noite` · exterior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `barco`
+
+### `quarto-capitao` — quarto do capitão Brasa: cama grande, janela aberta para a noite, retrato dele mesmo e baú
+- hora padrão: `noite` · interior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `janela`, `porta`
+
 ## Horas e clima
 
 `manha`, `tarde`, `por-do-sol`, `noite`, `tempestade`
@@ -127,6 +143,10 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `agachado` |  |
 | `cabeca-baixa` |  |
 | `maos-juntas` |  |
+| `puxando` |  |
+| `carrega-alto` |  |
+| `no-colo` |  |
+| `nadando` |  |
 | `pernas-abertas` |  |
 
 ## Gestos (curtos, numa palavra)
@@ -220,6 +240,34 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `peixe-dourado` | 0.60×0.70×0.95 |  | peixe dourado falante em blocos, sobrancelha séria, brilha no escuro (0,9 m); flutua: use com alto |
 | `vara-pesca` | 0.10×1.70×0.10 | sim | vara de pescar com linha e boia até a água (em blocos aponta para onde a pessoa olha) |
 | `vara-dobrada` | 0.10×1.70×0.10 | sim | a mesma vara envergada com peixe puxando (troque com segura na palavra do puxão) |
+| `bocarra-aberta` | 8.00×11.20×7.00 |  | o Bocarra de boca escancarada (2,2 m a mais): cabe um barco com gente entre os dentes |
+| `bocarra-medo` | 8.00×11.20×7.00 |  | boca escancarada e olhos fechados de medo |
+| `bocarra-triste` | 8.00×9.00×7.00 |  | o Bocarra de olhos molhados e sobrancelha caída |
+| `bocarra-fechado` | 8.00×9.00×7.00 |  | o Bocarra de olhos fechados: dormindo ou em paz |
+| `olho-janela` | 5.00×4.60×1.60 |  | olho do Bocarra com pele em volta, para encher uma janela (origem no meio do olho) |
+| `barco-azul` | 1.50×0.75×4.20 |  | o bote a remo, azul |
+| `barco-verde` | 1.50×0.75×4.20 |  | o bote a remo, verde |
+| `linha` | 0.10×0.10×1.00 |  | linha de pesca esticada entre dois pontos vivos (`liga`: personagem, objeto:<id> ou [x, y, z]) |
+| `corda-viva` | 0.15×0.15×1.00 |  | corda grossa esticada entre dois pontos vivos (`liga`) |
+| `tabua` | 0.70×0.25×2.40 |  | tábua de esquiar na água, com espuma dos lados (use com) |
+| `redemoinho` | 11.00×0.50×11.00 |  | redemoinho de 11 m girando na água: ponha com nivel -1 |
+| `parede-agua` | 1.60×4.60×8.00 |  | paredão de água em pé (8 m x 4,5 m), espuma no alto |
+| `placa-200` | 0.90×0.50×0.12 |  | plaquinha de madeira com 200 pintado e um prego |
+| `quepe-200` | 0.90×0.75×0.70 |  | quepe do capitão com a plaquinha 200 pregada |
+| `gato-quepe` | 0.60×1.30×0.60 |  | a Pipoca com o quepe do capitão |
+| `gato-linha` | 0.60×1.10×1.20 |  | a Pipoca mordendo a linha (a linha sai para +Z) |
+| `porta-caindo` | 3.40×3.20×2.00 |  | porta de ferro tombando (28 graus) com pedaço da parede |
+| `porta-caindo-2` | 3.40×3.20×3.00 |  | porta de ferro tombando (62 graus) |
+| `porta-caida` | 3.60×3.00×4.00 |  | porta de ferro no chão, buraco na parede e pedras |
+| `porta-espia` | 2.70×3.25×0.55 |  | porta de ferro fechada com dois olhinhos amarelos na fresta |
+| `balde-peixes` | 0.32×0.55×0.32 | sim | balde cheio de peixes |
+| `espinha` | 0.80×0.25×0.10 |  | espinha de peixe |
+| `rede-rasgada` | 2.60×0.20×1.60 |  | rede de pesca rasgada no chão |
+| `dentes` | 4.60×1.60×0.70 |  | fileira de dentes de cima do Bocarra (4,6 m), para o primeiro plano visto de dentro da boca |
+| `dentes-laco` | 4.60×1.60×0.70 |  | os mesmos dentes com a linha enrolada num deles |
+| `leito` | 6.00×0.60×9.00 |  | fundo do lago à mostra: areia, poças e peixinhos (6 x 9 m) |
+| `pao` | 0.42×0.20×0.20 |  | pão dourado grande |
+| `gota-sono` | 0.50×0.50×0.50 |  | bolha de ronco |
 | `bolota` | 1.10×1.05×0.90 |  | Bolota, filhote do Bocarra em blocos: azul, redondo, olhos amarelos molhados (0,95 m) |
 | `gaiola-grande` | 1.90×2.05×1.90 |  | gaiola grande de ferro com cadeado (o bolota cabe dentro, na mesma marca com sobe 0.16) |
 | `gaiola-aberta` | 1.90×2.05×1.90 |  | a mesma gaiola com a grade da frente aberta (troque com vira) |
