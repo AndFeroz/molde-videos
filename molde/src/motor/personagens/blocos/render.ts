@@ -61,7 +61,7 @@ export const criarPersonagemBlocos: CriarPersonagem = (pp) => {
       const cam = e.camera.pos; eixo.set(cam[0] - ep.pos[0], 0, cam[2] - ep.pos[2]).normalize();
       if (d.giro) { B.grupo.quaternion.premultiply(q.setFromAxisAngle(eixo, d.giro)); B.grupo.position.y += 0.3 * H * Math.abs(Math.sin(d.giro)); }
       // preenchimento: cor do sol suavizada; de noite cai; fogo por perto esquenta
-      sol.set(e.luz.sol.cor).lerp(new THREE.Color(1, 1, 1), 0.5).multiplyScalar(PREENCHE * (1 - 0.6 * e.luz.escuridao));
+      sol.set(e.luz.sol.cor).lerp(new THREE.Color(1, 1, 1), 0.5).multiplyScalar(PREENCHE * (1 - 0.6 * e.luz.escuridao)); if (SALAS.has(e.lugar) && e.luz.escuridao > 0.8) sol.set('#ffd2a6').multiplyScalar(PREENCHE * 0.78);   // sala com lampião: o rosto não fica cinza
       for (const f of e.efeitos.luzesFogo) { const k = Math.max(0, 1 - Math.hypot(f.pos[0] - ep.cabeca[0], f.pos[1] - ep.cabeca[1], f.pos[2] - ep.cabeca[2]) / Math.max(0.01, f.alcance)); sol.add(fogo.set(f.cor).multiplyScalar(f.intensidade * k * k * 0.6)); }
       B.luz(sol);
       const alt = Math.max(0, Math.min(ep.pes[0][1], ep.pes[1][1]) - ep.pos[1]), k = Math.max(0.35, 1 - alt / (0.6 * H));
@@ -74,5 +74,7 @@ export const criarPersonagemBlocos: CriarPersonagem = (pp) => {
     dispose() { B.dispose(); blob.dispose(); },
   };
 };
+/** lugares fechados com luz própria */
+const SALAS = new Set(['farol-dentro', 'quarto-capitao', 'boca-bocarra']);
 /** força da luz de preenchimento (calibrada com a tarde do molde) */
 export const PREENCHE = 1.3;

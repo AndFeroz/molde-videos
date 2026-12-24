@@ -28,7 +28,10 @@ function rostos(e: Estado) {
   return e.personagens.filter(p => p.visivel).flatMap(p => {
     const HH = (p.desenho as { HH?: number }).HH ?? p.altura / 3.5, c = projetar(e.camera, p.cabeca), b = projetar(e.camera, [p.cabeca[0], p.cabeca[1] - HH / 2, p.cabeca[2]]);
     return c && b ? [{ id: p.id, x: c[0] * 1080, y: c[1] * 1920, m: Math.abs(b[1] - c[1]) * 1920 }] : [];
-  });
+  }).concat(e.objetos.flatMap(o => { // bichos com rosto (Bolota, peixe): nem o próprio número passa por cima
+    if (o.tipo !== 'bolota' && o.tipo !== 'peixe-dourado') return []; const y = o.pos[1] + 0.5 * o.escala, c = projetar(e.camera, [o.pos[0], y, o.pos[2]]), b = projetar(e.camera, [o.pos[0], y - 0.4 * o.escala, o.pos[2]]);
+    return c && b ? [{ id: 'rosto:' + o.id, x: c[0] * 1080, y: c[1] * 1920, m: Math.abs(b[1] - c[1]) * 1920 }] : [];
+  }));
 }
 /** desvio do número de cada um na cena (fixo do começo ao fim, para não pular): tenta em cima, para os lados e mais alto */
 const desvios = new WeakMap<Plano, Map<number, Record<string, [number, number]>>>();
