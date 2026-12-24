@@ -1,3 +1,6 @@
+> **PAUSADO em 24/12/2026 (pedido do andre). Não criar, renderizar nem agendar vídeo novo, em nenhum lugar, até ele mandar.**
+> A tarefa agendada diária foi desativada. O que já estava agendado segue. Formato novo e próximos passos: `config/projeto/WORKFLOW-SERIE.md`.
+
 # Pedido diário: um Short no molde
 
 História: **[IDEIA DA HISTÓRIA, ou "você escolhe"]**
