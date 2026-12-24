@@ -35,7 +35,7 @@
 
 ### `porto` — cais de pedra com píer de madeira, barcos, armazéns e mar
 - hora padrão: `manha` · exterior · centro: `centro`
-- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `cais`, `pier`, `barco`, `veleiro`, `ponta-pier`, `armazem`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `cais`, `pier`, `barco`, `veleiro`, `ponta-pier`, `pesca`, `beira`, `armazem`
 
 ### `mina` — cânion de rocha com a boca da mina, trilhos, vagonetes e galpão
 - hora padrão: `tarde` · exterior · centro: `centro`
@@ -48,6 +48,10 @@
 ### `navio` — convés de um veleiro em alto-mar, com mastros, velas, cabine e pórtico do sino
 - hora padrão: `manha` · exterior · centro: `centro`
 - marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `sino`, `sino-lado`, `sino-perto`, `bote`, `beira-bote`, `amurada`, `barril`, `junto-barril`, `mastro`, `cabine`, `popa`
+
+### `farol-dentro` — sala redonda do farol velho, com janela grande para o lago, escada e lampião de teto
+- hora padrão: `noite` · interior · centro: `centro`
+- marcas: `centro`, `esquerda`, `direita`, `frente`, `fundo`, `gaiola`, `janela`, `porta`
 
 ## Horas e clima
 
@@ -211,6 +215,25 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `saco` | 0.45×0.62×0.35 | sim | saco de estopa cheio, amarrado em cima |
 | `barril-aberto` | 1.00×1.15×1.00 |  | barril grande ABERTO (1,15 m): quem está na mesma marca aparece de peito para cima, DENTRO dele |
 | `caixa-grande` | 1.40×1.25×1.10 |  | caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela |
+| `bocarra` | 8.00×9.00×7.00 |  | Bocarra, monstro do lago em blocos (6 m fora da água): ponha DENTRO da água do porto; sobe 0 = inteiro, -1.3 = olhos e boca, -3.3 = só os olhos (move com sobe faz emergir) |
+| `bocarra-olhos` | 8.00×9.00×7.00 |  | o mesmo Bocarra já submerso: só os olhos e as algas fora da água |
+| `peixe-dourado` | 0.60×0.70×0.95 |  | peixe dourado falante em blocos, sobrancelha séria, brilha no escuro (0,9 m); flutua: use com alto |
+| `vara-pesca` | 0.10×1.70×0.10 | sim | vara de pescar com linha e boia até a água (em blocos aponta para onde a pessoa olha) |
+| `vara-dobrada` | 0.10×1.70×0.10 | sim | a mesma vara envergada com peixe puxando (troque com segura na palavra do puxão) |
+| `bolota` | 1.10×1.05×0.90 |  | Bolota, filhote do Bocarra em blocos: azul, redondo, olhos amarelos molhados (0,95 m) |
+| `gaiola-grande` | 1.90×2.05×1.90 |  | gaiola grande de ferro com cadeado (o bolota cabe dentro, na mesma marca com sobe 0.16) |
+| `gaiola-aberta` | 1.90×2.05×1.90 |  | a mesma gaiola com a grade da frente aberta (troque com vira) |
+| `chave` | 0.36×0.78×0.10 | sim | chave dourada grande de desenho, em pé |
+| `corda` | 4.00×0.18×0.20 |  | corda grossa esticada ao longo de X (4 m), com marca vermelha no meio: use com alto na altura das mãos |
+| `corda-rolo` | 1.40×0.45×1.00 |  | rolo de corda no chão |
+| `rede` | 2.50×2.20×0.30 |  | rede de pesca aberta em pé, com boias (2,5 x 2,1 m): cai com move |
+| `rede-cheia` | 1.50×1.50×1.50 |  | trouxa de rede fechada em cima (o bolota cabe dentro, na mesma marca) |
+| `pier-quebrado` | 6.00×0.50×8.00 |  | ponta do píer do porto quebrada: ponha em ponta-pier (só em blocos: some a ponta inteira; ninguém pode estar depois de z -18) |
+| `farol` | 4.20×16.00×4.20 |  | farol listrado de vermelho e branco com porta (16 m) |
+| `porta-ferro` | 2.70×3.25×0.55 |  | porta de ferro do farol, fechada, com batente de pedra |
+| `porta-ferro-aberta` | 2.70×3.25×0.55 |  | a mesma porta aberta para fora (troque com vira) |
+| `bigorna` | 0.90×0.95×0.50 |  | bigorna de ferreiro em cepo de madeira, com ferro em brasa |
+| `quepe` | 0.72×0.30×0.70 | sim | quepe do capitão solto (para voar com move) |
 | `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
 | `gato-fantasma` | 0.30×0.62×0.45 |  | gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar) |
 | `engenhoca` | 0.62×0.75×0.30 |  | engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m) |

@@ -470,7 +470,7 @@ export const criarCompositor: CriarCompositor = (renderer, ctx) => {
 
       // 5) lente (só quando a câmera pede)
       let dof = e.camera.dof;
-      if (blocos && (!dof || dof.forca < P.blocos.fundo)) { const c = e.camera.pos; dof = { foco: dof?.foco ?? Math.min(...(heroi.length ? heroi.map(p => p.cabeca) : [e.camera.alvo]).map(q => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]))), forca: P.blocos.fundo }; }
+      if (blocos && (!dof || dof.forca < P.blocos.fundo)) { const c = e.camera.pos, al = e.camera.alvo, perto = heroi.filter(p => Math.hypot(p.cabeca[0] - al[0], p.cabeca[2] - al[2]) < 3.5); /* a câmera mira um objeto longe das pessoas: o foco é ele */ dof = { foco: dof?.foco ?? Math.min(...(perto.length ? perto.map(p => p.cabeca) : [e.camera.alvo]).map(q => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]))), forca: P.blocos.fundo }; }
       if (dof && dof.forca >= 0.25) {
         for (const m of [mLentePre, mLente]) {
           const lu = m.uniforms; lu.tCor.value = atual.texture; lu.cNear.value = camera.near; lu.cFar.value = camera.far;

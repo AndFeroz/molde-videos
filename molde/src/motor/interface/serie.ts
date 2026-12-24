@@ -15,6 +15,8 @@ export interface InterfaceEntrada<E extends string> {
   /** contador grande que aparece cada vez que o número de `quem` muda (promessas com `por` não contam) */
   contador?: { quem: E; titulo: string; dura?: number };
   cartoes?: { em: Ancora; nome: string; cargo?: string; dura?: number }[];
+  /** tela dividida: os dois lado a lado, cada um com seu número, a partir da palavra (padrão 2 s). Personagem ou "objeto:<id>" presente na cena */
+  dividida?: { em: Ancora; quem: [E | `objeto:${string}`, E | `objeto:${string}`]; dura?: number }[];
   /** escurece a tela e mostra as duas opções (verde e amarela) da palavra `em` até o fim */
   botoes?: { em: Ancora; opcoes: [string, string] };
 }
@@ -25,6 +27,7 @@ export interface PlanoInterface {
   numeros: NumeroPlano[];
   contador?: { quem: string; titulo: string; dura: number };
   cartoes: { t0: number; t1: number; nome: string; cargo?: string }[];
+  dividida?: { t0: number; t1: number; quem: [string, string] }[];
   botoes?: { t0: number; opcoes: [string, string] };
 }
 
@@ -64,6 +67,10 @@ export function compilarInterface(
   // contador e cartão usam a mesma faixa da tela
   const c = out.contador, n = c && nums[c.quem];
   for (const k of out.cartoes) if (c && n?.mudancas.some(m => m.t1 == null && m.t < k.t1 && m.t + c.dura > k.t0)) erros.push(`interface.cartoes (${k.nome}): aparece junto do contador "${c.titulo}"; separe as palavras ou diminua "dura"`);
+  for (const d of h.dividida ?? []) {
+    for (const q of d.quem) if (q.startsWith('objeto:') ? !objetos.some(o => o.id === q.slice(7)) : !(q in P)) erros.push(`interface.dividida: "${q}" não existe`);
+    const t = T(d.em, 'interface.dividida'); if (t != null) (out.dividida ??= []).push({ t0: t, t1: Math.min(fim, t + (d.dura ?? 2)), quem: d.quem });
+  }
   if (h.botoes) { const t = T(h.botoes.em, 'interface.botoes'); if (t != null) out.botoes = { t0: t, opcoes: h.botoes.opcoes }; }
   return out;
 }
@@ -104,4 +111,5 @@ export function contadorEm(p: PlanoInterface, t: number): { titulo: string; valo
   return { titulo: c.titulo, valor, idade, resta: atual.t + c.dura - t };
 }
 export const botoesEm = (p: PlanoInterface, t: number) => (p.botoes && t >= p.botoes.t0 ? { opcoes: p.botoes.opcoes, idade: t - p.botoes.t0 } : null);
+export const divididaEm = (p: PlanoInterface, t: number) => p.dividida?.find(d => t >= d.t0 && t < d.t1) ?? null;
 export const cartaoEm = (p: PlanoInterface, t: number) => { const c = [...p.cartoes].reverse().find(x => t >= x.t0 && t < x.t1); return c ? { ...c, idade: t - c.t0, resta: c.t1 - t } : null; };

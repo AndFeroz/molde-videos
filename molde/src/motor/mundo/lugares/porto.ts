@@ -24,7 +24,7 @@ export const porto = montar({
   limites: [-25, -26, 25, 22], horaPadrao: 'manha', altura,
   marcas: {
     centro: [0, 3], esquerda: [-4.5, 2.2], direita: [4.5, 2.2], frente: [0, 8], fundo: [0, -14],
-    cais: [0, -2], pier: [0, -10], barco: [-1.2, -9], veleiro: [1.2, -7], 'ponta-pier': [0, -24], armazem: [-14, 5.2],
+    cais: [0, -2], pier: [0, -10], barco: [-1.2, -9], veleiro: [1.2, -7], 'ponta-pier': [0, -24], pesca: [-3.3, -23], beira: [-0.9, -24], armazem: [-14, 5.2],
   },
   caminhos: { pier: [[0, 5], [0, -24]], cais: [[-20, 2], [20, 2]] },
   pecas,

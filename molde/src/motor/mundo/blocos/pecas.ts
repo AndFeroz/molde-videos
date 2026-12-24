@@ -25,6 +25,9 @@ function casa(o: Obra, v: number, w: number, hw: number, d: number, hr: number, 
   for (const x of [-1, 1]) o.bloco(CREME, [0.2, 1.6, 1.35], [x * w / 2, hw * 0.55, 0]).bloco(VIDRO, [0.2, 1.3, 1.05], [x * (w / 2 + 0.05), hw * 0.55, 0], { vidro: true, canto: 0.06 });
 }
 
+/** casa térrea baixa (até 4,3 m) para a vila */
+export const casinha: F = (o, v) => casa(o, v, 7.4, 2.75, 6, 1.45, 1);
+
 /** casco em blocos: fundo, costados, popa e proa em bico; L = comprimento, W = largura, A = altura */
 function casco(o: Obra, W: number, A: number, L: number, cor: string, faixa: string) {
   const e = W * 0.12, reto = L * 0.62, z0 = -L / 2, zp = z0 + reto, bico = Math.hypot(W / 2 - e / 2, L - reto - e), ang = Math.atan2(W / 2 - e / 2, L - reto - e);
@@ -85,9 +88,9 @@ export const PECAS: Record<string, F> = {
   },
   poco: o => {
     const c = ['#d9d3e2', '#c4bdd4', '#e8e2ee']; for (let y = 0; y < 3; y++) for (let i = 0; i < 12; i++) { const a = (i + (y % 2) * 0.5) / 12 * Math.PI * 2; o.bloco(c[(i * 5 + y) % 3], [0.46, 0.3, 0.3], [Math.sin(a) * 0.8, 0.14 + y * 0.29, Math.cos(a) * 0.8], { rot: [0, a, 0], canto: 0.07, varia: 0.1 }); }
-    o.bloco('#1fa8d8', [1.2, 0.1, 1.2], [0, 0.62, 0], { canto: 0.04 }); for (const x of [-1, 1]) o.bloco(MAD, [0.17, 1.75, 0.17], [x * 0.84, 1.55, 0]).bloco('#ffd65a', [0.2, 0.2, 0.2], [x * 0.95, 1.75, 0]);
-    o.bloco(MAD_ESC, [1.8, 0.14, 0.14], [0, 1.75, 0]).bloco('#efe0c4', [0.34, 0.22, 0.22], [0, 1.75, 0]).bloco('#efe0c4', [0.04, 0.5, 0.04], [0, 1.45, 0], { canto: 0.01 }).bloco(MAD_CLARA, [0.32, 0.28, 0.32], [0, 1.1, 0]).bloco(FERRO, [0.35, 0.05, 0.35], [0, 1.17, 0]);
-    for (let i = 0; i < 4; i++) o.bloco('#d8433a', [2.15, 0.2, 1.9 * (1 - i / 4.4)], [0, 2.42 + i * 0.17, 0], { canto: 0.07, varia: 0.1 });
+    o.bloco('#1fa8d8', [1.2, 0.1, 1.2], [0, 0.62, 0], { canto: 0.04 }); for (const x of [-1, 1]) o.bloco(MAD, [0.17, 1.3, 0.17], [x * 0.84, 1.35, 0]).bloco('#ffd65a', [0.2, 0.2, 0.2], [x * 0.95, 1.6, 0]);
+    o.bloco(MAD_ESC, [1.8, 0.14, 0.14], [0, 1.6, 0]).bloco('#efe0c4', [0.34, 0.22, 0.22], [0, 1.6, 0]).bloco('#efe0c4', [0.04, 0.4, 0.04], [0, 1.35, 0], { canto: 0.01 }).bloco(MAD_CLARA, [0.32, 0.28, 0.32], [0, 1.1, 0]).bloco(FERRO, [0.35, 0.05, 0.35], [0, 1.17, 0]);
+    for (let i = 0; i < 4; i++) o.bloco('#d8433a', [2.1, 0.17, 1.7 * (1 - i / 4.4)], [0, 2.02 + i * 0.14, 0], { canto: 0.07, varia: 0.1 });
   },
   cerca: o => { for (const x of [-1.4, 0, 1.4]) o.bloco(CREME, [0.16, 1.1, 0.16], [x, 0.55, 0]).bloco('#ffffff', [0.22, 0.1, 0.22], [x, 1.1, 0]); for (const y of [0.42, 0.82]) o.bloco(CREME, [3, 0.14, 0.09], [0, y, 0], { canto: 0.03 }); },
   'fardo-feno': o => { o.bloco('#e8b04a', [1.1, 0.5, 0.56], [0, 0.25, 0], { canto: 0.09 }); for (const x of [-0.3, 0.3]) o.bloco('#c4573a', [0.07, 0.53, 0.59], [x, 0.25, 0], { canto: 0.02 }); },
@@ -141,4 +144,53 @@ export const PECAS: Record<string, F> = {
     // algas na cabeça
     for (let i = 0; i < 15; i++) { const x = -3 + i * 0.43, n = Math.abs(x) < 0.5 || Math.abs(x) > 2.5 ? 5 : 2 + (i * 7) % 2; for (let q = 0; q < n; q++) o.bloco(A[(i + q) % 3], [0.36, 0.5, 0.26], [x + Math.sin(q * 1.7 + i) * 0.1, 8.15 - q * 0.44 - Math.abs(x) * 0.13, 2.35 + (i % 3) * 0.12 + (q ? 0.12 : 0)], { canto: 0.11 }); o.bloco(A[i % 3], [0.62, 0.5, 3], [x * 0.95, 8.1 - Math.abs(x) * 0.13, 0.95], { canto: 0.14 }); }
   },
+  // ── partes 2 a 6 ──
+  bolota: o => { // filhote do Bocarra: mesmo desenho, redondo, olhos grandes e molhados
+    const c = '#3f74d8', l = '#9cc4ff', e = '#2450ac', A = ['#3fbf5a', '#7ad84f'];
+    o.bloco(c, [0.86, 0.78, 0.74], [0, 0.44, 0], { canto: 0.27, ao: 0.3 }).bloco(l, [0.56, 0.4, 0.2], [0, 0.27, 0.31], { canto: 0.1, ao: 0.1 });
+    for (const x of [-1, 1]) {
+      o.bloco('#ffe04a', [0.27, 0.31, 0.06], [x * 0.19, 0.56, 0.36], { canto: 0.028, ao: 0.1, varia: 0 }).bloco('#1a0d14', [0.14, 0.2, 0.04], [x * 0.18, 0.54, 0.39], { canto: 0.018, ao: 0 }).bloco('#ffffff', [0.065, 0.065, 0.03], [x * 0.18 + 0.025, 0.6, 0.41], { canto: 0.012, ao: 0 }).bloco('#ffffff', [0.03, 0.03, 0.03], [x * 0.18 - 0.03, 0.49, 0.41], { canto: 0.01, ao: 0 });
+      o.bloco('#8fe0ff', [0.07, 0.12, 0.05], [x * 0.27, 0.36, 0.37], { canto: 0.024, ao: 0 }).bloco(e, [0.24, 0.06, 0.08], [x * 0.2, 0.745, 0.35], { rot: [0, 0, -x * 0.3], canto: 0.028 });
+      o.bloco(e, [0.17, 0.24, 0.26], [x * 0.45, 0.3, 0.06], { rot: [0, 0, x * 0.5], canto: 0.07 }).bloco(e, [0.26, 0.12, 0.32], [x * 0.21, 0.06, 0.18], { canto: 0.055 });
+      o.bloco('#ff9fb0', [0.1, 0.05, 0.03], [x * 0.34, 0.42, 0.355], { canto: 0.013, ao: 0 });
+    }
+    o.bloco('#1a0d14', [0.15, 0.035, 0.03], [0, 0.375, 0.415], { canto: 0.012, ao: 0 }).bloco('#fff6df', [0.05, 0.06, 0.03], [0.04, 0.345, 0.42], { canto: 0.012, ao: 0 });
+    for (let i = 0; i < 5; i++) o.bloco(A[i % 2], [0.13, 0.12 + (i % 2) * 0.05, 0.3], [-0.26 + i * 0.13, 0.84 - Math.abs(i - 2) * 0.025, 0.05 + (i % 2) * 0.05], { canto: 0.045 }); o.bloco(A[1], [0.06, 0.2, 0.06], [0.03, 0.97, 0.02], { rot: [0, 0, -0.3], canto: 0.025 }).bloco(e, [0.12, 0.26, 0.22], [0, 0.5, -0.4], { rot: [0.5, 0, 0], canto: 0.05 });
+  },
+  'gaiola-grande': o => gaiola(o, false), 'gaiola-aberta': o => gaiola(o, true),
+  chave: o => { const c = '#ffcf3f'; for (const [x, y, w, h] of [[0, 0.72, 0.34, 0.1], [0, 0.46, 0.34, 0.1], [-0.13, 0.59, 0.1, 0.34], [0.13, 0.59, 0.1, 0.34]]) o.bloco(c, [w, h, 0.09], [x, y, 0], { canto: 0.035 }); o.bloco(c, [0.09, 0.44, 0.09], [0, 0.22, 0], { canto: 0.03 }).bloco(c, [0.17, 0.08, 0.08], [0.1, 0.05, 0], { canto: 0.025 }).bloco(c, [0.12, 0.07, 0.08], [0.08, 0.17, 0], { canto: 0.025 }).bloco('#d8433a', [0.12, 0.12, 0.1], [0, 0.59, 0], { canto: 0.04 }); },
+  'corda-rolo': o => { for (let y = 0; y < 3; y++) for (let i = 0; i < 12; i++) { const a = (i + y * 0.4) / 12 * Math.PI * 2, R = 0.4 - y * 0.05; o.bloco(i % 2 ? '#e6c48e' : '#cfa768', [0.24, 0.14, 0.15], [Math.sin(a) * R, 0.08 + y * 0.13, Math.cos(a) * R], { rot: [0, a, 0], canto: 0.06 }); } for (let i = 0; i < 4; i++) o.bloco(i % 2 ? '#e6c48e' : '#cfa768', [0.2, 0.12, 0.13], [0.5 + i * 0.17, 0.07, 0.3 + i * 0.06], { rot: [0, -0.35, 0], canto: 0.055 }); },
+  corda: o => { for (let i = 0; i < 24; i++) o.bloco(i % 2 ? '#e6c48e' : '#cfa768', [0.19, 0.12, 0.12], [-2 + (i + 0.5) / 6, 0.06, 0], { rot: [0, 0, 0.25], canto: 0.05 }); o.bloco('#d8433a', [0.14, 0.2, 0.18], [0, 0.06, 0], { canto: 0.05 }); },
+  rede: o => { // rede aberta em pé, com boias em cima e chumbos embaixo
+    const c = '#f3dfb8'; for (let i = 0; i <= 8; i++) o.bloco(c, [0.045, 1.9, 0.045], [-1.2 + i * 0.3, 1.05, 0.06 * Math.sin(i * 1.4)], { canto: 0.015 }); for (let j = 0; j <= 6; j++) o.bloco(c, [2.45, 0.045, 0.045], [0, 0.12 + j * 0.31, 0.02], { canto: 0.015 });
+    for (let i = 0; i <= 4; i++) o.bloco(i % 2 ? '#ffffff' : '#ff5a4a', [0.24, 0.2, 0.2], [-1.2 + i * 0.6, 2.06, 0], { canto: 0.08 }).bloco('#5c6788', [0.13, 0.15, 0.13], [-1.2 + i * 0.6, 0.07, 0.05], { canto: 0.04 });
+  },
+  'rede-cheia': o => { // trouxa de rede (o Bolota cabe dentro, na mesma marca)
+    const c = '#f3dfb8'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; for (const [R, y, h, t] of [[0.62, 0.42, 0.62, 0.1], [0.44, 0.96, 0.6, 0.65]]) o.bloco(c, [0.04, h, 0.04], [Math.sin(a) * R, y, Math.cos(a) * R], { rot: [-t * Math.cos(a), 0, t * Math.sin(a)], canto: 0.014 }); }
+    for (const [R, y] of [[0.6, 0.14], [0.66, 0.4], [0.62, 0.68], [0.45, 0.95]]) for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; o.bloco(c, [R * 0.54, 0.04, 0.04], [Math.sin(a) * R, y, Math.cos(a) * R], { rot: [0, a, 0], canto: 0.014 }); }
+    o.bloco('#cfa768', [0.26, 0.16, 0.26], [0, 1.24, 0], { canto: 0.06 }).bloco(c, [0.4, 0.22, 0.3], [0, 1.4, 0], { canto: 0.09 }).bloco('#ff5a4a', [0.2, 0.18, 0.2], [0.62, 0.12, 0.35], { canto: 0.07 });
+  },
+  'pier-quebrado': o => { // origem = marca ponta-pier (0, -24): cobre z -18,4 a -26
+    const T = ['#b98468', '#ab765c', '#c49074']; for (let i = 0; i < 15; i++) { const z = 5.4 - i * 0.5, k = i / 14, s = i % 2 ? 1 : -1; if (i % 4 === 3) continue; o.bloco(T[i % 3], [4.1 - (i % 3) * 0.7, 0.16, 0.42], [s * (0.2 + k * 0.7), -0.08 - k * 1.1 - (i % 3) * 0.12, z], { rot: [0.25 * s * k, 0.12 * s + k * 0.3 * s, s * (0.06 + k * 0.34)], canto: 0.035, varia: 0.14 }); }
+    for (let i = 0; i < 9; i++) o.bloco('#e9c6a4', [0.09, 0.09, 0.3 + (i % 3) * 0.14], [-1.9 + i * 0.47, -0.05, 5.4], { rot: [0.3 - (i % 3) * 0.2, 0, 0], canto: 0.02 });
+    for (const x of [-1, 1]) for (let i = 0; i < 2; i++) o.bloco('#8a4c33', [0.28, 3.6, 0.28], [x * (2 + i * 0.35), -1.7, 3 - i * 3.6], { rot: [0.1, 0, -x * (0.16 + i * 0.18)], canto: 0.06 });
+    for (const [x, z, a] of [[-3.1, 1.5, 0.7], [2.9, -1, -0.5], [-2.6, -3, 1.4], [3.3, 3.4, 1.1]]) o.bloco(T[1], [2.1, 0.16, 0.42], [x, -0.97, z], { rot: [0.05, a, 0.04], canto: 0.035 });
+  },
+  lampiao: o => { o.bloco(FERRO, [0.28, 0.07, 0.28], [0, 0.04, 0]).bloco('#ffd06a', [0.2, 0.22, 0.2], [0, 0.18, 0], { brilho: true, ao: 0, canto: 0.05 }).bloco('#d8433a', [0.28, 0.08, 0.28], [0, 0.33, 0]).bloco('#d8433a', [0.14, 0.07, 0.14], [0, 0.39, 0]); for (const x of [-1, 1]) for (const z of [-1, 1]) o.bloco(FERRO, [0.03, 0.26, 0.03], [x * 0.115, 0.18, z * 0.115], { canto: 0.01 }); for (const x of [-1, 1]) o.bloco(FERRO, [0.025, 0.14, 0.025], [x * 0.1, 0.47, 0], { canto: 0.01 }); o.bloco(FERRO, [0.22, 0.03, 0.03], [0, 0.54, 0], { canto: 0.01 }); },
+  'porta-ferro': o => portaFerro(o, 0), 'porta-ferro-aberta': o => portaFerro(o, -1.75),
+  bigorna: o => { o.bloco('#8a5236', [0.56, 0.5, 0.5], [0, 0.25, 0], { canto: 0.08 }).bloco('#4b5676', [0.44, 0.14, 0.4], [0, 0.56, 0]).bloco('#4b5676', [0.28, 0.16, 0.26], [0, 0.69, 0]).bloco('#5f6c92', [0.74, 0.18, 0.36], [0, 0.84, 0]).bloco('#5f6c92', [0.28, 0.12, 0.2], [0.46, 0.86, 0]).bloco('#ff8a2a', [0.44, 0.06, 0.1], [-0.12, 0.96, 0.02], { brilho: true, ao: 0 }); },
+  quepe: o => { o.bloco('#3a2233', [0.6, 0.13, 0.56], [0, 0.07, 0]).bloco('#8a4a30', [0.72, 0.18, 0.66], [0, 0.21, 0], { canto: 0.07 }).bloco('#3a2233', [0.5, 0.05, 0.22], [0, 0.04, 0.36]).bloco('#ffcf3f', [0.12, 0.12, 0.04], [0, 0.17, 0.34]); },
 };
+
+function gaiola(o: Obra, aberta: boolean) {
+  const F = '#59658a', L = 1.7, A = 1.6; o.bloco(MAD_ESC, [L + 0.2, 0.16, L + 0.2], [0, 0.08, 0]).bloco(F, [L + 0.16, 0.13, L + 0.16], [0, A + 0.1, 0]).bloco('#d8433a', [0.5, 0.12, 0.5], [0, A + 0.22, 0]).bloco('#ffcf3f', [0.26, 0.07, 0.07], [0, A + 0.4, 0]); for (const x of [-1, 1]) o.bloco('#ffcf3f', [0.07, 0.18, 0.07], [x * 0.11, A + 0.32, 0]);
+  for (let i = 0; i <= 6; i++) { const x = -L / 2 + i * L / 6; o.bloco(F, [0.08, A - 0.1, 0.08], [x, A / 2 + 0.08, -L / 2], { canto: 0.03 }); for (const k of [-1, 1]) o.bloco(F, [0.08, A - 0.1, 0.08], [k * L / 2, A / 2 + 0.08, x], { canto: 0.03 }); if (!aberta || i === 0 || i === 6) o.bloco(F, [0.08, A - 0.1, 0.08], [x, A / 2 + 0.08, L / 2], { canto: 0.03 }); }
+  if (aberta) for (let i = 0; i <= 5; i++) { const d = i * L / 6; o.bloco(F, [0.08, A - 0.2, 0.08], [-L / 2 - 0.05 - d * 0.55, A / 2 + 0.08, L / 2 + 0.06 + d * 0.82], { canto: 0.03 }); if (i < 5) for (const y of [0.25, A - 0.1]) o.bloco(F, [0.3, 0.07, 0.07], [-L / 2 - 0.05 - (d + 0.14) * 0.55, y, L / 2 + 0.06 + (d + 0.14) * 0.82], { rot: [0, 0.98, 0], canto: 0.025 }); }
+  else o.bloco('#ffcf3f', [0.3, 0.28, 0.16], [0, 0.85, L / 2 + 0.08], { canto: 0.06 }).bloco('#3a2a4a', [0.06, 0.12, 0.04], [0, 0.83, L / 2 + 0.17]).bloco(F, [L, 0.09, 0.1], [0, 0.85, L / 2], { canto: 0.03 });
+}
+/** porta de ferro com batente de pedra (1,7 × 2,7 m); abre = giro da folha na dobradiça esquerda */
+function portaFerro(o: Obra, abre: number) {
+  for (const x of [-1, 1]) for (let i = 0; i < 5; i++) o.bloco(i % 2 ? '#d9d3e2' : '#c4bdd4', [0.4, 0.56, 0.5], [x * 1.05, 0.28 + i * 0.56, 0], { canto: 0.08 }); o.bloco('#e8e2ee', [2.7, 0.5, 0.54], [0, 3, 0], { canto: 0.1 }); if (abre) o.bloco('#1d1730', [1.7, 2.75, 0.1], [0, 1.38, -0.2], { ao: 0 });
+  const c = Math.cos(abre), s = Math.sin(abre), p = (x: number, y: number, z: number): [number, number, number] => [-0.85 + (x + 0.85) * c + z * s, y, 0.05 - (x + 0.85) * s + z * c], F = (cor: string, t: [number, number, number], x: number, y: number, z: number, canto = 0.03) => o.bloco(cor, t, p(x, y, z), { rot: [0, abre, 0], canto });
+  F('#59658a', [1.66, 2.7, 0.16], 0, 1.37, 0, 0.05); for (const y of [0.35, 1.37, 2.4]) { F('#3e4660', [1.7, 0.22, 0.2], 0, y, 0.02); for (let i = 0; i < 4; i++) F('#aab3c9', [0.1, 0.1, 0.08], -0.6 + i * 0.4, y, 0.14); } F('#ffcf3f', [0.24, 0.34, 0.08], 0.58, 1.02, 0.12); F('#1d1730', [0.07, 0.14, 0.04], 0.58, 1, 0.17, 0.015); F('#aab3c9', [0.09, 0.34, 0.1], 0.58, 1.72, 0.18);
+}

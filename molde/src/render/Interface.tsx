@@ -2,6 +2,8 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import type { Estado, Plano, Vec3 } from '../motor/nucleo/tipos';
 import { projetar } from '../motor/camera/geometria';
+import { estado } from '../motor/nucleo/estado';
+import { ALTURA_BLOCOS } from './alturas';
 import { objeto as getObjeto } from '../motor/nucleo/lugares';
 import { usaBlocos } from '../motor/mundo/blocos/cenario';
 import { corForca } from '../motor/personagens/blocos/spec';
@@ -21,8 +23,35 @@ const Faixa: React.FC<{ y: number; u: number; x?: number; estilo?: React.CSSProp
   <div style={{ position: 'absolute', left: x * u, top: y * u, transform: 'translate(-50%, -50%)' }}><div style={{ textAlign: 'center', ...estilo }}>{children}</div></div>
 );
 
-/** altura real (m) dos bichos em blocos, maiores que o `tamanho` do catálogo (mesmas peças de ALTO_NUM em mundo/blocos/cenario.ts) */
-const ALTURA_BLOCOS: Record<string, number> = { gato: 1.2, 'peixe-dourado': 1, bocarra: 8.4, 'bocarra-olhos': 5.3 };
+/** rostos na tela (centro e meia medida em px): número nenhum pode passar por cima do rosto de outra pessoa */
+function rostos(e: Estado) {
+  return e.personagens.filter(p => p.visivel).flatMap(p => {
+    const HH = (p.desenho as { HH?: number }).HH ?? p.altura / 3.5, c = projetar(e.camera, p.cabeca), b = projetar(e.camera, [p.cabeca[0], p.cabeca[1] - HH / 2, p.cabeca[2]]);
+    return c && b ? [{ id: p.id, x: c[0] * 1080, y: c[1] * 1920, m: Math.abs(b[1] - c[1]) * 1920 }] : [];
+  });
+}
+/** desvio do número de cada um na cena (fixo do começo ao fim, para não pular): tenta em cima, para os lados e mais alto */
+const desvios = new WeakMap<Plano, Map<number, Record<string, [number, number]>>>();
+export function desviosDaCena(plano: Plano, i: number): Record<string, [number, number]> {
+  let m = desvios.get(plano); if (!m) desvios.set(plano, m = new Map()); const pronto = m.get(i); if (pronto) return pronto;
+  const c = plano.cenas[i], min = c.t0 < (plano.interface!.serie?.t1 ?? 0) ? 485 : 330, e = { ...estado(plano, c.t0 + (c.t1 - c.t0) * 0.8), tremida: [0, 0] as [number, number] }, R = rostos(e), postos: { x: number; y: number; w: number; h: number }[] = [], out: Record<string, [number, number]> = {};
+  // primeiro as pessoas, depois os bichos: quem cede o lugar é o número do bicho
+  for (const n of [...plano.interface!.numeros].sort((a, b) => +a.id.startsWith('objeto:') - +b.id.startsWith('objeto:'))) {
+    const v = numeroEm(n, e.t), pos = topoNaTela(plano, e, n.id); if (!v || !pos) continue;
+    const tam = tamanhoNumero(pos.ref), w = meiaLargura(tam, v.valor), h = tam * 0.6; if (pos.x < 0 || pos.x > 1080) continue;
+    const [x0, y0] = posto(pos, tam, v.valor, min);
+    const livre = (dx: number, dy: number) => R.every(r => r.id === n.id || Math.abs(x0 + dx - r.x) > w + r.m * 1.15 || Math.abs(y0 + dy - r.y) > h + r.m) && postos.every(q => Math.abs(x0 + dx - q.x) > w + q.w || Math.abs(y0 + dy - q.y) > h + q.h) && x0 + dx >= w && x0 + dx <= 1080 - w && y0 + dy >= min;
+    const op: [number, number][] = []; for (let i = -40; i <= 40; i++) for (let j = -3; j <= 8; j++) op.push([i * 0.1 * tam, j * 0.5 * tam]);
+    op.sort((p, q) => Math.hypot(...p) + (p[1] > 0 ? tam : 0) - Math.hypot(...q) - (q[1] > 0 ? tam : 0));   // o mais perto possível; descer é o último recurso
+    const vaga = op.find(o => livre(...o)); if (!vaga && n.id.startsWith('objeto:')) continue;   // sem lugar limpo: o número do bicho não aparece nesta cena
+    const [dx, dy] = vaga ?? [0, 0]; out[n.id] = [dx / tam, dy / tam]; postos.push({ x: x0 + dx, y: y0 + dy, w, h });
+  }
+  m.set(i, out); return out;
+}
+const meiaLargura = (tam: number, v: string) => tam * (0.08 + [...v].reduce((n, c) => n + (/[.,]/.test(c) ? 0.14 : 0.3), 0));
+/** centro do número na tela: nem cortado na beirada, nem fora da área segura */
+const posto = (pos: { x: number; y: number }, tam: number, valor: string, min: number): [number, number] => { const meia = meiaLargura(tam, valor); return [Math.min(1050 - meia, Math.max(30 + meia, pos.x)), Math.max(min, pos.y - tam * 0.62)]; };
+const tamanhoNumero = (ref: number) => Math.min(150, Math.max(54, ref * 0.42));
 
 /** ponto logo acima da cabeça/objeto na tela, e a altura (px) de referência para o tamanho do número */
 function topoNaTela(plano: Plano, e: Estado, id: string): { x: number; y: number; ref: number } | null {
@@ -34,29 +63,33 @@ function topoNaTela(plano: Plano, e: Estado, id: string): { x: number; y: number
   } else {
     const p = e.personagens.find(x => x.id === id); if (!p || !p.visivel) return null;
     const HH = (p.desenho as { HH?: number }).HH ?? p.altura / 3.5;
-    base = [p.cabeca[0], p.cabeca[1] - HH / 2, p.cabeca[2]]; topo = [p.cabeca[0], p.cabeca[1] + HH * (plano.personagens[id].visual.chapeu ? 1 : 0.72), p.cabeca[2]];
+    base = [p.cabeca[0], p.cabeca[1] - HH / 2, p.cabeca[2]]; topo = [p.cabeca[0], p.cabeca[1] + HH * (plano.personagens[id].visual.chapeu ? 1 : plano.personagens[id].visual.cabelo?.startsWith('coque') ? 1.12 : 0.72), p.cabeca[2]];
   }
   const a = projetar(e.camera, base), b = projetar(e.camera, topo); if (!a || !b) return null;
   // acompanha a tremida da câmera (mundo3d desloca a vista, a imagem anda ao contrário)
   return { x: (b[0] - e.tremida[0]) * 1080, y: (b[1] - e.tremida[1]) * 1920, ref: Math.abs(a[1] - b[1]) * 1920 };
 }
 
-export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number }> = ({ plano, e, escala: u }) => {
+export const InterfaceSerie: React.FC<{ plano: Plano; e: Estado; escala: number; partida?: { estados: [Estado, Estado]; quem: [string, string] } }> = ({ plano, e, escala: u, partida }) => {
   const p = plano.interface!; const t = e.t;
   const cont = contadorEm(p, t), cartao = cartaoEm(p, t), bot = botoesEm(p, t);
   const etiqueta = p.serie && t < p.serie.t1 ? p.serie : null;
+  const des = partida ? {} : desviosDaCena(plano, e.cena.i);
   const legY = (e.legenda?.y ?? 1130 / 1920) * 1920;
   return (
     <AbsoluteFill>
       {p.numeros.map(n => {
-        const v = numeroEm(n, t), pos = topoNaTela(plano, e, n.id); if (!v || !pos) return null;
-        const tam = Math.min(150, Math.max(54, pos.ref * 0.42)), y = pos.y - tam * 0.62;
-        if (pos.x < 0 || pos.x > 1080 || y > 1920) return null;   // fora do quadro
-        const meia = tam * (0.1 + 0.32 * v.valor.length);          // meia largura: na beirada o número não é cortado
+        const lado = partida ? partida.quem.indexOf(n.id) : -1; if (partida && lado < 0) return null;
+        const v = numeroEm(n, t), pos = topoNaTela(plano, partida ? partida.estados[lado] : e, n.id); if (!v || !pos) return null;
+        const tam = tamanhoNumero(pos.ref), achou = des[n.id]; if (!achou && !partida && n.id.startsWith('objeto:')) return null;
+        const [dx, dy] = achou ?? [0, 0];
+        if (pos.x < 0 || pos.x > 1080 || pos.y > 1920) return null;   // fora do quadro
         const min = etiqueta ? 485 : 330;                          // close: o número desce para não sair da área segura
+        const [px, py] = posto(pos, tam, v.valor, min);
         const s = v.idade < 0.25 ? 1 + 0.45 * (1 - v.idade / 0.25) : 1;
-        return <Faixa key={n.id} x={Math.min(1050 - meia, Math.max(30 + meia, pos.x))} y={Math.max(min, y)} u={u} estilo={{ ...texto(tam, corForca(v.valor), tam * 0.2, u), transform: `scale(${s})` }}>{v.valor}</Faixa>;
+        return <Faixa key={n.id} x={px + dx * tam} y={py + dy * tam} u={u} estilo={{ ...texto(tam, corForca(v.valor), tam * 0.2, u), textShadow: `0 0 ${tam * 0.35 * u}px rgba(14,22,60,.55)`, transform: `scale(${s})` }}>{v.valor}</Faixa>;
       })}
+      {partida && <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 14 * u, marginLeft: -7 * u, background: '#fff', boxShadow: `0 0 ${24 * u}px rgba(0,0,0,.45)` }} />}
       {etiqueta && (
         <Faixa y={330} u={u} estilo={{ opacity: Math.min(1, (etiqueta.t1 - t) / 0.2), background: 'rgba(23,20,28,0.82)', borderRadius: 26 * u, padding: `${14 * u}px ${34 * u}px` }}>
           <div style={texto(Math.min(46, 1150 / etiqueta.nome.length), '#fff', 0, u)}>{etiqueta.nome}</div>

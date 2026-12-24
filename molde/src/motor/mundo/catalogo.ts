@@ -13,13 +13,14 @@ import { mina } from './lugares/mina';
 import { estrada } from './lugares/estrada';
 import { navio } from './lugares/navio';
 import { interiorCasa } from './lugares/interior-casa';
+import { farolDentro } from './lugares/farol-dentro';
 import type { LugarMundo } from './lugares/base';
 
 export { HORAS, OBJETOS };
 export type { LugarMundo };
 
 export const LUGARES = {
-  campo, vila, 'interior-casa': interiorCasa, praca, mercado, beco, rua, porto, mina, estrada, navio,
+  campo, vila, 'interior-casa': interiorCasa, praca, mercado, beco, rua, porto, mina, estrada, navio, 'farol-dentro': farolDentro,
 } satisfies Record<string, LugarMundo>;
 
 export type NomeHora = keyof typeof HORAS;

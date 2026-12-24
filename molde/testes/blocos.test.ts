@@ -44,3 +44,10 @@ test('blocos: vila completa e peças da parte 1 do pescador', async () => {
   for (const t of ['bocarra', 'peixe-dourado', 'gato', 'martelo', 'poco', 'cesta-paes', 'balde', 'carroca']) assert.ok(PECAS[t], t);
   assert.deepEqual([TICO, NINA, BENTO, BRASA].map(v => especBlocos(v).forca), ['0,1', '5', '50', '200']);
 });
+test('pescador parte 1: 23 cenas compilam com tempos fictícios, e as peças das partes 2 a 6 existem', async () => {
+  const fs = await import('node:fs'); const h = (await import('../src/historias/pescador/parte-1/historia')).default;
+  const rot = fs.readFileSync(new URL('../../projects/pescador-parte-1/roteiro.txt', import.meta.url), 'utf8');
+  const { plano, relatorio } = compilar(h, temposFalsos(rot, 0.34)); assert.deepEqual(relatorio.erros, []); assert.equal(plano!.cenas.length, 23);
+  assert.ok(plano!.interface!.botoes && plano!.interface!.cartoes.length === 5 && plano!.interface!.dividida!.length === 1);
+  for (const t of ['bolota', 'gaiola-grande', 'gaiola-aberta', 'chave', 'corda', 'corda-rolo', 'rede', 'rede-cheia', 'pier-quebrado', 'farol', 'porta-ferro', 'porta-ferro-aberta', 'lampiao', 'quepe', 'bigorna']) assert.ok(PECAS[t], t);
+});
