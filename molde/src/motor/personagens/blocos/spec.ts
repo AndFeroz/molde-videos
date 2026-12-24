@@ -14,14 +14,16 @@ export interface Proporcoes {
 }
 export interface EspecBlocos {
   HH: number; prop: Proporcoes; semente: number;
-  cores: { pele: string; camisa: string; calca: string; sapato: string; detalhe: string; cabelo: string };
+  cores: { pele: string; camisa: string; calca: string; sapato: string; detalhe: string; cabelo: string; /** avental/macacão por cima da camisa */ peca?: string; chapeu?: string; chapeu2?: string };
+  barriga: number;
+  /** detalhes extras: dragonas e medalha (capitão) */ enfeites: ('dragonas' | 'medalha')[];
   manga: 'longa' | 'curta';
   roupa: DadosRoupa | null; chapeu: DadosChapeu | null; cabelo: DadosCabelo['forma'];
   bigode: boolean; barba: boolean; oculos: boolean; sardas: boolean;
   /** número de força flutuando sobre a cabeça ("0,1"); null = sem número */
   forca: string | null;
 }
-export type AjustesBlocos = Partial<Pick<EspecBlocos, 'manga' | 'sardas'>> & { cores?: Partial<EspecBlocos['cores']>; prop?: Partial<Proporcoes> };
+export type AjustesBlocos = Partial<Pick<EspecBlocos, 'manga' | 'sardas' | 'enfeites'>> & { cores?: Partial<EspecBlocos['cores']>; prop?: Partial<Proporcoes> };
 
 /** cor do número por faixa (config/projeto/series/pescador-parte-1.md) */
 export function corForca(txt: string): string {
@@ -31,10 +33,10 @@ export function corForca(txt: string): string {
 
 export function especBlocos(v: Visual, semente = 1): EspecBlocos {
   const C = (CORPOS as Record<string, DadosCorpo>)[v.corpo] ?? CORPOS.adulto;
-  const roupa = (ROUPAS as Record<string, DadosRoupa>)[v.roupa ?? ''] ?? null;
-  const chapeu = (CHAPEUS as Record<string, DadosChapeu>)[v.chapeu ?? ''] ?? null;
   const cab = (CABELOS as Record<string, DadosCabelo>)[v.cabelo ?? ''] ?? null;
-  const a = (v.blocos ?? {}) as AjustesBlocos;
+  const a = (v.blocos ?? {}) as AjustesBlocos, k = a.cores ?? {};
+  const roupa0 = (ROUPAS as Record<string, DadosRoupa>)[v.roupa ?? ''], roupa = roupa0 ? { ...roupa0, cor: k.peca ?? roupa0.cor } : null;
+  const chapeu0 = (CHAPEUS as Record<string, DadosChapeu>)[v.chapeu ?? ''], chapeu = chapeu0 ? { ...chapeu0, cor: k.chapeu ?? chapeu0.cor, segunda: k.chapeu2 ?? chapeu0.segunda } : null;
   // silhueta clássica de blocos: tronco e pernas com a mesma altura, braços da altura do tronco, tudo reto e largo
   const alt = (C.tronco + C.pernas) / 2, tw = alt * (0.8 + 0.25 * C.largura);
   const porBaixo = !!roupa && (roupa.tipo === 'macacao' || roupa.tipo === 'avental');   // a camisa aparece sob a peça
@@ -47,6 +49,7 @@ export function especBlocos(v: Visual, semente = 1): EspecBlocos {
       detalhe: roupa?.botoes ?? roupa?.segunda ?? '#f3f1ea', cabelo: cab?.cor ?? '#3a2620', ...a.cores,
     },
     manga: a.manga ?? (roupa?.tipo === 'camiseta' || roupa?.tipo === 'vestido' ? 'curta' : 'longa'),
+    barriga: C.barriga, enfeites: a.enfeites ?? [],
     roupa, chapeu, cabelo: cab?.forma ?? 'careca',
     bigode: !!v.bigode, barba: !!v.barba, oculos: !!v.oculos, sardas: a.sardas ?? false, forca: v.forca ?? null,
   };

@@ -1,10 +1,10 @@
 """voz.py — narração + tempo por palavra.
 Uso: python voz.py <entrada.json> <saida_dir>
 entrada.json (feito pelo cli.ts): {"frases": [{"texto": str, "palavras": [[w, norm], ...]}], "voz": "am_adam",
-  "velocidade": 1.15, "modelos": dir, "wav": opcional (áudio já pronto, ex. ElevenLabs), "whisper": "small"}
+  "velocidade": 1.15, "idioma": "en" | "pt" (padrão en), "modelos": dir, "wav": opcional (áudio já pronto, ex. ElevenLabs), "whisper": "small"}
 Saídas: voz.wav (24 kHz mono) e tempos.json (palavras com s/e alinhadas ao roteiro, frases, amp por quadro).
 """
-import json, sys, os, re, difflib, time
+import json, sys, os, re, difflib, time, unicodedata
 import numpy as np, soundfile as sf
 
 FPS = 30
@@ -12,10 +12,13 @@ cfg = json.load(open(sys.argv[1], encoding='utf-8'))
 out = sys.argv[2]
 SR = 24000
 t_ini = time.time()
+# idioma da história → (língua do Kokoro/espeak, língua do Whisper, voz padrão)
+IDIOMAS = {'en': ('en-us', 'en', 'am_adam'), 'pt': ('pt-br', 'pt', 'pm_alex')}
+LANG_TTS, LANG_WHISPER, VOZ_PADRAO = IDIOMAS[cfg.get('idioma') or 'en']
 
-def norm(w):
-    w = w.lower().replace('\u2019', "'").replace('\u2018', "'")
-    w = re.sub(r"[^a-z0-9']", '', w)
+def norm(w):  # igual a normalizar() de src/motor/nucleo/palavras.ts: mantém os acentos
+    w = unicodedata.normalize('NFC', w).lower().replace('\u2019', "'").replace('\u2018', "'")
+    w = re.sub(r"[^a-z0-9'à-öø-ÿ]", '', w)
     return w.strip("'")
 
 def trim(a, thr_rel=0.012):
@@ -38,7 +41,7 @@ else:
     k = Kokoro(os.path.join(M, 'kokoro-v1.0.onnx'), os.path.join(M, 'voices-v1.0.bin'))
     t = 0.0
     for i, f in enumerate(frases):
-        a, _ = k.create(f['texto'], voice=cfg.get('voz', 'am_adam'), speed=float(cfg.get('velocidade', 1.15)), lang='en-us')
+        a, _ = k.create(f['texto'], voice=cfg.get('voz') or VOZ_PADRAO, speed=float(cfg.get('velocidade', 1.15)), lang=LANG_TTS)
         a = trim(np.asarray(a, dtype=np.float32))
         limites.append((t, t + len(a) / SR)); partes.append(a); t += len(a) / SR
         if i + 1 < len(frases):
@@ -58,7 +61,7 @@ modelo = None; dispositivo = 'cpu'
 for dev, ct in (('cuda', 'float16'), ('cpu', 'int8')):
     try:
         modelo = WhisperModel(cfg.get('whisper', 'small'), device=dev, compute_type=ct, download_root=cfg.get('hf_whisper'))
-        segs, _ = modelo.transcribe(os.path.join(out, 'voz.wav'), language='en', word_timestamps=True, vad_filter=False, beam_size=5)
+        segs, _ = modelo.transcribe(os.path.join(out, 'voz.wav'), language=LANG_WHISPER, word_timestamps=True, vad_filter=False, beam_size=5)
         segs = list(segs); dispositivo = dev; break
     except Exception as e:  # sem CUDA: cai para CPU
         modelo = None; err = str(e)[:120]

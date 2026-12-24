@@ -4,7 +4,7 @@ export const TSCONFIG_PROJETO = { extends: '../../molde/tsconfig.json', compiler
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { MOLDE, PROJETOS, PY, VIDEO, dirProjeto, relDir, compilarProjeto, ms } from './comum';
+import { MOLDE, PROJETOS, PY, VIDEO, dirProjeto, relDir, carregarHistoria, compilarProjeto, ms } from './comum';
 import { tokenizar } from '../src/motor/nucleo/palavras';
 
 const [cmd, nome, ...resto] = process.argv.slice(2);
@@ -30,14 +30,28 @@ async function novo() {
   console.log(`criado ${path.relative(VIDEO, d)}: escreva roteiro.txt e historia.ts`);
 }
 
+/** ritmo esperado (palavras/s) por idioma; o do português é provisório, recalibrar ouvindo */
+const RITMO = { en: [3.3, 4.1], pt: [2.4, 3.6] } as const;
+/** idioma e voz: historia.ts (idioma, voz) > voz.json > padrão. Sem nada disso, é o inglês de sempre. */
+function escolherVoz(h: { idioma?: string; voz?: { nome?: string; velocidade?: number } } | null, cfg: Record<string, any>) {
+  const idioma = h?.idioma ?? cfg.idioma ?? 'en';
+  if (idioma !== 'en' && idioma !== 'pt') throw new Error(`idioma "${idioma}" não existe (use "en" ou "pt")`);
+  const voz: string = h?.voz?.nome ?? cfg.voz ?? (idioma === 'pt' ? 'pm_alex' : 'am_adam');
+  if (/^[a-z][fm]_/.test(voz) && (idioma === 'pt') !== voz.startsWith('p')) throw new Error(`a voz "${voz}" não é do idioma "${idioma}" (português: pf_dora, pm_alex, pm_santa)`);
+  return { idioma: idioma as 'en' | 'pt', voz, velocidade: h?.voz?.velocidade ?? cfg.velocidade ?? 1.15 };
+}
+
 async function voz() {
   const d = dirProjeto(nome); const t0 = Date.now();
   const rot = fs.readFileSync(path.join(d, 'roteiro.txt'), 'utf8');
   const { palavras, frases } = tokenizar(rot);
   const cfgP = path.join(d, 'voz.json'); const cfg = fs.existsSync(cfgP) ? JSON.parse(fs.readFileSync(cfgP, 'utf8')) : {};
+  let h: Awaited<ReturnType<typeof carregarHistoria>> | null = null;
+  try { h = await carregarHistoria(d); } catch (e) { console.log(`AVISO: historia.ts não abriu, usando só voz.json (idioma e voz da história ignorados): ${String((e as Error)?.message ?? e).split('\n')[0]}`); }
+  const esc = escolherVoz(h, cfg);
   const entrada = {
     frases: frases.map((f, i) => ({ texto: f, palavras: palavras.filter(p => p.frase === i).map(p => [p.w, p.norm]) })),
-    voz: cfg.voz ?? 'am_adam', velocidade: Number(flag('--velocidade') ?? cfg.velocidade ?? 1.15), whisper: cfg.whisper ?? 'small',
+    voz: esc.voz, idioma: esc.idioma, velocidade: Number(flag('--velocidade') ?? esc.velocidade), whisper: cfg.whisper ?? 'small',
     modelos: path.join(VIDEO, '.voz', 'modelos'), wav: undefined as string | undefined,
   };
   const env = lerEnv();
@@ -48,7 +62,8 @@ async function voz() {
   fs.writeFileSync(path.join(relDir(d), 'voz.json'), JSON.stringify(r, null, 1));
   console.log(`voz: ${r.duracao}s, ${r.palavras} palavras (${r.pps}/s), alinhamento ${Math.round(r.cobertura * 100)}%, maior pausa ${r.maiorPausa}s, whisper ${r.whisper} — ${ms(t0)}`);
   if (r.maiorPausa > 0.8) console.log('AVISO: pausa > 0,8 s');
-  if (r.pps < 3.3 || r.pps > 4.1) console.log(`AVISO: ritmo ${r.pps} palavras/s fora de 3,3–4,1 (use --velocidade)`);
+  const [rmin, rmax] = RITMO[esc.idioma];
+  if (r.pps < rmin || r.pps > rmax) console.log(`AVISO: ritmo ${r.pps} palavras/s fora de ${String(rmin).replace('.', ',')}–${String(rmax).replace('.', ',')} (use --velocidade)`);
 }
 function lerEnv(): Record<string, string> {
   const f = path.join(MOLDE, '.env'); if (!fs.existsSync(f)) return {};

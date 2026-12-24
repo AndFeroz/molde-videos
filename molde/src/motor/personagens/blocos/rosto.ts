@@ -65,8 +65,10 @@ export function desenharRosto(g: CanvasRenderingContext2D, W: number, H: number,
     g.save(); g.translate(X(k * ex), Y(0.65 + sb[0] * 0.7 + extra)); g.rotate(-k * sb[1]);
     g.fillStyle = s.cores.cabelo; g.beginPath(); g.roundRect(-0.08 * W, -0.02 * H, 0.16 * W, 0.04 * H, 0.02 * W); g.fill(); g.restore();
   }
+  if (s.barba) { // barba cheia em volta da boca (as laterais são blocos)
+    g.fillStyle = s.cores.cabelo; g.beginPath(); g.roundRect(X(-0.5), Y(0.315), W, H * 0.36, [0.1 * W, 0.1 * W, 0, 0]); g.fill(); mancha(X(0), Y(0.165), 0.19 * W, 0.062 * H, s.cores.pele);
+  }
   boca(g, W, H, X(0), Y(0.165), r, lw);
-  if (s.bigode) { g.fillStyle = s.cores.cabelo; for (const k of [-1, 1]) { g.beginPath(); g.roundRect(k > 0 ? X(0.005) : X(-0.175), Y(0.32), 0.17 * W, 0.065 * H, 0.03 * W); g.fill(); } }
   if (s.oculos) { g.strokeStyle = '#26242c'; g.lineWidth = lw * 1.2; for (const k of [-1, 1]) { g.beginPath(); g.roundRect(X(k * ex) - 0.115 * W, Y(ey) - 0.15 * H, 0.23 * W, 0.3 * H, 0.05 * W); g.stroke(); } g.beginPath(); g.moveTo(X(-0.06), Y(ey)); g.lineTo(X(0.06), Y(ey)); g.stroke(); }
   // gotas no rosto
   const gota = (x: number, y: number, t: number) => { g.fillStyle = '#8fd4ff'; g.strokeStyle = '#3f8fd0'; g.lineWidth = lw * 0.4; g.beginPath(); g.moveTo(x, y - t * 1.5); g.quadraticCurveTo(x + t, y, x + t * 0.8, y + t * 0.4); g.arc(x, y + t * 0.4, t * 0.8, 0, Math.PI); g.quadraticCurveTo(x - t, y, x, y - t * 1.5); g.fill(); g.stroke(); };

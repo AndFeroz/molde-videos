@@ -16,6 +16,7 @@ import { planejarTomadas } from '../camera/planejar';
 import { posicaoNaTrilha } from './trilha';
 import { animarPersonagem } from '../personagens/animar';
 import { posObjeto } from './estado';
+import { compilarInterface } from '../interface/serie';
 
 export interface Relatorio { erros: string[]; avisos: string[] }
 export class ErroCompilar extends Error { constructor(public relatorio: Relatorio) { super(relatorio.erros.join('\n')); } }
@@ -174,7 +175,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       if (!nome('objeto', o.tipo, OBJETOS, onde)) continue;
       const m = resolveMarca(lg, o.em, onde); if (!m) continue;
       const L = getLugar(lg);
-      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, [m[0] + (o.desloca?.[0] ?? 0), m[1] + (o.desloca?.[1] ?? 0)], o.alto ?? o.sobe ?? 0), giro: o.giro ?? 0, ...(o.alto ? { alto: o.alto } : {}), escala: o.escala ?? 1, marca: m, t0: C.t0, t1: fim };
+      const reg = { id: oid, tipo: o.tipo, lugar: lg, pos: noChao(L, [m[0] + (o.desloca?.[0] ?? 0), m[1] + (o.desloca?.[1] ?? 0)], o.alto ?? o.sobe ?? 0), giro: o.giro ?? 0, ...(o.alto ? { alto: o.alto } : {}), escala: o.escala ?? 1, ...(o.forca ? { forca: o.forca } : {}), marca: m, t0: C.t0, t1: fim };
       objetosCena.push(reg); objetosLugar.push(reg);
       if (o.com && ehPersonagem(o.com, onde)) seguem.push({ reg, quem: o.com, dx: o.desloca?.[0] ?? 0, dz: o.desloca?.[1] ?? 0, sobe: o.alto ?? o.sobe ?? 0, atraso: o.atraso ?? 0 });
     }
@@ -325,6 +326,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
     }
     if (mov.length) s.reg.mov = mov;
   }
+  const tela = h.interface ? compilarInterface(h.interface, P, objetosCena, T, fim, R.erros) : undefined;
   if (h.musica) for (const m of h.musica) nome('clima de música', m, CLIMAS, 'musica');
   if (R.erros.length) return { plano: null as unknown as Plano, relatorio: R };
 
@@ -356,7 +358,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
   const plano: Plano = {
     versao: 1, titulo: h.titulo, fps: FPS, largura: LARGURA, altura: ALTURA, duracao: fim, quadros: Math.round(fim * FPS),
     tempos, personagens: P, cenas, eventos, objetosCena, fogo: null, tomadas: [],
-    luz: cenas.map(c => ({ t: c.t0, hora: c.hora })), legenda: h.legenda ?? true,
+    luz: cenas.map(c => ({ t: c.t0, hora: c.hora })), legenda: h.legenda ?? true, ...(tela ? { interface: tela } : {}),
     musica: h.musica ?? ['aventura', 'misterio', 'triunfo'],
     ritmo: { composicaoS: h.ritmo?.composicaoS ?? 1.1, creepMin: h.ritmo?.creepMin ?? 0.0015, creepMax: h.ritmo?.creepMax ?? 0.0035,
       rostoMax: h.ritmo?.rostoMax ?? 0.35, rostoClose: h.ritmo?.rostoClose ?? 0.27, crashIntervaloS: h.ritmo?.crashIntervaloS ?? 10 },

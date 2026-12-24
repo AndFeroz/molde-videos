@@ -32,6 +32,12 @@ export const OBJETOS = {
   // ── peças de história (22/12): pessoa dentro de recipiente, animal, trem, queda d'água, cápsula, destaque ──
   'barril-aberto': { descricao: 'barril grande ABERTO (1,15 m): quem está na mesma marca aparece de peito para cima, DENTRO dele', tamanho: [1.0, 1.15, 1.0], portatil: false },
   'caixa-grande': { descricao: 'caixa de madeira grande ABERTA em cima (1,25 m) com a tampa encostada: quem está na mesma marca aparece de peito para cima, DENTRO dela', tamanho: [1.4, 1.25, 1.1], portatil: false },
+  // ── série em blocos (desenho completo só com personagem `estilo: 'blocos'`) ──
+  bocarra: { descricao: 'Bocarra, monstro do lago em blocos (6 m fora da água): ponha DENTRO da água do porto; sobe 0 = inteiro, -1.3 = olhos e boca, -3.3 = só os olhos (move com sobe faz emergir)', tamanho: [8, 9, 7], portatil: false },
+  'bocarra-olhos': { descricao: 'o mesmo Bocarra já submerso: só os olhos e as algas fora da água', tamanho: [8, 9, 7], portatil: false },
+  'peixe-dourado': { descricao: 'peixe dourado falante em blocos, sobrancelha séria, brilha no escuro (0,9 m); flutua: use com alto', tamanho: [0.6, 0.7, 0.95], portatil: false },
+  'vara-pesca': { descricao: 'vara de pescar com linha e boia até a água (em blocos aponta para onde a pessoa olha)', tamanho: [0.1, 1.7, 0.1], pega: [0, 0.25, 0], ponta: [0, 1.7, 0], portatil: true },
+  'vara-dobrada': { descricao: 'a mesma vara envergada com peixe puxando (troque com segura na palavra do puxão)', tamanho: [0.1, 1.7, 0.1], pega: [0, 0.25, 0], ponta: [0, 1.7, 0], portatil: true },
   gato: { descricao: 'gato malhado sentado, rabo enrolado', tamanho: [0.3, 0.42, 0.45], portatil: false },
   'gato-fantasma': { descricao: 'gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar)', tamanho: [0.3, 0.62, 0.45], portatil: false },
   engenhoca: { descricao: 'engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m)', tamanho: [0.62, 0.75, 0.3], portatil: false },
@@ -120,7 +126,7 @@ export type NomeObjeto = keyof typeof OBJETOS;
 export type FormaColisor = { caixa: [number, number, number, number, number, number] } | { cil: [number, number, number, number] /* cy, raio, altura, (reservado) */ };
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
-  'barril-aberto': [], 'caixa-grande': [],
+  'barril-aberto': [], 'caixa-grande': [], bocarra: [], 'bocarra-olhos': [], 'peixe-dourado': [],
   'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], ervilha: [], palco: [], varal: [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],

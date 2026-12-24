@@ -51,6 +51,21 @@ export function caixaMacia(w: number, h: number, d: number, r: number, div: [num
   }
   return g;
 }
+/** número de força flutuante (sempre de frente para a câmera), com halo escuro suave: legível até na frente de telhado ou nuvem */
+export function criarNumero(txt: string, largura: number): THREE.Sprite {
+  const n = document.createElement('canvas'); n.width = 768; n.height = 384; const g = n.getContext('2d')!;
+  g.font = '900 170px "Arial Black", "Segoe UI Black", Poppins, Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  (g as unknown as { letterSpacing: string }).letterSpacing = '10px';
+  const max = 640, x = 384, y = 198; g.lineWidth = 46; g.strokeStyle = '#17141c';
+  const h = document.createElement('canvas'); h.width = 192; h.height = 96; const gh = h.getContext('2d')!, lt = Math.min(max, g.measureText(txt).width) / 8 + 12, rad = gh.createRadialGradient(0, 0, 0, 0, 0, 1);
+  rad.addColorStop(0, 'rgba(16,28,80,.5)'); rad.addColorStop(0.55, 'rgba(16,28,80,.3)'); rad.addColorStop(1, 'rgba(16,28,80,0)'); gh.translate(96, 49); gh.scale(lt, 42); gh.fillStyle = rad; gh.fillRect(-1, -1, 2, 2);
+  g.strokeText(txt, x, y, max);
+  const gr = g.createLinearGradient(0, 134, 0, 264); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.55, corForca(txt)); gr.addColorStop(1, corForca(txt)); g.fillStyle = gr; g.fillText(txt, x, y, max);
+  const t = new THREE.CanvasTexture(n); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.SpriteMaterial({ map: t, fog: false, transparent: true, alphaTest: 0.3 }); m.color.setScalar(1.5);
+  const s = new THREE.Sprite(m); s.scale.set(largura * 1.5, largura * 0.75, 1); s.renderOrder = 6; s.layers.set(CAMADA_SEM_TINTA);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(h), fog: false, transparent: true, depthWrite: false })); halo.renderOrder = 5; halo.layers.set(CAMADA_SEM_TINTA); s.add(halo); return s;
+}
 const degrau = THREE.MathUtils.smoothstep;
 /** osso de um membro: ponto de origem, orientação, altura de repouso (y) e esticada */
 interface Osso { o: THREE.Vector3; q: THREE.Quaternion; y: number; k: number }
@@ -109,14 +124,17 @@ export function criarBoneco(s: EspecBlocos): Boneco {
     // sombra da cabeça no alto, vinco junto dos braços
     bloco(nT, C.camisa, tw, th, td, 0, th / 2, 0, { sombra: (x, y) => (1 - 0.34 * degrau(y, th / 2 - 0.2, th / 2 - 0.01) * (1 - degrau(Math.abs(x), cw * 0.36, cw * 0.56))) * (1 - 0.16 * degrau(Math.abs(x), tw / 2 - 0.12, tw / 2)) });
     if (tipo !== 'camiseta' && tipo !== 'listrado' && tipo !== 'vestido') for (const k of [-1, 1]) { // gola em duas pontas
-      const g = bloco(nT, R?.segunda ?? C.camisa, 0.34, 0.15, 0.09, k * 0.19, th - 0.075, f, { canto: 0.04, ao: 0 }); g.rotation.z = k * 0.4;
+      const g = bloco(nT, tipo === 'macacao' || tipo === 'avental' ? C.camisa : R?.segunda ?? C.camisa, 0.34, 0.15, 0.09, k * 0.19, th - 0.075, f, { canto: 0.04, ao: 0 }); g.rotation.z = k * 0.4;
     }
-    if (tipo === 'camisa' || tipo === 'casaco' || tipo === 'uniforme' || tipo === 'jaleco') {
+    const bar = s.barriga > 0.5 ? 0.13 : 0;   // barrigão: bloco à frente do tronco
+    if (bar) bloco(nT, C.camisa, tw * 0.88, th * 0.66, 0.3, 0, th * 0.39, f - 0.02, { canto: 0.12, ao: 0.16 });
+    if (bar && tipo === 'casaco') for (const k of [-1, 1]) for (let i = 0; i < 3; i++) bloco(nT, C.detalhe, 0.11, 0.11, 0.05, k * 0.2, th * (0.2 + i * 0.19), f + bar + 0.012, { canto: 0.024, liso: true });
+    else if (tipo === 'camisa' || tipo === 'casaco' || tipo === 'uniforme' || tipo === 'jaleco') {
       bloco(nT, C.camisa, 0.17, th * 0.84, 0.03, 0, th * 0.45, f + 0.004, { canto: 0.014 });
       for (let i = 0; i < 3; i++) bloco(nT, C.detalhe, 0.085, 0.085, 0.04, 0, th * (0.2 + i * 0.25), f + 0.028, { canto: 0.019, liso: true });
     }
     if (tipo === 'macacao' || tipo === 'avental') {
-      bloco(nT, R!.cor, tw * 0.68, th * 0.62, 0.06, 0, th * 0.33, f + 0.01, { canto: 0.03 }); bloco(nT, R!.cor, tw + 0.03, th * 0.26, td + 0.03, 0, th * 0.125, 0);
+      bloco(nT, R!.cor, tw * 0.68, th * 0.62, 0.06, 0, th * 0.33, f + 0.01, { canto: 0.03 }); bloco(nT, R!.cor, tw * 0.4, th * 0.24, 0.04, 0, th * 0.44, f + 0.045, { canto: 0.018, ao: 0.3 }); if (tipo === 'avental') bloco(nT, R!.cor, tw * 0.8, 0.66, 0.05, 0, -0.24, f + 0.045, { canto: 0.024, ao: 0.16 }); bloco(nT, R!.cor, tw + 0.03, th * 0.26, td + 0.03, 0, th * 0.125, 0);
       for (const k of [-1, 1]) { bloco(nT, R!.cor, 0.11, th * 0.5, td + 0.04, k * tw * 0.27, th * 0.77, 0, { canto: 0.02 }); bloco(nT, C.detalhe, 0.08, 0.08, 0.04, k * tw * 0.27, th * 0.58, f + 0.05, { canto: 0.02, liso: true }); }
     }
     if (tipo === 'terno') for (const k of [-1, 1]) { const g = bloco(nT, R!.segunda ?? '#fff', 0.1, th * 0.5, 0.03, k * 0.07, th * 0.72, f + 0.008, { canto: 0.012 }); g.rotation.z = -k * 0.2; }
@@ -127,6 +145,9 @@ export function criarBoneco(s: EspecBlocos): Boneco {
     if (tipo === 'vestido' || tipo === 'batina') bloco(nT, R!.cor, tw + 0.16, 0.8, td + 0.2, 0, -0.32, 0);
   };
 
+  if (s.enfeites.includes('dragonas')) for (const k of [-1, 1]) { const g = bloco(nT, '#ffcf3f', 0.34, 0.09, td * 0.72, k * (tw / 2 - 0.12), th0 + 0.03, 0, { canto: 0.04, liso: true }); g.rotation.z = -k * 0.06; for (let i = -2; i <= 2; i++) bloco(nT, '#f2b01e', 0.05, 0.14, 0.09, k * (tw / 2 + 0.06), th0 - 0.03, i * 0.11, { canto: 0.02, liso: true }); }
+  if (s.enfeites.includes('medalha')) { bloco(nT, '#2f6fe0', 0.13, 0.17, 0.04, tw * 0.3, th0 * 0.83, td / 2 + 0.02, { canto: 0.012 }); bloco(nT, '#ffcf3f', 0.19, 0.19, 0.06, tw * 0.3, th0 * 0.7, td / 2 + (s.barriga > 0.5 ? 0.14 : 0.03), { canto: 0.06, liso: true }).rotation.z = Math.PI / 4; }
+
   // ── cabeça ── (origem no queixo)
   const [cw, ch, cd] = P.cabeca; const cabeca = no();
   bloco(cabeca, C.pele, cw, ch, cd, 0, ch / 2, 0, { canto: 0.2, ao: 0.08, sombra: (_x, y) => (s.chapeu ? 1 - 0.3 * degrau(y, ch * 0.2, ch * 0.36) : 1) });
@@ -136,7 +157,8 @@ export function criarBoneco(s: EspecBlocos): Boneco {
   const gR = new THREE.PlaneGeometry(cw * H, ch * H); lixo.push(gR);
   const rosto = new THREE.Mesh(gR, mR); rosto.position.set(0, ch / 2 * H, (cd / 2 + 0.004) * H); rosto.receiveShadow = true; rosto.renderOrder = 2; cabeca.add(rosto);
   for (const k of [-1, 1]) if (!['comprido', 'cacheado'].includes(s.cabelo)) bloco(cabeca, C.pele, 0.07, 0.2, 0.2, k * (cw / 2 + 0.015), ch * 0.45, 0, { canto: 0.03 });
-  if (s.barba) { bloco(cabeca, C.cabelo, cw + 0.05, 0.2, cd + 0.05, 0, 0.05, 0.01); for (const k of [-1, 1]) bloco(cabeca, C.cabelo, 0.1, 0.4, cd * 0.7, k * cw / 2, 0.24, 0.06); }
+  if (s.barba) { bloco(cabeca, C.cabelo, cw * 0.9, 0.26, 0.3, 0, -0.02, cd / 2 - 0.08, { canto: 0.1, ao: 0.3 }); bloco(cabeca, C.cabelo, cw * 0.56, 0.2, 0.24, 0, -0.14, cd / 2 - 0.06, { canto: 0.09, ao: 0.3 }); for (const k of [-1, 1]) bloco(cabeca, C.cabelo, 0.12, 0.44, cd * 0.62, k * (cw / 2 - 0.01), 0.2, 0.16, { canto: 0.055 }); }
+  if (s.bigode) for (const k of [-1, 1]) { const m = bloco(cabeca, C.cabelo, 0.27, 0.115, 0.12, k * 0.13, ch * 0.262, cd / 2 + 0.03, { canto: 0.06, ao: 0.25 }); m.rotation.z = -k * 0.2; const p = bloco(cabeca, C.cabelo, 0.1, 0.14, 0.1, k * 0.275, ch * 0.262, cd / 2 + 0.02, { canto: 0.045 }); p.rotation.z = k * 0.35; }
   vestirCabelo(); const chapeu = no(cabeca); chapeu.position.y = ch * 0.85 * H; vestirChapeu();
 
   function vestirCabelo() {
@@ -154,7 +176,7 @@ export function criarBoneco(s: EspecBlocos): Boneco {
       return;
     }
     const calvo = f === 'calvo';
-    if (!chap && !calvo) bloco(cabeca, cor, cw + 0.09, 0.2, cd + 0.09, 0, ch + 0.01, 0);
+    if (!chap && !calvo) bloco(cabeca, cor, cw + 0.1, 0.4, cd + 0.1, 0, ch * 0.92, 0, { canto: 0.18, ao: 0.22 });   // capacete macio de cabelo até a linha da testa
     bloco(cabeca, cor, cw + 0.08, ch * (calvo ? 0.4 : 0.75), 0.12, 0, ch * 0.6, -Z);
     for (const k of [-1, 1]) bloco(cabeca, cor, 0.08, ch * 0.42, cd * 0.62, k * (X + 0.015), ch * 0.72, -0.1);
     if (f === 'franja' || f === 'curto') bloco(cabeca, cor, cw + 0.05, f === 'franja' ? 0.2 : 0.11, 0.07, 0, ch * (f === 'franja' ? 0.86 : 0.93), Z + 0.01);
@@ -163,7 +185,10 @@ export function criarBoneco(s: EspecBlocos): Boneco {
     if (f === 'espetado' && !chap) for (let x = -2; x <= 2; x++) for (let z = -1; z <= 1; z++) { const m = bloco(cabeca, cor, 0.16, 0.34, 0.16, x * 0.19, ch + 0.12, z * 0.28); m.rotation.set(z * 0.35, 0, -x * 0.2); }
     if (f === 'comprido') { bloco(cabeca, cor, cw + 0.1, ch * 1.35, 0.16, 0, ch * 0.3, -Z - 0.02); for (const k of [-1, 1]) bloco(cabeca, cor, 0.11, ch * 1.2, cd * 0.55, k * (X + 0.03), ch * 0.36, -0.16); }
     if (f === 'rabo') { const m = bloco(cabeca, cor, 0.24, 0.72, 0.22, 0, ch * 0.45, -Z - 0.2); m.rotation.x = 0.25; }
-    if (f === 'coque') bloco(cabeca, cor, 0.4, 0.34, 0.36, 0, ch + (chap ? -0.3 : 0.2), -Z * (chap ? 1.3 : 0.45), { canto: 0.12 });
+    if (f === 'coque') {
+      const y = chap ? ch - 0.3 : ch + 0.3, z = -Z * (chap ? 1.3 : 0.3); bloco(cabeca, cor, 0.52, 0.44, 0.5, 0, y, z, { canto: 0.2, ao: 0.3 }); bloco(cabeca, '#ff6f91', 0.44, 0.1, 0.42, 0, y - 0.21, z, { canto: 0.05 });
+      for (const k of [-1, 1]) { bloco(cabeca, cor, 0.13, 0.5, 0.2, k * (X - 0.02), ch * 0.56, Z - 0.16, { canto: 0.06, ao: 0.3 }); const m = bloco(cabeca, cor, k < 0 ? 0.62 : 0.42, 0.19, 0.12, k < 0 ? -0.2 : 0.32, ch * 0.83, Z + 0.015, { canto: 0.055 }); m.rotation.z = k < 0 ? 0.2 : -0.3; }
+    }
     if (f === 'trancas') for (const k of [-1, 1]) for (let i = 0; i < 4; i++) bloco(cabeca, cor, 0.2 - i * 0.02, 0.18, 0.18, k * (X + 0.08), ch * 0.42 - i * 0.17, 0);
   }
   function vestirChapeu() {
@@ -232,15 +257,7 @@ export function criarBoneco(s: EspecBlocos): Boneco {
 
   // ── número de força ──
   let numero: THREE.Sprite | null = null;
-  if (s.forca) {
-    const n = document.createElement('canvas'); n.width = 512; n.height = 256; const g = n.getContext('2d')!;
-    g.font = '900 170px "Arial Black", "Segoe UI Black", Poppins, Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    (g as unknown as { letterSpacing: string }).letterSpacing = '10px';
-    g.lineWidth = 46; g.strokeStyle = '#17141c'; g.strokeText(s.forca, 256, 134, 470);
-    const gr = g.createLinearGradient(0, 70, 0, 200); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.55, corForca(s.forca)); gr.addColorStop(1, corForca(s.forca)); g.fillStyle = gr; g.fillText(s.forca, 256, 134, 470);
-    const t = new THREE.CanvasTexture(n); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.SpriteMaterial({ map: t, fog: false, transparent: true, alphaTest: 0.02 }); m.color.setScalar(1.5); lixo.push(t, m);
-    numero = new THREE.Sprite(m); numero.scale.set(2.3 * H, 1.15 * H, 1); numero.renderOrder = 5; grupo.add(numero);
-  }
+  if (s.forca) { numero = criarNumero(s.forca, 2.3 * H); lixo.push(numero.material.map!, numero.material); grupo.add(numero); }
   const emCamada = () => grupo.traverse(o => o.layers.set(CAMADA_SEM_TINTA));
 
   // ── pose ──
@@ -272,7 +289,7 @@ export function criarBoneco(s: EspecBlocos): Boneco {
         dobrar(per[i].ps, [osso(q.quadril, q.joelho, 0, compL / 2), osso(q.joelho, q.pe, -compL / 2, compL / 2), { o: q.pe, q: new THREE.Quaternion(), y: -compL * H, k: 1 }], [[-compL / 2 * H, 0.17 * H], [(-compL + 0.05) * H, 0.07 * H]]);
         per[i].pe.position.copy(q.pe);
       });
-      if (numero) numero.position.copy(p.topo).add(tmp.set(0, (ch + (s.chapeu ? 1.08 : 0.62)) * H, 0));
+      if (numero) numero.position.copy(p.topo).add(tmp.set(0, (ch + (s.chapeu ? 1.08 : s.cabelo === 'coque' ? 1.12 : 0.72)) * H, 0));
     },
     expressar(x) { desenharRosto(g2, cv.width, cv.height, s, x); texR.needsUpdate = true; },
     luz(c) { uPreenche.value.copy(c); },

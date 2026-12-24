@@ -8,6 +8,7 @@ import type { NomeHora, NomeLugar, NomeObjeto } from './mundo/catalogo';
 import type { NomeFx, NomePontual } from './efeitos/catalogo';
 import type { NomePlano } from './camera/catalogo';
 import type { NomeClima, NomeSom } from './som/catalogo';
+import type { InterfaceEntrada } from './interface/serie';
 
 export type { Ancora };
 export type ComAlvo<N extends string> = N | `${N}:${string}`;
@@ -44,7 +45,7 @@ export interface CenaEntrada<E extends string> {
   olha?: PorPersonagem<E, NoInfer<E> | 'camera' | 'frente' | `marca:${string}`>;
   fx?: ComAlvo<NomeFx>[];
   /** objetos extras nesta cena (ficam enquanto o lugar não mudar) */
-  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number; /** acompanha este personagem quando ele anda (caminhonete que ele dirige, nuvem que o persegue) */ com?: NoInfer<E>; /** atraso (s) ao acompanhar */ atraso?: number }>;
+  objetos?: Record<string, { tipo: NomeObjeto; em: string; giro?: number; /** desloca da marca (m, x/z) para ficar mais perto de alguém */ desloca?: [number, number]; /** altura acima do chão (m): em cima/dentro de outro objeto (caixa-grande, mesa) */ sobe?: number; escala?: number; /** só em blocos: número de força sobre o objeto, ex. "0,3" */ forca?: string; /** altura (m) de peça presa na parede, pendurada ou no parapeito (não conta como flutuando) */ alto?: number; /** acompanha este personagem quando ele anda (caminhonete que ele dirige, nuvem que o persegue) */ com?: NoInfer<E>; /** atraso (s) ao acompanhar */ atraso?: number }>;
   /** ninguém troca de expressão sozinho nesta cena (vale só o `rosto` pedido): multidão encarando, momento triste */
   rostoFixo?: boolean;
   /** tira objetos desta cena em diante */
@@ -104,6 +105,12 @@ export interface HistoriaEntrada<E extends string> {
   batidas?: BatidaEntrada<E>[];
   fogos?: Record<string, FogoEntrada<E>>;
   legenda?: boolean;
+  /** idioma da voz e da transcrição; omitido = inglês */
+  idioma?: 'en' | 'pt';
+  /** voz da história (Kokoro). Português: pf_dora, pm_alex (padrão), pm_santa */
+  voz?: { nome?: string; velocidade?: number };
+  /** peças de tela da série: números, contador, etiqueta "parte N", cartões de nome e botões finais. Omitido = tela de sempre */
+  interface?: InterfaceEntrada<NoInfer<E>>;
   /** clima da música nos 3 trechos (início, meio, fim) */
   musica?: [NomeClima, NomeClima, NomeClima];
   ritmo?: { composicaoS?: number; creepMin?: number; creepMax?: number; rostoMax?: number; rostoClose?: number; crashIntervaloS?: number };

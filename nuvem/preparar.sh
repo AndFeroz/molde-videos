@@ -8,6 +8,9 @@ mkdir -p .voz/modelos .voz/hf
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
   [ -s ".voz/modelos/$f" ] || curl -sfL -o ".voz/modelos/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
 done
+# modelo do Whisper (tempo por palavra, serve para inglês e português): vem do huggingface.co
+HF_HOME="$RAIZ/.voz/hf" python3 -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8')" >/dev/null 2>&1 \
+  || echo "AVISO: o modelo do Whisper não baixou (a rede precisa liberar huggingface.co). Sem ele, 'npm run voz' não gera tempos.json."
 (cd molde && [ -d node_modules/@remotion ] || npm ci --no-audit --no-fund >/dev/null)
 CHROME="$(command -v google-chrome || command -v chromium || true)"
 cat > nuvem/env.sh <<EOT

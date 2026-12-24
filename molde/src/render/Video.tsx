@@ -4,6 +4,8 @@ import type { Plano } from '../motor/nucleo/tipos';
 import { estado } from '../motor/nucleo/estado';
 import { Mundo3D } from './mundo3d';
 import { Legenda } from './Legenda';
+import { FONTE, InterfaceSerie } from './Interface';
+import { LEGENDA_NOS_BOTOES, botoesEm } from '../motor/interface/serie';
 
 export interface PropsVideo { planoUrl?: string; plano?: Plano; quadros?: number; [k: string]: unknown }
 
@@ -46,7 +48,8 @@ export const Video: React.FC<PropsVideo> = (props) => {
       <canvas ref={ref} width={width} height={height} style={{ width: '100%', height: '100%' }} />
       <canvas ref={refAnt} width={width} height={height} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: e?.dissolve ?? 0 }} />
       {e && e.flash > 0 && <AbsoluteFill style={{ backgroundColor: '#fff', opacity: e.flash }} />}
-      {e?.legenda && <Legenda palavra={e.legenda.palavra} idade={e.legenda.idade} y={e.legenda.y} escala={height / 1920} />}
+      {e && plano?.interface && <InterfaceSerie plano={plano} e={e} escala={height / 1920} />}
+      {e?.legenda && <Legenda palavra={e.legenda.palavra} idade={e.legenda.idade} y={plano?.interface && botoesEm(plano.interface, t) ? LEGENDA_NOS_BOTOES : e.legenda.y} fonte={plano?.interface ? FONTE : undefined} escala={height / 1920} />}
     </AbsoluteFill>
   );
 };

@@ -38,3 +38,9 @@ test('blocos: cenário em blocos só liga com personagem em blocos, e o porto te
   assert.equal(usaBlocos(montar()), false); assert.equal(usaBlocos(montar('blocos')), true);
   for (const o of LUGARES.porto.objetos) assert.ok(PECAS[o.tipo], o.tipo);
 });
+test('blocos: vila completa e peças da parte 1 do pescador', async () => {
+  const { TICO, NINA, BENTO, BRASA } = await import('../src/historias/pescador/elenco');
+  for (const o of LUGARES.vila.objetos) assert.ok(PECAS[o.tipo], o.tipo);
+  for (const t of ['bocarra', 'peixe-dourado', 'gato', 'martelo', 'poco', 'cesta-paes', 'balde', 'carroca']) assert.ok(PECAS[t], t);
+  assert.deepEqual([TICO, NINA, BENTO, BRASA].map(v => especBlocos(v).forca), ['0,1', '5', '50', '200']);
+});

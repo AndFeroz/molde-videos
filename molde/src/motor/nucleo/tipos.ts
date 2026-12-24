@@ -1,6 +1,7 @@
 // CONTRATOS entre as áreas do motor. Só o líder (núcleo) altera este arquivo.
 // Tudo aqui é serializável (JSON) — o Plano vai para o Remotion por inputProps.
 import type { Vec2, Vec3 } from './util';
+import type { PlanoInterface } from '../interface/serie';
 export type { Vec2, Vec3 };
 
 export const FPS = 30;
@@ -133,6 +134,7 @@ export interface EstadoObjeto {
   escala: number;
   preso?: string;            // id do personagem que segura
   aceso?: boolean;
+  forca?: string;            // só cenário em blocos: número sobre o objeto (gato, monstro)
   ponta?: Vec3;              // ponta no mundo (se o objeto tiver)
 }
 
@@ -212,11 +214,12 @@ export interface Plano {
   personagens: Record<string, PlanoPersonagem>;
   cenas: CenaPlano[];
   eventos: EventoPlano[];
-  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
+  objetosCena: { id: string; tipo: string; lugar: string; pos: Vec3; giro: number; alto?: number; balanca?: number[]; t0: number; t1: number; escala: number; forca?: string; marca: Vec2; mov?: { t0: number; t1: number; de: Vec3; para: Vec3; arco: number }[]; vira?: { t: number; tipo: string }[] }[];
   fogo: FogoPlano | null;
   tomadas: TomadaPlano[];
   luz: { t: number; hora: string }[];    // arco de luz (troca com transição curta)
   legenda: boolean;
+  interface?: PlanoInterface;             // só nas histórias em série
   musica: string[];                       // clima por trecho (3)
   /** rostoMax: maior fração da altura do quadro que um rosto pode ocupar; rostoClose: tamanho do rosto no close (abaixo do máximo, sobra para o creep); crashIntervaloS: distância mínima entre crash-zooms */
   ritmo: { composicaoS: number; creepMin: number; creepMax: number; rostoMax: number; rostoClose: number; crashIntervaloS: number };

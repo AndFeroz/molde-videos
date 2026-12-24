@@ -3,13 +3,14 @@ import type { Palavra } from './tipos';
 
 export type Ancora = string | [string, number];
 
+/** minúsculas, sem pontuação, COM acento ("é", "água"). Tem de ser igual ao `norm` de tools/voz.py. */
 export const normalizar = (w: string) =>
-  w.toLowerCase().replace(/[‘’`´]/g, "'").replace(/[^a-z0-9']/g, '').replace(/^'+|'+$/g, '');
+  w.normalize('NFC').toLowerCase().replace(/[‘’`´]/g, "'").replace(/[^a-z0-9'à-öø-ÿ]/g, '').replace(/^'+|'+$/g, '');
 
 /** quebra um roteiro em palavras (tokens com texto original) e frases */
 export function tokenizar(roteiro: string): { palavras: { w: string; norm: string; frase: number }[]; frases: string[] } {
-  const texto = roteiro.replace(/\r/g, '').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
-  const frases = texto.split(/(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/).map(s => s.trim()).filter(Boolean);
+  const texto = roteiro.normalize('NFC').replace(/\r/g, '').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+  const frases = texto.split(/(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9À-ÖØ-Þ])/).map(s => s.trim()).filter(Boolean);
   const palavras: { w: string; norm: string; frase: number }[] = [];
   frases.forEach((f, fi) => {
     for (const w of f.split(' ')) { const n = normalizar(w); if (n) palavras.push({ w, norm: n, frase: fi }); }
