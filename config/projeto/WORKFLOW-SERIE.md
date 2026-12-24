@@ -10,6 +10,7 @@ Vale sobre `NUVEM.md` e `config/WORKFLOW-VIDEOS.md` quando divergirem. O que nã
 - Todo vídeo acaba num dilema com **dois botões** e a frase "Comenta: a mais votada vira a parte N".
 - A parte seguinte **abre mostrando a escolha vencedora**.
 - Sem tabela de pontos por curtida, seguidor ou compartilhamento.
+- Personagens em **blocos 3D**, no estilo das referências (decisão do dono em 24/12/2026; substitui os bonecos 2D).
 - Personagens e roteiro próprios. Das referências se aproveita o ritmo e a estrutura, nunca personagem, nome, fala ou cena.
 
 ## 2. Alvos (medidos em 3 referências)
@@ -91,7 +92,7 @@ Hoje `molde/src/render/Video.tsx` só desenha o 3D, o flash e a legenda. Os iten
 | Peça | Situação | Onde | Prior. |
 |---|---|---|---|
 | Monstro do lago, peixe dourado e vara de pescar | não existem | `molde/src/motor/mundo/objetos.ts`, `mundo/render/formas.ts` | P0 |
-| Personagens no nível da referência | hoje são bonecos 2D chapados; passar primeiro pelo teste do passo 4 | `molde/src/motor/personagens/` | P1 |
+| Personagens em blocos 3D | hoje são bonecos 2D chapados; fazer em blocos 3D e passar pelo teste do passo 4 | `molde/src/motor/personagens/` | P0 |
 | Corte a cada 2 a 2,6 s | o corte automático para em ~7 por minuto. **Já dá para contornar** com `transicao: 'corte'` em cada cena; mudar o padrão depois | `molde/src/motor/camera/planejar.ts` (linha 180) | P1 |
 | Corte seco ao trocar de lugar | sempre vira dissolve, mesmo pedindo corte | `planejar.ts` (transição) | P1 |
 | Pausa maior que 0,8 s reprovar sozinha | só avisa | `molde/tools/revisar.py` (linha 40), `cli.ts` | P1 |
