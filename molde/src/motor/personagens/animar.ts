@@ -514,9 +514,10 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
   if (s.modo !== 'parado' && s.t1 > s.t0 && Math.hypot(s.para[0] - s.de[0], s.para[1] - s.de[1]) / (s.t1 - s.t0) > 6) apoio = [false, false];
 
   // ── projeção para o cartão ──
-  const giro = P.giro * (lado >= 0 ? 1 : -1);
+  const giro = P.giro;   // lado fixo: antes dependia do lado da câmera e o corpo caído piscava de um lado para o outro
+  const alivio = 0.14 * W * Math.abs(Math.sin(giro));   // corpo deitado não afunda no piso
   const pivo: P2 = [0, 0];
-  const rot2 = (p: P2): P2 => { if (!giro) return p; const c = Math.cos(giro), s = Math.sin(giro); return [pivo[0] + p[0] * c - p[1] * s, pivo[1] + p[0] * s + p[1] * c]; };
+  const rot2 = (p: P2): P2 => { if (!giro) return p; const c = Math.cos(giro), s = Math.sin(giro); return [pivo[0] + p[0] * c - p[1] * s, pivo[1] + p[0] * s + p[1] * c + alivio]; };
   const P2c = (b: Vec3) => rot2(pc(b));
   const quadrisB: [Vec3, Vec3] = [v3.add(hip, [0, 0.15 * W, 0]), v3.add(hip, [0, -0.15 * W, 0])];
   const hip2 = P2c(hip);
