@@ -5,6 +5,7 @@ import { CAMADA_SEM_TINTA } from '../motor/nucleo/tipos';
 import type { Compositor, ModuloAmbiente, ModuloEfeitos, ModuloLugar, ModuloObjeto, ModuloPersonagem } from '../motor/nucleo/render-tipos';
 import { construirLugar, criarAmbiente, criarObjeto } from '../motor/mundo/render';
 import { criarPersonagem } from '../motor/personagens/render';
+import { criarPersonagemBlocos } from '../motor/personagens/blocos/render';
 import { criarEfeitos } from '../motor/efeitos/render';
 import { criarCompositor } from '../motor/efeitos/pos';
 
@@ -47,7 +48,7 @@ export class Mundo3D {
     const vivos = new Set<string>();
     for (const ep of e.personagens) {
       let m = this.personagens.get(ep.id);
-      if (!m) { m = criarPersonagem(this.plano.personagens[ep.id], this.ctx); this.personagens.set(ep.id, m); this.cena.add(m.grupo); }
+      if (!m) { const pp = this.plano.personagens[ep.id]; m = (pp.visual.estilo === 'blocos' ? criarPersonagemBlocos : criarPersonagem)(pp, this.ctx); this.personagens.set(ep.id, m); this.cena.add(m.grupo); }
       m.grupo.visible = ep.visivel; m.atualizar(ep, e); vivos.add(ep.id);
     }
     for (const [id, m] of this.personagens) if (!vivos.has(id)) m.grupo.visible = false;
@@ -57,7 +58,9 @@ export class Mundo3D {
       if (!m) { m = criarObjeto(eo.tipo, this.ctx); this.objetos.set(chave, m); this.cena.add(m.grupo); }
       const g = m.grupo; g.visible = true;
       g.position.set(...eo.pos); g.quaternion.set(...eo.quat); g.scale.setScalar(eo.escala);
-      if (eo.preso) { // objeto na mão fica 4 cm à frente do cartão (a mão do cartão é desenhada por cima)
+      const dono = eo.preso ? this.personagens.get(eo.preso) : undefined;
+      if (dono?.ajusteMao) { const a = dono.ajusteMao(e.personagens.find(p => p.id === eo.preso)!); g.position.add(new THREE.Vector3(...a)); }
+      else if (eo.preso) { // objeto na mão fica 4 cm à frente do cartão (a mão do cartão é desenhada por cima)
         const d = new THREE.Vector3(...e.camera.pos).sub(g.position).setY(0).normalize().multiplyScalar(0.04); g.position.add(d);
       }
       m.atualizar(eo, e); objs.add(chave);

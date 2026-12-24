@@ -107,6 +107,18 @@ function mancha(): THREE.Texture {
   return texMancha;
 }
 
+/** mancha de contato avulsa (usada pelo boneco de blocos) */
+export function criarMancha() {
+  const mat = new THREE.MeshBasicMaterial({
+    map: mancha(), depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.rotation.x = -Math.PI / 2; m.layers.set(CAMADA_SEM_TINTA); m.renderOrder = 1;
+  const grupo = new THREE.Group(); grupo.add(m);
+  return { grupo, por(p: Vec3, rumo: number, w: number, d: number) { grupo.position.set(p[0], p[1] + 0.012, p[2]); grupo.rotation.set(0, rumo, 0); m.scale.set(w, d, 1); }, dispose() { mat.dispose(); m.geometry.dispose(); } };
+}
+
 export const criarPersonagem: CriarPersonagem = (_pp, ctx: ContextoRender) => {
   const grupo = new THREE.Group();
   const pivo = new THREE.Group(); grupo.add(pivo);

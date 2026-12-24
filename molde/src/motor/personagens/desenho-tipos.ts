@@ -1,5 +1,6 @@
 // Dados do desenho (privados do módulo personagens): vão em EstadoPersonagem.desenho. Tudo em metros, no plano do
 // cartão: origem = ponto entre os pés no chão, x = direita da TELA, y = cima.
+import type { Vec3 } from '../nucleo/tipos';
 export type P2 = [number, number];
 
 export interface Desenho {
@@ -23,4 +24,10 @@ export interface Desenho {
   balanco: number;                    // balanço secundário da roupa (−1..1)
   segura: { mao: 0 | 1; objeto: string } | null;
   limites: [number, number, number, number];   // x0, y0, x1, y1
+  esq3d?: Esqueleto3D;                // só no estilo 'blocos'
+}
+/** esqueleto antes da projeção, no espaço do corpo: [frente, direita do personagem, cima] em metros. Índice 0 = direita, 1 = esquerda */
+export interface Esqueleto3D {
+  quadril: Vec3; base: Vec3; queixo: Vec3; eixoCabeca: Vec3; cabGiro: number; olhar: Vec3; seg: number;
+  bracos: { ombro: Vec3; cotovelo: Vec3; mao: Vec3 }[]; pes: Vec3[];
 }

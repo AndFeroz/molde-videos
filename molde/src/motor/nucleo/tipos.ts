@@ -77,6 +77,9 @@ export interface Visual {
   cabelo?: string;
   bigode?: boolean; barba?: boolean; oculos?: boolean;
   pele?: string;            // cor de pele (padrão: branco do estilo)
+  estilo?: 'blocos';        // omitido = cartão 2D; 'blocos' = boneco 3D (personagens/blocos)
+  forca?: string;           // só blocos: número fixo sobre a cabeça ("0,1")
+  blocos?: Record<string, unknown>;   // só blocos: ajustes de cores/proporções (AjustesBlocos)
 }
 export type Mao = 'dir' | 'esq';
 /** Linha do tempo de UM personagem, já resolvida em segundos (feita pelo compilar). */

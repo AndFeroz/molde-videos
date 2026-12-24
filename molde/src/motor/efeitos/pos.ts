@@ -22,6 +22,8 @@ export const POS = {
   bloom: { limiar: 1.0, joelho: 0.25, intensidade: 0.5, raio: 0.6, niveis: 6 },
   /** alvo da média geométrica da luminância linear (antes do tone map) e quanto a exposição automática corrige (0..1) */
   exposicao: { alvo: 0.13, forca: 0.7, min: 0.6, max: 1.15, alvoSat: 0.27, forcaSat: 1.0 },
+  /** só em cenas com boneco de blocos (estilo 'blocos'): mais claro e com as cores inteiras; as demais cenas não mudam */
+  blocos: { alvo: 0.22, alvoSat: 0.45, levanta: 0.035 },
   grade: { joelho: 0.8, teto: 0.95, levanta: 0.075, contraste: 1.06, saturacao: 1.0, vinheta: 0.12, vinhetaR0: 0.45 },
 };
 
@@ -497,6 +499,8 @@ export const criarCompositor: CriarCompositor = (renderer, ctx) => {
       fu.tCor.value = atual.texture; fu.expo.value = expo; fu.sat.value = G.saturacao * e.luz.saturacao;
       // à noite a exposição automática pode subir mais (cena escura + chão queimado não vira buraco preto)
       fu.eMax.value = E.max + 0.5 * (e.luz.escuridao ?? 0);
+      const blocos = e.personagens.some(p => p.visivel && p.desenho.esq3d);
+      fu.alvo.value = blocos ? P.blocos.alvo : E.alvo; fu.alvoSat.value = blocos ? P.blocos.alvoSat : E.alvoSat; fu.levanta.value = blocos ? P.blocos.levanta : G.levanta;
       desenhar(mFinal, null);
     },
     dispose() {

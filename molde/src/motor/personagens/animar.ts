@@ -592,6 +592,11 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
     limites: [Math.min(x0, cab2[0] - W) - mg, Math.min(y0, 0) - mg, Math.max(x1, cab2[0] + W) + mg, Math.max(y1, cab2[1] + 1.1 * HH) + mg],
   };
 
+  if (pp.visual.estilo === 'blocos') desenho.esq3d = {
+    quadril: hip, base, queixo, eixoCabeca: eixoC, cabGiro: P.cabGiro, olhar: [v3.dot(dOl, dir), v3.dot(dOl, Rt), dOl[1]], seg: M.seg,
+    bracos: (['dir', 'esq'] as const).map(m => ({ ombro: bracos[m].S, cotovelo: bracos[m].E, mao: bracos[m].H })), pes: pes.map(mundoParaCorpo),
+  };
+
   const maoPonto = (m: 'dir' | 'esq') => ({ pos: corpoParaMundo(bracos[m].H), eixo: v3.norm(v3.add(v3.add(v3.mul(dir, bracos[m].eixo[0]), v3.mul(Rt, bracos[m].eixo[1])), [0, bracos[m].eixo[2], 0])) });
   return {
     id: pp.id, visivel: true, lugar: s.lugar, pos, rumo, altura: M.altura,

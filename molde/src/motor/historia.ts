@@ -3,6 +3,7 @@
 import type { Ancora } from './nucleo/palavras';
 import type { Vec2 } from './nucleo/util';
 import type { NomeAcao, NomeCabelo, NomeChapeu, NomeCorpo, NomeExpressao, NomeExtra, NomeGesto, NomePose, NomeRoupa } from './personagens/catalogo';
+import type { AjustesBlocos } from './personagens/blocos/spec';
 import type { NomeHora, NomeLugar, NomeObjeto } from './mundo/catalogo';
 import type { NomeFx, NomePontual } from './efeitos/catalogo';
 import type { NomePlano } from './camera/catalogo';
@@ -16,6 +17,12 @@ export interface MovObj { /** marca de destino; sem ela, fica na marca onde nasc
 export interface VisualEntrada {
   corpo: NomeCorpo; roupa?: NomeRoupa; chapeu?: NomeChapeu; cabelo?: NomeCabelo;
   bigode?: boolean; barba?: boolean; oculos?: boolean; pele?: string;
+  /** 'blocos' = boneco 3D de blocos; omitido = cartão 2D de sempre */
+  estilo?: 'blocos';
+  /** só blocos: número de força sobre a cabeça, ex. "0,1" (fixo no vídeo inteiro) */
+  forca?: string;
+  /** só blocos: ajustes de cores, manga, sardas e proporções */
+  blocos?: AjustesBlocos;
 }
 type PorPersonagem<E extends string, V> = Partial<Record<NoInfer<E>, V>>;
 

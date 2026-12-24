@@ -1,6 +1,6 @@
 // Contratos de RENDER (browser). Cada área exporta uma fábrica com estes tipos.
 import type * as THREE from 'three';
-import type { ContextoRender, Estado, EstadoObjeto, EstadoPersonagem, Plano, PlanoPersonagem } from './tipos';
+import type { ContextoRender, Estado, EstadoObjeto, EstadoPersonagem, Plano, PlanoPersonagem, Vec3 } from './tipos';
 
 /** motor/mundo: constrói o lugar inteiro (terreno, casas, cenário). atualizar() cuida do que muda (queimado, janelas acesas...) */
 export interface ModuloLugar { grupo: THREE.Group; atualizar(e: Estado, plano: Plano): void; dispose(): void }
@@ -15,7 +15,11 @@ export interface ModuloObjeto { grupo: THREE.Object3D; atualizar(eo: EstadoObjet
 export type CriarObjeto = (tipo: string, ctx: ContextoRender) => ModuloObjeto;
 
 /** motor/personagens: cartão 2D dentro do mundo 3D */
-export interface ModuloPersonagem { grupo: THREE.Object3D; atualizar(ep: EstadoPersonagem, e: Estado): void; dispose(): void }
+export interface ModuloPersonagem {
+  grupo: THREE.Object3D; atualizar(ep: EstadoPersonagem, e: Estado): void; dispose(): void;
+  /** deslocamento (mundo) do objeto segurado, quando a mão desenhada não fica onde o motor calculou (boneco de blocos) */
+  ajusteMao?(ep: EstadoPersonagem): Vec3;
+}
 export type CriarPersonagem = (pp: PlanoPersonagem, ctx: ContextoRender) => ModuloPersonagem;
 
 /** motor/efeitos: fogo, fumaça, partículas, clima */
