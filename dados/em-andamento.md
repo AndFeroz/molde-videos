@@ -1,3 +1,4 @@
 # Em andamento (25/12)
-menina-correio: 3 versões reprovadas por 2 revisores cada (v3: pessoas FORA do vagão em vez de dentro, cartas gigantes em pé no chão, selos soltos no pulo final, pesagem sem balança de plataforma, fumaça do trem fora da chaminé). Regra do NUVEM: abandonar e trocar de história. Lição: motor não tem selo, balança de plataforma nem pessoa dentro de vagão; evitar histórias que dependam disso. Geometria de cena: `quem {x,z}` é absoluto, `desloca` é relativo à marca; câmera vê de +z (copiar a cena 'At the' para vagão por trás das pessoas).
-Nenhum vídeo aprovado para 25/12. Próxima rodada: escolher história só com pessoa + objeto grande + lugar (molde lightning/dancing), rodar stills antes de renderizar.
+Nada pendente de render. menina-correio e risada-1962 abandonadas (3 versões reprovadas cada, por 2 revisores).
+risada-1962 v3: faltou multidão (mil pessoas só aparecem como 3-7 bonecos), pose "dobrado de rir" não existe no motor (encolhido/agachado quase não aparecem), cenário europeu para história de Tanganyika, mesma fachada em ~40 s. Lição: história de multidão/outro país não serve ao motor; revisores comparam voz × imagem literalmente.
+Próxima rodada: escolher história com 1-2 pessoas, 1 objeto grande, ação que o motor desenha (como lightning-ranger/dancing-plague) e sem citar lugar/número que a imagem não mostre.

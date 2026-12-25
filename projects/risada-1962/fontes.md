@@ -1,0 +1,2 @@
+Tanganyika (hoje Tanzânia) laughter epidemic, jan 1962, Kashasha (hoje Tanzânia): 95 de 159 alunas afetadas, escola fechada em março, ~1000 pessoas, 6 a 18 meses, ~14 escolas fechadas; causa provável histeria em massa por estresse (Wikipedia: Tanganyika laughter epidemic; BMJ Case Reports 2018; Ebrahim 1968). Cenas são ilustração.
+Nota: roteiro diz que o riso atingiu cerca de mil pessoas (fonte acima); a escola mandou as alunas para casa; não se afirma que houve piada.

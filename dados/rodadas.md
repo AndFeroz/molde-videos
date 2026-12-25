@@ -69,3 +69,5 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - 24/12 20:07 (rodada refeita após revogação da pausa): só rascunho de menina-correio, nada renderizado nem agendado; 25/12 fica SEM vídeo novo agendado. Ver dados/em-andamento.md.
 
 - 25/12 00:00-01:10 UTC (rodada refeita): menina-correio reprovada 3x (ver em-andamento.md). Nada agendado para 25/12. Aviso de pausa removido do NUVEM.md; rodadas seguintes rodam normalmente.
+
+- 25/12 (rodada refeita, noite de 24/12): 0 vídeos aprovados. menina-correio (3 versões) e risada-1962 (3 versões) reprovadas por 2 revisores cada. Nada agendado para 25/12. Detalhes em dados/em-andamento.md e molde/LICOES.md.
