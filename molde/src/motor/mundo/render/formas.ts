@@ -553,8 +553,6 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
     case 'balcao':
       m.caixa('madeira', '#a8703e', [2.0, 1.0, 0.6], [0, 0.5, 0.05]); m.caixa('madeira', '#d9a86a', [2.1, 0.06, 0.72], [0, 1.03, 0.05]);
       for (const x of [-0.6, 0, 0.6]) m.caixa('madeira', '#8e5f34', [0.5, 0.78, 0.02], [x, 0.5, 0.36]);
-      m.caixa('madeira', '#8e5f34', [1.8, 0.05, 0.25], [0, 1.65, -0.35]);
-      for (const [x, c] of [[-0.6, '#3f9a5c'], [-0.2, '#c4774a'], [0.2, '#d9524a'], [0.6, '#3f6fd0']] as const) m.cil('liso', c, 0.08, 0.08, 0.16, [x, 1.76, -0.35], 10);
       return true;
     case 'camera-foto':
       m.caixa('liso', '#23232a', [0.16, 0.1, 0.1], [0, 0.07, 0]); m.cil('metal', '#d8b04a', 0.04, 0.045, 0.06, [0, 0.07, 0.08], 12, [PI / 2, 0, 0]);

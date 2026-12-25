@@ -118,7 +118,7 @@ export function checarEstado(plano: Plano, passo = 1, estadoFn: (p: Plano, t: nu
         const h = L.altura(o.pos[0], o.pos[2]);
         const emVoo = plano.objetosCena.some(oc => oc.id === o.id && (!!oc.alto || (oc.mov ?? []).some(m => t >= m.t0 && t < m.t1)));
         // em cima ou dentro de um recipiente/mesa: não flutua
-        const apoiado = e.objetos.some(x => x !== o && ['caixa-grande', 'barril-aberto', 'mesa'].includes(x.tipo) && Math.abs(x.pos[0] - o.pos[0]) < 0.8 * x.escala && Math.abs(x.pos[2] - o.pos[2]) < 0.6 * x.escala && o.pos[1] - x.pos[1] <= getObjeto(x.tipo).tamanho[1] * x.escala + 0.05);
+        const apoiado = e.objetos.some(x => x !== o && ['caixa-grande', 'barril-aberto', 'mesa', 'balcao'].includes(x.tipo) && Math.abs(x.pos[0] - o.pos[0]) < 0.8 * x.escala && Math.abs(x.pos[2] - o.pos[2]) < 0.6 * x.escala && o.pos[1] - x.pos[1] <= getObjeto(x.tipo).tamanho[1] * x.escala + 0.05);
         if (!emVoo && !apoiado && Math.abs(o.pos[1] - h) > LIMITES.objetoChao) marca(q, o.pos[1] > h ? 'objeto-flutua' : 'objeto-enterrado', `${o.id} ${(o.pos[1] - h).toFixed(2)} m`);
         for (const col of L.colisores) if (dentroColisor(v3.add(o.pos, [0, d.tamanho[1] / 2, 0]), col, -0.05)) marca(q, 'atravessa', `${o.id} dentro de ${col.nome ?? col.tipo}`);
       }

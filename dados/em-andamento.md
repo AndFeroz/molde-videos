@@ -8,3 +8,11 @@ Falta no motor, por ordem de importância (o que os revisores bloqueiam):
 5. Interior de veículo (pessoa dentro do vagão) e lugares não europeus (casas/pinheiros europeus quebram histórias da África/Alasca).
 Portão automático (cobertura/checar) não pega o que os revisores pegam; histórias reprovam só depois de 17 min de render. Sugestão: antes do render, revisor sobre roteiro + folha de stills.
 gato-prefeito: roteiro/voz/historia.ts prontos em projects/gato-prefeito (fatos corrigidos: honorário, "the story goes").
+
+## gato-prefeito v3 (25/12 madrugada, só roteiro+stills, SEM render) — parado
+Historia refeita com peças novas (5 lugares: praca, vila, interior-casa, mercado, rua; papel, urna, balcao, camera-foto). `checar --so-estado` quase limpo, 2 revisões prévias (3b) reprovaram. Pendências para a rodada das 20:07:
+- c6 'Well' (interior-casa + balcão): câmera começa fora do cômodo (q500 minúsculo); interior só aceita dist ~1.7 com lado 4 e rosto fica grande. Testar outro enquadramento (câmera dentro, lado 4, mira baixa) ou loja em vila com balcão + cobertura (peça `loja` nova no motor).
+- c4 'And the': urna sai de quadro; centralizar mesa+urna+gato, pessoas x ±1.3.
+- c8 'They line up': só 2 pessoas visíveis; precisa fila de 3+ e câmera abrindo.
+- Balcão ficou sem prateleira (era ela que cortava o gato). gato-dormindo ainda parece batata: usar gato-prefeito escala 1.8 no chão.
+- fontes.md sem links: conferir 1 busca (Wikipedia Stubbs (cat)). Gerar stills de 'laws', 'hello', 'meet', 'taxes' antes do render. final.mp4 na pasta é VELHO: não postar.
