@@ -292,6 +292,9 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `urna` | 0.50×0.46×0.40 |  | urna de votação de madeira com fenda preta em cima e faixa vermelha (0,5 m); ponha na mesa com sobe 0,76 |
 | `balcao` | 2.00×1.10×0.70 |  | balcão de loja de madeira (2 m) com tampo claro e prateleira atrás com potes; pessoas atrás dele aparecem da cintura para cima |
 | `camera-foto` | 0.16×0.14×0.14 | sim | máquina fotográfica antiga (caixa preta, lente de latão, flash em cima); na mão do turista com a batida tira-foto |
+| `gato-siames` | 0.35×0.50×0.40 |  | gato siamês: corpo creme, orelhas, focinho, patas e rabo marrom-escuros, olhos azuis (0,5 m); sobe 0,76 na mesa |
+| `maquina-escrever` | 0.34×0.30×0.30 |  | máquina de escrever antiga preta com teclas redondas e folha saindo em cima (0,3 m); sobe 0,76 na mesa |
+| `papel-grande` | 0.50×0.65×0.01 | sim | folha grande (0,5 m) com título, DUAS linhas de autores e pata de gato marrom: a assinatura da piada; em pé na mesa ou na mão |
 | `gato-dormindo` | 0.40×0.24×0.40 |  | gato malhado dormindo enrolado (0,4 m), olhos fechados |
 | `gato-prefeito` | 0.30×0.62×0.45 |  | gato malhado sentado com cartola preta e faixa vermelha de prefeito no peito (mesma escala do gato) |
 | `engenhoca` | 0.62×0.75×0.30 |  | engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m) |
