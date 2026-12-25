@@ -67,3 +67,5 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - Pausa de 12:00 foi revogada pelo andre às 17:28 ("volta a criar esses vídeos até eu voltar"). Aviso removido do NUVEM.md; rodada refeita em seguida.
 
 - 24/12 20:07 (rodada refeita após revogação da pausa): só rascunho de menina-correio, nada renderizado nem agendado; 25/12 fica SEM vídeo novo agendado. Ver dados/em-andamento.md.
+
+- 25/12 00:00-01:10 UTC (rodada refeita): menina-correio reprovada 3x (ver em-andamento.md). Nada agendado para 25/12. Aviso de pausa removido do NUVEM.md; rodadas seguintes rodam normalmente.
