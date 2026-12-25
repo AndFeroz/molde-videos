@@ -76,3 +76,4 @@
 - (25/12, risada-1962) Faltam no motor: sala de aula/fachada de escola (usada `casa`), ação de rolar no chão (usado `cai`) e feno solto dentro de balde (usado `fardo-feno` pequeno com `alto`).
 - (25/12, gato-prefeito) Faltam no motor 2D: gato dormindo (usado `gato` de costas, giro 180), peixe/`balde-peixes` (sai como caixa; usado `balde` vazio), câmera fotográfica (usado flash + tic) e gesto de fazer carinho.
 - (25/12) Motor ganhou `marca@dx,dz`, objetos papel/urna/balcao/camera-foto/gato-dormindo/gato-prefeito e poses dobrado/gargalha/afaga/tira-foto (ver LEIAME 'Peças novas'). Antes do render, revisor olha roteiro + stills (NUVEM 2a passo 3b).
+- (25/12) Nunca rode dois `final`/`remendo` ao mesmo tempo no mesmo projeto (final.mp4 corrompe). Câmera em interior-casa é frágil: após mexer em posições rode `checar --so-estado` e stills de vários quadros da cena (a câmera gira). Cada cena com personagem de costas aparece sem rosto (use `olha` com cuidado).

@@ -31,3 +31,5 @@ final.mp4 renderizado e íntegro (portão automático APROVADO, 36,9 s), mas as 
 - c2 (3–8 s) Ned parado 5 s, cerca/cadeira `cd` entra no canto: tirar `cd`, escrever Talkeetna na placa não é possível (peça sem texto).
 - Rodar `cobertura` de novo; processo.md atualizar (escala do gato 1,2).
 Corrigir só c6/c8/c9 + gancho e usar `remendo --de/--ate` (c6 q445–580, c8 q650–700, c9 q690–760); render completo já está em cache de quadros.
+
+## gato-prefeito: CONCLUÍDO e agendado em 25/12 (ver posts.jsonl). Não refazer.

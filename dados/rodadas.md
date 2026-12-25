@@ -73,3 +73,6 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 - 25/12 (rodada refeita, noite de 24/12): 0 vídeos aprovados. menina-correio (3 versões) e risada-1962 (3 versões) reprovadas por 2 revisores cada. Nada agendado para 25/12. Detalhes em dados/em-andamento.md e molde/LICOES.md.
 
 - 25/12 madrugada: 0 vídeos aprovados no dia. menina-correio (3x), risada-1962 (3x) abandonadas; gato-prefeito reprovado 2x (v1, v2). Lacunas do motor listadas em dados/em-andamento.md. Nada agendado para 25/12.
+
+## 25/12 madrugada/manhã (thread de conserto do motor)
+Motor consertado (marca@dx,dz; papel/urna/balcao/camera-foto/gatos; poses dobrado/gargalha/afaga/tira-foto). gato-prefeito v3 APROVADO nas 2 revisões do final após 5 rodadas de remendo; agendado TikTok 25/12 14:00 e YouTube 25/12 17:00 (Buffer). Único vídeo do dia (andre/coord: só este). Lição: revisor varia de exigência; corrigir graves reais e usar remendo por faixa de quadros; não rodar 2 `final` ao mesmo tempo (corrompe final.mp4).
