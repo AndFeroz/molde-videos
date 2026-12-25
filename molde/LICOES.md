@@ -74,3 +74,4 @@
 - (24/12, menina-correio) Faltam no motor: balança de plataforma, selo avulso (usado `multa` pequena com `com`), bilhete de trem, fachada/balcão de correio e gesto de assinar.
 - (25/12) `quem: {x,z}` é absoluto; `desloca` é relativo à marca (centro ~z 4,5 na estrada). Vagão atrás das pessoas: copiar geometria da cena 'At the' de menina-correio (pessoas z 6, vagão desloca [-2,-5], câmera lado -4). Revisor reprova pessoa fora do vagão quando a fala diz "dentro"; motor não desenha interior de vagão, selo, balança de plataforma.
 - (25/12, risada-1962) Faltam no motor: sala de aula/fachada de escola (usada `casa`), ação de rolar no chão (usado `cai`) e feno solto dentro de balde (usado `fardo-feno` pequeno com `alto`).
+- (25/12, gato-prefeito) Faltam no motor 2D: gato dormindo (usado `gato` de costas, giro 180), peixe/`balde-peixes` (sai como caixa; usado `balde` vazio), câmera fotográfica (usado flash + tic) e gesto de fazer carinho.
