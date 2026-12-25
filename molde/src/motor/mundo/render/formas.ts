@@ -535,7 +535,7 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
     case 'gato':
       m.bolha('liso', '#d99a52', 0.17, [0, 0.19, 0], [1, 1.15, 1.2], 1);
       m.bolha('liso', '#d99a52', 0.12, [0, 0.38, 0.1], [1, 0.95, 0.95], 1);
-      for (const x of [-0.07, 0.07]) m.cil('liso', '#d99a52', 0, 0.045, 0.1, [x, 0.5, 0.1], 4);
+      for (const x of [-0.118, 0.118]) m.cil('liso', '#d99a52', 0, 0.04, 0.09, [x, 0.46, 0.1], 4);
       for (const x of [-0.045, 0.045]) m.bolha('liso', '#2f6f3a', 0.018, [x, 0.4, 0.2], [1, 1, 0.6], 0);
       m.bolha('liso', '#e8a0a0', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
       m.toro('liso', '#d99a52', 0.14, 0.035, [0.08, 0.07, -0.08], [PI / 2, 0, 0], PI * 1.6, 10);
@@ -569,12 +569,17 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
     case 'gato-prefeito':
       m.bolha('liso', '#d99a52', 0.17, [0, 0.19, 0], [1, 1.15, 1.2], 1);
       m.bolha('liso', '#d99a52', 0.12, [0, 0.38, 0.1], [1, 0.95, 0.95], 1);
-      for (const x of [-0.07, 0.07]) m.cil('liso', '#d99a52', 0, 0.045, 0.1, [x, 0.5, 0.1], 4);
+      for (const x of [-0.118, 0.118]) m.cil('liso', '#d99a52', 0, 0.04, 0.09, [x, 0.46, 0.1], 4);
       for (const x of [-0.045, 0.045]) m.bolha('liso', '#2f6f3a', 0.018, [x, 0.4, 0.2], [1, 1, 0.6], 0);
       m.bolha('liso', '#e8a0a0', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
       m.toro('liso', '#d99a52', 0.14, 0.035, [0.08, 0.07, -0.08], [PI / 2, 0, 0], PI * 1.6, 10);
       m.cil('tecido', '#1c1c22', 0.1, 0.1, 0.02, [0, 0.49, 0.1], 14); m.cil('tecido', '#1c1c22', 0.07, 0.07, 0.12, [0, 0.55, 0.1], 14);
-      m.caixa('tecido', '#c7362c', [0.05, 0.3, 0.02], [0, 0.2, 0.2], [0.25, 0, 0.7]);
+      // faixa de prefeito: esferas vermelhas coladas à superfície do corpo, do ombro ao quadril (frente e costas)
+      for (const sz of [1, -1]) for (let i = 0; i <= 14; i++) {
+        const u = -1.7 + (i / 14) * 3.4, x = 0.1 * u, y = 0.19 - 0.1 * u;
+        const q = 1 - (x / 0.17) ** 2 - ((y - 0.19) / (0.17 * 1.15)) ** 2;
+        if (q > 0.02) m.bolha('tecido', '#c7362c', 0.032, [x, y, sz * 0.204 * Math.sqrt(q) * 1.0], [1, 1, 0.8], 0);
+      }
       return true;
     case 'gato-fantasma':
       m.bolha('liso', '#cfe6f5', 0.17, [0, 0.19, 0], [1, 1.15, 1.2], 1);

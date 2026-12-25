@@ -22,3 +22,12 @@ fontes.md agora com links conferidos (honorário, morreu jul/2017 aos 20, loja N
 1. c6 'Well' (interior-casa, lado 4, dist 1.95): gato tapa 1/3 do rosto do Ned em q465/q516 e está de costas. Testar `giro` 90 / -90 no gato e afastar Ned no eixo lateral (hoje ned centro@-1.1,1.0; balcão/gato desloca [0.3,0.5]). Remover batida 'multa' em 'laws,' se não houver papel.
 2. c11 'He keeps' (rua, por-do-sol): gato sai pela borda direita. Tirar Ana (ou pôr em x~0.8), foco ['ned','objeto:cat'], conferir q858, q878 e um quadro perto do fim.
 Depois: stills desses pontos, revisor prévio, render (`setsid nohup npm run final gato-prefeito`), portão, 2 revisões, agendar. Peça `balcao` agora sem prateleira. checar --so-estado está limpo.
+
+## gato-prefeito v3 — estado final de 25/12 (manhã): RENDERIZADO, NÃO APROVADO, não postar
+final.mp4 renderizado e íntegro (portão automático APROVADO, 36,9 s), mas as 2 revisões do vídeo final reprovam (4 rodadas de remendo). Já corrigido: orelhas/faixa do gato, escala, barril, turista sem rosto (agora `menino` em 'ignores'), câmera cruzando a sala em 'until' (plano close-reacao), loja com balcão sem prateleira. Pendente (revisores pedem):
+- Loja (c6 'Well', c8 'They', c9 'ignores'): 'everybody' sem fregueses; 2–3 visitantes na frente do balcão, estante/mercadoria visível (a `estante` em desloca [0.3,-1.0] não entra no quadro com lado 4), papel deitado (não em pé).
+- c8: turista2 (verde) de costas tapa a dama com a câmera: separar (dama x~0, turista2 x~1.2).
+- Gancho 7–8/10: gato maior no 1º quadro, legenda fora do corpo; opcional trocar 1ª frase ("In nineteen ninety-seven, the story goes, this town elected a cat. And they kept him for twenty years.").
+- c2 (3–8 s) Ned parado 5 s, cerca/cadeira `cd` entra no canto: tirar `cd`, escrever Talkeetna na placa não é possível (peça sem texto).
+- Rodar `cobertura` de novo; processo.md atualizar (escala do gato 1,2).
+Corrigir só c6/c8/c9 + gancho e usar `remendo --de/--ate` (c6 q445–580, c8 q650–700, c9 q690–760); render completo já está em cache de quadros.
