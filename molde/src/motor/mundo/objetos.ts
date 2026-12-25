@@ -82,6 +82,13 @@ export const OBJETOS = {
   quepe: { descricao: 'quepe do capitão solto (para voar com move)', tamanho: [0.72, 0.3, 0.7], pega: [0, 0.1, 0], portatil: true },
   gato: { descricao: 'gato malhado sentado, rabo enrolado', tamanho: [0.3, 0.42, 0.45], portatil: false },
   'gato-fantasma': { descricao: 'gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar)', tamanho: [0.3, 0.62, 0.45], portatil: false },
+  // ── peças novas (25/12): votação, loja, foto, gato dormindo ──
+  papel: { descricao: 'papel/cédula branco com linhas escritas e um risco de gato laranja (maior que a carta; parece papel, não baralho)', tamanho: [0.2, 0.28, 0.006], pega: [0, 0.05, 0], portatil: true },
+  urna: { descricao: 'urna de votação de madeira com fenda preta em cima e faixa vermelha (0,5 m); ponha na mesa com sobe 0,76', tamanho: [0.5, 0.46, 0.4], portatil: false },
+  balcao: { descricao: 'balcão de loja de madeira (2 m) com tampo claro e prateleira atrás com potes; pessoas atrás dele aparecem da cintura para cima', tamanho: [2.0, 1.1, 0.7], portatil: false },
+  'camera-foto': { descricao: 'máquina fotográfica antiga (caixa preta, lente de latão, flash em cima); na mão do turista com a batida tira-foto', tamanho: [0.16, 0.14, 0.14], pega: [0, 0.07, 0], ponta: [0, 0.08, 0.1], portatil: true },
+  'gato-dormindo': { descricao: 'gato malhado dormindo enrolado (0,4 m), olhos fechados', tamanho: [0.4, 0.24, 0.4], portatil: false },
+  'gato-prefeito': { descricao: 'gato malhado sentado com cartola preta e faixa vermelha de prefeito no peito (mesma escala do gato)', tamanho: [0.3, 0.62, 0.45], portatil: false },
   engenhoca: { descricao: 'engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m)', tamanho: [0.62, 0.75, 0.3], portatil: false },
   'engenhoca-meio': { descricao: 'a engenhoca com o martelo no meio da descida (quadro de passagem)', tamanho: [0.62, 0.75, 0.3], portatil: false },
   'engenhoca-ameaca': { descricao: 'a engenhoca com o martelo encostado no frasco inteiro (engenhoca → meio → ameaca com `atraso` para o martelo bater de leve)', tamanho: [0.62, 0.75, 0.3], portatil: false },

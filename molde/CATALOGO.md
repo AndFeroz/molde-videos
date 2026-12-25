@@ -140,6 +140,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `maos-no-bolso` |  |
 | `sopra-tubo` |  |
 | `braco-levantado` |  |
+| `dobrado` |  |
 | `agachado` |  |
 | `cabeca-baixa` |  |
 | `maos-juntas` |  |
@@ -155,6 +156,9 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 |---|---|
 | `aponta` |  |
 | `aponta-cima` |  |
+| `gargalha` |  |
+| `afaga` |  |
+| `tira-foto` |  |
 | `acena` |  |
 | `acena-esq` |  |
 | `levanta-mao` |  |
@@ -284,6 +288,12 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `quepe` | 0.72×0.30×0.70 | sim | quepe do capitão solto (para voar com move) |
 | `gato` | 0.30×0.42×0.45 |  | gato malhado sentado, rabo enrolado |
 | `gato-fantasma` | 0.30×0.62×0.45 |  | gato fantasma branco-azulado com olhos em X e auréola (o gato "morto", sem chocar) |
+| `papel` | 0.20×0.28×0.01 | sim | papel/cédula branco com linhas escritas e um risco de gato laranja (maior que a carta; parece papel, não baralho) |
+| `urna` | 0.50×0.46×0.40 |  | urna de votação de madeira com fenda preta em cima e faixa vermelha (0,5 m); ponha na mesa com sobe 0,76 |
+| `balcao` | 2.00×1.10×0.70 |  | balcão de loja de madeira (2 m) com tampo claro e prateleira atrás com potes; pessoas atrás dele aparecem da cintura para cima |
+| `camera-foto` | 0.16×0.14×0.14 | sim | máquina fotográfica antiga (caixa preta, lente de latão, flash em cima); na mão do turista com a batida tira-foto |
+| `gato-dormindo` | 0.40×0.24×0.40 |  | gato malhado dormindo enrolado (0,4 m), olhos fechados |
+| `gato-prefeito` | 0.30×0.62×0.45 |  | gato malhado sentado com cartola preta e faixa vermelha de prefeito no peito (mesma escala do gato) |
 | `engenhoca` | 0.62×0.75×0.30 |  | engenhoca do gato: martelo armado sobre frasco de veneno, ligado a um átomo e a um mostrador metade verde, metade vermelho (0,75 m) |
 | `engenhoca-meio` | 0.62×0.75×0.30 |  | a engenhoca com o martelo no meio da descida (quadro de passagem) |
 | `engenhoca-ameaca` | 0.62×0.75×0.30 |  | a engenhoca com o martelo encostado no frasco inteiro (engenhoca → meio → ameaca com `atraso` para o martelo bater de leve) |

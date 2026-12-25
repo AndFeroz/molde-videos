@@ -53,6 +53,12 @@ export default historia({
 - **Câmera:** automática (oclusão por raio, nunca dentro de casa, composição nova a cada ~1 s, ~7 cortes/chicotes por minuto, ~1 flash a cada 8 s). **Rosto no máximo 35 % da altura do quadro** (close ~27 %, médio ~17 %), no máximo 1 crash-zoom a cada 10 s; ajuste em `ritmo: { rostoMax, rostoClose, crashIntervaloS }` só se precisar. Só diga `plano` e `foco` quando importar.
 - **Fogo:** `fx: ['incendio:<marca>']` (incêndio grande) ou ação `encosta-tocha` (nasce na tocha). `chega: { marca, em }` acerta a velocidade para a frente chegar numa marca numa palavra.
 
+## Peças novas (25/12)
+- `quem: { ana: 'centro@-0.6,1.2' }` = marca + deslocamento (dx,dz) em metros: pessoas legíveis em qualquer lugar. Receita testada (câmera `lado:-4, dist 1.4–1.5, mira 0.6`): em vila, praca e interior-casa ponha 2 pessoas em `centro@±0.6..0.9,<dz>` e objetos com `desloca` na mesma marca; atrás de balcão/mesa, pessoas 1 m mais ao fundo (dz menor). Interior-casa: `dist 2.4` (senão o boneco enche a tela).
+- Objetos: `papel` (folha com texto e rabisco de gato), `urna` (sobe 0,76 numa `mesa`), `balcao` (loja com potes, pessoas atrás aparecem da cintura), `camera-foto` (use em `segura`), `gato-dormindo`, `gato-prefeito` (cartola + faixa; sobe 0,76 na mesa).
+- Poses/gestos: `dobrado` (pose), `gargalha` (gesto, repete), `afaga`, `tira-foto`.
+- Ainda NÃO existe: multidão >7, cenários não europeus, interior de veículo, pessoa deitada de verdade (só `cai`/cama).
+
 ## Quando faltar uma peça (lugar, objeto, expressão, som)
 Mexa no motor só para acrescentar dados, no arquivo do dono, sem mudar contratos (`src/motor/nucleo/tipos.ts`):
 - **lugar:** novo arquivo em `src/motor/mundo/lugares/<nome>.ts` (copie um parecido; marcas, colisores para tudo o que é sólido, combustíveis) e registre em `mundo/catalogo.ts`.

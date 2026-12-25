@@ -129,10 +129,13 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
   let objetosLugar: Plano['objetosCena'] = [];
   const seguem: { reg: Plano['objetosCena'][number]; quem: string; dx: number; dz: number; sobe: number; atraso: number }[] = [];
 
-  const resolveMarca = (lg: string, m: string, onde: string): Vec2 | null => {
+  const resolveMarca = (lg: string, m0: string, onde: string): Vec2 | null => {
     const L = getLugar(lg);
+    // "centro@0.6,-0.3" = a marca deslocada (dx, dz) em metros: agrupa gente com 0,6 m de intervalo em qualquer lugar
+    const at = m0.indexOf('@'); let m = m0, off: Vec2 = [0, 0];
+    if (at > 0) { m = m0.slice(0, at); const [dx, dz] = m0.slice(at + 1).split(',').map(Number); off = [Number.isFinite(dx) ? dx : 0, Number.isFinite(dz) ? dz : 0]; }
     if (!(m in L.marcas)) { const s = maisParecido(m, Object.keys(L.marcas)); R.erros.push(`${onde}: marca "${m}" não existe em ${lg}${s ? ` (quis dizer "${s}"?)` : ''}`); return null; }
-    return getMarca(L, m);
+    const b = getMarca(L, m); return off[0] || off[1] ? [b[0] + off[0], b[1] + off[1]] as Vec2 : b;
   };
 
   h.cenas.forEach((c, i) => {

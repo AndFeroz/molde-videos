@@ -267,6 +267,8 @@ export const POSES = {
   'maos-no-bolso': { dir: B(0.0, 0.22, 0.25, 1, -0.25), esq: B(0.0, 0.22, 0.25, 1, -0.25), ombros: 0.02 },
   'sopra-tubo': { dir: B(1.25, -0.1, 1.0, 1, -0.5), esq: B(1.1, 0.0, 1.3, 1, -0.6), incF: 0.04, cabF: -0.06 },
   'braco-levantado': { dir: B(2.9, 0.2, 0.1, 1), esq: BRACO_SOLTO },
+  // dobrado de rir/dor: tronco bem inclinado, mãos nos joelhos
+  dobrado: { incF: 1.0, agacha: 0.2, cabF: 0.3, dir: B(0.7, 0.2, 0.2), esq: B(0.7, 0.2, 0.2) },
   agachado: { agacha: 0.45, incF: 0.35, dir: B(0.6, 0.2, 0.5), esq: B(0.6, 0.2, 0.5) },
   // luto/respeito: cabeça baixa, mãos cruzadas na frente
   'cabeca-baixa': { dir: B(0.38, 0.05, 0.95, 1, -0.95), esq: B(0.38, 0.05, 0.95, 1, -0.95), incF: 0.16, cabF: 0.5, ombros: -0.03 },
@@ -284,6 +286,9 @@ export interface DadosGesto { alvo: PoseParcial; segura: number; repete?: number
 export const GESTOS = {
   aponta: { alvo: { dir: B(1.25, 0.95, 0.05, 1), cabF: -0.04, incF: 0.04 }, segura: 0.8 },
   'aponta-cima': { alvo: { dir: B(2.7, 0.25, 0.05, 1), cabF: -0.15 }, segura: 0.7 },
+  gargalha: { alvo: { incF: 0.5, cabF: -0.25, dir: B(0.8, 0.3, 0.9, 1, -0.6), esq: B(0.8, 0.3, 0.9, 1, -0.6), ombros: 0.1 }, segura: 0.3, repete: 4, vai: 0.2 },
+  afaga: { alvo: { dir: B(0.6, 0.5, 0.3), incF: 0.3, cabF: 0.25 }, segura: 0.4, repete: 3, vai: 0.3 },
+  'tira-foto': { alvo: { dir: B(1.5, 0.15, 1.9, 1, 0.1), esq: B(1.4, 0.2, 1.9, 1, 0.1), cabF: -0.05 }, segura: 0.9 },
   acena: { alvo: { dir: B(2.5, 0.55, 0.7), cabL: 0.08 }, segura: 0.9, repete: 3, vai: 0.35 },
   'acena-esq': { alvo: { esq: B(2.5, 0.55, 0.7), cabL: -0.08 }, segura: 0.9, repete: 3, vai: 0.35 },
   'levanta-mao': { alvo: { dir: B(2.9, 0.15, 0.15), cabF: -0.05 }, segura: 0.8 },

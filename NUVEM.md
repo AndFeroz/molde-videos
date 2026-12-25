@@ -46,6 +46,7 @@ Siga `molde/LEIAME.md` e `molde/LICOES.md` (leia `molde/CATALOGO.md` ao escrever
 O andre achou: mesmo personagem toda hora, fumaça citada sem fumaça, equipamentos deixados sem equipamento, gente correndo que não corre, falta de detalhe. Depois de `validar` e `checar` e ANTES de `stills`/`final` (render custa ~20 min, corrigir a história custa segundos):
 1. Subagente `fidelidade` (`.claude/agents/fidelidade.md`) com `Rode fidelidade em <nome>`: faz tudo que a fala cita aparecer na imagem.
 2. Depois, subagente `cenario` (`.claude/agents/cenario.md`) com `Rode cenario em <nome>`: varia foco/planos/personagens e enche o ambiente de detalhe.
+3b. **Revisão prévia (antes de gastar render):** com a história validada, rode `cd molde && npm run stills <nome>` e chame o subagente `revisor` só com: `Revise o roteiro e as prévias de projects/<nome> (roteiro.txt, historia.ts, relatorios/stills.jpg), sem vídeo final`. Ele confere gancho, fatos, ≥3 lugares/ângulos, adereços que parecem o que a fala diz, bonecos legíveis, fundo repetido. Corrija as falhas apontadas ANTES do `final`.
 3. Confirme você mesmo: `cd molde && npm run validar <nome> && npm run cobertura <nome>`. Só siga com **0 GRAVE** (o comando sai com código 1 se houver). Falhas leves: corrija as baratas. Relatório em `projects/<nome>/relatorios/cobertura.txt`.
 4. Se o subagente do tipo não existir, use um subagente geral mandando seguir o arquivo. Esses dois e o `revisor` são os únicos subagentes permitidos.
 Na correção após reprovação do revisor, rode `cobertura` de novo antes de renderizar.
