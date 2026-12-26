@@ -1,11 +1,12 @@
-# Rodada automática na nuvem: 1 Short por dia
+# Rodada automática na nuvem: 2 Shorts por dia
 
 Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. Vídeo em inglês; notas em português. andre viaja até >= 4/jan/2027: **postar sem aprovação, não perguntar nada**. Só falar com ele se algo falhar (1-2 linhas).
 
 ## Regras (26/12)
-- **1 vídeo por dia**, o mesmo no TikTok e no YouTube, agendado para **17:00 de Brasília do dia seguinte**.
-- **1 história por vez.** Antes de começar, leia `dados/em-andamento.md`: se outra conversa está tocando uma história, não comece outra.
-- Reprovado não vai ao ar. **Sem limite de versões:** corrija o que o revisor apontou (crie a peça se faltar) até passar.
+- **2 vídeos por dia**, os mesmos no TikTok e no YouTube, agendados para **14:00 e 17:00 de Brasília do dia seguinte**.
+- A rodada conta o que já está agendado para o dia seguinte (`dados/posts.jsonl` + Buffer) e faz **só o que falta** (com os 2 horários ocupados, encerre).
+- **1 história por vez.** Antes de começar, leia `dados/em-andamento.md`: se outra conversa está tocando uma história, não toque nela. Antes de criar história nova, retome as já começadas ali que estiverem mais perto de passar.
+- Reprovado não vai ao ar e não se larga. **Sem limite de versões:** conserte só o que o revisor apontou (crie a peça se faltar) e refaça a mesma história até passar, reaproveitando voz, cenário e quadros já renderizados (`npm run remendo`) quando o trecho não mudou.
 - Grátis apenas. Nunca repostar vídeo já em `dados/posts.jsonl`. Se `dados/fila-postar.md` tiver `pendente`, poste esse antes.
 - Gancho: perigo/surpresa em ação no 1º segundo; cada frase puxa a próxima; humor/opinião própria; variar estrutura, lugar e elenco. Não repetir o esqueleto do vídeo anterior.
 
@@ -16,7 +17,7 @@ Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. Vídeo em inglês; notas 
 - Poucas atualizações de status.
 - Revisor: confere só o que mudou + 1 passada final completa. Subagentes `fidelidade`/`cenario` só na 1ª versão.
 
-## Fazer
+## Fazer (um vídeo por vez, até preencher os horários que faltam)
 1. `bash nuvem/preparar.sh`. Se falhar, anote em `dados/rodadas.md` e pare.
 2. História: `dados/fila-de-historias.md` + `molde/PARTIR-DO-MOTOR.md` (só o que o motor desenha). Fatos e URLs em `projects/<nome>/fontes.md`; `processo.md` (<= 10 linhas, verdadeiro); `tabela.md` (frase | ação visível | peça/gesto existente): frase sem peça é reescrita ou ganha peça nova.
 3. Em `molde/`: `npm run novo <nome>` → `roteiro.txt` → `voz` → `historia.ts` → `validar` → `checar` → `cobertura` (0 GRAVE) → `stills`.
@@ -27,9 +28,9 @@ Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. Vídeo em inglês; notas 
 1. `bash nuvem/publicavel.sh <nome>` (já põe o "FOLLOW FOR MORE" com voz) → `publicar/<data>-<nome>.mp4`.
 2. Ramo `publicar` (só vídeos, recriado, 12 mais recentes; nunca apague vídeo ainda agendado):
    `rm -rf /tmp/pub && mkdir -p /tmp/pub/publicar && cd /tmp/pub && git init -q -b publicar`, copie os mp4, commit, `git remote add origin https://github.com/AndFeroz/molde-videos && git push -q -f origin publicar`. Confira o link raw com `curl -sI`.
-3. Buffer (`upload_asset` por URL, depois `create_post`, mode customScheduled, dueAt 17:00-03:00 de amanhã), TikTok e YouTube (type short). TikTok: frase-gancho + #WaitWhatTales + 4-6 hashtags, marcar IA. YouTube: título <= 70 com gancho + #shorts, 1 linha, hashtags, fontes.
-4. Se o Buffer falhar: reagende 1 vez; depois Taisly (`taisly_auth_status` mostra o saldo) ou Windsor `youtube_upload_video` (`private` + `publish_at`).
-5. Linha em `dados/posts.jsonl` {data,nome,titulo,tema,gancho,duracao_s,horario,buffer_ids,url_video}; 1-2 linhas em `dados/rodadas.md`; `dados/em-andamento.md` = "nada pendente".
+3. Buffer (`upload_asset` por URL, depois `create_post`, mode customScheduled, dueAt no horário livre de amanhã, 14:00-03:00 ou 17:00-03:00): TikTok dos 2 vídeos; YouTube (type short) de só 1 por dia. YouTube do outro: Windsor `youtube_upload_video` (`private` + `publish_at` no mesmo horário). Grátis: 1 por dia em cada. TikTok: frase-gancho + #WaitWhatTales + 4-6 hashtags, marcar IA. YouTube: título <= 70 com gancho + #shorts, 1 linha, hashtags, fontes.
+4. Se o Buffer falhar: reagende 1 vez; depois Taisly (`taisly_auth_status` mostra o saldo) ou, no YouTube, Windsor se ainda não usado naquele dia.
+5. Linha em `dados/posts.jsonl` {data,nome,titulo,tema,gancho,duracao_s,horario,buffer_ids,url_video}; 1-2 linhas em `dados/rodadas.md`; tire a história de `dados/em-andamento.md` (vazio = "nada pendente").
 
 ## Git
 Commit por etapa (sem mp4/wav) e `git pull --rebase origin main && git push origin HEAD:main`. Peça nova: `npm run testar` e 1 linha em `molde/LICOES.md`.
