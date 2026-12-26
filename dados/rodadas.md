@@ -76,3 +76,7 @@ Ainda fraco (leve nos dois revisores): um lugar só, só plano médio, Erwin em 
 
 ## 25/12 madrugada/manhã (thread de conserto do motor)
 Motor consertado (marca@dx,dz; papel/urna/balcao/camera-foto/gatos; poses dobrado/gargalha/afaga/tira-foto). gato-prefeito v3 APROVADO nas 2 revisões do final após 5 rodadas de remendo; agendado TikTok 25/12 14:00 e YouTube 25/12 17:00 (Buffer). Único vídeo do dia (andre/coord: só este). Lição: revisor varia de exigência; corrigir graves reais e usar remendo por faixa de quadros; não rodar 2 `final` ao mesmo tempo (corrompe final.mp4).
+
+## Rodada 25/12 20:07 BRT (vídeos de 26/12): 0 vídeos aprovados
+- picole (Frank Epperson, picolé): v1 com portão automático ok, mas revisor reprovou (gancho 6; motor sem gestos de mexer/lamber/derramar dentro do copo). Nada agendado para 26/12. Peças novas: copo-suco, copo-gelo, picole. Detalhes em dados/em-andamento.md. Tempo ~2h30 (render 16 min; agentes fidelidade 14 min). Sem aviso de limite do plano.
+- Buffer: nenhum post agendado/ruim pendente (só o erro antigo do Schrodinger de 23/12).
