@@ -1,15 +1,15 @@
-# Tabela frase → ação → peça (Tama)
+# Tabela frase → ação → peça (Tama v3, estrada)
 | frase | ação | peça |
 |---|---|---|
-| 1 cat ran station | gata na mesa, 2 pessoas comemoram | gato-chefe, mesa, comemora |
-| 2 station about to close | homem triste com placa | placa, rosto triste |
-| 3 railway makes cat boss | gata na mesa, 2 pessoas apontam | mesa, gato-chefe, mostra |
-| 4 tiny hat, name tag | gata em plano próximo, pessoa admira | gato-chefe (quepe) |
-| 5 wait what | turista dá de ombros | ombros |
-| 6 sits by gate greets | gata no balcão, homem acena | balcao, acena |
-| 7 visitors come | 3 turistas, câmera foto | camera-foto, tira-foto |
-| 8 riders +17% | turistas comemoram | comemora |
-| 9 salary cat food | homem nega com a mão | nega |
-| 10 passes away | gata vira fantasma, pessoa triste | gato-fantasma, lagrima |
-| 11 funeral | várias pessoas tristes em fila | rosto triste |
+| 1 dying station hired cat | gata na mesa com ração, plataforma, trem, placa KISHI | gato-chefe, tigela-racao, plataforma, trem, placa-kishi, comemora |
+| 2 losing riders | homem sozinho na plataforma vazia, placa CLOSED | plataforma, placa-closed, trem, ombros |
+| 3 name cat stationmaster | gata na mesa, 2 pessoas apontam | mostra |
+| 4 tiny hat, gold tag | gata grande de quepe com crachá | gato-chefe escala 1.8 |
+| 5 sit by gate, look important | gata no balcão, homem acena | balcao, acena |
+| 6 passengers love her, photo | 3 pessoas olham a gata, dama tira foto | camera-foto, tira-foto |
+| 7 +17% ride trains | trem e 6 pessoas chegando comemorando | trem, comemora |
+| 8 cat food, no raise | gata com tigela, homem nega | tigela-racao, nega |
+| 9 promoted | gata com medalha, 2 levantam a mão | medalha-grande |
+| 10 passes away | fantasma da gata, mulher chora | gato-fantasma, lagrima |
+| 11 thousands at funeral | retrato com flores e 8 pessoas tristes | retrato-gata, plataforma |
 | 12 honestly | 2 riem, gata na mesa | gargalha |

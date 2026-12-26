@@ -13,6 +13,22 @@ const VENEZIANAS = ['#4f8a5a', '#3f6fa8', '#b04a3a', '#2f7d7a', '#7a5a9a'];
 const MADEIRA = '#a8743f', MADEIRA_ESC = '#6e4a2e', FERRO = '#4a4e5c', PEDRA = '#cfc2ae';
 
 /** variante determinística (0..1) a partir de um número (posição/ id) */
+// fonte de pixels 5x7 para placas (poucas letras): cada letra é uma grade de '#'
+const FONTE_PX: Record<string, string[]> = {
+  K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
+  I: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'],
+  S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
+  L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+};
+
 export type Var = () => number;
 
 function janela(m: Montador, x: number, y: number, z: number, ry: number, w: number, h: number, corV: string, acesa: boolean) {
@@ -743,11 +759,39 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       for (const x of [-0.045, 0.045]) m.bolha('liso', '#2f6f3a', 0.018, [x, 0.4, 0.2], [1, 1, 0.6], 0);
       m.bolha('liso', '#e8a0a0', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
       m.toro('liso', '#e08a3c', 0.14, 0.035, [0.08, 0.07, -0.08], [PI / 2, 0, 0], PI * 1.6, 10);
-      m.cil('tecido', '#c7362c', 0.1, 0.1, 0.07, [0, 0.5, 0.1], 14); m.cil('liso', '#e0b53a', 0.102, 0.102, 0.02, [0, 0.475, 0.1], 14); m.caixa('liso', '#c7362c', [0.16, 0.012, 0.07], [0, 0.47, 0.2]);
+      m.cil('tecido', '#c7362c', 0.1, 0.1, 0.07, [0, 0.5, 0.1], 14); m.cil('liso', '#e0b53a', 0.102, 0.102, 0.02, [0, 0.475, 0.1], 14); m.caixa('liso', '#e0b53a', [0.06, 0.035, 0.01], [0, 0.17, 0.2]); m.caixa('liso', '#c7362c', [0.16, 0.012, 0.07], [0, 0.47, 0.2]);
       return true;
     case 'tigela-racao': // tigela vermelha cheia de ração
       m.cil('liso', '#d8433a', 0.09, 0.06, 0.06, [0, 0.03, 0], 14); m.cil('liso', '#8a5a2e', 0.075, 0.075, 0.02, [0, 0.065, 0], 12);
       for (let i = 0; i < 7; i++) m.bolha('liso', '#a8703e', 0.018, [Math.cos(i * 1.9) * 0.05, 0.085, Math.sin(i * 1.9) * 0.05], [1, 0.7, 1], 0);
+      return true;
+    case 'placa-kishi': placaTexto(m, 'KISHI', '#1f5fa8'); return true;
+    case 'placa-super': placaTexto(m, 'SUPER', '#b8860b'); return true;
+    case 'placa-closed': placaTexto(m, 'CLOSED', '#a82a1f'); return true;
+    case 'plataforma': plataforma(m); return true;
+    case 'retrato-gata': // retrato emoldurado da gata com quepe e flores na frente
+      m.caixa('madeira', '#5a3a22', [1.0, 1.2, 0.06], [0, 1.1, 0]); m.caixa('liso', '#3b3550', [0.86, 1.06, 0.065], [0, 1.1, 0]);
+      m.bolha('liso', '#f4efe6', 0.26, [0, 1.05, 0.07], [1, 1, 0.25], 0); m.bolha('liso', '#e08a3c', 0.12, [0.1, 1.12, 0.09], [1, 1, 0.3], 0);
+      for (const x of [-0.18, 0.18]) m.cil('liso', x < 0 ? '#2a2420' : '#e08a3c', 0, 0.09, 0.18, [x, 1.3, 0.07], 4, [PI / 2, 0, 0]);
+      for (const x of [-0.1, 0.1]) { m.bolha('liso', '#8fd06a', 0.055, [x, 1.1, 0.1], [1, 1, 0.4], 0); m.bolha('liso', '#111111', 0.025, [x, 1.1, 0.12], [1, 1, 0.4], 0); } m.caixa('liso', '#222222', [0.1, 0.012, 0.02], [0, 0.93, 0.11]);
+      m.bolha('liso', '#e8a0a0', 0.025, [0, 0.99, 0.11], [1, 0.8, 0.4], 0);
+      m.caixa('tecido', '#c7362c', [0.32, 0.12, 0.05], [0, 1.37, 0.09]);
+      for (let i = 0; i < 6; i++) m.bolha('liso', ['#f3a9bb', '#f7f3e8', '#f4d24a', '#d8433a'][i % 4], 0.11, [-0.38 + i * 0.15, 0.5, 0.2], [1, 1, 1], 0);
+      m.caixa('madeira', '#7a5236', [0.06, 0.55, 0.06], [0, 0.28, -0.05]);
+      return true;
+    case 'quepe-tama': // quepe vermelho de chefe de estação com faixa dourada e aba
+      m.cil('tecido', '#c7362c', 0.17, 0.17, 0.11, [0, 0.075, 0], 16); m.cil('liso', '#e0b53a', 0.172, 0.172, 0.03, [0, 0.02, 0], 16);
+      m.caixa('liso', '#c7362c', [0.26, 0.015, 0.14], [0, 0.015, 0.2]); m.cil('liso', '#e0b53a', 0.03, 0.03, 0.01, [0, 0.085, 0.17], 8, [PI / 2, 0, 0]);
+      return true;
+    case 'gato-chefe-dormindo': // Tama enrolada dormindo: branca com manchas, quepe vermelho, crachá, olhos fechados
+      m.bolha('liso', '#f4efe6', 0.2, [0, 0.12, 0], [1.2, 0.65, 1], 1);
+      m.bolha('liso', '#e08a3c', 0.11, [0.1, 0.17, 0.02], [1, 0.6, 1], 0); m.bolha('liso', '#2a2420', 0.09, [-0.12, 0.12, -0.04], [1, 0.6, 1], 0);
+      m.bolha('liso', '#f4efe6', 0.12, [0, 0.1, 0.19], [1, 0.8, 0.9], 1);
+      for (const x of [-0.05, 0.05]) m.caixa('liso', '#222222', [0.045, 0.01, 0.01], [x, 0.12, 0.3]);
+      m.bolha('liso', '#e8a0a0', 0.014, [0, 0.09, 0.31], [1, 0.7, 0.6], 0);
+      m.cil('tecido', '#c7362c', 0.07, 0.07, 0.05, [0, 0.23, 0.18], 12); m.cil('liso', '#e0b53a', 0.072, 0.072, 0.012, [0, 0.205, 0.18], 12);
+      m.caixa('liso', '#e0b53a', [0.05, 0.03, 0.01], [0, 0.12, 0.2]);
+      m.toro('liso', '#e08a3c', 0.14, 0.035, [0, 0.04, -0.05], [PI / 2, 0, 0], PI * 1.5, 10);
       return true;
     case 'frasco':
       m.cil('vidro-luz', '#ff9a2e', 0.05, 0.05, 0.1, [0, 0.06, 0], 12); m.cil('liso', '#cfe6ee', 0.018, 0.05, 0.06, [0, 0.14, 0], 10); m.cil('liso', '#cfe6ee', 0.018, 0.018, 0.04, [0, 0.19, 0], 8);
@@ -848,6 +892,23 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
   return false;
 }
 
+
+function placaTexto(m: Montador, txt: string, corFundo: string) {
+  const px = 0.07, larg = 5 * px + 0.1, w = txt.length * larg + 0.3;
+  for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) m.caixa('madeira', '#6a4a2c', [0.1, 2.1, 0.1], [x, 1.05, 0]);
+  m.caixa('liso', corFundo, [w, 0.75, 0.06], [0, 2.1, 0]); m.caixa('liso', '#f4f1e6', [w - 0.1, 0.03, 0.065], [0, 2.46, 0]); m.caixa('liso', '#f4f1e6', [w - 0.1, 0.03, 0.065], [0, 1.74, 0]);
+  txt.split('').forEach((ch, i) => {
+    const g = FONTE_PX[ch]; if (!g) return;
+    const x0 = -w / 2 + 0.15 + i * larg + 0.05;
+    g.forEach((linha, r) => linha.split('').forEach((c, k) => { if (c === '#') m.caixa('liso', '#fffdf2', [px, px, 0.02], [x0 + k * px, 2.1 + 0.245 - r * px, 0.04]); }));
+  });
+}
+function plataforma(m: Montador) {
+  m.caixa('liso', '#8f8f94', [9, 0.35, 2.6], [0, 0.175, 0]); m.caixa('liso', '#f2c230', [9, 0.02, 0.18], [0, 0.36, 1.15]);
+  for (const x of [-3.8, 3.8]) m.caixa('madeira', '#6a4a2c', [0.14, 2.6, 0.14], [x, 1.65, -0.8]);
+  m.caixa('madeira', '#b8553a', [9, 0.12, 1.5], [0, 3.0, -0.8]);
+  m.caixa('madeira', '#8e5f34', [1.6, 0.08, 0.5], [-1.6, 0.6, -0.9]); for (const x of [-2.3, -0.9]) m.caixa('madeira', '#6a4a2c', [0.08, 0.3, 0.4], [x, 0.4, -0.9]);
+}
 function janelaAlta(m: Montador, x: number, z: number, ry: number, y = 4.6, w = 1.2, h = 3.2) {
   const c = Math.cos(ry), s = Math.sin(ry);
   m.caixa('janela', '#7f92d6', [w, h, 0.06], [x + s * 0.03, y, z + c * 0.03], [0, ry, 0]);

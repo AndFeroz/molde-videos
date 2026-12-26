@@ -1,5 +1,2 @@
-# Fontes (Wikipedia, Tama (cat)) 
-- Estação Kishi, Kishigawa Line, Wakayama, Japão. Quase fechada (2004). Nomeada chefe de estação em 5/jan/2007.
-- Salário: nenhum; ração por um ano e crachá dourado. Quepe sob medida.
-- Passageiros +17% no mês seguinte; estudo: ¥1,1 bilhão para a economia local. Promovida a "super chefe" 2008, cargos até Honorary President 2013.
-- Morreu 22/jun/2015, 16 anos; funeral xintoísta na estação com milhares.
+# Fontes
+- https://en.wikipedia.org/wiki/Tama_(cat) (consultado 26/12/2026): estação Kishi (Kishigawa Line, Wakayama, Japão); quase fechada em 2004; nomeada chefe de estação em 5/jan/2007; sem salário, 1 ano de ração e crachá dourado; quepe sob medida; +17% de passageiros no mês seguinte; ¥1,1 bilhão para a economia local; "super chefe" em 2008; morreu 22/jun/2015, 16 anos; funeral xintoísta na estação com milhares.
