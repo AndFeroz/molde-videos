@@ -107,6 +107,8 @@ export const OBJETOS = {
   'copo-suco': { descricao: 'copo com suco laranja e palito de madeira dentro', tamanho: [0.1, 0.17, 0.1], pega: [0.05, 0.06, 0], ponta: [0, 0.17, 0], portatil: true },
   'copo-vazio': { descricao: 'copo laranja vazio, sem palito (depois de tirar o picolé)', tamanho: [0.1, 0.12, 0.1], pega: [0.05, 0.06, 0], ponta: [0, 0.12, 0], portatil: true },
   'copo-gelo': { descricao: 'copo com suco congelado (azul gelo, geada branca) e palito em pé', tamanho: [0.1, 0.3, 0.1], pega: [0.05, 0.06, 0], ponta: [0, 0.3, 0], portatil: true },
+  'gato-chefe': { descricao: 'gata branca e laranja com quepe vermelho de chefe de estação (mesma escala do gato)', tamanho: [0.3, 0.62, 0.45], portatil: false },
+  'tigela-racao': { descricao: 'tigela vermelha cheia de ração de gato', tamanho: [0.2, 0.1, 0.2], portatil: false },
   buraco: { descricao: 'buraco no chão rente ao piso (2 m), fundo escuro, borda de terra', tamanho: [1.9, 0.05, 1.9], portatil: false },
   'jato-agua': { descricao: 'jato de água de mangueira em arco, 3 m para +Z', tamanho: [0.3, 1.5, 3.2], portatil: false },
   lixo: { descricao: 'pilha de lixo (sacos, caixa, papel, latas)', tamanho: [1.4, 0.6, 1.0], portatil: false },

@@ -735,6 +735,20 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('madeira', '#a8703e', 0.5, 0.5, 1.0, [0, 0.5, 0], 16, [0, 0, PI / 2]); m.toro('metal', FERRO, 0.52, 0.025, [-0.3, 0.5, 0], [0, PI / 2, 0], PI * 2, 20); m.toro('metal', FERRO, 0.52, 0.025, [0.3, 0.5, 0], [0, PI / 2, 0], PI * 2, 20);
       m.cil('liso', '#2a1c14', 0.44, 0.44, 0.02, [0.5, 0.5, 0], 16, [0, 0, PI / 2]);
       return true;
+    case 'gato-chefe': // gata chefe de estação: pelagem branca com manchas laranja/pretas, quepe vermelho com faixa dourada
+      m.bolha('liso', '#f4efe6', 0.17, [0, 0.19, 0], [1, 1.15, 1.2], 1);
+      m.bolha('liso', '#e08a3c', 0.1, [0.09, 0.26, 0.05], [1, 1, 1], 0); m.bolha('liso', '#2a2420', 0.08, [-0.1, 0.14, 0.06], [1, 1, 1], 0);
+      m.bolha('liso', '#f4efe6', 0.12, [0, 0.38, 0.1], [1, 0.95, 0.95], 1); m.bolha('liso', '#e08a3c', 0.06, [0.06, 0.42, 0.14], [1, 1, 0.8], 0);
+      for (const x of [-0.118, 0.118]) m.cil('liso', x < 0 ? '#2a2420' : '#e08a3c', 0, 0.04, 0.09, [x, 0.46, 0.1], 4);
+      for (const x of [-0.045, 0.045]) m.bolha('liso', '#2f6f3a', 0.018, [x, 0.4, 0.2], [1, 1, 0.6], 0);
+      m.bolha('liso', '#e8a0a0', 0.014, [0, 0.36, 0.215], [1, 0.7, 0.6], 0);
+      m.toro('liso', '#e08a3c', 0.14, 0.035, [0.08, 0.07, -0.08], [PI / 2, 0, 0], PI * 1.6, 10);
+      m.cil('tecido', '#c7362c', 0.1, 0.1, 0.07, [0, 0.5, 0.1], 14); m.cil('liso', '#e0b53a', 0.102, 0.102, 0.02, [0, 0.475, 0.1], 14); m.caixa('liso', '#c7362c', [0.16, 0.012, 0.07], [0, 0.47, 0.2]);
+      return true;
+    case 'tigela-racao': // tigela vermelha cheia de ração
+      m.cil('liso', '#d8433a', 0.09, 0.06, 0.06, [0, 0.03, 0], 14); m.cil('liso', '#8a5a2e', 0.075, 0.075, 0.02, [0, 0.065, 0], 12);
+      for (let i = 0; i < 7; i++) m.bolha('liso', '#a8703e', 0.018, [Math.cos(i * 1.9) * 0.05, 0.085, Math.sin(i * 1.9) * 0.05], [1, 0.7, 1], 0);
+      return true;
     case 'frasco':
       m.cil('vidro-luz', '#ff9a2e', 0.05, 0.05, 0.1, [0, 0.06, 0], 12); m.cil('liso', '#cfe6ee', 0.018, 0.05, 0.06, [0, 0.14, 0], 10); m.cil('liso', '#cfe6ee', 0.018, 0.018, 0.04, [0, 0.19, 0], 8);
       return true;

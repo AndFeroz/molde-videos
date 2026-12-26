@@ -87,3 +87,4 @@ Motor consertado (marca@dx,dz; papel/urna/balcao/camera-foto/gatos; poses dobrad
 
 ## Rodada 25/12 noite (para 26/12)
 0 vídeos aprovados, nada agendado. picolé (3x), Crash at Crush (4x), Centralia (2x) reprovados e largados. Causa: roteiro narra ações que o motor não desenha. Regra nova no NUVEM.md (tabela frase→ação→peça). Gestos novos: tira-chapeu, come.
+Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprovada). Nenhum vídeo agendado para 26/12.
