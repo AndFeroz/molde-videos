@@ -719,6 +719,22 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.caixa('liso', '#ff7a2e', [0.05, 0.1, 0.02], [0, 0.17, 0]); m.cil('liso', '#ff7a2e', 0.025, 0.025, 0.02, [0, 0.22, 0], 12, [PI / 2, 0, 0]);
       m.caixa('liso', '#ffd2a8', [0.02, 0.03, 0.021], [0.012, 0.19, 0.0]); m.caixa('madeira', '#d9b27a', [0.016, 0.1, 0.008], [0, 0.07, 0]);
       return true;
+    case 'buraco': // buraco no chão, rente ao piso: borda de terra e fundo escuro
+      m.cil('liso', '#3a2a1c', 0.95, 0.95, 0.04, [0, 0.02, 0], 20); m.cil('liso', '#0d0806', 0.72, 0.72, 0.05, [0, 0.03, 0], 20);
+      for (let i = 0; i < 9; i++) { const g = i / 9 * PI * 2; m.bolha('liso', '#6b4a2e', 0.13, [Math.sin(g) * 0.92, 0.06, Math.cos(g) * 0.92], [1.2, 0.5, 1], 0); }
+      return true;
+    case 'jato-agua': // jato de mangueira em arco, 3 m para a frente (+Z)
+      for (let i = 0; i < 12; i++) { const t = i / 11; m.bolha('liso', i % 2 ? '#8fd8ff' : '#d8f3ff', 0.09 + 0.04 * t, [0, 1.0 + 1.1 * Math.sin(t * PI) - 0.5 * t, t * 3.2], [1, 1, 1.5], 0); }
+      return true;
+    case 'lixo': // pilha de lixo: sacos, caixas e latas
+      m.bolha('liso', '#3d4a3a', 0.4, [0, 0.3, 0], [1.2, 0.8, 1], 1); m.bolha('liso', '#59606a', 0.3, [0.4, 0.22, 0.2], [1, 0.8, 1], 1);
+      m.caixa('madeira', '#b68a56', [0.4, 0.3, 0.35], [-0.3, 0.15, 0.3], [0, 0.4, 0]); m.caixa('liso', '#e8e0cc', [0.3, 0.02, 0.4], [0.1, 0.52, -0.1], [0.3, 0.2, 0.2]);
+      m.cil('metal', '#c9ccd2', 0.07, 0.07, 0.16, [-0.55, 0.08, -0.2], 8); m.cil('liso', '#c24a3a', 0.07, 0.07, 0.16, [0.6, 0.08, -0.3], 8);
+      return true;
+    case 'barril-tombado': // barril deitado e amassado
+      m.cil('madeira', '#a8703e', 0.5, 0.5, 1.0, [0, 0.5, 0], 16, [0, 0, PI / 2]); m.toro('metal', FERRO, 0.52, 0.025, [-0.3, 0.5, 0], [0, PI / 2, 0], PI * 2, 20); m.toro('metal', FERRO, 0.52, 0.025, [0.3, 0.5, 0], [0, PI / 2, 0], PI * 2, 20);
+      m.cil('liso', '#2a1c14', 0.44, 0.44, 0.02, [0.5, 0.5, 0], 16, [0, 0, PI / 2]);
+      return true;
     case 'frasco':
       m.cil('vidro-luz', '#ff9a2e', 0.05, 0.05, 0.1, [0, 0.06, 0], 12); m.cil('liso', '#cfe6ee', 0.018, 0.05, 0.06, [0, 0.14, 0], 10); m.cil('liso', '#cfe6ee', 0.018, 0.018, 0.04, [0, 0.19, 0], 8);
       return true;

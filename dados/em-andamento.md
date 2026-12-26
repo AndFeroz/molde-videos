@@ -53,3 +53,8 @@ v4 resolveu: impacto no gancho em 'crash,' (move dur 1.08), contato em 'Boom' (r
 
 ## 26/12 — Centralia (largada após 2 versões)
 v2 passou no portão automático mas o revisor reprovou (gancho 6/10): sem gente no gancho, fogo some em "put it out", lixo/poço não aparecem, mangueira sem água, menino e primo no buraco invisíveis, final sem personagem. Peças que faltam: buraco rente ao chão, jato de água, pilha de lixo, trem tombado. Gestos novos já na main: `tira-chapeu`, `come`.
+
+## 26/12 (retomada) — Centralia v3 reprovada pelo revisor (3 versões, largada)
+Portão automático APROVADO, revisor REPROVADO (gancho 6/10). Graves: menino não "cai" no buraco (fica em pé; falta peça: corpo afundando só cabeça+mãos); primo não toca no menino (falta puxar com mãe fora da frente); bombeiro de costas p/ o fogo e jato fraco (falta jato contínuo ligado à mangueira); mangueira solta no ar; gancho sem "town" em chamas (trigal); fogo grande já queima antes do lixo (contradição); lixo/cova não queima; pés no ar na marca 'frente' da mina.
+Peças criadas hoje na main: buraco, jato-agua, lixo, barril-tombado (formas.ts/objetos.ts), gestos tira-chapeu e come. AINDA FALTAM: personagem afundando em buraco (cai-no-buraco), jato preso ao bico da mangueira, lixo que queima, pessoa pulando/recuando.
+Dica: o roteiro da próxima história deve evitar queda/resgate; usar só ações que o motor já desenha.
