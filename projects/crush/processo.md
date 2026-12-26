@@ -1,0 +1,1 @@
+Ideia: Crash at Crush (1896), staged train collision. Molde: estrada, 2 trens broadside, plateia pequena. Picolé abandonado antes (3 reprovações). Comentário do canal: "o único emprego onde um desastre rende recontratação".

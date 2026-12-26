@@ -83,6 +83,8 @@ export interface BatidaEntrada<E extends string> {
   flash?: boolean;
   /** força da tremida 0..1 */
   tremida?: number;
+  /** tamanho dos efeitos pontuais desta batida (1 = normal; 3 = explosão grande) */
+  fxEscala?: number;
   som?: NomeSom | NomeSom[];
   /** só para leitura (relatórios): o que acontece aqui */
   evento?: string;

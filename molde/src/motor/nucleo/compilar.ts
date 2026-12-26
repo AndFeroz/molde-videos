@@ -310,7 +310,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
       else if (alvoFinal && objetosCena.some(o => o.id === alvoFinal && o.lugar === C.lugar && o.t0 <= t)) { const o = [...objetosCena].reverse().find(x => x.id === alvoFinal && x.lugar === C.lugar && x.t0 <= t)!; const q = posObjeto(o, t + 0.05); p = [q[0], q[1] + 0.3, q[2]]; }
       else if (alvoFinal && alvoFinal in L.marcas) p = noChao(L, L.marcas[alvoFinal], 0.3);
       else p = noChao(L, L.marcas[L.centro], 0.5);
-      eventos.push({ t, tipo: 'fx', valor: fx, pos: p, ancora: textoAncora(b.em) });
+      eventos.push({ t, tipo: 'fx', valor: fx, pos: p, ancora: textoAncora(b.em), ...(b.fxEscala ? { forca: b.fxEscala } : {}) });
     }
     if (b.flash) eventos.push({ t, tipo: 'flash', valor: 'impacto', forca: 0.55, ancora: textoAncora(b.em) });
     if (b.tremida) eventos.push({ t, tipo: 'tremida', valor: 'impacto', forca: b.tremida, ancora: textoAncora(b.em) });

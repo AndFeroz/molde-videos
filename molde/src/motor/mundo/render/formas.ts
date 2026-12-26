@@ -704,12 +704,16 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.caixa('liso', '#e0a82a', [1.6, 0.3, 1.0], [1.4, 0.15, 0.4]);
       return true;
     case 'copo-suco':
-      m.cil('liso', '#e9eef2', 0.05, 0.04, 0.12, [0, 0.06, 0], 14); m.cil('vidro-luz', '#ff7a2e', 0.044, 0.035, 0.09, [0, 0.05, 0], 14);
+      m.cil('liso', '#ff8a2e', 0.05, 0.04, 0.12, [0, 0.06, 0], 14); m.cil('liso', '#fff3e0', 0.052, 0.052, 0.012, [0, 0.122, 0], 14);
       m.cil('madeira', '#d9b27a', 0.006, 0.006, 0.17, [0.012, 0.12, 0], 6, [0, 0, 0.08]);
       return true;
+    case 'copo-vazio':
+      m.cil('liso', '#ff8a2e', 0.05, 0.04, 0.12, [0, 0.06, 0], 14); m.cil('liso', '#6a3a1a', 0.044, 0.044, 0.006, [0, 0.12, 0], 14);
+      return true;
     case 'copo-gelo':
-      m.cil('liso', '#e9eef2', 0.05, 0.04, 0.12, [0, 0.06, 0], 14); m.cil('liso', '#bfe4ff', 0.046, 0.037, 0.1, [0, 0.055, 0], 14); m.cil('liso', '#ffffff', 0.04, 0.04, 0.012, [0, 0.112, 0], 14);
-      m.cil('madeira', '#d9b27a', 0.007, 0.007, 0.2, [0, 0.14, 0], 6);
+      m.cil('liso', '#5cc4ff', 0.05, 0.04, 0.12, [0, 0.06, 0], 14); m.cil('liso', '#ffffff', 0.052, 0.052, 0.02, [0, 0.12, 0], 14);
+      m.caixa('liso', '#e8f8ff', [0.03, 0.05, 0.03], [0.03, 0.14, 0.01]); m.caixa('liso', '#e8f8ff', [0.025, 0.04, 0.025], [-0.03, 0.14, -0.01]);
+      m.cil('liso', '#fff1c4', 0.009, 0.009, 0.3, [0, 0.2, 0], 6);
       return true;
     case 'picole':
       m.caixa('liso', '#ff7a2e', [0.05, 0.1, 0.02], [0, 0.17, 0]); m.cil('liso', '#ff7a2e', 0.025, 0.025, 0.02, [0, 0.22, 0], 12, [PI / 2, 0, 0]);
