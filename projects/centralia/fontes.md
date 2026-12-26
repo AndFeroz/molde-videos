@@ -1,0 +1,3 @@
+# Fontes (conferidas 26/12/2026)
+- Wikipedia, Centralia mine fire: provável início 27/5/1962 (queima de lixo num antigo poço de mina a céu aberto, causa debatida); bombeiros jogaram água sem sucesso; fogo entrou nas camadas de carvão e minas abandonadas; em 1981 Todd Domboski, 12 anos, caiu num buraco (~4 pés de largura, ~150 pés de fundo) no quintal e foi puxado pelo primo Eric Wolfgang (14); em 1984 o Congresso aprovou mais de US$ 42 milhões para realocação; ~1 500 moradores em 1962, 1 em 2024; pode queimar mais de 250 anos. https://en.wikipedia.org/wiki/Centralia_mine_fire
+- Cenas dramatizadas.

@@ -1,0 +1,1 @@
+Ideia: Centralia (mina de carvão em chamas desde 1962), feita pela tabela frase-ação-peça (NUVEM.md): só incêndio de colina, tocha, mangueira, mina, queda, puxar, carta. Comentário do canal: "o fogo mais teimoso da América".

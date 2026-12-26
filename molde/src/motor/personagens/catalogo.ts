@@ -307,6 +307,8 @@ export const GESTOS = {
   'sacode-punho': { alvo: { dir: B(0.4, 1.2, 2.3, 1, 0.3), incF: 0.08, cabF: 0.06 }, segura: 0.8, repete: 3, vai: 0.15 },
   'bate-palma': { alvo: { dir: B(0.6, 0.15, 0.95, 0, -0.95), esq: B(0.6, 0.15, 0.95, 0, -0.95) }, segura: 0.6, repete: 3, vai: 0.12 },
   'maos-na-cabeca': { alvo: { dir: B(0.9, 1.1, 1.75, 1, -0.9), esq: B(0.9, 1.1, 1.75, 1, -0.9), cabF: 0.05 }, segura: 1.0 },
+  'tira-chapeu': { alvo: { dir: B(2.5, 0.35, 1.5, 1, -0.3), cabF: 0.12, incF: 0.05 }, segura: 1.0 },
+  come: { alvo: { dir: B(1.2, 0.2, 1.9, 1, -0.9), cabF: -0.05 }, segura: 0.4, repete: 3, vai: 0.35 },
   assopra: { alvo: { dir: B(1.25, -0.1, 1.0, 1, -0.5), esq: B(1.1, 0.0, 1.3, 1, -0.6), incF: 0.06, cabF: -0.06 }, segura: 1.6 },
   derrama: { alvo: { dir: B(2.6, 0.15, 0.9, 1, -0.6), cabF: 0.1 }, segura: 1.6 },
   'pede-calma': { alvo: { dir: B(1.0, 0.75, 0.6), esq: B(1.0, 0.75, 0.6), incF: -0.04 }, segura: 0.8, repete: 2, vai: 0.12 },

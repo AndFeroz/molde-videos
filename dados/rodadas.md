@@ -84,3 +84,6 @@ Motor consertado (marca@dx,dz; papel/urna/balcao/camera-foto/gatos; poses dobrad
 ## Resultado rodada 25/12 20:07 BRT (vídeos de 26/12): 0 aprovados, nada agendado
 - picole: 3 versões reprovadas (gestos que o motor não tem). crush: 3 versões reprovadas (v3 quase: restam 6 ajustes de tempo/explosão, ver em-andamento.md). Peças e `fxEscala` novos no motor, na principal. Tempo total ~4h (7 renders de ~16 min). Sem aviso de limite do plano.
 - 26/12 00:00 BRT: crush v4 também reprovado (4 graves novos: chapéu, maquinistas, trens intactos, ferro=madeira). Total do dia: picole 3x, crush 4x, 0 aprovados.
+
+## Rodada 25/12 noite (para 26/12)
+0 vídeos aprovados, nada agendado. picolé (3x), Crash at Crush (4x), Centralia (2x) reprovados e largados. Causa: roteiro narra ações que o motor não desenha. Regra nova no NUVEM.md (tabela frase→ação→peça). Gestos novos: tira-chapeu, come.

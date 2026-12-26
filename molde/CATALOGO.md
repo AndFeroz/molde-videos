@@ -177,6 +177,8 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `sacode-punho` |  |
 | `bate-palma` |  |
 | `maos-na-cabeca` |  |
+| `tira-chapeu` |  |
+| `come` |  |
 | `assopra` |  |
 | `derrama` |  |
 | `pede-calma` |  |
@@ -310,7 +312,8 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `medalha-grande` | 0.60×1.10×0.40 |  | medalha de ouro GRANDE (45 cm) com fita azul, em pedestal de pedra: destaque de objeto pequeno |
 | `sonda` | 2.40×5.00×2.40 |  | torre de sondagem (perfuratriz) amarela com broca descendo no chão, 5 m |
 | `copo-suco` | 0.10×0.17×0.10 | sim | copo com suco laranja e palito de madeira dentro |
-| `copo-gelo` | 0.10×0.24×0.10 | sim | copo com suco congelado (azul gelo, geada branca) e palito em pé |
+| `copo-vazio` | 0.10×0.12×0.10 | sim | copo laranja vazio, sem palito (depois de tirar o picolé) |
+| `copo-gelo` | 0.10×0.30×0.10 | sim | copo com suco congelado (azul gelo, geada branca) e palito em pé |
 | `picole` | 0.05×0.25×0.03 | sim | picolé laranja no palito de madeira |
 | `frasco` | 0.10×0.20×0.10 | sim | frasco de laboratório de vidro com líquido laranja (cor do líquido visível) |
 | `cortina-fechada` | 1.35×1.75×0.10 |  | cortina vermelha fechada tapando uma janela de interior-casa (ponha em janela com desloca [0, -0.66] e alto 0.95) |

@@ -81,3 +81,4 @@
 - (25/12, picole) Faltam no motor: gesto de mexer com colher/palito, de lamber/comer, e varanda perto do centro da `vila`. `cobertura` acusa GRAVE falso em "runs warm water" (runs = despejar): não pôr gente correndo.
 - (25/12) picole: motor sem gestos mexer/lamber e sem 'derrama dentro do copo'; revisor reprova 'ação contada sem ser mostrada'. Peças novas copo-suco/copo-gelo/picole. Gancho tem que ter ação/noite no 1º quadro.
 - (26/12) `move` de objeto é POSIÇÃO ABSOLUTA (marca + desloca), não relativa: dois trens com desloca ±7 e destino ±2.5 se atravessam se o destino passar de ±4.2. Contato deve cair na palavra do impacto (dur = tempo até a palavra). Batida `fxEscala` aumenta explosão. Revisor exige gente >=15% da altura mesmo em plano aberto: plateia em primeiro plano, não longe.
+- 26/12: gestos `tira-chapeu` e `come` adicionados; ainda faltam buraco, jato de água, lixo, objeto tombado.
