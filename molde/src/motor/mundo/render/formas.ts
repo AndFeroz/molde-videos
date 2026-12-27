@@ -747,6 +747,23 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.caixa('madeira', '#b68a56', [0.4, 0.3, 0.35], [-0.3, 0.15, 0.3], [0, 0.4, 0]); m.caixa('liso', '#e8e0cc', [0.3, 0.02, 0.4], [0.1, 0.52, -0.1], [0.3, 0.2, 0.2]);
       m.cil('metal', '#c9ccd2', 0.07, 0.07, 0.16, [-0.55, 0.08, -0.2], 8); m.cil('liso', '#c24a3a', 0.07, 0.07, 0.16, [0.6, 0.08, -0.3], 8);
       return true;
+    case 'roda-ferro':
+      m.toro('metal', '#6a6e76', 0.48, 0.08, [0, 0.55, 0], [0, 0, 0], PI * 2, 24);
+      for (const a of [0, PI / 4, PI / 2, -PI / 4]) m.caixa('metal', '#6a6e76', [0.92, 0.08, 0.08], [0, 0.55, 0], [0, 0, a]);
+      m.cil('metal', '#d8b04a', 0.13, 0.13, 0.2, [0, 0.55, 0], 12, [PI / 2, 0, 0]);
+      return true;
+    case 'loco-destrocada': { // destroços de locomotiva: partes tortas e soltas
+      m.cil('liso', '#2d2d33', 0.95, 0.95, 3.4, [0.1, 1.15, 1.2], 16, [PI / 2 - 0.35, 0, 0.15]);
+      m.cil('metal', '#d8b04a', 0.99, 0.99, 0.14, [0.1, 1.55, 2.3], 16, [PI / 2 - 0.35, 0, 0.15]);
+      m.cil('liso', '#2d2d33', 0.4, 0.5, 1.4, [1.2, 0.5, 2.9], 12, [0.3, 0, -1.35]);
+      m.caixa('liso', '#c7362c', [2.1, 1.9, 1.7], [-0.3, 1.2, -1.6], [0.2, 0.25, 0.55]);
+      m.caixa('liso', '#2d2d33', [2.4, 0.14, 2.0], [-1.3, 2.2, -1.7], [0.1, 0.2, 0.75]);
+      m.caixa('liso', '#7a4a2a', [2.1, 1.1, 1.7], [0.2, 0.7, -3.3], [0, -0.3, -0.35]);
+      for (const [x, z, r] of [[-1.2, 0.8, 0.5], [1.4, -0.4, 0.55], [-0.9, 2.8, -0.4]] as const) m.cil('metal', FERRO, 0.55, 0.55, 0.14, [x, 0.55, z], 14, [0, r, PI / 2]);
+      for (const [x, z, r] of [[-0.6, 0.4, 0.9], [0.7, -0.9, -0.7], [0.4, 0.6, 0.4]] as const) m.caixa('metal', FERRO, [0.14, 2.4, 0.14], [x, 1.2, z], [r * 0.4, 0, r]);
+      m.bolha('rocha', '#3a3a3e', 0.9, [0, 0.4, 0], [1.6, 0.55, 1.4], 1);
+      return true;
+    }
     case 'barril-tombado': // barril deitado e amassado
       m.cil('madeira', '#a8703e', 0.5, 0.5, 1.0, [0, 0.5, 0], 16, [0, 0, PI / 2]); m.toro('metal', FERRO, 0.52, 0.025, [-0.3, 0.5, 0], [0, PI / 2, 0], PI * 2, 20); m.toro('metal', FERRO, 0.52, 0.025, [0.3, 0.5, 0], [0, PI / 2, 0], PI * 2, 20);
       m.cil('liso', '#2a1c14', 0.44, 0.44, 0.02, [0.5, 0.5, 0], 16, [0, 0, PI / 2]);

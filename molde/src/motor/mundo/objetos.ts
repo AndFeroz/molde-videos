@@ -119,6 +119,8 @@ export const OBJETOS = {
   buraco: { descricao: 'buraco no chão rente ao piso (2 m), fundo escuro, borda de terra', tamanho: [1.9, 0.05, 1.9], portatil: false },
   'jato-agua': { descricao: 'jato de água de mangueira em arco, 3 m para +Z', tamanho: [0.3, 1.5, 3.2], portatil: false },
   lixo: { descricao: 'pilha de lixo (sacos, caixa, papel, latas)', tamanho: [1.4, 0.6, 1.0], portatil: false },
+  'loco-destrocada': { descricao: 'locomotiva a vapor destruída: caldeira rachada e tombada, cabine caída, rodas soltas e ferro retorcido', tamanho: [3.4, 2.8, 7], portatil: false },
+  'roda-ferro': { descricao: 'roda de trem de ferro solta (1,1 m), com raios; boa para destroços voando', tamanho: [1.1, 1.1, 0.16], portatil: false },
   'barril-tombado': { descricao: 'barril deitado de lado', tamanho: [1.0, 1.0, 1.0], portatil: false },
   picole: { descricao: 'picolé laranja no palito de madeira', tamanho: [0.05, 0.25, 0.03], pega: [0, 0.07, 0], ponta: [0, 0.25, 0], portatil: true },
   frasco: { descricao: 'frasco de laboratório de vidro com líquido laranja (cor do líquido visível)', tamanho: [0.1, 0.2, 0.1], pega: [0, 0.08, 0], ponta: [0, 0.2, 0], portatil: true },
