@@ -117,6 +117,7 @@ export const OBJETOS = {
   'quepe-tama': { descricao: 'quepe vermelho de chefe de estação com faixa dourada (0,35 m)', tamanho: [0.35, 0.15, 0.4], portatil: true },
   'gato-chefe-dormindo': { descricao: 'a gata Tama dormindo enrolada, branca com manchas e quepe vermelho', tamanho: [0.4, 0.25, 0.4], portatil: false },
   buraco: { descricao: 'buraco no chão rente ao piso (2 m), fundo escuro, borda de terra', tamanho: [1.9, 0.05, 1.9], portatil: false },
+  chamas: { descricao: 'labaredas paradas no chão (buraco, lixo, porta de casa), 1,3 m', tamanho: [1.2, 1.3, 1.2], portatil: false, luz: { cor: '#ff9a45', intensidade: 2, alcance: 7 } },
   'jato-agua': { descricao: 'jato de água de mangueira em arco, 3 m para +Z', tamanho: [0.3, 1.5, 3.2], portatil: false },
   lixo: { descricao: 'pilha de lixo (sacos, caixa, papel, latas)', tamanho: [1.4, 0.6, 1.0], portatil: false },
   'loco-destrocada': { descricao: 'locomotiva a vapor destruída: caldeira rachada e tombada, cabine caída, rodas soltas e ferro retorcido', tamanho: [3.4, 2.8, 7], portatil: false },

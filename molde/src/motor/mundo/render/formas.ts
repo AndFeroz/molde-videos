@@ -739,8 +739,14 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('liso', '#3a2a1c', 0.95, 0.95, 0.04, [0, 0.02, 0], 20); m.cil('liso', '#0d0806', 0.72, 0.72, 0.05, [0, 0.03, 0], 20);
       for (let i = 0; i < 9; i++) { const g = i / 9 * PI * 2; m.bolha('liso', '#6b4a2e', 0.13, [Math.sin(g) * 0.92, 0.06, Math.cos(g) * 0.92], [1.2, 0.5, 1], 0); }
       return true;
-    case 'jato-agua': // jato de mangueira em arco, 3 m para a frente (+Z)
-      for (let i = 0; i < 12; i++) { const t = i / 11; m.bolha('liso', i % 2 ? '#8fd8ff' : '#d8f3ff', 0.09 + 0.04 * t, [0, 1.0 + 1.1 * Math.sin(t * PI) - 0.5 * t, t * 3.2], [1, 1, 1.5], 0); }
+    case 'jato-agua': // mangueira verde saindo do chão até o bico (nas mãos, y 1.0) e jato contínuo em arco para +Z
+      for (let i = 0; i < 16; i++) { const t = i / 15; m.bolha('liso', '#3f8a4a', 0.055, [0, 0.05 + 0.95 * Math.pow(t, 2.2), -1.6 + 1.9 * t], [1, 1, 2], 0); }
+      m.cil('metal', '#d0a043', 0.04, 0.07, 0.24, [0, 1.0, 0.4], 8, [PI / 2, 0, 0]);
+      for (let i = 0; i < 90; i++) { const t = i / 89, e = 0.02 + 0.22 * t * t; m.bolha('liso', i % 3 ? '#cfefff' : '#ffffff', 0.045 + 0.03 * ((i * 7) % 5) / 4, [e * 0.6 * Math.sin(i * 2.4), 1.0 + 0.3 * Math.sin(t * PI) - 0.85 * t + e * 0.6 * Math.cos(i * 3.1), 0.45 + t * 1.5], [0.8, 0.8, 2], 0); }
+      return true;
+    case 'chamas': // moita de labaredas paradas (fogo de buraco/lixo), ~1,3 m
+      for (let i = 0; i < 11; i++) { const g = i * 2.4, r = 0.08 + 0.5 * (i / 11), h = 1.3 - 0.8 * (i / 11) + 0.25 * (i % 3) / 2; const x = Math.sin(g) * r, z = Math.cos(g) * r, inc: [number, number, number] = [Math.cos(g) * 0.2, 0, -Math.sin(g) * 0.2];
+        m.cil('liso', '#e0481c', 0.005, 0.2, h, [x, h / 2, z], 7, inc); m.cil('liso', '#ffa21f', 0.005, 0.14, h * 0.72, [x * 1.15, h * 0.36, z * 1.15 + 0.06], 7, inc); m.cil('liso', '#ffe45a', 0.005, 0.08, h * 0.42, [x * 1.25, h * 0.21, z * 1.25 + 0.1], 7, inc); }
       return true;
     case 'lixo': // pilha de lixo: sacos, caixas e latas
       m.bolha('liso', '#3d4a3a', 0.4, [0, 0.3, 0], [1.2, 0.8, 1], 1); m.bolha('liso', '#59606a', 0.3, [0.4, 0.22, 0.2], [1, 0.8, 1], 1);
