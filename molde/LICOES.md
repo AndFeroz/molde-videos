@@ -83,3 +83,4 @@
 - (26/12) `move` de objeto é POSIÇÃO ABSOLUTA (marca + desloca), não relativa: dois trens com desloca ±7 e destino ±2.5 se atravessam se o destino passar de ±4.2. Contato deve cair na palavra do impacto (dur = tempo até a palavra). Batida `fxEscala` aumenta explosão. Revisor exige gente >=15% da altura mesmo em plano aberto: plateia em primeiro plano, não longe.
 - 26/12: gestos `tira-chapeu` e `come` adicionados; ainda faltam buraco, jato de água, lixo, objeto tombado.
 - (26/12) Render em segundo plano morre quando o turno acaba: espere em primeiro plano (repetir esperas de até 10 min). Peças novas: loco-destrocada, roda-ferro.
+- Peça nova: 'chamas' (labaredas paradas, funciona sem combustível) e 'jato-agua' já inclui a mangueira (pose bomb 'puxando').
