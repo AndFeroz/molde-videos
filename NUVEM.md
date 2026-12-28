@@ -17,12 +17,26 @@ Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. Vídeo em inglês; notas 
 - Poucas atualizações de status.
 - Revisor: confere só o que mudou + 1 passada final completa. Subagentes `fidelidade`/`cenario` só na 1ª versão.
 
+## Quem faz o quê (andre, 28/12: Opus planeja, Sonnet executa, Haiku no braçal)
+| Papel | Modelo | Faz |
+|---|---|---|
+| `planejador` | Opus | história, roteiro, `tabela.md`; replaneja quando a mesma falha grave volta |
+| conversa principal | Sonnet | `historia.ts`, render, consertos, publicação, git |
+| `fidelidade`, `cenario` | Sonnet | ajustes na `historia.ts`, só na 1ª versão |
+| `operario` | Haiku | preparar, validar, checar, cobertura, stills, buscas; devolve só o resumo |
+| `revisor` | Opus | pré-revisão e revisão final (a régua não baixa) |
+
+- Não planeje na conversa principal: chame o `planejador` e siga a tabela dele.
+- Junte os comandos num só pedido ao `operario`; comando único e curto, rode direto.
+- Se um desses agentes não aparecer na sessão, use um agente genérico com o mesmo modelo e mande ler `.claude/agents/<nome>.md`.
+- Na linha de `dados/rodadas.md`, anote `opus+sonnet+haiku`, o nº de versões até aprovar e se o limite do plano acabou.
+
 ## Fazer (um vídeo por vez, até preencher os horários que faltam)
-1. `bash nuvem/preparar.sh`. Se falhar, anote em `dados/rodadas.md` e pare.
-2. História: `dados/fila-de-historias.md` + `molde/PARTIR-DO-MOTOR.md` (só o que o motor desenha). Fatos e URLs em `projects/<nome>/fontes.md`; `processo.md` (<= 10 linhas, verdadeiro); `tabela.md` (frase | ação visível | peça/gesto existente): frase sem peça é reescrita ou ganha peça nova.
-3. Em `molde/`: `npm run novo <nome>` → `roteiro.txt` → `voz` → `historia.ts` → `validar` → `checar` → `cobertura` (0 GRAVE) → `stills`.
+1. `operario`: `bash nuvem/preparar.sh`. Se falhar, anote em `dados/rodadas.md` e pare.
+2. `planejador` (Opus), em história nova: `dados/fila-de-historias.md` + `molde/PARTIR-DO-MOTOR.md` (só o que o motor desenha). Fatos e URLs em `projects/<nome>/fontes.md`; `processo.md` (<= 10 linhas, verdadeiro); `tabela.md` (frase | ação visível | peça/gesto existente): frase sem peça é reescrita ou ganha peça nova.
+3. Em `molde/`: `npm run novo <nome>` → `roteiro.txt` → `voz` → `historia.ts` (seguindo `tabela.md`) → `operario`: `validar` + `checar` + `cobertura` (0 GRAVE) + `stills`.
 4. **Pré-revisão** (subagente `revisor`: roteiro + stills): renderize só com gancho >= 8.
-5. `npm run final <nome>` → `python3 molde/tools/revisar.py projects/<nome>` → `bash nuvem/folhas-revisor.sh <nome>` → `revisor` (gancho >= 8, sem falha grave). Vereditos em `projects/<nome>/REVISAO.md`.
+5. `npm run final <nome>` → `python3 molde/tools/revisar.py projects/<nome>` → `bash nuvem/folhas-revisor.sh <nome>` → `revisor` (gancho >= 8, sem falha grave). Vereditos em `projects/<nome>/REVISAO.md`. Mesma falha grave 2 vezes: `planejador` em modo REPLANEJAR antes de outro render.
 
 ## Publicar
 1. `bash nuvem/publicavel.sh <nome>` (já põe o "FOLLOW FOR MORE" com voz) → `publicar/<data>-<nome>.mp4`.
