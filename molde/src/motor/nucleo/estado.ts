@@ -39,6 +39,14 @@ export function quatDeY(d: Vec3): [number, number, number, number] {
   if (w < 1e-6) return [1, 0, 0, 0];
   const n = Math.hypot(c[0], c[1], c[2], w); return [c[0] / n, c[1] / n, c[2] / n, w / n];
 }
+/** rotação que leva +X a x e +Y a y (perpendiculares): fixa também o rolamento (cabeça da picareta) */
+function quatDeXY(x: Vec3, y: Vec3): [number, number, number, number] {
+  const q1 = quatDeY(y), a = rotQuat(q1, [1, 0, 0]);
+  const ang = Math.atan2(v3.dot(v3.cross(a, x), y), v3.dot(a, x));
+  const s = Math.sin(ang / 2), c = Math.cos(ang / 2);
+  const [bx, by, bz, bw] = q1, ax = y[0] * s, ay = y[1] * s, az = y[2] * s;
+  return [c * bx + ax * bw + ay * bz - az * by, c * by - ax * bz + ay * bw + az * bx, c * bz + ax * by - ay * bx + az * bw, c * bw - ax * bx - ay * by - az * bz];
+}
 export function rotQuat(q: [number, number, number, number], v: Vec3): Vec3 {
   const [x, y, z, w] = q; const u: Vec3 = [x, y, z];
   const uv = v3.cross(u, v), uuv = v3.cross(u, uv);
@@ -52,7 +60,7 @@ export function objetoNaMao(ep: EstadoPersonagem): EstadoObjeto | null {
   const o = getObjeto(ep.segura.objeto); const mao = ep.maos[ep.segura.mao];
   // pendurado pela alça (lampião, gaiola): a mão leva, mas o peso puxa para baixo; nunca deita de lado
   const eixo: Vec3 = PENDURADOS.has(ep.segura.objeto) ? [mao.eixo[0] * 0.18, 1, mao.eixo[2] * 0.18] : mao.eixo;
-  const q = quatDeY(v3.norm(eixo));
+  const q = mao.lado ? quatDeXY(mao.lado, v3.norm(eixo)) : quatDeY(v3.norm(eixo));
   const pega = o.pega ?? [0, o.tamanho[1] * 0.3, 0];
   const pos = v3.sub(mao.pos, rotQuat(q, pega));
   return {

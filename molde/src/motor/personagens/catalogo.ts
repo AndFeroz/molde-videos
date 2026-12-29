@@ -268,6 +268,7 @@ export const POSES = {
   'sopra-tubo': { dir: B(1.25, -0.1, 1.0, 1, -0.5), esq: B(1.1, 0.0, 1.3, 1, -0.6), incF: 0.04, cabF: -0.06 },
   'braco-levantado': { dir: B(2.9, 0.2, 0.1, 1), esq: BRACO_SOLTO },
   // dobrado de rir/dor: tronco bem inclinado, mãos nos joelhos
+  empurrando: { incF: 0.35, agacha: 0.1, cabF: 0.05, dir: B(1.5, 0.15, 0.15), esq: B(1.5, 0.15, 0.15) },
   dobrado: { incF: 1.0, agacha: 0.2, cabF: 0.3, dir: B(0.7, 0.2, 0.2), esq: B(0.7, 0.2, 0.2) },
   agachado: { agacha: 0.45, incF: 0.35, dir: B(0.6, 0.2, 0.5), esq: B(0.6, 0.2, 0.5) },
   // luto/respeito: cabeça baixa, mãos cruzadas na frente

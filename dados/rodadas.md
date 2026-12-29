@@ -16,3 +16,6 @@ Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprova
 ## 27/12 (tarde/noite)
 - Crush v5 aprovada (gancho 8) e agendada 28/12 14:00, TikTok + YouTube (Buffer). 27/12 14:00 ficou vazio: render morreu no fim do turno (render agora: esperar em primeiro plano).
 - Centralia aprovada (gancho 8) e TikTok agendado 28/12 17:00. YouTube 17:00 agendado pelo Windsor (zcISU64Mwco).
+
+## 28/12 noite (vídeos de 29/12)
+- Burro Schmidt aprovada (gancho 8, 4 revisões, opus+sonnet) e agendada 29/12 14:00: TikTok Buffer, YouTube Windsor (Buffer YouTube recusou: limite 0).

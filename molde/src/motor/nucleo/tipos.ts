@@ -103,7 +103,7 @@ export interface PlanoPersonagem {
   falas: { t0: number; t1: number }[];
   presente: { t0: number; t1: number }[];          // cenas em que aparece
 }
-export interface PontoMao { pos: Vec3; /** direção (unitária) do eixo "de pé" do objeto segurado */ eixo: Vec3 }
+export interface PontoMao { pos: Vec3; lado?: Vec3; /** direção (unitária) do eixo "de pé" do objeto segurado */ eixo: Vec3 }
 export interface EstadoPersonagem {
   id: string;
   visivel: boolean;

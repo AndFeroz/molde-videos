@@ -84,3 +84,6 @@
 - 26/12: gestos `tira-chapeu` e `come` adicionados; ainda faltam buraco, jato de água, lixo, objeto tombado.
 - (26/12) Render em segundo plano morre quando o turno acaba: espere em primeiro plano (repetir esperas de até 10 min). Peças novas: loco-destrocada, roda-ferro.
 - Peça nova: 'chamas' (labaredas paradas, funciona sem combustível) e 'jato-agua' já inclui a mangueira (pose bomb 'puxando').
+- (28/12, burro-schmidt) Peça nova `dinamite`. `cava:<objeto>` passa no validar mas não vira a pessoa para o objeto: use marca (`cava:pedras`). `npm run testar` falha em `quepe-tama: portátil sem pega` (anterior a esta história).
+| burro-schmidt c13: porta-ferro-aberta virava painel de tábuas em lugar pintado | peça só existia no renderer de blocos; o pintado usa caixa genérica | case em render/formas.ts; conferir no still peça vinda de outro canal/série |
+- (29/12, burro-schmidt) 'cava' agora vira para o alvo, 2 mãos no cabo e ponta no golpe: pessoa a 1,7-2,2 m do centro da pedra (escala 1.1-1.6). Saco com pose 'dobrado' vai nas costas. Peças novas: `montanha`, pose `empurrando` (vale andando).

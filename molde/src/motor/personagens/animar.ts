@@ -166,7 +166,7 @@ function rumoAlvo(ctx: Ctx, t: number, semCamera: boolean): number {
   const rf = rumoFrente(pp, t);
   const ac = acaoEm(pp, t);
   if (ac && ac.nome === 'encosta-tocha') return direcaoAcao(ctx, ac.alvoPos, t, rf);
-  if (ac && ac.alvoPos && ['entrega', 'bate', 'empurra', 'puxa', 'joga', 'chuta'].includes(ac.nome)) return Math.atan2(ac.alvoPos[0] - pos[0], ac.alvoPos[2] - pos[2]);
+  if (ac && ac.alvoPos && ['cava', 'entrega', 'bate', 'empurra', 'puxa', 'joga', 'chuta'].includes(ac.nome)) return Math.atan2(ac.alvoPos[0] - pos[0], ac.alvoPos[2] - pos[2]);
   const ol = ultimo(pp.olhares, t);
   const cam = semCamera || ctx.semCam;
   let alvo: Vec3;
@@ -446,6 +446,29 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
     }
     bracos[m] = { S, E, H, eixo, mundo };
   }
+  // cava: as duas mãos no cabo; golpe de cima (atrás do ombro) para baixo à frente, na direção do alvo
+  let cavaX: Vec3 | null = null;
+  const pesoCava = acNow?.nome === 'cava' && segura?.objeto === 'picareta' ? P.pesoAcaoBraco[segura.mao] : 0;
+  if (pesoCava > 0 && segura) {
+    const b = bracos[segura.mao], k = ladoMao(segura.mao), L = M.braco1 + M.braco2;
+    const u = clamp((P.agacha ?? 0) / 0.22, 0, 1), th = lerp(-0.35, 1.7, u);
+    const alvo = v3.add(b.S, v3.lerp([0.45 * L, k * 0.5 * L, 0.02 * L], [0.72 * L, -k * 0.35 * L, -0.55 * L], u));
+    const [Ei, Hi] = ik3(b.S, alvo, M.braco1, M.braco2, [-0.3, k * 0.9, -0.5]);
+    b.E = v3.lerp(b.E, Ei, pesoCava); b.H = v3.lerp(b.H, Hi, pesoCava);
+    b.eixo = v3.norm(v3.lerp(b.eixo, [Math.sin(th), k * 0.45 * (1 - u), Math.cos(th)], pesoCava));
+    // cabeça da picareta no plano do golpe (a ponta vai para a pedra)
+    cavaX = [Math.cos(th), 0, -Math.sin(th)];
+    const om: 'dir' | 'esq' = segura.mao === 'dir' ? 'esq' : 'dir', o = bracos[om];
+    const [E2, H2] = ik3(o.S, v3.sub(b.H, v3.mul(b.eixo, 0.13)), M.braco1, M.braco2, [-0.3, -k * 0.9, -0.5]);
+    o.E = v3.lerp(o.E, E2, pesoCava); o.H = v3.lerp(o.H, H2, pesoCava);
+  }
+  // saco carregado curvado vai nas COSTAS: mão no ombro, o saco pendurado para trás
+  const nasCostas = segura?.objeto === 'saco' && P.incF > 0.6;
+  if (nasCostas && segura) {
+    const b = bracos[segura.mao], k = ladoMao(segura.mao);
+    [b.E, b.H] = ik3(b.S, v3.add(b.S, [-0.34, k * 0.08, 0.2]), M.braco1, M.braco2, [0.6, k * 0.9, 0.1]);
+    b.eixo = v3.norm([0.75, 0, 0.66]);
+  }
   // ações com alvo no mundo
   let toqueChao: Vec3 | null = null;
   if (acNow && P.maoMundo > 0) {
@@ -491,7 +514,7 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
   // objeto na mão longe do rosto: se a haste (pega → ponta) passa a menos de 1,25 HH do centro da cabeça
   // (sentado a tocha em pé chega na cara; em pé a chama fica colada na bochecha), inclina para a frente e para fora
   // (no instante exato do toque da tocha no chão a pose é exata e não mexe)
-  if (segura && !(bracos[segura.mao].mundo && P.maoMundo >= 0.999)) {
+  if (segura && !nasCostas && pesoCava < 0.5 && !(bracos[segura.mao].mundo && P.maoMundo >= 0.999)) {
     const b = bracos[segura.mao]; const k = ladoMao(segura.mao);
     let comp = 0.5; try { const o = getObjeto(segura.objeto); comp = (o.ponta?.[1] ?? o.tamanho[1]) - (o.pega?.[1] ?? o.tamanho[1] * 0.3); } catch { /* objeto desconhecido */ }
     const folga = 1.25 * HH; const fora = v3.norm([0.6, k * 0.65, 0.45]);
@@ -500,8 +523,9 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
       const e0 = b.eixo; let e = e0;
       for (let i = 1; i <= 12; i++) { e = v3.norm(v3.lerp(e0, fora, i / 12)); if (livre(e)) break; }
       b.eixo = e;
-      // ainda perto (mão alta, pegando/erguendo): leva a mão para fora e para baixo aos poucos
+      // ainda perto (mão alta, pegando/erguendo): leva a mão para fora e para baixo aos poucos; o cotovelo vai junto
       for (let i = 0; i < 4 && !livre(b.eixo); i++) b.H = v3.add(b.H, [0.08 * HH, k * 0.22 * HH, -0.12 * HH]);
+      b.E = ik3(b.S, b.H, M.braco1, M.braco2, [-0.3, k * 0.9, -0.5])[0];
     }
   }
 
@@ -604,7 +628,8 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
     bracos: (['dir', 'esq'] as const).map(m => ({ ombro: bracos[m].S, cotovelo: bracos[m].E, mao: bracos[m].H })), pes: pes.map(mundoParaCorpo),
   };
 
-  const maoPonto = (m: 'dir' | 'esq') => ({ pos: corpoParaMundo(bracos[m].H), eixo: v3.norm(v3.add(v3.add(v3.mul(dir, bracos[m].eixo[0]), v3.mul(Rt, bracos[m].eixo[1])), [0, bracos[m].eixo[2], 0])) });
+  const paraMundo = (e: Vec3): Vec3 => v3.norm(v3.add(v3.add(v3.mul(dir, e[0]), v3.mul(Rt, e[1])), [0, e[2], 0]));
+  const maoPonto = (m: 'dir' | 'esq') => ({ lado: cavaX && segura?.mao === m ? paraMundo(cavaX) : undefined, pos: corpoParaMundo(bracos[m].H), eixo: v3.norm(v3.add(v3.add(v3.mul(dir, bracos[m].eixo[0]), v3.mul(Rt, bracos[m].eixo[1])), [0, bracos[m].eixo[2], 0])) });
   return {
     id: pp.id, visivel: true, lugar: s.lugar, pos, rumo, altura: M.altura,
     cabeca: cabecaW, olhos: olhosW, pes, apoio,

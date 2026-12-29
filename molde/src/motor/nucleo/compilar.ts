@@ -278,7 +278,7 @@ export function compilar(h: HistoriaQualquer, tempos: Tempos, opcoes: { semFogo?
         if (!alvo) R.erros.push(`${onde}: "${a}" precisa de alvo com material ("${a}:<marca>", ex.: pedras, monte, trigo, carroca): sem alvo parece que bate no nada`);
         const L = getLugar(C.lugar); const q = posicaoNaTrilha(pp, t); const eu = noChao(L, q);
         const dir = alvoPos ? v3.norm(v3.sub([alvoPos[0], eu[1], alvoPos[2]], eu)) : [0, 0, 1] as Vec3;
-        const ponto = noChao(L, [eu[0] + dir[0] * 0.8, eu[2] + dir[2] * 0.8], 0.1);
+        const ponto = noChao(L, [eu[0] + dir[0] * (a === 'cava' ? 1.2 : 0.8), eu[2] + dir[2] * (a === 'cava' ? 1.2 : 0.8)], 0.1);
         for (const dt of GOLPES[a].tempos) eventos.push({ t: t + dt, tipo: 'fx', valor: GOLPES[a].fx, pos: ponto, ancora: textoAncora(b.em) });
       }
     }

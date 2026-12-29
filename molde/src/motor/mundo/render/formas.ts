@@ -273,6 +273,11 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('madeira', '#9a6a3c', 0.012, 0.014, 0.3, [0, 0.15, 0], 6);
       m.caixa('metal', '#5c6170', [0.13, 0.04, 0.04], [0, 0.3, 0]);
       return true;
+    case 'dinamite':
+      for (const [x, z] of [[-0.045, 0.026], [0.045, 0.026], [0, -0.052]]) m.cil('liso', '#d8342c', 0.045, 0.045, 0.28, [x, 0.14, z], 10);
+      m.cil('liso', '#1c1a1e', 0.1, 0.1, 0.05, [0, 0.14, 0], 14);
+      m.cil('liso', '#f4eee2', 0.008, 0.008, 0.05, [0, 0.305, 0], 6);
+      return true;
     case 'picareta':
       m.cil('madeira', '#9a6a3c', 0.02, 0.024, 0.85, [0, 0.425, 0], 6);
       m.caixa('metal', '#6c7282', [0.34, 0.04, 0.04], [0.15, 0.82, 0], [0, 0, -0.15]); m.caixa('metal', '#6c7282', [0.3, 0.04, 0.04], [-0.14, 0.82, 0], [0, 0, 0.15]);
@@ -416,6 +421,12 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
     case 'fardo-feno':
       m.caixa('palha', '#e2bf5a', [1.1, 0.5, 0.5], [0, 0.25, 0]);
       for (const x of [-0.3, 0.3]) m.caixa('liso', '#a07840', [0.03, 0.52, 0.52], [x, 0.25, 0]);
+      return true;
+    case 'montanha':
+      for (const [x, z, r, h, c] of [[0, 0, 6.5, 11, '#9a8266'], [-3.6, 1.6, 4, 6.5, '#a89172'], [3.8, 1.2, 4.2, 7.5, '#8d765c']] as const) {
+        m.cil('rocha', c, r * 0.12, r, h, [x, h / 2, z], 9);
+        m.cil('rocha', '#cdbfa8', 0, r * 0.12, h * 0.07, [x, h * 1.035, z], 9);
+      }
       return true;
     case 'pedra':
       m.bolha('rocha', ['#a9a294', '#b8ad9a', '#9c9a92'][Math.floor(v() * 3)], 0.62, [0, 0.3, 0], [1.05, 0.75, 0.9], 1);
@@ -905,6 +916,13 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       for (const x of [-1.9, 1.9]) { m.cil('vidro-luz', '#ffd9a0', 0.07, 0.08, 0.2, [x, 2.7, 0.86], 8); m.cil('metal', '#3d4250', 0.02, 0.09, 0.07, [x, 2.84, 0.86], 8); }
       m.caixa('madeira', '#d9a560', [1.6, 0.45, 0.06], [0, 4.5, 0.82]);
       m.caixa('liso', '#5a3a22', [1.2, 0.06, 0.01], [0, 4.52, 0.86]);
+      return true;
+    case 'porta-ferro-aberta':   // batente, vão iluminado e a folha aberta para fora
+      m.caixa('vidro-luz', '#ffe2a0', [1.3, 2.5, 0.05], [0, 1.25, 0]);
+      for (const x of [-0.78, 0.78]) m.caixa('madeira', '#5a3a26', [0.26, 2.7, 0.4], [x, 1.35, 0]);
+      m.caixa('madeira', '#5a3a26', [1.82, 0.26, 0.4], [0, 2.63, 0]);
+      m.caixa('metal', '#59658a', [0.12, 2.45, 1.2], [0.95, 1.23, 0.72], [0, 0.45, 0]);
+      m.cil('metal', '#d8b04a', 0.06, 0.06, 0.1, [1.08, 1.15, 1.1], 8, [0, 0, Math.PI / 2]);
       return true;
     case 'escora':
       for (const x of [-1.45, 1.45]) m.caixa('madeira', '#7a5236', [0.26, 3, 0.26], [x, 1.5, 0]);
