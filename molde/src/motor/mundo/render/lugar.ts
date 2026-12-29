@@ -119,7 +119,7 @@ function construirSala(L: LugarMundo, m: Montador) {
   const ex = 0.25;
   for (const [cx, cz, w, d] of [[(S.x0 + S.x1) / 2, S.z0 - ex / 2, S.x1 - S.x0 + 2 * ex, ex], [S.x1 + ex / 2, (S.z0 + S.z1) / 2, ex, S.z1 - S.z0], [S.x0 - ex / 2, (S.z0 + S.z1) / 2, ex, S.z1 - S.z0]] as const)
     m.caixa('madeira', '#8e5f34', [w, 0.12, d], [cx, H + 0.06, cz]);
-  m.geo('liso', '#7cb648', new THREE.PlaneGeometry(600, 600), [0, -0.04, 0], [-Math.PI / 2, 0, 0]);
+  if (!L.agua) m.geo('liso', '#7cb648', new THREE.PlaneGeometry(600, 600), [0, -0.04, 0], [-Math.PI / 2, 0, 0]);
   // teto (face para baixo) e vigas
   const tg = new THREE.PlaneGeometry(S.x1 - S.x0, S.z1 - S.z0); m.geo('madeira', '#c99560', tg, [(S.x0 + S.x1) / 2, H, (S.z0 + S.z1) / 2], [Math.PI / 2, 0, 0]);
   for (let x = S.x0 + 1.25; x < S.x1; x += 2.5) m.caixa('madeira', '#8e5f34', [0.22, 0.26, S.z1 - S.z0], [x, H - 0.13, (S.z0 + S.z1) / 2]);
@@ -151,7 +151,7 @@ export const construirLugar: ConstruirLugar = (nome, plano) => {
     }
   });
   if (L.sala) { const m = new Montador(); construirSala(L, m); junta(fundir(m.partes)); }
-  if (L.agua && !L.semTerreno) {
+  if (L.agua && !L.semTerreno && !L.sala) {
     // muro do cais (pedra) e estacas do píer
     const m = new Montador();
     const [x0, , x1] = L.limites; const larg = (x1 - x0) + 200;
