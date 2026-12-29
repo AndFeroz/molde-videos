@@ -1,0 +1,40 @@
+# Tabela: banco-correio
+Lugar: `vila` em tudo (um largo só). Hora `manha` até a 8, `tarde` da 9 à 12, `manha` da 13 em diante. `marca@x,z` = deslocamento em metros.
+Dois pontos fixos:
+- CORREIO: `balcao` em `fundo` (0,-10), chalé do lugar atrás. Postmaster atrás do balcão em `fundo@0,-0.9`. Cliente na frente em `fundo@1.3,1.2`.
+- OBRA: `fachada` = `sobrado` em `esquerda@-2.5,-11.5` (-7.5,-8.5), giro 0, só aparece da 15 em diante.
+Elenco (só 2 pessoas):
+- `carteiro` (postmaster): gordo, camisa-azul, chapeu quepe, calvo, bigode
+- `coltharp`: magro-alto, terno-marrom, chapeu coco, cabelo curto-preto, sem bigode
+Regra: sempre pelo menos um dos dois em quadro, de frente ou 3/4, corpo inteiro ou cintura. Caixas do correio = `caixa-tijolos` (PEÇA NOVA); parede de caixas = `pilha-caixas` (PEÇA NOVA). Todo `move` é posição ABSOLUTA e termina apoiado (chão, balcão ou outra caixa). Ninguém carrega caixa na mão.
+
+| # | frase | ação visível | peça / gesto / marca | câmera e foco |
+|---|---|---|---|---|
+| 1 | This mailman is getting buried... | quadro 0: já cercado de caixas até o peito, mais caixas caindo em volta | `carteiro` em `centro@0,3`, `maos-na-cabeca` desde a 1ª palavra, rosto `apavorado`; 3 `caixa-tijolos` já no chão à frente dele (x -0.7, 0, 0.7; z +0.75) e `pilha-caixas` em `centro@-2,2.4` e `centro@2,2.4`; caixa k1 cai (sobe 3 a 0.5, dur 0.35) sobre a caixa da esquerda em "buried", k2 sobre a da direita em "bricks"; cada queda com `poeira`, som `queda`, tremida 0.3; k3 sobre k1 (sobe 1.0) em "bank" | `gancho` sem fechar no rosto: cintura para cima com as duas pilhas no quadro, foco `carteiro` |
+| 2 | You see, it's nineteen sixteen... | banqueiro mostra o terreno vazio, orgulhoso | sem caixas; `coltharp` em `esquerda@-1,-7.5`, `maos-na-cintura`, rosto `orgulhoso`; `abre-bracos` em "fancy", `mostra` o terreno em "bricks" | `medio`, foco `coltharp`, casas ao fundo |
+| 3 | But hauling them from Salt Lake... | aponta para longe; ouve o preço e leva as mãos à cabeça | mesma posição; `aponta` em "Salt"; `maos-na-cabeca` em "much", rosto `chocado`, extra `suor`, som `moeda` em "costs" | `medio` mais perto, foco `coltharp`, `carroca` do lugar atrás se couber |
+| 4 | Then he opens the postal rules... | lê o livro de regras e sorri com malícia | `coltharp` em `fundo@1.3,1.2` ao lado do balcão, segura `livro`, som `papel` em "opens"; rosto `pensativo`, vira `malicioso` + `assente` em "Perfect" | `medio` da cintura para cima, livro inteiro no quadro |
+| 5 | So he mails the bricks... | caixa bate no balcão, postmaster pula de susto | `carteiro` atrás do balcão, rosto `calmo`; `coltharp` na frente, rosto `convencido`; k1 vem de sobe 2.6 e para no tampo (sobe 1.10) em "lands", dur 0.3, som `queda`, `poeira`, tremida 0.2; `carteiro` `recua` + `surpreso` | `medio` frontal, os dois e a caixa |
+| 6 | Then another. Then another... | caixas se somam no balcão; surge a parede inteira | mesma cena; k2 no 1º "another", k3 no 2º, lado a lado no tampo; em "wall" `pilha-caixas` cai em `fundo@-2.4,0.6` e outra em `fundo@3.2,0` (sobe 3 a 0, dur 0.35) com `poeira`, som `boom` baixo; `carteiro` `boquiaberto` | mesma câmera, abre um pouco em "wall" |
+| 7 | Ten bricks in each crate... | postmaster olha os tijolos na caixa e desaba | `carteiro` em `fundo@0,1.4` (na frente do balcão), entre 1 `caixa-tijolos` escala 1.5 em `fundo@1.1,1.7` e 3 `pilha-caixas` atrás; `mostra` em "bricks"; em "fifteen" olha para cima, `ombros-caidos`, `exausto`, `suor` | `medio` levemente do alto para ver os tijolos dentro da caixa, foco `carteiro`,`objeto:` da caixa |
+| 8 | The bank asks... | banqueiro pede e aponta a obra; postmaster nega e aponta a pilha | `coltharp` em `fundo@1.5,1.4`, `carteiro` em `fundo@-0.6,1.4`, um olhando para o outro, pilhas atrás; `coltharp` `aponta` em "door"; `carteiro` `nega` em "shakes", `bracos-cruzados` em "Nope", `aponta` a pilha em "get" | `medio` nos dois, frontal |
+| 9 | Wait, what? How is the mail... | banqueiro sorri para a câmera; postmaster coça a cabeça | mesmas posições; `carteiro` `coca-cabeca`, extra `interrogacao`, `confuso`; `coltharp` `convencido` | `close-reacao` do `carteiro` (corte na cintura) |
+| 10 | Because the post office charges... | banqueiro aponta reto por cima do poço; a caixa está do outro lado | `coltharp` em `poco@3,1.6`, 3/4 para a câmera, `aponta` em "straight" para k1 (`caixa-tijolos` escala 1.4) em `poco@-3,1.6`; `carteiro` ao lado da caixa em `poco@-4,1.6`, rosto `calmo`; em "route" `carteiro` faz `mao-na-testa`, em "longer" `chocado` | `aberto` baixo: poço no centro, os dois e a caixa no quadro, cada pessoa com 25% ou mais da altura |
+| 11 | It's like paying a guy... | postmaster empurra a caixa em volta do poço pela frente enquanto o banqueiro espera | mesma cena; em "pushes" `carteiro` com pose `empurrando` + `anda` de `poco@-4,1.6` a `poco@-1,2.6`; k1 `move` arco 0 na mesma duração de `poco@-3,1.6` a `poco@0,2.6` (sempre 1 m à frente das mãos), `poeira` leve; rosto `exausto`, `suor`; `coltharp` `bracos-cruzados`, `entediado` | mesma câmera da 10, mais perto; percurso curto (3 m), nunca passa atrás do poço |
+| 12 | So the post office loses money... | postmaster senta na caixa, arrasado | `carteiro` `senta` em k1 (escala 1) em `centro@0,2` em "loses", som `wahwah`, rosto `desanimado`; `pilha-caixas` em `centro@-2,1` e `centro@2,1` | `medio` frontal, foco `carteiro` |
+| 13 | Finally, a letter comes... | lê a carta, o rosto vai abrindo | `carteiro` em `centro@0,2` em pé, segura `carta`, som `papel` em "letter"; `atento`, depois `radiante` em "permission"; `aponta-cima` em "two hundred"; pilhas da 12 atrás | `medio` da cintura para cima, carta inteira no quadro |
+| 14 | The postmaster jumps for joy... | pula comemorando com a carta | mesma posição; `comemora` em "jumps", de novo em "saved", som `ding`; `gargalhada` | `medio` corpo inteiro |
+| 15 | Then he turns around... | fachada sobe do chão atrás dele; ele olha e trava | corte: `carteiro` em `esquerda@-0.3,-8.8`, 3/4 para a câmera, carta na mão; `fachada` `move` sobe -7.3 a 0, arco 0, dur 0.7, começando em "turns" e pronta em "up", `poeira` na base, som `boom`, tremida 0.4; em "up" olha a fachada, `boquiaberto`, som `wahwah` | `aberto` baixo e 3/4, fachada inteira e carteiro com 25% ou mais da altura |
+| 16 | The rest is cheap local brick... | banqueiro exibe a parede, bate palma; postmaster derrotado ao lado | `coltharp` em `esquerda@-3.7,-9`, `mostra` a fachada em "front", rosto `orgulhoso`; `positivo` em "standing", som `ding`; `carteiro` em `esquerda@-0.6,-8.8`, `ombros-caidos`; 1 `pilha-caixas` escala 0.7 em `esquerda@1.6,-9.5` | `medio` nos dois com porta e tijolo atrás |
+| 17 | Honestly, I just complain... | banqueiro ergue o livro de regras; última caixa cai ao lado do postmaster | mesmas posições; `coltharp` segura `livro`, `mostra` em "fine print", `piscadela` em "government"; em "wall" k9 cai em `esquerda@0.6,-8.3` (sobe 3 a 0), som `queda`, `poeira`; `carteiro` `recua`, `apavorado` (fecha igual ao gancho) | mesma da 16, `aproximar-lento` leve |
+
+## Peças novas (só dados + desenho no renderer PINTADO; `npm run stills` antes de tudo)
+1. `caixa-tijolos`: a `caixa` atual (0.6×0.5×0.6) aberta em cima, com 10 tijolos vermelhos em 2 fileiras de 5 passando 0,06 m da borda, e um selo claro liso na frente (sem texto). Tamanho [0.6, 0.56, 0.6]. Empilhar a cada 0,5 m.
+2. `pilha-caixas`: 3 colunas × 4 fileiras de caixas de madeira, levemente desalinhadas, as de cima com tijolos à mostra. Tamanho [2.0, 2.1, 0.7]. Origem no chão.
+
+## Cuidados
+- `sobrado` vem do lugar `beco`: conferir no still que não vira caixa genérica na `vila`. Se virar, acrescentar o desenho dele, sem trocar a história.
+- Cena 1: caixas caem ao lado e à frente, nunca na cabeça dele nem cobrindo o rosto. Olhos sempre visíveis acima da pilha.
+- Lugar já tem `poco` (0,0), `banco` (-5.5,-6.5), `balde` (1.4,1.3) e `carroca` (9,-4): não duplicar; a câmera das cenas 15 a 17 não pode ficar com o `banco` na frente das pessoas.
+- Entre 14 e 15 o corte é seco; a fachada NÃO pode aparecer em quadro antes da 15.
+- Sem texto em selo, carta, livro ou fachada.
