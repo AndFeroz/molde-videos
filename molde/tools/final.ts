@@ -170,7 +170,7 @@ export async function remendar(nome: string, dirP: string, plano: Plano, de: num
   if (fs.readdirSync(qdir).length !== ate - de + 1) throw new Error('faltam quadros no remendo');
   const novo = path.join(dirP, 'final-remendo.mp4'), fps = plano.fps;
   ff(['-i', final_, '-framerate', String(fps), '-i', path.join(qdir, 'r-%05d.jpeg'),
-    '-filter_complex', `[1:v]setpts=PTS+${de}/${fps}/TB[r];[0:v][r]overlay=enable='between(n,${de},${ate})':eof_action=pass,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a:0',
+    '-filter_complex', `[1:v]setpts=PTS+${de}/${fps}/TB[r];[0:v][r]overlay=enable='between(t,${(de - 0.5) / fps},${(ate + 0.5) / fps})':eof_action=pass,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a:0',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', String(cfg.crf), '-r', String(fps), '-c:a', 'copy', '-movflags', '+faststart', novo]);
   fs.renameSync(novo, final_); fs.rmSync(qdir, { recursive: true, force: true });
 }

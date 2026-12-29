@@ -152,6 +152,11 @@ export const OBJETOS = {
   'cesta-paes': { descricao: 'cesta de vime cheia de pães dourados, com alça', tamanho: [0.4, 0.4, 0.3], pega: [0, 0.4, 0], ponta: [0, 0.2, 0], portatil: true },
   balanca: { descricao: 'balança de pratos de latão com um pão num prato, segurada pela argola', tamanho: [0.4, 0.5, 0.1], pega: [0, 0.5, 0], ponta: [0, 0.2, 0], portatil: true },
   tronco: { descricao: 'tronco de madeira (stocks) com dois buracos para mãos e cabeça', tamanho: [1.6, 1.3, 0.3], portatil: false },
+  'caixa-tijolos': { descricao: 'caixa de correio aberta em cima com 10 tijolos vermelhos e selo claro na frente', tamanho: [0.6, 0.56, 0.6], portatil: false },
+  mapa: { descricao: 'mapa grande num cavalete (2 cidades); vira mapa-reta e depois mapa-rota', tamanho: [2.0, 3.6, 0.2], portatil: false },
+  'mapa-reta': { descricao: 'mapa com a linha reta vermelha entre as cidades', tamanho: [2.0, 3.6, 0.2], portatil: false },
+  'mapa-rota': { descricao: 'mapa com a linha reta e o caminho torto, bem mais longo', tamanho: [2.0, 3.6, 0.2], portatil: false },
+  'pilha-caixas': { descricao: 'pilha de caixas de madeira (3 x 4), as de cima com tijolos à mostra', tamanho: [2.0, 2.1, 0.7], portatil: false },
   caixa: { descricao: 'caixa de madeira com tábuas e travessas', tamanho: [0.6, 0.5, 0.6], portatil: false },
   barril: { descricao: 'barril de carvalho com aros de ferro', tamanho: [0.6, 0.85, 0.6], portatil: false },
   cadeira: { descricao: 'cadeira de madeira (assento a 0,45 m)', tamanho: [0.46, 0.92, 0.46], portatil: false },
@@ -200,7 +205,7 @@ export type NomeObjeto = keyof typeof OBJETOS;
 export type FormaColisor = { caixa: [number, number, number, number, number, number] } | { cil: [number, number, number, number] /* cy, raio, altura, (reservado) */ };
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
-  'barril-aberto': [], 'bocarra-aberta': [], 'bocarra-medo': [], 'bocarra-triste': [], 'bocarra-fechado': [], 'olho-janela': [], linha: [], 'corda-viva': [], tabua: [], redemoinho: [], 'parede-agua': [], 'placa-200': [], 'quepe-200': [], 'gato-quepe': [], 'gato-linha': [], 'porta-caindo': [], 'porta-caindo-2': [], 'porta-caida': [], 'porta-espia': [], espinha: [], 'rede-rasgada': [], 'gota-sono': [], pao: [], dentes: [], 'dentes-laco': [], leito: [], 'caixa-grande': [], bocarra: [], 'bocarra-olhos': [], 'peixe-dourado': [], bolota: [], 'gaiola-grande': [], 'gaiola-aberta': [], bigorna: [], corda: [], 'corda-rolo': [], rede: [], 'rede-cheia': [], 'pier-quebrado': [],
+  'caixa-tijolos': [], mapa: [], 'mapa-reta': [], 'mapa-rota': [], 'barril-aberto': [], 'bocarra-aberta': [], 'bocarra-medo': [], 'bocarra-triste': [], 'bocarra-fechado': [], 'olho-janela': [], linha: [], 'corda-viva': [], tabua: [], redemoinho: [], 'parede-agua': [], 'placa-200': [], 'quepe-200': [], 'gato-quepe': [], 'gato-linha': [], 'porta-caindo': [], 'porta-caindo-2': [], 'porta-caida': [], 'porta-espia': [], espinha: [], 'rede-rasgada': [], 'gota-sono': [], pao: [], dentes: [], 'dentes-laco': [], leito: [], 'caixa-grande': [], bocarra: [], 'bocarra-olhos': [], 'peixe-dourado': [], bolota: [], 'gaiola-grande': [], 'gaiola-aberta': [], bigorna: [], corda: [], 'corda-rolo': [], rede: [], 'rede-cheia': [], 'pier-quebrado': [],
   'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], ervilha: [], palco: [], varal: [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],

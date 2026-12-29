@@ -356,6 +356,35 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('tecido', '#c9a66e', 0.06, 0.12, 0.14, [0, 0.52, 0], 7); m.toro('tecido', '#8a6a40', 0.06, 0.012, [0, 0.5, 0], [PI / 2, 0, 0]);
       return true;
     // ── móveis e cenário ──
+    case 'mapa':
+    case 'mapa-reta':
+    case 'mapa-rota': {
+      for (const x of [-0.85, 0.85]) m.caixa('madeira', '#6e4a2e', [0.07, 2.3, 0.07], [x, 1.15, -0.06]);
+      m.caixa('madeira', '#6e4a2e', [2.1, 1.5, 0.05], [0, 2.9, -0.03]); m.caixa('liso', '#f6efdc', [1.96, 1.36, 0.03], [0, 2.9, 0]);
+      const traco = (a: [number, number], b: [number, number], cor: string, z: number) => {
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        m.caixa('liso', cor, [Math.hypot(dx, dy) + 0.05, 0.065, 0.012], [(a[0] + b[0]) / 2, 2.9 + (a[1] + b[1]) / 2, z], [0, 0, Math.atan2(dy, dx)]);
+      };
+      const rota: [number, number][] = [[-0.75, 0], [-0.52, 0.5], [-0.2, -0.5], [0.15, 0.5], [0.48, -0.5], [0.75, 0]];
+      if (tipo === 'mapa-rota') for (let i = 1; i < rota.length; i++) traco(rota[i - 1], rota[i], '#2b2b33', 0.025);
+      if (tipo !== 'mapa') traco([-0.75, 0], [0.75, 0], '#d8352a', 0.035);
+      for (const x of [-0.75, 0.75]) m.caixa('liso', '#2f5f9a', [0.17, 0.17, 0.03], [x, 2.9, 0.04]);
+      return true;
+    }
+    case 'caixa-tijolos':
+    case 'pilha-caixas': {
+      // caixa aberta: fundo, quatro paredes e 10 tijolos (2 fileiras de 5) passando 6 cm da borda
+      const caixaAberta = (x: number, y: number, dz: number, tijolos: boolean) => {
+        m.caixa('madeira', '#c08a50', [0.6, 0.04, 0.6], [x, y + 0.02, dz]);
+        for (const k of [-1, 1]) { m.caixa('madeira', '#c08a50', [0.6, 0.5, 0.04], [x, y + 0.25, dz + k * 0.28]); m.caixa('madeira', '#c08a50', [0.04, 0.5, 0.52], [x + k * 0.28, y + 0.25, dz]); }
+        for (const h of [0.05, 0.45]) m.caixa('madeira', '#8e5f34', [0.62, 0.06, 0.02], [x, y + h, dz + 0.3]);
+        if (tijolos) for (const fz of [-0.13, 0.13]) for (let i = 0; i < 5; i++) m.caixa('liso', i % 2 ? '#c4452f' : '#a93622', [0.085, 0.24, 0.23], [x - 0.208 + i * 0.104, y + 0.44, dz + fz]);
+        m.caixa('liso', '#f6efdc', [0.2, 0.15, 0.02], [x, y + 0.26, dz + 0.31]);
+      };
+      if (tipo === 'caixa-tijolos') { caixaAberta(0, 0, 0, true); return true; }
+      for (let l = 0; l < 4; l++) for (let c = 0; c < 3; c++) caixaAberta((c - 1) * 0.66 + ((l * 7 + c * 3) % 5 - 2) * 0.012, l * 0.5, ((l + c) % 3 - 1) * 0.03, l === 3);
+      return true;
+    }
     case 'caixa':
       m.caixa('madeira', '#c08a50', [0.6, 0.5, 0.6], [0, 0.25, 0]);
       for (const y of [0.06, 0.44]) for (const [w, d] of [[0.62, 0.05], [0.05, 0.62]] as const) m.caixa('madeira', '#8e5f34', [w, 0.07, d], [0, y, 0]);
@@ -901,7 +930,7 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       for (const x of [-0.75, 0.75]) m.caixa('madeira', '#8e5f34', [0.12, 1.6, 0.12], [x, 1.6, 0]);
       m.cil('madeira', '#7a4a2a', 0.06, 0.06, 1.5, [0, 2.0, 0], 8, [0, 0, PI / 2]);
       m.telhado('telhado', '#b8553a', 1.9, 1.7, 0.55, [0, 2.35, 0]); m.empena('madeira', '#a8743f', 1.6, 1.4, 0.4, [0, 2.38, 0]);
-      m.cil('madeira', '#b07a44', 0.13, 0.11, 0.22, [0.2, 1.4, 0], 10);
+      m.cil('madeira', '#b07a44', 0.13, 0.11, 0.22, [0.2, 1.4, 0], 10); m.cil('madeira', '#d9c9a0', 0.014, 0.014, 0.5, [0.2, 1.75, 0], 5); m.toro('metal', FERRO, 0.11, 0.012, [0.2, 1.51, 0], [0, 0, 0], PI, 8);
       return true;
     case 'fonte':
       m.cil('pedra', PEDRA, 1.8, 1.85, 0.55, [0, 0.27, 0], 16); m.cil('agua-parada', '#4aa8c8', 1.62, 1.62, 0.02, [0, 0.5, 0], 16);

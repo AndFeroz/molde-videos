@@ -19,3 +19,4 @@ Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprova
 
 ## 28/12 noite (vídeos de 29/12)
 - Burro Schmidt aprovada (gancho 8, 4 revisões, opus+sonnet) e agendada 29/12 14:00: TikTok Buffer, YouTube Windsor (Buffer YouTube recusou: limite 0).
+- Banco pelo correio aprovado e agendado 29/12 17:00: TikTok Buffer, YouTube Taisly (usou o último post grátis). Rodada completa (2/2). opus+sonnet. Corrigido bug do remendo (deixava até 5 quadros velhos no fim da faixa; Burro Schmidt pode ter piscadas de 0,17 s).
