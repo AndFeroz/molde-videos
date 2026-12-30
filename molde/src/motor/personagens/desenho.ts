@@ -366,7 +366,7 @@ function rosto(P: Pen, d: Desenho, G: Geo, aba: boolean) {
   const lw = 3.8 * u; const fx = cx + 9 * u * vira;
   const perfil = Math.abs(vira) > 0.82; const frenteLado = vira >= 0 ? 1 : -1;
   const g = P.g; g.save(); g.translate(cx, G.cy); g.rotate(G.B.rot * 0.6); g.translate(-cx, -G.cy);
-  const olho = R.olhos; const fecha = R.piscada;
+  const olho = R.olhos; const fecha = olho === 'mortos' ? 0 : R.piscada;   // morto não pisca
   const ox = R.olhar[0] * 3 * u, oy = -R.olhar[1] * 2.5 * u;
   const lados = perfil ? [frenteLado] : [-1, 1];
   const sep = (olho === 'arregalados' ? 12 : 13) * u * (1 - 0.35 * Math.abs(vira));

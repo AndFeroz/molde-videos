@@ -1,30 +1,101 @@
-// HISTÓRIA EM BRANCO — copie com `npm run novo <nome>`. Consulte molde/CATALOGO.md para os nomes.
-// Regras: tudo ancora em PALAVRAS do roteiro.txt; palavra repetida precisa do número: ["big", 2] (1 = primeira vez).
-import { historia } from '../../molde/src/motor/historia';
+// Farol Smalls, 1801: o faroleiro morto que "acenava" da janela.
+import { historia, type CenaEntrada } from '../../molde/src/motor/historia';
+
+type Base = Omit<CenaEntrada<'howell' | 'howell2' | 'grif' | 'mar' | 'k1' | 'k2' | 'k3'>, 'de'>;
+
+const janela: Base = { lugar: 'farol-dentro', plano: 'medio', foco: ['grif', 'howell'], camera: { lado: -4, dist: 0.72, alt: 0.1, mira: 0.35 }, rostoFixo: true, isolada: true };
+const quemJanela = { howell: 'janela@0.95,0.1', grif: { x: -2.1, z: -5.15, nivel: 0.15 } };
+const caixaFora: Base = { lugar: 'farol-dentro', plano: 'medio', foco: ['objeto:b', 'howell'], camera: { lado: -4, dist: 0.9, alt: 0.1, mira: 0.35 }, isolada: true,
+  objetos: { b: { tipo: 'caixa-grande', em: 'janela', desloca: [-0.3, -2.5], alto: 0.75 }, t: { tipo: 'tampa-caixa', em: 'janela', desloca: [-0.3, -2.5], alto: 2.0 } } };
+const navio: Base = { lugar: 'navio', plano: 'medio', foco: 'mar', camera: { lado: -20, dist: 1.5, alt: 0.4, mira: 0.7 }, isolada: true,
+  objetos: { f: { tipo: 'torre-vigia', em: 'amurada', desloca: [7, -13], nivel: -2.6, escala: 1.3 } }, quem: { mar: 'amurada@-0.6,1' }, pose: { mar: 'maos-para-tras' } };
+const caixaDentro: Base = { lugar: 'farol-dentro', hora: 'manha', plano: 'medio', foco: ['howell', 'objeto:b'], camera: { lado: -6, dist: 1.3, alt: 0.2, mira: 0.4 }, isolada: true,
+  objetos: { b: { tipo: 'caixa-grande', em: 'centro' } } };
+const tres: Base = { lugar: 'farol-dentro', hora: 'manha', plano: 'medio', transicao: 'corte', camera: { fixa: { pos: [0, 2.0, 7.0], alvo: [0, 0.9, 0.6], fov: 40 } }, isolada: true };
 
 export default historia({
-  titulo: 'Título do vídeo',
-
-  // personagem = combinação de dados (corpo + roupa + chapéu + cabelo + bigode/barba/óculos)
+  titulo: 'The Dead Man Who Waved',
   elenco: {
-    tom: { corpo: 'adulto', roupa: 'macacao-azul', chapeu: 'palha' },
+    howell: { corpo: 'adulto', roupa: 'casaco-marrom', cabelo: 'curto-preto', chapeu: 'touca', barba: true },
+    howell2: { corpo: 'adulto', roupa: 'casaco-marrom', cabelo: 'curto-grisalho', barba: true },
+    grif: { corpo: 'magro-alto', roupa: 'xadrez-vermelho', cabelo: 'curto-ruivo', bigode: true },
+    mar: { corpo: 'forte', roupa: 'marinheiro', chapeu: 'chapeu-marinheiro' },
+    k1: { corpo: 'gordo', roupa: 'xadrez-azul', chapeu: 'bone', bigode: true },
+    k2: { corpo: 'magro-alto', roupa: 'xadrez-verde', cabelo: 'curto-loiro' },
+    k3: { corpo: 'idoso', roupa: 'macacao-azul', barba: true },
   },
-
-  // falas entre aspas do roteiro: quem fala mexe a boca só aqui
-  falas: [
-    // { de: "Are", ate: "crazy?", quem: 'vizinha' },
-  ],
-
-  // cada cena vai da sua palavra até a próxima cena. Omitidos: lugar/quem herdam; plano e hora são automáticos.
   cenas: [
-    { de: 'He', lugar: 'campo', plano: 'gancho', foco: 'tom', quem: { tom: 'centro' }, rosto: { tom: 'neutro' } },
-    // { de: 'You see', plano: 'aberto' },
-    // { de: ['fire', 2], plano: 'close-reacao', foco: 'tom', rosto: { tom: 'feliz' } },
+    { de: ['This', 1], ...janela, hora: 'tempestade', quem: quemJanela, olha: { howell: 'camera', grif: 'camera' } },
+    { de: 'You see', lugar: 'farol-dentro', hora: 'manha', plano: 'medio', foco: ['grif', 'howell'], transicao: 'corte', camera: { fixa: { pos: [0, 1.7, 6.6], alvo: [0, 0.9, 0.6], fov: 36 } }, isolada: true,
+      quem: { grif: 'centro@-0.55,0', howell: 'centro@0.55,0' }, pose: { grif: 'bracos-cruzados', howell: 'bracos-cruzados' }, olha: { grif: 'marca:esquerda', howell: 'marca:direita' }, rosto: { grif: 'emburrado', howell: 'emburrado' } },
+    { de: 'Then Griffith', lugar: 'farol-dentro', hora: 'manha', plano: 'medio', foco: ['grif', 'howell'], transicao: 'corte', camera: { fixa: { pos: [-0.35, 2.6, 7.2], alvo: [-0.35, 0.7, 0.6], fov: 50 } }, isolada: true,
+      quem: { grif: 'centro@0.15,0', howell: 'centro@1.25,-1.8' }, olha: { grif: 'camera', howell: 'grif' }, rosto: { grif: 'neutro', howell: 'atento' } },
+    { de: "And they're", ...navio, hora: 'por-do-sol', olha: { mar: 'marca:esquerda' } },
+    { de: 'Now', lugar: 'farol-dentro', hora: 'manha', plano: 'medio', foco: ['grif', 'howell'], transicao: 'corte', camera: { fixa: { pos: [-0.35, 2.6, 7.2], alvo: [-0.35, 0.7, 0.6], fov: 50 } }, isolada: true, rostoFixo: true,
+      quem: { grif: 'centro@0.15,0', howell: 'centro@1.25,-1.8' }, ja: { grif: 'cai' }, rosto: { grif: 'morto', howell: 'pensativo' }, olha: { howell: 'grif' } },
+    { de: 'So he', ...caixaDentro, quem: { howell: 'centro@1.4,0' }, segura: { howell: 'martelo' }, olha: { howell: 'objeto:b' }, rosto: { howell: 'focado' } },
+    { de: 'puts', ...caixaDentro, rostoFixo: true, quem: { howell: 'centro@1.4,0', grif: 'centro' }, olha: { howell: 'camera', grif: 'camera' }, rosto: { grif: 'morto', howell: 'cansado' } },
+    { de: 'and ties', ...caixaFora, hora: 'por-do-sol', quem: { howell: 'janela@1.2,0.1' }, olha: { howell: 'marca:janela' }, rosto: { howell: 'calmo' } },
+    { de: 'Then a', ...caixaFora, objetos: { ...caixaFora.objetos, p0: { tipo: 'tampa-caixa', em: 'janela', desloca: [-0.5, -2.5], alto: 1.3, escala: 0.5, giro: 20 }, p1: { tipo: 'tampa-caixa', em: 'janela', desloca: [-0.1, -2.5], alto: 1.3, escala: 0.5, giro: 70 }, p2: { tipo: 'tampa-caixa', em: 'janela', desloca: [-0.4, -2.5], alto: 1.3, escala: 0.5, giro: 120 }, p3: { tipo: 'tampa-caixa', em: 'janela', desloca: [0, -2.5], alto: 1.3, escala: 0.5, giro: 160 } }, hora: 'tempestade', quem: { howell: 'janela@1.2,0.1' }, olha: { howell: 'marca:janela' }, rosto: { howell: 'receoso' } },
+    { de: "Griffith's", ...janela, hora: 'tempestade', quem: quemJanela, rosto: { grif: 'morto', howell: 'receoso' }, olha: { grif: 'camera', howell: 'marca:janela' } },
+    { de: ['All', 1], ...janela, hora: 'manha', quem: quemJanela, rosto: { grif: 'morto', howell: 'irritado' }, olha: { grif: 'camera', howell: 'camera' } },
+    { de: ['All', 2], ...janela, hora: 'noite', quem: quemJanela, rosto: { grif: 'morto', howell: 'exausto' }, olha: { grif: 'camera', howell: 'camera' } },
+    { de: 'Wait', lugar: 'farol-dentro', hora: 'manha', plano: 'close-reacao', foco: 'howell', isolada: true, quem: { howell: 'centro' }, olha: { howell: 'camera' }, rosto: { howell: 'confuso' } },
+    { de: 'Well', lugar: 'farol-dentro', hora: 'manha', plano: 'medio', foco: ['howell', 'marca:janela'], camera: { lado: -4, dist: 0.9, alt: 0.1, mira: 0.35 }, isolada: true,
+      quem: { howell: 'janela@0.7,0.1' }, objetos: { v: { tipo: 'veleiro', em: 'janela', desloca: [-9, -60], nivel: -1.6, giro: 90, escala: 1.3 } }, olha: { howell: 'marca:janela' }, rosto: { howell: 'determinado' } },
+    { de: 'But', lugar: 'farol-dentro', hora: 'noite', plano: 'medio', foco: ['howell', 'marca:janela'], camera: { lado: 6, dist: 0.95, alt: 0.1, mira: 0.35 }, isolada: true,
+      quem: { howell: 'janela@0.95,0.1' }, olha: { howell: 'camera' }, rosto: { howell: 'determinado' } },
+    { de: 'So to', ...navio, hora: 'noite', foco: 'mar', camera: { lado: -20, dist: 1.1, alt: 0.2, mira: 0.5 }, quem: { mar: 'amurada@-0.6,1' }, pose: { mar: 'parado' },
+      objetos: { f: { tipo: 'torre-vigia', em: 'amurada', desloca: [7, -13], nivel: -2.6, escala: 1.3 }, l: { tipo: 'lampiao', em: 'amurada', desloca: [7, -11.4], nivel: 3.6, escala: 4 } }, olha: { mar: 'camera' }, rosto: { mar: 'sorridente' } },
+    { de: "It's like", lugar: 'farol-dentro', hora: 'noite', plano: 'medio', foco: 'howell', camera: { lado: 12, dist: 1.0 }, isolada: true, quem: { howell: 'centro' }, olha: { howell: 'camera' }, rosto: { howell: 'nervoso' } },
+    { de: 'And the sea', ...navio, hora: 'tempestade', fx: ['chuva'], olha: { mar: 'camera' }, rosto: { mar: 'receoso' } },
+    { de: 'So for', ...janela, hora: 'noite', quem: quemJanela, segura: { howell: 'lampiao' }, rosto: { grif: 'morto', howell: 'exausto' }, olha: { grif: 'camera', howell: 'camera' } },
+    { de: 'When', lugar: 'farol-dentro', hora: 'manha', plano: 'medio', foco: ['howell2', 'mar'], transicao: 'corte', camera: { fixa: { pos: [0.1, 1.7, 6.6], alvo: [0.1, 0.9, 0.6], fov: 40 } }, isolada: true,
+      quem: { howell2: 'centro@-0.55,0', mar: ['centro@1.8,0', 'centro@0.6,0'] }, pose: { howell2: 'ombros-caidos' }, olha: { howell2: 'mar', mar: 'howell2' }, rosto: { howell2: 'exausto', mar: 'sorridente' } },
+    { de: 'Some', hora: 'manha', plano: 'medio', foco: 'howell2', transicao: 'corte', camera: { fixa: { pos: [-0.55, 1.5, 4.6], alvo: [-0.55, 1.0, 0.6], fov: 34 } } },
+    { de: 'After', ...tres, foco: ['k1', 'k2'], quem: { k1: 'centro@-0.75,0', k2: 'centro@0.75,0' }, olha: { k1: 'k2', k2: 'k1' }, rosto: { k1: 'desconfiado', k2: 'desconfiado' } },
+    { de: 'never', ...tres, foco: ['k1', 'k2'], quem: { k1: 'centro@-0.75,0', k2: 'centro@0.75,0', k3: ['porta', 'centro@0,-0.9'] }, olha: { k1: 'k2', k2: 'k1', k3: 'camera' }, rosto: { k1: 'desconfiado', k2: 'desconfiado', k3: 'sereno' } },
+    { de: 'Honestly', ...tres, foco: ['k1', 'k2', 'k3'], quem: { k1: 'centro@-0.75,0', k2: 'centro@0.75,0', k3: 'centro@0,-0.9' }, olha: { k1: 'k2', k2: 'k1', k3: 'camera' }, rosto: { k1: 'irritado', k2: 'irritado', k3: 'sereno' } },
   ],
-
-  // acontecimentos numa palavra: ação, gesto, rosto, olhar, efeito, flash, tremida, som
   batidas: [
-    // { em: 'torch', acao: { tom: 'encosta-tocha:trigo' }, som: 'acende' },
-    // { em: ['big', 1], fx: 'explosao', flash: true, tremida: 0.5, som: 'boom' },
+    { em: ['This', 1], rosto: { grif: 'morto', howell: 'apavorado' }, gesto: { grif: 'acena-morto' }, extra: { howell: 'suor' }, som: 'vento' },
+    { em: 'man', flash: true, som: 'trovao' },
+    { em: ["can't", 1], gesto: { howell: 'maos-na-cabeca' } },
+    { em: 'stand', olha: { grif: 'howell', howell: 'grif' }, gesto: { grif: 'sacode-punho', howell: 'sacode-punho' }, rosto: { grif: 'furioso', howell: 'irritado' } },
+    { em: 'sick', rosto: { grif: 'enjoado' }, acao: { grif: 'treme' } },
+    { em: 'drops', acao: { grif: 'cai' }, rosto: { grif: 'morto' }, som: 'queda' },
+    { em: ['dead', 2], rosto: { howell: 'boquiaberto' }, gesto: { howell: 'recua' } },
+    { em: ['out', 1], som: 'agua' },
+    { em: 'problem', gesto: { howell: 'mao-no-queixo' } },
+    { em: 'Throw', gesto: { howell: 'aponta' }, olha: { howell: 'marca:janela' } },
+    { em: 'murder', gesto: { howell: 'nega' }, rosto: { howell: 'apavorado' }, olha: { howell: 'camera' }, som: 'boom' },
+    { em: 'builds', acao: { howell: 'martela:b' }, som: 'batida' },
+    { em: 'inside', gesto: { howell: 'mao-na-testa' } },
+    { em: ['window', 2], olha: { howell: 'camera' }, gesto: { howell: 'positivo' }, rosto: { howell: 'sereno' } },
+    { em: 'storm', flash: true, som: 'trovao' },
+    { em: 'smashes', fx: ['raio:b', 'estrelas:b'], tremida: 0.6, som: 'boom', move: { t: { desloca: [-7, -6], arco: 2, dur: 0.8 }, b: { desloca: [-0.3, -2.5], sobe: -2.5, arco: 0, dur: 0.25 }, p0: { desloca: [-3.5, -3], sobe: -1, arco: 1.6, dur: 2.2 }, p1: { desloca: [2, -3], sobe: -1, arco: 1.8, dur: 2.2 }, p2: { desloca: [-1.6, -3], sobe: -1, arco: 2.4, dur: 2.4 }, p3: { desloca: [0.6, -3], sobe: -1, arco: 2.6, dur: 2.4 } }, acao: { howell: 'pula' }, rosto: { howell: 'apavorado' }, extra: { howell: 'exclamacao' } },
+    { em: 'swings', gesto: { grif: 'acena-morto' }, som: 'vento' },
+    { em: 'wind', olha: { howell: 'camera' }, rosto: { howell: 'chocado' } },
+    { em: ['All', 1], gesto: { grif: 'acena-morto' } },
+    { em: ['All', 2], gesto: { grif: 'acena-morto', howell: 'maos-na-cabeca' }, som: 'batida' },
+    { em: ['nobody', 2], gesto: { howell: 'abre-bracos' }, extra: { howell: 'interrogacao' } },
+    { em: 'ships', move: { v: { desloca: [3, -60], nivel: -1.6, arco: 0, dur: 3.5 } } },
+    { em: 'waves', gesto: { howell: 'acena-aberto' }, olha: { howell: 'camera' } },
+    { em: 'lights', segura: { howell: 'lampiao' }, pose: { howell: 'braco-levantado' }, som: 'acende' },
+    { em: 'sailors', gesto: { mar: 'acena-esq' } },
+    { em: 'fine', gesto: { mar: 'positivo' } },
+    { em: 'screaming', rosto: { howell: 'apavorado' }, extra: { howell: 'suor' } },
+    { em: 'thumbs', gesto: { howell: 'positivo' }, rosto: { howell: 'sem-graca' } },
+    { em: 'rough', acao: { mar: 'tropeca' }, tremida: 0.3, som: ['agua', 'vento'] },
+    { em: 'anyway', gesto: { mar: 'ombros' } },
+    { em: 'weeks', gesto: { grif: 'acena-morto' } },
+    { em: 'roommate', gesto: { howell: 'acena-esq' }, olha: { howell: 'marca:janela' }, som: 'wahwah' },
+    { em: 'recognize', gesto: { mar: 'coca-cabeca' }, extra: { mar: 'interrogacao' }, rosto: { mar: 'confuso' } },
+    { em: 'white', olha: { howell2: 'camera' }, som: 'ding' },
+    { em: ['three', 1], som: 'ding' },
+    { em: ['fight', 1], gesto: { k1: 'sacode-punho', k2: 'sacode-punho' }, rosto: { k1: 'furioso', k2: 'furioso' } },
+    { em: ['three', 2], gesto: { k3: 'mostra' } },
+    { em: ['fight', 2], gesto: { k1: 'sacode-punho', k2: 'sacode-punho' } },
+    { em: 'witness', gesto: { k3: 'ombros' }, rosto: { k3: 'debochado' }, som: 'wahwah' },
   ],
 });

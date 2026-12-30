@@ -121,6 +121,7 @@ export const OBJETOS = {
   chamas: { descricao: 'labaredas paradas no chão (buraco, lixo, porta de casa), 1,3 m', tamanho: [1.2, 1.3, 1.2], portatil: false, luz: { cor: '#ff9a45', intensidade: 2, alcance: 7 } },
   'jato-agua': { descricao: 'jato de água de mangueira em arco, 3 m para +Z', tamanho: [0.3, 1.5, 3.2], portatil: false },
   lixo: { descricao: 'pilha de lixo (sacos, caixa, papel, latas)', tamanho: [1.4, 0.6, 1.0], portatil: false },
+  'monte-esterco': { descricao: 'monte de esterco com palha (2,4 m, 0,9 m de altura): quem fica atrás some até a cintura', tamanho: [2.4, 0.9, 1.5], portatil: false },
   'loco-destrocada': { descricao: 'locomotiva a vapor destruída: caldeira rachada e tombada, cabine caída, rodas soltas e ferro retorcido', tamanho: [3.4, 2.8, 7], portatil: false },
   'roda-ferro': { descricao: 'roda de trem de ferro solta (1,1 m), com raios; boa para destroços voando', tamanho: [1.1, 1.1, 0.16], portatil: false },
   'barril-tombado': { descricao: 'barril deitado de lado', tamanho: [1.0, 1.0, 1.0], portatil: false },

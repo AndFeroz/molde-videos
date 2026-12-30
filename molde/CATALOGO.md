@@ -140,6 +140,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `maos-no-bolso` |  |
 | `sopra-tubo` |  |
 | `braco-levantado` |  |
+| `empurrando` |  |
 | `dobrado` |  |
 | `agachado` |  |
 | `cabeca-baixa` |  |
@@ -161,6 +162,8 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `tira-foto` |  |
 | `acena` |  |
 | `acena-esq` |  |
+| `acena-morto` |  |
+| `acena-aberto` |  |
 | `levanta-mao` |  |
 | `ombros` |  |
 | `coca-cabeca` |  |
@@ -227,6 +230,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `forcado` | 0.26×1.55×0.06 | sim | forcado de feno com três dentes para cima |
 | `machado` | 0.30×0.85×0.06 | sim | machado de lenhador, cabeça de ferro no alto |
 | `martelo` | 0.13×0.33×0.04 | sim | martelo de carpinteiro |
+| `dinamite` | 0.20×0.36×0.20 | sim | 3 bananas de dinamite com cinta preta e pavio curto |
 | `picareta` | 0.62×0.90×0.06 | sim | picareta de mineiro |
 | `mangueira` | 0.50×0.14×0.50 | sim | mangueira enrolada com esguicho de latão |
 | `sino` | 0.14×0.24×0.14 | sim | sino de mão de latão com cabo de madeira |
@@ -314,6 +318,22 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `copo-suco` | 0.10×0.17×0.10 | sim | copo com suco laranja e palito de madeira dentro |
 | `copo-vazio` | 0.10×0.12×0.10 | sim | copo laranja vazio, sem palito (depois de tirar o picolé) |
 | `copo-gelo` | 0.10×0.30×0.10 | sim | copo com suco congelado (azul gelo, geada branca) e palito em pé |
+| `gato-chefe` | 0.30×0.62×0.45 |  | gata branca e laranja com quepe vermelho de chefe de estação (mesma escala do gato) |
+| `tigela-racao` | 0.20×0.10×0.20 |  | tigela vermelha cheia de ração de gato |
+| `placa-kishi` | 2.40×2.50×0.20 |  | placa azul de estação com KISHI em letras brancas, em dois postes (2,3 m de largura) |
+| `placa-closed` | 3.00×2.50×0.20 |  | placa vermelha CLOSED em dois postes |
+| `plataforma` | 9.00×3.10×2.60 |  | plataforma de estação cinza com borda amarela, teto de telhas e banco (9 m) |
+| `retrato-gata` | 0.90×1.30×0.40 |  | retrato emoldurado da gata Tama com flores |
+| `placa-super` | 2.00×2.50×0.20 |  | placa dourada SUPER em dois postes |
+| `quepe-tama` | 0.35×0.15×0.40 | sim | quepe vermelho de chefe de estação com faixa dourada (0,35 m) |
+| `gato-chefe-dormindo` | 0.40×0.25×0.40 |  | a gata Tama dormindo enrolada, branca com manchas e quepe vermelho |
+| `buraco` | 1.90×0.05×1.90 |  | buraco no chão rente ao piso (2 m), fundo escuro, borda de terra |
+| `chamas` | 1.20×1.30×1.20 |  | labaredas paradas no chão (buraco, lixo, porta de casa), 1,3 m |
+| `jato-agua` | 0.30×1.50×3.20 |  | jato de água de mangueira em arco, 3 m para +Z |
+| `lixo` | 1.40×0.60×1.00 |  | pilha de lixo (sacos, caixa, papel, latas) |
+| `loco-destrocada` | 3.40×2.80×7.00 |  | locomotiva a vapor destruída: caldeira rachada e tombada, cabine caída, rodas soltas e ferro retorcido |
+| `roda-ferro` | 1.10×1.10×0.16 |  | roda de trem de ferro solta (1,1 m), com raios; boa para destroços voando |
+| `barril-tombado` | 1.00×1.00×1.00 |  | barril deitado de lado |
 | `picole` | 0.05×0.25×0.03 | sim | picolé laranja no palito de madeira |
 | `frasco` | 0.10×0.20×0.10 | sim | frasco de laboratório de vidro com líquido laranja (cor do líquido visível) |
 | `cortina-fechada` | 1.35×1.75×0.10 |  | cortina vermelha fechada tapando uma janela de interior-casa (ponha em janela com desloca [0, -0.66] e alto 0.95) |
@@ -340,6 +360,11 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `cesta-paes` | 0.40×0.40×0.30 | sim | cesta de vime cheia de pães dourados, com alça |
 | `balanca` | 0.40×0.50×0.10 | sim | balança de pratos de latão com um pão num prato, segurada pela argola |
 | `tronco` | 1.60×1.30×0.30 |  | tronco de madeira (stocks) com dois buracos para mãos e cabeça |
+| `caixa-tijolos` | 0.60×0.56×0.60 |  | caixa de correio aberta em cima com 10 tijolos vermelhos e selo claro na frente |
+| `mapa` | 2.00×3.60×0.20 |  | mapa grande num cavalete (2 cidades); vira mapa-reta e depois mapa-rota |
+| `mapa-reta` | 2.00×3.60×0.20 |  | mapa com a linha reta vermelha entre as cidades |
+| `mapa-rota` | 2.00×3.60×0.20 |  | mapa com a linha reta e o caminho torto, bem mais longo |
+| `pilha-caixas` | 2.00×2.10×0.70 |  | pilha de caixas de madeira (3 x 4), as de cima com tijolos à mostra |
 | `caixa` | 0.60×0.50×0.60 |  | caixa de madeira com tábuas e travessas |
 | `barril` | 0.60×0.85×0.60 |  | barril de carvalho com aros de ferro |
 | `cadeira` | 0.46×0.92×0.46 |  | cadeira de madeira (assento a 0,45 m) |
@@ -352,6 +377,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `cerca` | 3.00×1.10×0.12 |  | trecho de cerca de madeira (3 m) |
 | `placa` | 0.95×1.90×0.12 |  | placa de madeira num poste |
 | `fardo-feno` | 1.10×0.50×0.50 |  | fardo de feno amarrado |
+| `montanha` | 14.00×11.00×10.00 |  | montanha de pedra com três picos (14 m de base, 11 m de altura), ao fundo |
 | `pedra` | 1.30×0.80×1.10 |  | pedra grande arredondada |
 | `ancora` | 0.90×1.20×0.30 |  | âncora de ferro encostada |
 | `poste` | 0.45×3.80×0.45 |  | poste de luz de ferro com lanterna |

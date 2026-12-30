@@ -292,6 +292,8 @@ export const GESTOS = {
   'tira-foto': { alvo: { dir: B(1.5, 0.15, 1.9, 1, 0.1), esq: B(1.4, 0.2, 1.9, 1, 0.1), cabF: -0.05 }, segura: 0.9 },
   acena: { alvo: { dir: B(2.5, 0.55, 0.7), cabL: 0.08 }, segura: 0.9, repete: 3, vai: 0.35 },
   'acena-esq': { alvo: { esq: B(2.5, 0.55, 0.7), cabL: -0.08 }, segura: 0.9, repete: 3, vai: 0.35 },
+  'acena-morto': { alvo: { esq: B(2.75, 0.85, 0.15), cabL: -0.08 }, segura: 4.2, repete: 10, vai: 0.7 },
+  'acena-aberto': { alvo: { dir: B(2.75, 0.85, 0.15), cabL: 0.08 }, segura: 1.0, repete: 4, vai: 0.2 },
   'levanta-mao': { alvo: { dir: B(2.9, 0.15, 0.15), cabF: -0.05 }, segura: 0.8 },
   ombros: { alvo: { dir: B(0.3, 0.6, 1.4, 0, 0.9), esq: B(0.3, 0.6, 1.4, 0, 0.9), ombros: 0.08, cabL: 0.14 }, segura: 0.5 },
   'coca-cabeca': { alvo: { dir: B(0.9, 1.1, 1.75, 1, -0.9), cabL: -0.12, cabF: 0.05 }, segura: 0.9, repete: 3, vai: 0.12 },

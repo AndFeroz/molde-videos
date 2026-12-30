@@ -793,6 +793,11 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.caixa('madeira', '#b68a56', [0.4, 0.3, 0.35], [-0.3, 0.15, 0.3], [0, 0.4, 0]); m.caixa('liso', '#e8e0cc', [0.3, 0.02, 0.4], [0.1, 0.52, -0.1], [0.3, 0.2, 0.2]);
       m.cil('metal', '#c9ccd2', 0.07, 0.07, 0.16, [-0.55, 0.08, -0.2], 8); m.cil('liso', '#c24a3a', 0.07, 0.07, 0.16, [0.6, 0.08, -0.3], 8);
       return true;
+    case 'monte-esterco': // quatro bolhas marrons em monte, com palha fina
+      m.bolha('liso', '#5b3d22', 0.55, [-0.55, 0.28, 0], [1.2, 0.7, 1.25], 1); m.bolha('liso', '#6e4b2b', 0.55, [0.55, 0.28, 0.05], [1.2, 0.7, 1.2], 1);
+      m.bolha('liso', '#4d331c', 0.6, [0, 0.4, 0.05], [1.25, 0.8, 1.15], 1); m.bolha('liso', '#6e4b2b', 0.35, [0.05, 0.68, 0], [1.2, 0.65, 1], 1);
+      for (const [x, y, z, r] of [[-0.8, 0.55, 0.4, 0.5], [-0.3, 0.75, 0.55, -0.4], [0.3, 0.8, 0.5, 0.9], [0.8, 0.55, 0.45, -0.8], [0, 0.92, 0.15, 0.2], [0.5, 0.35, 0.72, 1.2]] as const) m.caixa('liso', '#d9b64a', [0.36, 0.025, 0.025], [x, y, z], [0, r * 0.4, r]);
+      return true;
     case 'roda-ferro':
       m.toro('metal', '#6a6e76', 0.48, 0.08, [0, 0.55, 0], [0, 0, 0], PI * 2, 24);
       for (const a of [0, PI / 4, PI / 2, -PI / 4]) m.caixa('metal', '#6a6e76', [0.92, 0.08, 0.08], [0, 0.55, 0], [0, 0, a]);
