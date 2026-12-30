@@ -30,7 +30,7 @@ Os vídeos antigos param em ~1.000-1.700 views porque ~40% passam direto no come
 | Papel | Modelo | Faz |
 |---|---|---|
 | `planejador` | Opus | história, roteiro, `tabela.md`; replaneja quando a mesma falha grave volta |
-| `montador` | Sonnet | escreve e conserta a `historia.ts` |
+| `montador` | Opus (andre liberou 30/12) | escreve e conserta a `historia.ts`: é aí que a qualidade da imagem se decide |
 | conversa principal | o da tarefa (ideal: Sonnet) | só coordena: voz, render, publicação, git |
 | `fidelidade`, `cenario` | Sonnet | ajustes na `historia.ts`, só na 1ª versão |
 | `operario` | Haiku | preparar, validar, checar, cobertura, stills, buscas; devolve só o resumo |
