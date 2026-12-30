@@ -115,10 +115,20 @@ def s_canto():
         i = int(k * 0.22 * SR); out[i:i + len(x)] += x[:len(out) - i]
     return norm(out, 0.45)
 
+def s_torcida():
+    # multidão vibrando: ruído em duas faixas de voz que incha + gritinhos + palmas
+    t = tt(2.6); env = np.minimum(1, t / 0.25) * np.exp(-np.maximum(0, t - 1.2) * 1.6)
+    x = (bp(ruido(2.6), 500, 1100)[:len(t)] + 0.6 * bp(ruido(2.6), 1500, 2800)[:len(t)]) * (1 + 0.25 * np.sin(2 * np.pi * 5.3 * t))
+    x = x / (np.abs(x).max() + 1e-9)
+    for k in range(9):
+        d = 0.35; u = tt(d); i = int(rng.uniform(0.1, 1.7) * SR); f = rng.uniform(500, 950) * (1 + 0.4 * np.sin(np.pi * u / d))
+        g = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * u / d) * 0.14; x[i:i + len(g)] += g[:len(x) - i]
+    return norm(x * env, 0.7)
+
 SFX = {'boom': s_boom, 'acende': s_acende, 'crepita': s_crepita, 'vidro': s_vidro, 'batida': s_batida, 'passos': s_passos,
        'whoosh': s_whoosh, 'pop': s_pop, 'ding': s_ding, 'papel': s_papel, 'wahwah': s_wahwah, 'mastiga': s_mastiga,
        'grito': s_grito, 'pulo': s_pulo, 'queda': s_queda, 'agua': s_agua, 'sino': s_sino, 'porta': s_porta, 'moeda': s_moeda,
-       'trovao': s_trovao, 'vento': s_vento, 'risada': s_risada, 'apito': s_apito, 'tic': s_tic, 'canto': s_canto}
+       'trovao': s_trovao, 'vento': s_vento, 'risada': s_risada, 'apito': s_apito, 'tic': s_tic, 'canto': s_canto, 'torcida': s_torcida}
 
 sfx = np.zeros(N); amb = np.zeros(N); mus = np.zeros(N)
 def add(buf, t, x, g=1.0):

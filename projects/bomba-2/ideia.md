@@ -1,0 +1,3 @@
+- Vai ao ar 5/jan 17:00. Capa: "THE WATER FOUND HER" / "A ÁGUA FOI\nATÉ ELA", parte 2.
+- Fontes: https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak e o relato de Snow em https://epi-snow.ph.ucla.edu/ (Susannah Eley, viúva em Hampstead, garrafa trazida por carroça; sobrinha de Islington). Conferir se era diário: Snow diz "a carroça ia todo dia".
+- Mesmo doutor e `bomba-sem-alavanca` de `bomba-1`. Casa no morro = `vila` com `poco`; sala = `interior-casa`; `garrafa` em destaque na mesa; `carroca` na `estrada`.

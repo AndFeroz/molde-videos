@@ -1,0 +1,3 @@
+- Ideia (30/12): 1ª história no padrão novo (gancho com ação absurda, parte 2, like com motivo). Fatos: Smithsonian e Wikipedia.
+- Roteiro EN (YouTube) e PT (TikTok, voz própria). Peças novas: carro-antigo, arco-chegada, arquibancada, som torcida.
+- Ajustes após ver os quadros: carro mais longe, gente dentro do quadro, sem poeira tapando o rosto.

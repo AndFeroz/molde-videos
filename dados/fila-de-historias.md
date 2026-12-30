@@ -1,6 +1,22 @@
 # Fila de histórias (só com peças que o motor JÁ TEM)
 
-Regra: escolha a 1ª história ainda não postada (veja `dados/posts.jsonl`). Antes de escrever, faça a checagem de viabilidade (10 min no máximo): cada objeto, lugar, pose e ação central tem que estar em `molde/CATALOGO.md`. Se faltar peça central, pule para a próxima da fila. Só crie peça nova se for simples (um objeto) e a história for muito boa.
+## ORDEM DO PADRÃO NOVO (30/12): roteiro EN + PT prontos, é só produzir
+| Vai ao ar | 17:00 (YouTube EN + TikTok PT) | 14:00 (só TikTok PT, vídeo antigo) |
+|---|---|---|
+| 1/jan | `maratona-2` | `janela-praga` |
+| 2/jan | `eiffel-1` | `backfire-molde` |
+| 3/jan | `eiffel-2` | `canary-in-the-mine` |
+| 4/jan | `bomba-1` | o de Schrödinger (gato físico) |
+| 5/jan | `bomba-2` | Dancing Plague |
+| 6/jan | `batata-1` | Centralia |
+| 7/jan | `marshall` | `nobel-garrafa` (nunca postado) |
+
+- Cada pasta de `projects/` tem `ideia.md` (fatos, capa, peças novas, quadro 0). A última frase de cada roteiro anuncia a história do dia seguinte: **se mudar a ordem, mude a última frase**. Se `janela-praga` for usada no YouTube como reserva, tudo bem usar em português no TikTok.
+- 14:00: escreva `roteiro-pt.txt` com o mesmo número de linhas do `roteiro.txt`, terminando em curte/segue (modelo: `projects/farol-smalls/roteiro-pt.txt`).
+- Depois de 7/jan: veja as métricas e o `planejador` cria mais 7 no molde do que mais rendeu.
+
+## Regras antigas da fila
+Escolha a 1ª história ainda não postada (veja `dados/posts.jsonl`). Antes de escrever, faça a checagem de viabilidade (10 min no máximo): cada objeto, lugar, pose e ação central tem que estar em `molde/CATALOGO.md`. Se faltar peça central, pule para a próxima da fila. Só crie peça nova se for simples (um objeto) e a história for muito boa.
 
 ## Prontas para render (já aprovadas pelo andre ou quase)
 1. **Backfire (FEITA 22/12: v5 aprovada e agendada)** (`projects/backfire-molde`, o andre gostou). Rode `npm run voz backfire-molde` (o voz.wav não está no git) e `npm run final backfire-molde`; depois 2b. Pode trocar o gancho se o revisor pedir (sem zoom no rosto).

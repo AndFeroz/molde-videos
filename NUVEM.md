@@ -1,14 +1,23 @@
-# Rodada automática na nuvem: 2 Shorts por dia
+# Rodada automática na nuvem
 
-Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. Vídeo em inglês; notas em português. andre viaja até >= 4/jan/2027: **postar sem aprovação, não perguntar nada**. Só falar com ele se algo falhar (1-2 linhas).
+Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. YouTube em **inglês**, TikTok em **português**; notas em português. andre viaja até >= 4/jan/2027: **postar sem aprovação, não perguntar nada**. Só falar com ele se algo falhar (1-2 linhas).
 
-## Regras (26/12)
-- **2 vídeos por dia**, os mesmos no TikTok e no YouTube, agendados para **14:00 e 17:00 de Brasília do dia seguinte**.
-- A rodada conta o que já está agendado para o dia seguinte (`dados/posts.jsonl` + Buffer) e faz **só o que falta** (com os 2 horários ocupados, encerre).
+## Meta (andre, 30/12): 10 mil inscritos em 20 dias. PADRÃO NOVO, vale mais que qualquer regra antiga
+Os vídeos antigos param em ~1.000-1.700 views porque ~40% passam direto no começo. No TikTok, mais de 90% de quem vê está no Brasil (dado de 2 vídeos).
+1. **Uma história nova por dia, 17:00**, a mesma nos dois: inglês no YouTube (`<nome>`), português no TikTok (`<nome>-pt`). **14:00, só TikTok:** versão em português de um vídeo antigo (nunca fogo, sino nem cortinas). Ordem em `dados/fila-de-historias.md`.
+2. **Gancho = "Ele/Ela fez X absurdo, e deu Y contraditório"**, com a ação JÁ acontecendo no quadro 0, rosto grande e legível, e a pergunta respondida só no fim. Nada de data, lugar ou "imagine" antes disso. Um acontecimento só, nunca lista de fatos.
+3. **Faixa com o gancho** nos primeiros 2,6 s: `projects/<nome>/capa.json` = `{"texto":"LINHA 1\nLINHA 2","parte":1,"idioma":"en"}` (`parte` só quando houver; até ~16 letras por linha). Fazer uma também no `-pt`.
+4. **Parte 2:** a parte 1 responde o seu gancho e abre uma pergunta maior; a parte 2 sai no dia seguinte e tem que funcionar sozinha.
+5. **Curtir e seguir só na ÚLTIMA frase**, ligados à história ("Curte se você também roubava", "Segue pra não perder"), com imagem em movimento. Os botões aparecem sozinhos na palavra falada (`nuvem/telas.py`). Nunca mais o cartão parado de FOLLOW; pedir no meio derruba a retenção.
+6. Ritmo: ~3,7 palavras/s, 50 a 62 s, algo novo na tela a cada ~2-3 s, imagem clara.
+7. O título diz o absurdo, não o tema: "He Won the Marathon by Car".
+
+## Regras
+- A rodada conta o que já está agendado para o dia seguinte (`dados/posts.jsonl` + Buffer) e faz **só o que falta** (com os horários ocupados, encerre).
 - **1 história por vez.** Antes de começar, leia `dados/em-andamento.md`: se outra conversa está tocando uma história, não toque nela. Antes de criar história nova, retome as já começadas ali que estiverem mais perto de passar.
 - Reprovado não vai ao ar e não se larga. **Sem limite de versões:** conserte só o que o revisor apontou (crie a peça se faltar) e refaça a mesma história até passar, reaproveitando voz, cenário e quadros já renderizados (`npm run remendo`) quando o trecho não mudou.
 - Grátis apenas. Nunca repostar vídeo já em `dados/posts.jsonl`. Se `dados/fila-postar.md` tiver `pendente`, poste esse antes.
-- Gancho: perigo/surpresa em ação no 1º segundo; cada frase puxa a próxima; humor/opinião própria; variar estrutura, lugar e elenco. Não repetir o esqueleto do vídeo anterior.
+- Cada frase puxa a próxima; humor/opinião própria; variar estrutura, lugar e elenco. Não repetir o esqueleto do vídeo anterior.
 
 ## Economia de tokens (andre, 26/12)
 - Não releia arquivo ou imagem já vistos. Use `grep`/trechos; não leia `molde/LICOES.md` nem `CATALOGO.md` inteiros.
@@ -34,17 +43,17 @@ Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. Vídeo em inglês; notas 
 
 ## Fazer (um vídeo por vez, até preencher os horários que faltam)
 1. `operario`: `bash nuvem/preparar.sh`. Se falhar, anote em `dados/rodadas.md` e pare.
-2. `planejador` (Opus), em história nova: `dados/fila-de-historias.md` + `molde/PARTIR-DO-MOTOR.md` (só o que o motor desenha). Fatos e URLs em `projects/<nome>/fontes.md`; `processo.md` (<= 10 linhas, verdadeiro); `tabela.md` (frase | ação visível | peça/gesto existente): frase sem peça é reescrita ou ganha peça nova.
+2. História com `ideia.md` pronta (ver a fila): roteiro EN/PT já escrito pelo Opus, **não reescreva**; o `planejador` só faz `tabela.md` e confere os fatos da `ideia.md`. História sem roteiro: `dados/fila-de-historias.md` + `molde/PARTIR-DO-MOTOR.md` (só o que o motor desenha). Fatos e URLs em `projects/<nome>/fontes.md`; `processo.md` (<= 10 linhas, verdadeiro); `tabela.md` (frase | ação visível | peça/gesto existente): frase sem peça é reescrita ou ganha peça nova.
 3. Em `molde/`: `npm run novo <nome>` → `roteiro.txt` → `voz` → `montador`: `historia.ts` (seguindo `tabela.md`) → `operario`: `validar` + `checar` + `cobertura` (0 GRAVE) + `stills`.
 4. **Pré-revisão** (subagente `revisor`: roteiro + stills): renderize só com gancho >= 8.
-5. `npm run final <nome>` → `python3 molde/tools/revisar.py projects/<nome>` → `bash nuvem/folhas-revisor.sh <nome>` → `revisor` (gancho >= 8, sem falha grave). Vereditos em `projects/<nome>/REVISAO.md`. Mesma falha grave 2 vezes: `planejador` em modo REPLANEJAR antes de outro render.
+5. `npm run final <nome>` → `python3 molde/tools/revisar.py projects/<nome>` → `bash nuvem/folhas-revisor.sh <nome>` → `revisor` (gancho >= 8, sem falha grave). Só então o português: `npm run dublar <nome>` (lê `roteiro-pt.txt`, mesmo número de linhas do inglês; as cenas se ajustam sozinhas) → `capa.json` no `-pt` → `voz <nome>-pt` → `validar` → `final <nome>-pt` → olhar uma folha de stills. Vereditos em `projects/<nome>/REVISAO.md`. Mesma falha grave 2 vezes: `planejador` em modo REPLANEJAR antes de outro render.
 
 ## Publicar
-1. `bash nuvem/publicavel.sh <nome>` (já põe o "FOLLOW FOR MORE" com voz) → `publicar/<data>-<nome>.mp4`.
+1. `bash nuvem/publicavel.sh <nome>` e `... <nome>-pt` (põem a faixa e os botões; abra 1 quadro do começo e 1 do fim) → `publicar/<data>-<nome>.mp4`.
 2. Ramo `publicar` (só vídeos, recriado, 12 mais recentes; nunca apague vídeo ainda agendado):
    `rm -rf /tmp/pub && mkdir -p /tmp/pub/publicar && cd /tmp/pub && git init -q -b publicar`, copie os mp4, commit, `git remote add origin https://github.com/AndFeroz/molde-videos && git push -q -f origin publicar`. Confira o link raw com `curl -sI`.
-3. Buffer (`upload_asset` por URL, depois `create_post`, mode customScheduled, dueAt no horário livre de amanhã, 14:00-03:00 ou 17:00-03:00): TikTok dos 2 vídeos; YouTube (type short) de só 1 por dia. YouTube do outro: Windsor `youtube_upload_video` (`private` + `publish_at` no mesmo horário). Grátis: 1 por dia em cada. TikTok: frase-gancho + #WaitWhatTales + 4-6 hashtags, marcar IA. YouTube: título <= 70 com gancho + #shorts, 1 linha, hashtags, fontes.
-4. Se o Buffer falhar: reagende 1 vez; depois Taisly (`taisly_auth_status` mostra o saldo) ou, no YouTube, Windsor se ainda não usado naquele dia.
+3. Buffer (`upload_asset` por URL, depois `create_post`, mode customScheduled, dueAt no horário livre de amanhã, 14:00-03:00 ou 17:00-03:00): **só TikTok**, os 2 vídeos em português. YouTube: Windsor `youtube_upload_video`, account `225457` (`private` + `publish_at` 17:00), 1 por dia; o limite zera 05:00 de Brasília. O Buffer NÃO publica YouTube no grátis. TikTok: legenda em português com a frase-gancho + #WaitWhatTales + 4-6 hashtags, marcar IA. YouTube: título <= 70 com gancho + #shorts, 1 linha, hashtags, fontes.
+4. Se o Buffer falhar: reagende 1 vez; se o Windsor disser limite, agende para tentar depois das 05:00 (`send_later`). Taisly está zerado.
 5. Linha em `dados/posts.jsonl` {data,nome,titulo,tema,gancho,duracao_s,horario,buffer_ids,url_video}; 1-2 linhas em `dados/rodadas.md`; tire a história de `dados/em-andamento.md` (vazio = "nada pendente").
 
 ## Git

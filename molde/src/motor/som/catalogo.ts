@@ -5,7 +5,7 @@ export const SONS = {
   whoosh: 'passagem rápida', pop: 'pop curto', ding: 'sino/medalha', papel: 'papel/caneta riscando',
   wahwah: 'trombone triste', mastiga: 'mordidas', grito: 'grito cartoon (sem voz)', pulo: 'boing',
   queda: 'baque no chão', agua: 'splash', sino: 'sino de igreja', porta: 'porta rangendo', moeda: 'moedas',
-  trovao: 'trovão', vento: 'rajada de vento', risada: 'risadinha cartoon (sintetizada)', apito: 'apito', tic: 'tique de relógio', canto: 'canário cantando (1,2 s)',
+  trovao: 'trovão', vento: 'rajada de vento', risada: 'risadinha cartoon (sintetizada)', apito: 'apito', tic: 'tique de relógio', canto: 'canário cantando (1,2 s)', torcida: 'multidão vibrando (2,6 s)',
 } satisfies Record<string, string>;
 export const CLIMAS = {
   aventura: 'marcha pizzicato alegre', tensao: 'pulso grave tenso', misterio: 'notas soltas, menor',

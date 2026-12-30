@@ -13,6 +13,7 @@
     "clipe": "tsx tools/cli.ts clipe",
     "remendo": "tsx tools/cli.ts remendo",
     "final": "tsx tools/cli.ts final",
+    "dublar": "tsx tools/cli.ts dublar",
     "catalogo": "tsx tools/cli.ts catalogo",
     "testar": "tsx tools/cli.ts testar",
     "tipos": "tsc -p .",

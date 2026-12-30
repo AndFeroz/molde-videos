@@ -1,0 +1,3 @@
+- Vai ao ar 3/jan 17:00. Capa: "HE SCAMMED\nAL CAPONE" / "ELE ENGANOU\nO AL CAPONE", parte 2.
+- Fonte: https://en.wikipedia.org/wiki/Victor_Lustig (Capone: 50 mil, cofre 2 meses, devolveu, ganhou 5 mil).
+- Mesmo Victor de `eiffel-1`. Capone: `corpo: 'gordo'`, `terno-cinza`, `chapeu: 'coco'`, dois capangas `forte`. Escritório = `interior-casa` à noite com `mesa`; `mala-dinheiro` na mesa. Banco = `rua`. Sem armas: a mão no paletó basta (tira um lenço ou nada).

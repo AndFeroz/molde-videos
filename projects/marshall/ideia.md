@@ -1,0 +1,3 @@
+- Vai ao ar 7/jan 17:00 (reserva: entra antes se outra travar). Capa: "HE DRANK A GLASS\nOF BACTERIA" / "ELE BEBEU UM COPO\nDE BACTÉRIA".
+- Fonte: https://en.wikipedia.org/wiki/Barry_Marshall (dias 3, 5 a 8, gastrite, antibiótico, Nobel 2005).
+- Lugar `interior-casa` como laboratório: `mesa`, `estante`, `frasco`; peças novas `copo-bacteria` (segurável, líquido marrom-esverdeado grande 0,3 m) e `microscopio`. Gesto de beber: `come` ou `assopra` com o copo na mão. Porco não existe: trocar a frase por "He tries it on animals. Nothing." se não criar um `porco` simples.

@@ -21,10 +21,10 @@ export const POS = {
   lente: { maxCoC: 24, pertoX: 1.2 },
   bloom: { limiar: 1.0, joelho: 0.25, intensidade: 0.5, raio: 0.6, niveis: 6 },
   /** alvo da média geométrica da luminância linear (antes do tone map) e quanto a exposição automática corrige (0..1) */
-  exposicao: { alvo: 0.13, forca: 0.7, min: 0.6, max: 1.15, alvoSat: 0.27, forcaSat: 1.0 },
+  exposicao: { alvo: 0.17, forca: 0.7, min: 0.6, max: 1.4, alvoSat: 0.27, forcaSat: 1.0 },
   /** só em cenas com boneco de blocos (estilo 'blocos'): mais claro e com as cores inteiras; as demais cenas não mudam */
   blocos: { alvo: 0.26, alvoSat: 0.5, levanta: 0.025, /** desfoque mínimo do fundo (px a 1080) */ fundo: 13 },
-  grade: { joelho: 0.8, teto: 0.95, levanta: 0.075, contraste: 1.06, saturacao: 1.0, vinheta: 0.12, vinhetaR0: 0.45 },
+  grade: { joelho: 0.8, teto: 0.95, levanta: 0.05, contraste: 1.16, saturacao: 1.12, vinheta: 0.05, vinhetaR0: 0.45 },
 };
 
 const VERT = /* glsl */ `

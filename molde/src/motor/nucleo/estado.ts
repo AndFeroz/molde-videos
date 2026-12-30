@@ -88,7 +88,7 @@ export function tremidaEm(plano: Plano, t: number): [number, number] {
 }
 export function legendaEm(plano: Plano, t: number): Estado['legenda'] {
   if (!plano.legenda) return null;
-  const ps = plano.tempos.palavras;
+  const ps = plano.tempos.legenda ?? plano.tempos.palavras;
   for (let i = 0; i < ps.length; i++) {
     const s = ps[i].s, e = i + 1 < ps.length ? Math.min(ps[i + 1].s, ps[i].e + 0.6) : ps[i].e + 0.3;
     if (t >= s - 0.02 && t < e) return { palavra: ps[i].w.replace(/^["'“]+|["'”,.!?;:]+$/g, ''), idade: t - s };

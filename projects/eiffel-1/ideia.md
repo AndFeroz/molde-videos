@@ -1,0 +1,4 @@
+- Vai ao ar 2/jan 17:00. Capa: "HE SOLD THE\nEIFFEL TOWER" / "ELE VENDEU A\nTORRE EIFFEL", parte 1.
+- Fontes: Smithsonian (…/history/man-who-sold-eiffel-tower-twice-180958370/) e https://en.wikipedia.org/wiki/Victor_Lustig (comprador André Poisson, propina, vergonha, 2ª tentativa). O planejador confere a parte da propina na Wikipedia.
+- Peças novas (objeto simples): `torre-eiffel` (14 m, ferro marrom, 4 pés + 3 andares; ao fundo na `praca`), `mala-dinheiro` (mala aberta com notas verdes, segurável), `jornal` (segurável).
+- Quadro 0: Victor de terno e cartola aponta para a torre enorme com um `placa` de VENDE-SE ao lado e o comprador entrega a mala. Hotel = `interior-casa`; trem = `trem` em `estrada`; delegacia = `rua` com guarda (`quepe-policia`) rindo.

@@ -117,10 +117,27 @@ async function final(nome: string, resto: string[]) {
   log(`final: ${path.relative(VIDEO, r.saida)} — total ${ms(T0)}`);
 }
 
+/** npm run dublar <nome>: usa projects/<nome>/roteiro-pt.txt (linha por linha) e cria projects/<nome>-pt com voz e legenda em português */
+async function dublar(nome: string) {
+  const d = dirProjeto(nome), n = nome + '-pt', dd = path.join(d, '..', n);
+  const pt = path.join(d, 'roteiro-pt.txt'); if (!fs.existsSync(pt)) throw new Error('falta roteiro-pt.txt (mesma quantidade de linhas do roteiro.txt)');
+  if (!fs.existsSync(path.join(d, 'tempos.json'))) throw new Error(`rode antes: npm run voz ${nome}`);
+  const conta = (f: string) => fs.readFileSync(f, 'utf8').split('\n').filter(l => l.trim()).length;
+  if (conta(pt) !== conta(path.join(d, 'roteiro.txt'))) throw new Error(`roteiro-pt.txt tem ${conta(pt)} linhas e roteiro.txt tem ${conta(path.join(d, 'roteiro.txt'))}`);
+  fs.mkdirSync(dd, { recursive: true });
+  fs.copyFileSync(pt, path.join(dd, 'roteiro.txt'));
+  fs.copyFileSync(path.join(d, 'roteiro.txt'), path.join(dd, 'roteiro-base.txt'));
+  fs.copyFileSync(path.join(d, 'tempos.json'), path.join(dd, 'tempos-base.json'));
+  for (const f of ['fontes.md', 'processo.md']) if (fs.existsSync(path.join(d, f))) fs.copyFileSync(path.join(d, f), path.join(dd, f));
+  fs.copyFileSync(path.join(d, 'tsconfig.json'), path.join(dd, 'tsconfig.json'));
+  fs.writeFileSync(path.join(dd, 'historia.ts'), `// dublagem em português de ${nome}: não edite aqui, conserte ../${nome}/historia.ts\nimport h from '../${nome}/historia';\nexport default { ...h, idioma: 'pt' as const, voz: { nome: 'pm_alex', velocidade: 1.27 } };\n`);
+  console.log(`dublagem criada: projects/${n}. Agora: npm run voz ${n} && npm run final ${n}`);
+}
+
 async function catalogo() {
   const { gerarCatalogo } = await import('./catalogo');
   const f = path.join(MOLDE, 'CATALOGO.md'); fs.writeFileSync(f, gerarCatalogo());
   console.log(`CATALOGO.md: ${fs.readFileSync(f, 'utf8').split('\n').length} linhas`);
 }
 
-export const comandos: Record<string, (nome: string, resto: string[]) => Promise<unknown>> = { testar, checar, folha, som, final, catalogo, cobertura: async (nome: string) => (await import('./cobertura')).comandoCobertura(nome) };
+export const comandos: Record<string, (nome: string, resto: string[]) => Promise<unknown>> = { testar, checar, folha, som, final, catalogo, dublar, cobertura: async (nome: string) => (await import('./cobertura')).comandoCobertura(nome) };

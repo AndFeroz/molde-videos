@@ -1,0 +1,4 @@
+- Vai ao ar 6/jan 17:00. Capa: "GUARDS TOLD TO\nLET THIEVES IN" / "O GUARDA DEIXAVA\nO LADRÃO ENTRAR", sem número de parte.
+- Fontes: https://www.damninteresting.com/cry-havoc-and-let-slip-the-spuds-of-war/ e https://en.wikipedia.org/wiki/Antoine-Augustin_Parmentier. A história dos guardas é contada como tradição: por "the story goes" na descrição. "French fries" é piada: não apresentar como fato na descrição.
+- Peças: lugar `campo` à noite; guardas com `chapeu-guarda`; `saco`, `pa`, ação `cava`; peças novas `batata` (segurável, grande 0,25 m) e `pe-de-batata` (moita verde baixa com flor branca, repetir em fileiras).
+- Quadro 0: ladrão com saco passa na ponta dos pés ENTRE dois guardas que olham para o outro lado e assobiam.

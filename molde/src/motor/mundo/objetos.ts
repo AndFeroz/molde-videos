@@ -111,6 +111,9 @@ export const OBJETOS = {
   'gato-chefe': { descricao: 'gata branca e laranja com quepe vermelho de chefe de estação (mesma escala do gato)', tamanho: [0.3, 0.62, 0.45], portatil: false },
   'tigela-racao': { descricao: 'tigela vermelha cheia de ração de gato', tamanho: [0.2, 0.1, 0.2], portatil: false },
   'placa-kishi': { descricao: 'placa azul de estação com KISHI em letras brancas, em dois postes (2,3 m de largura)', tamanho: [2.4, 2.5, 0.2], portatil: false },
+  'carro-antigo': { descricao: 'carro vermelho de 1904 SEM teto (4 m), frente para +Z: quem está na mesma marca aparece do peito para cima, no banco (use com); segundo passageiro em @0.45,-0.1', tamanho: [1.8, 1.5, 4.0], portatil: false },
+  'arco-chegada': { descricao: 'arco de chegada de corrida: dois postes e faixa xadrez preta e branca no alto (5 m de largura, 4,2 m de altura); passa gente por baixo', tamanho: [5.4, 4.6, 0.4], portatil: false },
+  arquibancada: { descricao: 'ARQUIBANCADA cheia: 4 fileiras com ~44 torcedores de cabeça redonda e roupa colorida (12 m), de frente para +Z. É a multidão do motor: ponha ao fundo', tamanho: [12.0, 4.4, 4.2], portatil: false },
   'placa-closed': { descricao: 'placa vermelha CLOSED em dois postes', tamanho: [3.0, 2.5, 0.2], portatil: false },
   plataforma: { descricao: 'plataforma de estação cinza com borda amarela, teto de telhas e banco (9 m)', tamanho: [9, 3.1, 2.6], portatil: false },
   'retrato-gata': { descricao: 'retrato emoldurado da gata Tama com flores', tamanho: [0.9, 1.3, 0.4], portatil: false },
@@ -207,7 +210,7 @@ export type FormaColisor = { caixa: [number, number, number, number, number, num
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
   'caixa-tijolos': [], mapa: [], 'mapa-reta': [], 'mapa-rota': [], 'barril-aberto': [], 'bocarra-aberta': [], 'bocarra-medo': [], 'bocarra-triste': [], 'bocarra-fechado': [], 'olho-janela': [], linha: [], 'corda-viva': [], tabua: [], redemoinho: [], 'parede-agua': [], 'placa-200': [], 'quepe-200': [], 'gato-quepe': [], 'gato-linha': [], 'porta-caindo': [], 'porta-caindo-2': [], 'porta-caida': [], 'porta-espia': [], espinha: [], 'rede-rasgada': [], 'gota-sono': [], pao: [], dentes: [], 'dentes-laco': [], leito: [], 'caixa-grande': [], bocarra: [], 'bocarra-olhos': [], 'peixe-dourado': [], bolota: [], 'gaiola-grande': [], 'gaiola-aberta': [], bigorna: [], corda: [], 'corda-rolo': [], rede: [], 'rede-cheia': [], 'pier-quebrado': [],
-  'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], ervilha: [], palco: [], varal: [],
+  'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], 'carro-antigo': [], 'arco-chegada': [], ervilha: [], palco: [], varal: [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],
   navio: [{ caixa: [0, 1.4, -11.4, 2.6, 1.4, 1.6] }, { caixa: [0, 6.5, -6, 0.22, 6.5, 0.22] }, { caixa: [0, 6.5, 7, 0.22, 6.5, 0.22] }, { caixa: [0, 7.6, -5.7, 3.4, 2.6, 0.12] }],

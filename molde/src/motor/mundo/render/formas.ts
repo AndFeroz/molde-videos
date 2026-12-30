@@ -107,6 +107,45 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
       m.cil('metal', '#d8dce4', 0.035, 0.035, 0.06, [0.11, 0.39, 0], 10);
       m.toro('metal', '#2c5fa8', 0.08, 0.014, [-0.02, 0.37, 0], [0, 0, 0], PI, 12);
       return true;
+    case 'carro-antigo': { // sem teto: quem está na mesma marca aparece do peito para cima
+      const V = '#c8332b', VE = '#8f211d', L = '#e0b23c', P = '#2a2429';
+      m.caixa('liso', V, [1.3, 0.55, 1.3], [0, 0.95, 1.2]); m.caixa('liso', VE, [1.1, 0.08, 1.2], [0, 1.26, 1.2]);      // capô
+      for (const x of [-0.78, 0.78]) m.caixa('liso', V, [0.1, 0.5, 2.2], [x, 0.93, -0.6]);                              // laterais
+      m.caixa('liso', V, [1.66, 0.75, 0.12], [0, 1.05, -1.7]); m.caixa('liso', P, [1.4, 0.55, 0.14], [0, 1.1, -0.62]);   // traseira e encosto
+      m.caixa('liso', '#3a2b26', [1.5, 0.3, 4.0], [0, 0.55, 0]);
+      m.caixa('metal', L, [1.1, 0.62, 0.08], [0, 0.95, 1.9]); for (let i = -2; i <= 2; i++) m.caixa('liso', P, [0.05, 0.5, 0.03], [i * 0.2, 0.95, 1.95]);
+      for (const x of [-0.72, 0.72]) { m.cil('metal', L, 0.17, 0.17, 0.16, [x, 1.12, 1.88], 14, [PI / 2, 0, 0]); m.cil('liso', '#fff3c8', 0.13, 0.13, 0.18, [x, 1.12, 1.9], 14, [PI / 2, 0, 0]); }
+      m.toro('liso', P, 0.2, 0.028, [-0.38, 1.22, 0.5], [0.6, 0, 0], PI * 2, 16);
+      for (const x of [-0.86, 0.86]) for (const z of [-1.3, 1.3]) {
+        m.toro('liso', '#f0e6d2', 0.46, 0.075, [x, 0.53, z], [0, PI / 2, 0], PI * 2, 20); m.cil('metal', L, 0.1, 0.1, 0.16, [x, 0.53, z], 12, [0, 0, PI / 2]);
+        for (let k = 0; k < 6; k++) m.caixa('liso', V, [0.05, 0.86, 0.05], [x, 0.53, z], [k * PI / 6, 0, 0]);
+        m.caixa('liso', VE, [0.3, 0.07, 1.15], [x, 1.1, z]);
+      }
+      return true;
+    }
+    case 'arco-chegada': {
+      for (const x of [-2.5, 2.5]) { m.cil('liso', '#d8433a', 0.14, 0.16, 4.2, [x, 2.1, 0], 12); m.bolha('metal', '#e0b23c', 0.22, [x, 4.35, 0]); }
+      m.caixa('liso', '#f7f3ea', [5.0, 0.9, 0.1], [0, 3.65, 0]);
+      for (let i = 0; i < 16; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2) m.caixa('liso', '#1f1b20', [0.3125, 0.3, 0.14], [-2.344 + i * 0.3125, 3.35 + j * 0.3, 0]);
+      return true;
+    }
+    case 'arquibancada': {
+      const ROUPAS = ['#d8433a', '#3f74b8', '#e8b13a', '#4f9a5c', '#8a5aa8', '#e07b3a', '#efe6d2'], CHAPEUS = ['#6b4a2e', '#2b2730', '#d8b56a', ''];
+      for (let f = 0; f < 4; f++) {
+        const y = 0.55 + f * 0.75, z = 1.4 - f * 0.95;
+        m.caixa('madeira', f % 2 ? '#a8743f' : '#b98250', [12, 0.75, 0.95], [0, y - 0.375, z]);
+        for (let i = 0; i < 11; i++) {
+          const k = f * 11 + i, x = -5.35 + i * 1.07 + (f % 2 ? 0.25 : -0.1), h = ((k * 7) % 5) * 0.035;
+          m.cil('liso', ROUPAS[(k * 5 + f) % 7], 0.2, 0.28, 0.62, [x, y + 0.31 + h, z], 10);
+          m.bolha('liso', '#fbf6ec', 0.27, [x, y + 0.82 + h, z], [1, 1, 0.9], 2);
+          for (const s of [-0.09, 0.09]) m.bolha('liso', '#1e1a1f', 0.035, [x + s, y + 0.86 + h, z + 0.235], [1, 1.2, 0.5]);
+          m.bolha('liso', '#1e1a1f', 0.06, [x, y + 0.72 + h, z + 0.22], [1.2, k % 3 ? 0.9 : 0.4, 0.4]);
+          const c = CHAPEUS[(k * 3 + f) % 4]; if (c) { m.cil('liso', c, 0.3, 0.3, 0.05, [x, y + 1.0 + h, z], 12); m.cil('liso', c, 0.18, 0.2, 0.18, [x, y + 1.1 + h, z], 12); }
+          if (k % 3 === 0) for (const s of [-1, 1]) m.cil('liso', '#2a2429', 0.035, 0.035, 0.55, [x + s * 0.32, y + 0.85 + h, z], 6, [0, 0, -s * 0.45]); // braços para cima
+        }
+      }
+      return true;
+    }
     case 'camionete': {
       const V = '#4f8a5a', VE = '#3a6a45', CR = '#e8e2d2';
       m.caixa('liso', V, [1.8, 0.55, 1.5], [0, 0.85, 1.45]);                                       // capô

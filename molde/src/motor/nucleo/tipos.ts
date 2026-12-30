@@ -18,6 +18,8 @@ export interface Tempos {
   frases: Frase[];
   duracao: number;          // s (áudio da voz)
   amp: number[];            // envelope da voz por quadro (30 fps), 0..1
+  /** só em vídeo dublado: as palavras faladas (outra língua) para a legenda */
+  legenda?: Palavra[];
 }
 
 // ───────────────────────── Mundo (dono: motor/mundo) ─────────────────────────
