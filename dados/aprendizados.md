@@ -23,3 +23,10 @@
 
 ## Testes em andamento
 - 30% teste: mistério histórico coletivo (Dancing Plague 1518). Comparar views/tempo médio com os dois acima em 28/12.
+
+## Rodada de 3/jan: em que segundo as pessoas saem (pedido do andre, 30/12)
+Existe curva de verdade nas duas redes, pelo Windsor (`get_data`; só vídeos com 24-48 h ou mais):
+- **YouTube** (`youtube`): `video, elapsed_video_time_ratio, audience_watch_ratio, relative_retention_performance`, com filtro `["video","eq","<id>"]`. São 100 pontos: segundo = razão x duração. Também `views, engaged_views, average_view_percentage, subscribers_gained`. `engaged_views/views` = quem não passou direto ("stayed to watch" não existe ali).
+- **TikTok** (`tiktok_organic`): `video_id, video_caption, video_view_retention_second, video_view_retention_percentage`; e `video_average_time_watched, video_full_watched_rate, video_new_followers, video_likes`.
+- O que fazer: para cada vídeo do padrão novo, ache os 3 maiores tombos, diga qual FRASE e qual cena estava na tela (`tempos.json`) e classifique: começo (0-3 s) = gancho/faixa; meio = frase morta ou cena parada; fim = pedido de seguir. Compare com Eight Bells (79% no fim) e com o TikTok em inglês (61% aos 3 s, no melhor). Escreva aqui o pior trecho e mude SÓ aquilo nos próximos roteiros.
+- Mande ao andre 2 a 3 linhas: onde saem mais e o que mudou. Com menos de ~100 views no TikTok, trate como indício.
