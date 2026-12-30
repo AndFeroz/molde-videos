@@ -321,6 +321,9 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `gato-chefe` | 0.30×0.62×0.45 |  | gata branca e laranja com quepe vermelho de chefe de estação (mesma escala do gato) |
 | `tigela-racao` | 0.20×0.10×0.20 |  | tigela vermelha cheia de ração de gato |
 | `placa-kishi` | 2.40×2.50×0.20 |  | placa azul de estação com KISHI em letras brancas, em dois postes (2,3 m de largura) |
+| `carro-antigo` | 1.80×1.50×4.00 |  | carro vermelho de 1904 SEM teto (4 m), frente para +Z: quem está na mesma marca aparece do peito para cima, no banco (use com); segundo passageiro em @0.45,-0.1 |
+| `arco-chegada` | 5.40×4.60×0.40 |  | arco de chegada de corrida: dois postes e faixa xadrez preta e branca no alto (5 m de largura, 4,2 m de altura); passa gente por baixo |
+| `arquibancada` | 12.00×4.40×4.20 |  | ARQUIBANCADA cheia: 4 fileiras com ~44 torcedores de cabeça redonda e roupa colorida (12 m), de frente para +Z. É a multidão do motor: ponha ao fundo |
 | `placa-closed` | 3.00×2.50×0.20 |  | placa vermelha CLOSED em dois postes |
 | `plataforma` | 9.00×3.10×2.60 |  | plataforma de estação cinza com borda amarela, teto de telhas e banco (9 m) |
 | `retrato-gata` | 0.90×1.30×0.40 |  | retrato emoldurado da gata Tama com flores |
@@ -331,6 +334,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `chamas` | 1.20×1.30×1.20 |  | labaredas paradas no chão (buraco, lixo, porta de casa), 1,3 m |
 | `jato-agua` | 0.30×1.50×3.20 |  | jato de água de mangueira em arco, 3 m para +Z |
 | `lixo` | 1.40×0.60×1.00 |  | pilha de lixo (sacos, caixa, papel, latas) |
+| `monte-esterco` | 2.40×0.90×1.50 |  | monte de esterco com palha (2,4 m, 0,9 m de altura): quem fica atrás some até a cintura |
 | `loco-destrocada` | 3.40×2.80×7.00 |  | locomotiva a vapor destruída: caldeira rachada e tombada, cabine caída, rodas soltas e ferro retorcido |
 | `roda-ferro` | 1.10×1.10×0.16 |  | roda de trem de ferro solta (1,1 m), com raios; boa para destroços voando |
 | `barril-tombado` | 1.00×1.00×1.00 |  | barril deitado de lado |
@@ -461,6 +465,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `apito` | apito |
 | `tic` | tique de relógio |
 | `canto` | canário cantando (1,2 s) |
+| `torcida` | multidão vibrando (2,6 s) |
 
 ## Música (`musica: [início, meio, fim]`)
 
