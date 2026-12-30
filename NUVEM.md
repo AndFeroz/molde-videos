@@ -4,13 +4,22 @@ Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. YouTube em **inglês**, T
 
 ## Meta (andre, 30/12): 10 mil inscritos em 20 dias. PADRÃO NOVO, vale mais que qualquer regra antiga
 Os vídeos antigos param em ~1.000-1.700 views porque ~40% passam direto no começo. No TikTok, mais de 90% de quem vê está no Brasil (dado de 2 vídeos).
-1. **Uma história nova por dia, 17:00**, a mesma nos dois: inglês no YouTube (`<nome>`), português no TikTok (`<nome>-pt`). **14:00, só TikTok:** versão em português de um vídeo antigo (nunca fogo, sino nem cortinas). Ordem em `dados/fila-de-historias.md`.
+0. **A partir de 1/jan o estilo principal é o de BONECOS DE BLOCOS** (`blocos/`, seção abaixo); o motor antigo (`molde/`) fica para as dublagens das 14:00 e como reserva.
+1. **Uma história nova por dia, 17:00**: português no TikTok e, no dia seguinte, a mesma em inglês no YouTube. **14:00, só TikTok:** vídeo antigo dublado (nunca fogo, sino nem cortinas). A tabela de `dados/fila-de-historias.md` diz o que vai em cada dia.
 2. **Gancho = "Ele/Ela fez X absurdo, e deu Y contraditório"**, com a ação JÁ acontecendo no quadro 0, rosto grande e legível, e a pergunta respondida só no fim. Nada de data, lugar ou "imagine" antes disso. Um acontecimento só, nunca lista de fatos.
 3. **Faixa com o gancho** nos primeiros 2,6 s: `projects/<nome>/capa.json` = `{"texto":"LINHA 1\nLINHA 2","parte":1,"idioma":"en"}` (`parte` só quando houver; até ~16 letras por linha). Fazer uma também no `-pt`.
 4. **Parte 2:** a parte 1 responde o seu gancho e abre uma pergunta maior; a parte 2 sai no dia seguinte e tem que funcionar sozinha.
 5. **Curtir e seguir só na ÚLTIMA frase**, ligados à história ("Curte se você também roubava", "Segue pra não perder"), com imagem em movimento. Os botões aparecem sozinhos na palavra falada (`nuvem/telas.py`). Nunca mais o cartão parado de FOLLOW; pedir no meio derruba a retenção.
 6. Ritmo: ~3,7 palavras/s, 50 a 62 s, algo novo na tela a cada ~2-3 s, imagem clara.
 7. O título diz o absurdo, não o tema: "He Won the Marathon by Car".
+
+## Blocos (estilo principal desde 1/jan)
+Série "Nessa cidade..." / "In this town...": cada vídeo é uma regra absurda nova. 28 a 38 s. Bonecos ORIGINAIS nossos: nunca nome, logo, roupa ou item de Roblox, nem #roblox.
+1. Roteiro: já pronto na fila. Regra na 1ª frase com o efeito acontecendo no quadro 0 e rosto grande; 3 ou 4 piadas que escalam (uma com o prefeito); virada com a família; "Comenta X" + "E segue, que amanhã essa cidade tem outra regra".
+2. `source nuvem/env.sh`; `python3 blocos/voz.py <h>` (mostra o tempo de cada palavra) → `montador` escreve `historia.js` e `sons.json` no modelo de `mentira` (cenas em função do tempo, âncoras com `em('palavra', n)`, `L` com os textos e o botão `segue`) → `python3 blocos/som.py <h>` → `node blocos/render.mjs <h> --folha 24` (10 s) e olhe a folha → conserte.
+3. `node blocos/render.mjs <h>` (~2 min) → `blocos/saida/<h>/video.mp4`. O `revisor` olha 1 quadro por segundo: rosto tapado por texto, coisa flutuando, legenda × imagem, piada legível. Copie para `publicar/<data>-blocos-<h>.mp4` (NÃO usa publicavel.sh: faixa e botão já estão dentro).
+4. Inglês: `<h>-en` no modelo de `mentira-en`; confira a folha.
+5. Descrição: sem prometer fato real (é ficção). YouTube: "não é para crianças" (`made_for_kids: false`), público geral.
 
 ## Regras
 - A rodada conta o que já está agendado para o dia seguinte (`dados/posts.jsonl` + Buffer) e faz **só o que falta** (com os horários ocupados, encerre).

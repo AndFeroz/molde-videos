@@ -1,5 +1,6 @@
 import { T, Boneco, caixa, grupo, placa, cachorro, casa, arvore, nuvem, carro, cena, quarto, rua, solEm, lim, suave, mola, mix } from '/blocos/motor.js';
-export default ({ em, fala, dur }) => {
+/** L = textos desenhados na cena (a versão em inglês troca) */
+export default ({ em, fala, dur }, L = { faixa: ['CADA MENTIRA =', '+1 BLOCO'], licao: 'LIÇÃO', escola: 'ESCOLA', prefeito: 'PREFEITO', segue: '+ SEGUIR' }) => {
   const MENINO = { camisa: ['#ff7a2f', '#2fb8c9', '#ffd23f', '#e6528a'], calca: '#33507a', cabelo: '#3a2418', corte: 'tigela' };
   const IRMAO = { camisa: ['#7c5cd6', '#f4f1ea'], calca: '#4a4038', cabelo: '#c9752b', corte: 'espeto', seed: 2 };
   const MAE = { camisa: ['#2fa36b', '#f7e3b5'], calca: '#8a3f5c', cabelo: '#3a2418', corte: 'coque', sapato: '#c23b3b', seed: 3 };
@@ -8,7 +9,7 @@ export default ({ em, fala, dur }) => {
   const cresce = (t, base, ...ts) => base + ts.reduce((s, a) => s + mola(t, a, 0.3), 0);
   const pulo = (t, ...ts) => ts.reduce((s, a) => s + (t > a && t < a + 0.3 ? Math.sin((t - a) / 0.3 * Math.PI) * 0.16 : 0), 0);
   const treme = (t, ...ts) => ts.reduce((s, a) => s + (t > a ? Math.exp(-(t - a) * 9) * 0.07 : 0), 0);
-  const cortes = [], telas = [{ de: 0, ate: 2.0, faixa: ['CADA MENTIRA =', '+1 BLOCO'] }];
+  const cortes = [], telas = [{ de: 0, ate: Math.min(2, em('crescer') - 0.05), faixa: L.faixa }, { de: em('segue') - 0.05, ate: 99, txt: L.segue, x: 0.5, y: 0.13, tam: 130, cor: '#ff4b5c', fixo: true }];
   const mais = (t, txt = '+1', x = 0.76, y = 0.24) => telas.push({ de: t, ate: t + 0.65, txt, x, y });
 
   // 1. gancho: rua cheia de gente de alturas diferentes, o menino estica na frente da câmera
@@ -31,7 +32,7 @@ export default ({ em, fala, dur }) => {
   // 3. sala: o cachorro inocente
   { const s = quarto({ parede: '#ffd08a', piso: '#b97a4c' }); s.add(caixa(2.3, 0.9, 0.9, '#d2553f', -1.9, 0.5, -2.1, 0.14), caixa(2.3, 0.9, 0.35, '#d2553f', -1.9, 1.15, -2.45, 0.14), caixa(1.5, 1.1, 0.08, '#7a4a2b', 1.7, 2.3, -2.8), caixa(1.3, 0.9, 0.08, '#8fd6f5', 1.7, 2.3, -2.76, 0.02), caixa(0.5, 0.5, 0.05, '#ffd23f', 1.9, 2.45, -2.72, 0.02), caixa(4.4, 0.05, 2.8, '#5aa9a0', 0, 0.03, 0.2, 0.02));
     const m = new Boneco(MENINO), c = cachorro(); m.g.position.set(-0.55, 0, 0); c.position.set(0.95, 0, 0.25); c.rotation.y = -0.35; s.add(m.g, c);
-    const lam = grupo(caixa(0.03, 1.2, 0.03, '#333', 0, 0.75, 0, 0), caixa(0.6, 0.3, 0.6, '#e6528a', 0, 0, 0, 0.08)); lam.position.set(-0.55, 3.35, 0); s.add(lam); const folhaP = placa('LIÇÃO', 0.62, 0.8, '#fff', '#3d7bf0', 0.2); folhaP.position.set(0.1, -0.05, 0.05); m.bracos[0].mao.add(folhaP); folhaP.position.set(0, -0.1, 0.16);
+    const lam = grupo(caixa(0.03, 1.2, 0.03, '#333', 0, 0.75, 0, 0), caixa(0.6, 0.3, 0.6, '#e6528a', 0, 0, 0, 0.08)); lam.position.set(-0.55, 3.35, 0); s.add(lam); const folhaP = placa(L.licao, 0.62, 0.8, '#fff', '#3d7bf0', 0.2); folhaP.position.set(0.1, -0.05, 0.05); m.bracos[0].mao.add(folhaP); folhaP.position.set(0, -0.1, 0.16);
     const a = em('mais') , b = em('dois') + 0.12; mais(a, '+1', 0.3, 0.2); mais(b, '+1', 0.66, 0.16);
     cortes.push({ de: em('falei', 2) - 0.06, cena: s, quadro: (t, d) => { const n = cresce(t, 2, a, b), v = em('cachorro'); m.g.position.y = pulo(t, a, b);
       m.pose({ t, n, humor: t > a ? 'susto' : 'cinico', fala: fala(t), frD: 0.2, bD: t > v && t < a ? 1.35 : 0.2, bE: 0.25, frE: 0.5, vira: t > v && t < a ? 0.25 : 0, olha: [t > v && t < a ? 0.8 : 0, t > a ? 0.6 : 0] });
@@ -39,7 +40,7 @@ export default ({ em, fala, dur }) => {
       const k = suave(t, a - 0.1, a + 0.4); return { pos: [0.5 + d * 0.1, mix(1.6, 2.1, k), mix(6.7, 7.6, k)], alvo: [0.05, mix(1.2, 1.6, k), 0], treme: treme(t, a, b) }; } }); }
 
   // 4. escola: a cabeça fura o telhado
-  { const s = cena({ raio: 12 }); rua(s, 8); const f = 4; s.add(caixa(6.2, 4.1, 5, '#f3b04d', 0, 2.05, 0, 0.05), caixa(6.7, 0.4, 5.5, '#c2482f', 0, 4.2, 0, 0.06), caixa(1.7, 2.1, 0.14, '#7a4a2b', 0, 1.05, 2.53)); const p = placa('ESCOLA', 3.4, 0.75, '#fff', '#c2482f'); p.position.set(0, 3.2, 2.56); s.add(caixa(3.6, 0.95, 0.1, '#c2482f', 0, 3.2, 2.48), p, arvore(-4.4, 1.5, 1.2), arvore(4.6, 0.5, 1.3), nuvem(-6, 10, -14, 1.3), nuvem(6, 13, -18, 1.6));
+  { const s = cena({ raio: 12 }); rua(s, 8); const f = 4; s.add(caixa(6.2, 4.1, 5, '#f3b04d', 0, 2.05, 0, 0.05), caixa(6.7, 0.4, 5.5, '#c2482f', 0, 4.2, 0, 0.06), caixa(1.7, 2.1, 0.14, '#7a4a2b', 0, 1.05, 2.53)); const p = placa(L.escola, 3.4, 0.75, '#fff', '#c2482f'); p.position.set(0, 3.2, 2.56); s.add(caixa(3.6, 0.95, 0.1, '#c2482f', 0, 3.2, 2.48), p, arvore(-4.4, 1.5, 1.2), arvore(4.6, 0.5, 1.3), nuvem(-6, 10, -14, 1.3), nuvem(6, 13, -18, 1.6));
     const vs = [-2.0, 2.0].map((x, i) => { s.add(caixa(1.6, 1.75, 0.1, '#fff', x, 1.6, 2.5), caixa(1.4, 1.55, 0.1, '#3f5a78', x, 1.6, 2.54, 0.02)); const b = viz(i); b.g.position.set(x, 0.1, 2.75); s.add(caixa(1.8, 1.0, 0.7, '#d98f2c', x, 0.5, 2.9), caixa(1.9, 0.12, 0.8, '#fff', x, 1.02, 2.9)); b.g.scale.set(1.0, 1.05, 0.8); s.add(b.g); return b; });
     const m = new Boneco({ ...MENINO, max: 11 }); m.g.position.set(0.1, 0, 0.6); s.add(m.g); const pedra = Array.from({ length: 9 }, (_, i) => { const q = caixa(0.6, 0.35, 0.5, i % 2 ? '#c2482f' : '#a83a25', 0, 0, 0, 0.05); s.add(q); return q; });
     const passaro = grupo(caixa(0.3, 0.24, 0.4, '#3d7bf0', 0, 0, 0, 0.08), caixa(0.1, 0.08, 0.14, '#ffd23f', 0, 0, 0.24, 0.02), caixa(0.5, 0.06, 0.24, '#7fa8ff', 0, 0.06, -0.02, 0.02)); s.add(passaro);
@@ -49,7 +50,7 @@ export default ({ em, fala, dur }) => {
       const k = suave(t, a - 0.15, a + 0.5); return { pos: [1.5 + d * 0.25, mix(2.4, 4.2, k), mix(14.5, 17.5, k)], alvo: [0, mix(1.9, 3.3, k), 0], treme: treme(t, a) * 2.2 }; } }); }
 
   // 5a. prefeito jurando
-  { const s = cena({ raio: 7 }); s.add(casa(-5, -9, '#9ed8c4', '#5b6fb0'), casa(5, -10, '#f6a8b8', '#8a4fa0'), arvore(-2.6, -7.5, 1.2), nuvem(-4, 9, -20, 1.4)); const p = new Boneco(PREF); const fx = caixa(0.86, 0.17, 0.54, '#ffd23f', 0, 0.72, 0, 0.03); fx.rotation.z = 0.45; p.corpo.add(fx); const pl = placa('PREFEITO', 1.6, 0.36, '#2b3350', '#ffd23f'); pl.position.set(0, 0.8, 1.31); s.add(caixa(1.9, 1.15, 0.6, '#a5683c', 0, 0.55, 1.0, 0.06), pl, p.g, caixa(0.08, 0.5, 0.08, '#333', 0.42, 1.25, 1.0, 0.02), caixa(0.16, 0.2, 0.16, '#222', 0.42, 1.52, 1.0, 0.05)); p.g.position.y = 0.42;
+  { const s = cena({ raio: 7 }); s.add(casa(-5, -9, '#9ed8c4', '#5b6fb0'), casa(5, -10, '#f6a8b8', '#8a4fa0'), arvore(-2.6, -7.5, 1.2), nuvem(-4, 9, -20, 1.4)); const p = new Boneco(PREF); const fx = caixa(0.86, 0.17, 0.54, '#ffd23f', 0, 0.72, 0, 0.03); fx.rotation.z = 0.45; p.corpo.add(fx); const pl = placa(L.prefeito, 1.6, 0.36, '#2b3350', '#ffd23f'); pl.position.set(0, 0.8, 1.31); s.add(caixa(1.9, 1.15, 0.6, '#a5683c', 0, 0.55, 1.0, 0.06), pl, p.g, caixa(0.08, 0.5, 0.08, '#333', 0.42, 1.25, 1.0, 0.02), caixa(0.16, 0.2, 0.16, '#222', 0.42, 1.52, 1.0, 0.05)); p.g.position.y = 0.42;
     cortes.push({ de: em('o', 2) - 0.06, cena: s, quadro: (t, d) => { const nn = em('nunca', 2); p.pose({ t, n: 1, humor: 'orgulho', fala: fala(t, 'prefeito'), frD: 0.3 + 2.3 * suave(t, em('jura'), em('jura') + 0.25), bD: 0.25, bE: 0.15, vira: Math.sin(d * 2.2) * 0.15, queixo: 0.1 });
       const k = suave(t, nn - 0.1, nn + 0.12); return { pos: [-0.5 + d * 0.12, 1.9, mix(5.1, 3.4, k)], alvo: [0, mix(1.7, 1.9, k), 0], treme: treme(t, nn) }; } }); }
   // 5b. e ele deitado na avenida

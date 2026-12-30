@@ -1,19 +1,19 @@
 # Fila de histórias (só com peças que o motor JÁ TEM)
 
-## ORDEM DO PADRÃO NOVO (30/12): roteiro EN + PT prontos, é só produzir
-| Vai ao ar | 17:00 (YouTube EN + TikTok PT) | 14:00 (só TikTok PT, vídeo antigo) |
-|---|---|---|
-| 1/jan | `maratona-2` | `janela-praga` |
-| 2/jan | `eiffel-1` | `backfire-molde` |
-| 3/jan | `eiffel-2` | `canary-in-the-mine` |
-| 4/jan | `bomba-1` | o de Schrödinger (gato físico) |
-| 5/jan | `bomba-2` | Dancing Plague |
-| 6/jan | `batata-1` | Centralia |
-| 7/jan | `marshall` | `nobel-garrafa` (nunca postado) |
+## ORDEM (30/12, com o teste dos bonecos de blocos)
+| Vai ao ar | 17:00 YouTube (inglês) | 17:00 TikTok (português) | 14:00 TikTok (português) |
+|---|---|---|---|
+| 1/jan | `maratona-2` | `maratona-2-pt` | blocos `mentira` (PRONTO) |
+| 2/jan | blocos `mentira-en` (PRONTO) | blocos `sombra` | `janela-praga` dublado |
+| 3/jan | blocos `sombra-en` | blocos `pombo` | `backfire-molde` dublado |
+| 4/jan | blocos `pombo-en` | blocos `atraso` | `canary-in-the-mine` dublado |
+| 5/jan | blocos `atraso-en` | blocos `reclama` | gato de Schrödinger dublado |
+| 6/jan | blocos `reclama-en` | conforme a medição | conforme a medição |
 
-- Cada pasta de `projects/` tem `ideia.md` (fatos, capa, peças novas, quadro 0). A última frase de cada roteiro anuncia a história do dia seguinte: **se mudar a ordem, mude a última frase**. Se `janela-praga` for usada no YouTube como reserva, tudo bem usar em português no TikTok.
-- 14:00: escreva `roteiro-pt.txt` com o mesmo número de linhas do `roteiro.txt`, terminando em curte/segue (modelo: `projects/farol-smalls/roteiro-pt.txt`).
-- Depois de 7/jan: veja as métricas e o `planejador` cria mais 7 no molde do que mais rendeu.
+- **Blocos** (`blocos/`, como fazer em `dados/pesquisa-estilo.md`): roteiros PT e EN prontos em `blocos/historias/<nome>/roteiro.json` e `<nome>-en/`; falta `historia.js` e `sons.json` (modelo: `mentira`). O inglês reaproveita as cenas do português trocando só as palavras-âncora e os textos: copie `mentira-en/historia.js`. Por isso todo texto desenhado na cena fica no objeto `L`.
+- 14:00: `roteiro-pt.txt` com o mesmo número de linhas do `roteiro.txt`, terminando em curte/segue (modelo: `projects/farol-smalls/roteiro-pt.txt`). Se faltar tempo ou limite, pule a das 14:00, nunca a das 17:00.
+- **Reserva do motor antigo, roteiro EN + PT prontos:** `eiffel-1`, `eiffel-2`, `bomba-1`, `bomba-2`, `batata-1`, `marshall` (cada um com `ideia.md`; a última frase anuncia a história do dia seguinte: acerte antes de usar).
+- **5/jan: comparar os estilos** (blocos x boneco 2D) com vídeos de 48 h ou mais: não passaram direto, % assistido, inscritos por 1.000 views. Se blocos ganhar, fica só blocos; se perder, volta a reserva.
 
 ## Regras antigas da fila
 Escolha a 1ª história ainda não postada (veja `dados/posts.jsonl`). Antes de escrever, faça a checagem de viabilidade (10 min no máximo): cada objeto, lugar, pose e ação central tem que estar em `molde/CATALOGO.md`. Se faltar peça central, pule para a próxima da fila. Só crie peça nova se for simples (um objeto) e a história for muito boa.

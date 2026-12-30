@@ -1,0 +1,2 @@
+- Sumiço = `pop` + escala a zero com `mola` ao contrário + nuvenzinha de blocos. Quadro 0: a mesa some com o prato no ar e cai ovo na cabeça do menino. Nada fica flutuando: o que perde o apoio cai.
+- Vozes que faltarem (`pai`, `avo`): acrescente em `VOZ` de `blocos/voz.py`.

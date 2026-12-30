@@ -1,0 +1,2 @@
+- Peça nova: `sombra` = boneco preto achatado na PAREDE/chão (Boneco com todas as cores '#1b1b24', scale.z 0.05, sem rosto), com poses próprias. Quadro 0: menino com cara de santo olhando para a câmera e, na parede atrás, a sombra dele enorme fazendo embaixadinha. Fim: a sombra do pai abraça a do menino; silêncio na música ('mudo') entre 'chão' e 'levantou'.
+- Vozes que faltarem (`pai`, `avo`): acrescente em `VOZ` de `blocos/voz.py`.

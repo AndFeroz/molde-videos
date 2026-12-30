@@ -1,0 +1,2 @@
+- Peças novas: `pombo` (caixas cinza, cabeça que balança, asas) em InstancedMesh ou clones; bilhete no pé. Quadro 0: menino abre a porta e cai pombo em cima dele. Prefeitura erguida por centenas de pombos. Voz da avó = 'mae' com tom 0.95 e velocidade 0.95.
+- Vozes que faltarem (`pai`, `avo`): acrescente em `VOZ` de `blocos/voz.py`.

@@ -1,0 +1,2 @@
+- Quase tudo já existe: `Boneco` com scale 0.1 a 1. Peças: mochila, ônibus (caixas), caixa de sapato, sabonete, palco com cortina e cadeiras. Quadro 0: ônibus indo embora e o menino encolhendo na calçada (scale 1 -> 0.25 com `mola`).
+- Vozes que faltarem (`pai`, `avo`): acrescente em `VOZ` de `blocos/voz.py`.
