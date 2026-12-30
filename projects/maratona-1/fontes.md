@@ -1,2 +1,3 @@
 - https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/ (cãibra na milha 9, 11 milhas de carro, acenou para corredores, "piada", vaias)
 - https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon (banido para sempre; a punição foi retirada depois)
+- Hicks/estricnina e Alice Roosevelt com a medalha: o mesmo artigo do Smithsonian acima (e a página da Wikipedia).
