@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/molde/node_modules/three/build/three.module.js","three/addons/":"/molde/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import { T, lim, mola } from '/blocos/motor.js';
+const W=1080,H=1920, nome=new URLSearchParams(location.search).get('h');
+const tempos=await (await fetch(`/blocos/historias/${nome}/tempos.json`)).json();
+await document.fonts.load('900 80px Inter');
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H,false); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; r.toneMapping=T.NoToneMapping;
+const cam=new T.PerspectiveCamera(40,W/H,0.1,400), cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
+const pal=tempos.palavras;
+/** começo da palavra (n-ésima vez) */
+const em=(w,n=1)=>{const p=pal.filter(p=>p.norm===w)[n-1]; if(!p) throw Error('palavra não existe: '+w); return p.s};
+const fala=(t,quem)=>{const p=pal.find(p=>t>=p.s-0.02&&t<p.e); if(!p||(quem&&p.quem!==quem)) return 0; const a=tempos.amp[Math.floor(t*30)]||0; return lim(a*1.25)};
+const h=(await import(`/blocos/historias/${nome}/historia.js`)).default({em,fala,dur:tempos.duracao});
+// legenda: 1 a 3 palavras por vez, dentro da mesma frase
+const blocos=[]; for(const p of pal){const u=blocos.at(-1); if(u&&u.f===p.frase&&u.p.length<3&&(u.txt+' '+p.w).length<=15&&!/[.,!?:]$/.test(u.txt)) {u.p.push(p);u.txt+=' '+p.w} else blocos.push({f:p.frase,p:[p],txt:p.w})}
+blocos.forEach((b,i)=>{b.s=b.p[0].s;b.e=Math.min(blocos[i+1]?.p[0].s??9e9,b.p.at(-1).e+0.35)});
+function texto(txt,x,y,tam,cor,borda='#15110f',k=1){g.save();g.translate(x,y);g.scale(k,k);g.font=`900 ${tam}px Inter`;while(g.measureText(txt).width>W*0.9){tam-=4;g.font=`900 ${tam}px Inter`}g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=tam*0.26;g.strokeStyle=borda;g.strokeText(txt,0,tam*0.07);g.fillStyle=cor;g.fillText(txt,0,0);g.restore()}
+window.total=Math.ceil(tempos.duracao*30);
+window.quadro=(i,q=0.93)=>{const t=i/30; const c=h.cortes.findLast(c=>t>=c.de)||h.cortes[0]; const s=c.cena; 
+ cam.fov=40; cam.up.set(0,1,0); const {pos,alvo,fov=40,treme=0,rola=0}=c.quadro(t,t-c.de); cam.fov=fov; cam.position.set(...pos); if(treme){cam.position.x+=Math.sin(t*91)*treme;cam.position.y+=Math.sin(t*113+1)*treme} cam.lookAt(...alvo); cam.rotateZ(rola); cam.updateProjectionMatrix(); r.render(s,cam); g.drawImage(r.domElement,0,0);
+ for(const b of h.telas||[]) if(t>=b.de&&t<b.ate&&(b.faixa||b.de>=c.de-0.07)){ if(b.faixa){const k=t<0.1?1:1; g.font='900 78px Inter'; b.faixa.forEach((l,j)=>texto(l,W/2,300+j*104,88,j?'#ffd23f':'#fff'))} else {const k=mola(t,b.de,0.22);texto(b.txt,W*(b.x??0.5),H*(b.y??0.2)-60*(t-b.de),b.tam||170,b.cor||'#5dff6e','#15110f',k)} }
+ const b=blocos.find(b=>t>=b.s&&t<b.e); if(b) texto(b.txt.replace(/[.,:]$/,'').toUpperCase(),W/2,H*0.745,104,'#fff','#15110f',0.82+0.18*mola(t,b.s,0.12)); 
+ return cv.toDataURL('image/jpeg',q)};
+window.pronto=true;
+</script>
