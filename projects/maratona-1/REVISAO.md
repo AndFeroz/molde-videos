@@ -1,0 +1,2 @@
+- 1ª revisão (30/12): REPROVADO, gancho 8,5. Graves: corredor caído sob o pé de outro (7-8 s); aceno na frente do rosto (14,7-16,3 s). Consertado com remendo no EN e no PT e conferido quadro a quadro nesses trechos: ok.
+- revisar.py ainda acusa marcas aceitas a olho: `esmagado` (preto dos contornos), q95 (corredores entram pequenos por 0,2 s), q1480 (aceno emendado, não se nota).
