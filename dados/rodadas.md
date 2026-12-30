@@ -24,3 +24,4 @@ Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprova
 ## 29/12 noite (vídeos de 30/12)
 - farol-smalls (14:00) e janela-praga (17:00) aprovadas (gancho 8; praga com 1 remendo) e agendadas no TikTok. opus+sonnet.
 - YouTube: Buffer não publica mais automático no plano grátis; Windsor sem capacidade até 05:00 BRT (reagendado 05:10); Taisly zerado.
+- 30/12 05:10: farol no YouTube 14:00 pelo Windsor (0JwY8w9XXUM); janela-praga sem YouTube (limite 1/dia).
