@@ -29,3 +29,5 @@ Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprova
 ## 30/12 noite (vídeos de 31/12)
 - Padrão novo + pesquisa de estilo. maratona-1 EN/PT (reprovada 1x, 2 cenas remendadas) e farol-smalls-pt agendados no TikTok. YouTube: limite do Windsor, novo envio 31/12 05:10. Blocos mentira/mentira-en prontos para 1 e 2/jan. opus.
 - 30/12 20:07: maratona-2 EN/PT pronta, no ramo publicar (pré-revisão reprovada 1x, final aprovada). opus+sonnet.
+
+- 31/12 20:11: 1/jan agendado no TikTok (14:00 blocos mentira, 17:00 maratona-2-pt); YouTube maratona-2 às 05:10. Sem render. sonnet.
