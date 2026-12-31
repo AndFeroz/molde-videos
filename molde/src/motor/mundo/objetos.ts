@@ -147,6 +147,9 @@ export const OBJETOS = {
   vidraca: { descricao: 'vidraça fechada da janela do sobrado: ponha em vidro-N com alto 2.95; abre subindo com move (sobe 4.4, arco 0)', tamanho: [1.2, 1.4, 0.08], portatil: false },
   zarabatana: { descricao: 'tubo comprido preto de soprar ervilhas (1,1 m), deitado ao longo de +Z; ponha com alto na altura da boca', tamanho: [0.07, 0.07, 1.1], portatil: false },
   tubo: { descricao: 'o mesmo tubo de soprar ervilhas, em pé, para levar na mão', tamanho: [0.07, 1.1, 0.07], pega: [0, 0.35, 0], ponta: [0, 1.1, 0], portatil: true },
+  maca: { descricao: 'maçã vermelha passada, com mancha marrom e folha (0,12 m); segurável, ou no chão', tamanho: [0.13, 0.17, 0.13], pega: [0, 0.06, 0], ponta: [0, 0.12, 0], portatil: true },
+  ovo: { descricao: 'DOIS ovos marrons crus grandes lado a lado (0,2 m cada), para a mão; vira ovo-quebrado', tamanho: [0.34, 0.21, 0.17], pega: [0, 0.02, 0], ponta: [0, 0.14, 0], portatil: true },
+  'ovo-quebrado': { descricao: 'os dois ovos quebrados: cascas abertas com gema e clara escorrendo', tamanho: [0.36, 0.28, 0.17], pega: [0, 0.02, 0], ponta: [0, 0.14, 0], portatil: true },
   ervilha: { descricao: 'ervilha seca gigante de desenho (12 cm), para voar com move', tamanho: [0.13, 0.13, 0.13], portatil: false },
   despertador: { descricao: 'despertador antigo vermelho de duas campainhas (0,42 m, tamanho de desenho)', tamanho: [0.36, 0.46, 0.16], pega: [0, 0.44, 0], portatil: true },
   tambor: { descricao: 'tambor de mão antigo com faixas vermelhas', tamanho: [0.4, 0.34, 0.4], pega: [0, 0.34, 0], portatil: true },
@@ -210,7 +213,7 @@ export type FormaColisor = { caixa: [number, number, number, number, number, num
 export const FORMAS_COLISOR: Partial<Record<NomeObjeto, FormaColisor[]>> = {
   // recipientes: sem colisor, para a pessoa poder ficar DENTRO
   'caixa-tijolos': [], mapa: [], 'mapa-reta': [], 'mapa-rota': [], 'barril-aberto': [], 'bocarra-aberta': [], 'bocarra-medo': [], 'bocarra-triste': [], 'bocarra-fechado': [], 'olho-janela': [], linha: [], 'corda-viva': [], tabua: [], redemoinho: [], 'parede-agua': [], 'placa-200': [], 'quepe-200': [], 'gato-quepe': [], 'gato-linha': [], 'porta-caindo': [], 'porta-caindo-2': [], 'porta-caida': [], 'porta-espia': [], espinha: [], 'rede-rasgada': [], 'gota-sono': [], pao: [], dentes: [], 'dentes-laco': [], leito: [], 'caixa-grande': [], bocarra: [], 'bocarra-olhos': [], 'peixe-dourado': [], bolota: [], 'gaiola-grande': [], 'gaiola-aberta': [], bigorna: [], corda: [], 'corda-rolo': [], rede: [], 'rede-cheia': [], 'pier-quebrado': [],
-  'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], 'carro-antigo': [], 'arco-chegada': [], ervilha: [], palco: [], varal: [],
+  'zarabatana-cima': [], sobrado: [], vidraca: [], zarabatana: [], nuvem: [], aspersor: [], camionete: [], 'carro-antigo': [], 'arco-chegada': [], ervilha: [], maca: [], ovo: [], 'ovo-quebrado': [], palco: [], varal: [],
   sonda: [{ cil: [2.5, 0.9, 5, 0] }],
   'sino-navio': [], 'cortina-fechada': [], 'cortina-meia': [], 'janela-acesa': [],
   navio: [{ caixa: [0, 1.4, -11.4, 2.6, 1.4, 1.6] }, { caixa: [0, 6.5, -6, 0.22, 6.5, 0.22] }, { caixa: [0, 6.5, 7, 0.22, 6.5, 0.22] }, { caixa: [0, 7.6, -5.7, 3.4, 2.6, 0.12] }],

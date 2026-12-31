@@ -38,6 +38,7 @@ export const CHAVES: Record<string, Chave[]> = {
   pega: [[-0.2, {}], [0.15, { agacha: 0.38, incF: 0.55, cabF: 0.2, dir: B(0.95, 0.2, 0.1) }], [0.42, { agacha: 0.36, incF: 0.5, cabF: 0.15, dir: B(0.9, 0.2, 0.3, 1) }], [0.9, {}]],
   solta: [[-0.05, {}], [0.15, { dir: B(0.95, 0.3, 0.2), cabF: 0.12 }], [0.6, {}]],
   entrega: [[-0.15, { incF: -0.04 }], [0.18, { dir: B(1.45, 0.15, 0.1), incF: 0.12, maoMundo: 1 }], [0.8, { dir: B(1.4, 0.15, 0.15), incF: 0.1, maoMundo: 1 }], [1.1, {}]],
+  'da-na-boca': [[-0.3, {}], [0, { dir: B(1.6, 0.1, 0.2, 1), incF: 0.1, maoMundo: 1 }]],
   bate: [[-0.28, {}], [-0.06, { dir: B(0.6, 0.5, 2.2, 1), incF: -0.12, cabF: -0.05 }], [0.04, { dir: B(1.55, 0.1, 0, 1), incF: 0.22, maoMundo: 1 }], [0.3, { dir: B(1.45, 0.1, 0.1, 1), incF: 0.18, maoMundo: 1 }], [0.6, {}]],
   pula: pulo({ dir: B(2.5, 0.5, 0.2), esq: B(2.5, 0.5, 0.2) }),
   comemora: pulo({ dir: B(2.8, 0.25, 1.2, 1), esq: B(0.3, 0.6, 0.8, 1) }),
@@ -104,7 +105,7 @@ export function avaliarChaves(ch: Chave[], dt: number): { c: CanaisAcao; pesoBra
 }
 
 const durAcao = (n: string) => (ACOES as Record<string, { dur: number; persiste?: boolean }>)[n];
-const PERSISTE = new Set(['cai', 'senta', 'agacha']);
+const PERSISTE = new Set(['cai', 'senta', 'agacha', 'da-na-boca']);
 
 /** ação ativa em t (a mais recente cuja antecipação começou). Ações que persistem ficam até "levanta". */
 export function acaoEm(pp: PlanoPersonagem, t: number): AcaoAtiva | null {

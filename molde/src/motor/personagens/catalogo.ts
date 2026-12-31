@@ -278,6 +278,10 @@ export const POSES = {
   puxando: { incF: -0.28, agacha: 0.16, pernas: 0.1, dir: B(1.25, 0.08, 0.3, 1), esq: B(1.25, 0.08, 0.3, 1), cabF: -0.06 },
   'carrega-alto': { dir: B(2.85, 0.12, 0.1, 1), esq: B(2.85, 0.12, 0.1, 1), pernas: 0.08 },
   'no-colo': { dir: B(0.95, 0.05, 0.75, 1, -0.2), esq: B(0.95, 0.05, 0.75, 1, -0.2) },
+  // carregar alguém pelos lados: os dois braços no corpo de quem está do lado direito/esquerdo; e quem vai carregado, braços moles
+  'ampara-dir': { dir: B(0.5, 1.2, 0.1, 1, 1.4), esq: B(1.35, -0.75, 0.1, 1, -0.9), incL: 0 },
+  'ampara-esq': { esq: B(0.5, 1.2, 0.1, 1, 1.4), dir: B(1.35, -0.75, 0.1, 1, -0.9), incL: 0 },
+  carregado: { dir: B(0.1, 0.3, 0.1, 0, 0.3), esq: B(0.1, 0.3, 0.1, 0, 0.3), cabF: 0.12 },
   nadando: { incF: 0.62, cabF: -0.45, pernas: 0.12, dir: B(2.5, 0.5, 0.3), esq: B(1.7, 0.9, 0.3) },
   'pernas-abertas': { pernas: 0.12, dir: B(0.1, 0.35, 0.3, 1), esq: B(0.1, 0.35, 0.3, 1), peito: 0.04 },
 } satisfies Record<string, PoseParcial>;
@@ -327,6 +331,7 @@ export const ACOES = {
   pega: { descricao: 'abaixa e pega algo do chão', dur: 0.9 },
   solta: { descricao: 'abre a mão e deixa cair', dur: 0.6 },
   entrega: { descricao: 'estende o braço para o alvo', dur: 1.1 },
+  'da-na-boca': { descricao: 'leva o que está na mão até a boca de alguém e fica (da-na-boca:<personagem>); fique a 0,5 m, ao lado', dur: 0.3, persiste: true },
   bate: { descricao: 'soco/batida na direção do alvo', dur: 0.6 },
   pula: { descricao: 'pulo no lugar', dur: 0.85 },
   comemora: { descricao: 'pulo com o punho para cima', dur: 1.0 },

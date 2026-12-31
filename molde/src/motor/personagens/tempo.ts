@@ -35,7 +35,7 @@ export function piscadaEm(pp: PlanoPersonagem, t: number): number {
   for (const r of pp.rostos) {
     if (blocos && r.fixo) continue;
     const qt = r.fixo ? Math.ceil(r.t * FPS - 1e-6) : quadroDe(r.t) - ADIANTA_EXPR; const d = q - (qt - 2);
-    if (d >= 0 && d < 4) v = Math.max(v, curva(d));
+    if (qt > 1 && d >= 0 && d < 4) v = Math.max(v, curva(d));   // no quadro 0 não há troca a esconder: olhos abertos
     if (qt - 2 > q) break;
   }
   // piscadas soltas (semente do personagem); a sequência é refeita do zero a cada quadro

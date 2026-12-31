@@ -148,6 +148,9 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `puxando` |  |
 | `carrega-alto` |  |
 | `no-colo` |  |
+| `ampara-dir` |  |
+| `ampara-esq` |  |
+| `carregado` |  |
 | `nadando` |  |
 | `pernas-abertas` |  |
 
@@ -197,6 +200,7 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `pega` | abaixa e pega algo do chão |
 | `solta` | abre a mão e deixa cair |
 | `entrega` | estende o braço para o alvo |
+| `da-na-boca` | leva o que está na mão até a boca de alguém e fica (da-na-boca:<personagem>); fique a 0,5 m, ao lado |
 | `bate` | soco/batida na direção do alvo |
 | `pula` | pulo no lugar |
 | `comemora` | pulo com o punho para cima |
@@ -356,6 +360,9 @@ Total: 54. Quem está em cena troca sozinho para outra expressão da mesma famí
 | `vidraca` | 1.20×1.40×0.08 |  | vidraça fechada da janela do sobrado: ponha em vidro-N com alto 2.95; abre subindo com move (sobe 4.4, arco 0) |
 | `zarabatana` | 0.07×0.07×1.10 |  | tubo comprido preto de soprar ervilhas (1,1 m), deitado ao longo de +Z; ponha com alto na altura da boca |
 | `tubo` | 0.07×1.10×0.07 | sim | o mesmo tubo de soprar ervilhas, em pé, para levar na mão |
+| `maca` | 0.13×0.17×0.13 | sim | maçã vermelha passada, com mancha marrom e folha (0,12 m); segurável, ou no chão |
+| `ovo` | 0.34×0.21×0.17 | sim | DOIS ovos marrons crus grandes lado a lado (0,2 m cada), para a mão; vira ovo-quebrado |
+| `ovo-quebrado` | 0.36×0.28×0.17 | sim | os dois ovos quebrados: cascas abertas com gema e clara escorrendo |
 | `ervilha` | 0.13×0.13×0.13 |  | ervilha seca gigante de desenho (12 cm), para voar com move |
 | `despertador` | 0.36×0.46×0.16 | sim | despertador antigo vermelho de duas campainhas (0,42 m, tamanho de desenho) |
 | `tambor` | 0.40×0.34×0.40 | sim | tambor de mão antigo com faixas vermelhas |

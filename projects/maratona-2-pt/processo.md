@@ -1,0 +1,4 @@
+- Parte 2 de maratona-1: mesmas funções de cena, Fred, motorista e treinadores.
+- Peça nova: `maca`. Dois personagens para o Tom (`tom` e `hicks`) para ele ficar cinza na palavra "gray".
+- Ajustes após os quadros: sem fumaça no rosto, luz de tarde em tudo (o pôr do sol escondia o cinza), carteiro inteiro no cochilo.
+- Pré-revisão: frasco na mão do treinador, Tom carregado de verdade, peças `ovo`/`ovo-quebrado`, corridas mais perto, dois ângulos novos de estrada.

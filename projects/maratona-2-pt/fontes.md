@@ -1,0 +1,3 @@
+- https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/ (fonte indicada em ideia.md: estricnina, clara de ovo, conhaque, sem água, 20 milhas, carregado, 4 médicos; Carvajal, maçãs podres, cochilo, 4º)
+- https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon
+- Não reconferidas na montagem; os fatos vieram de ideia.md.

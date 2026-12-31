@@ -166,7 +166,7 @@ function rumoAlvo(ctx: Ctx, t: number, semCamera: boolean): number {
   const rf = rumoFrente(pp, t);
   const ac = acaoEm(pp, t);
   if (ac && ac.nome === 'encosta-tocha') return direcaoAcao(ctx, ac.alvoPos, t, rf);
-  if (ac && ac.alvoPos && ['cava', 'entrega', 'bate', 'empurra', 'puxa', 'joga', 'chuta'].includes(ac.nome)) return Math.atan2(ac.alvoPos[0] - pos[0], ac.alvoPos[2] - pos[2]);
+  if (ac && ac.alvoPos && ['cava', 'da-na-boca', 'entrega', 'bate', 'empurra', 'puxa', 'joga', 'chuta'].includes(ac.nome)) return Math.atan2(ac.alvoPos[0] - pos[0], ac.alvoPos[2] - pos[2]);
   const ol = ultimo(pp.olhares, t);
   const cam = semCamera || ctx.semCam;
   let alvo: Vec3;
@@ -195,7 +195,7 @@ function direcaoAcao(ctx: Ctx, alvoPos: Vec3 | undefined, t: number, rf: number)
   return Math.hypot(dx, dz) < 0.05 ? rf : Math.atan2(dx, dz);
 }
 const TROCA_RUMO = 0.3;
-/** rumo suavizado: em cada evento (início de trecho, olhar, ação) o corpo gira em 0,3 s */
+/** rumo suavizado: em cada evento (início de trecho, olhar, ação) o corpo gira em 0,3 s (no quadro 0 já começa virado) */
 function rumoEm(ctx: Ctx, t: number): { rumo: number; girando: boolean } {
   const { pp } = ctx;
   let te = -1e9;
@@ -204,7 +204,7 @@ function rumoEm(ctx: Ctx, t: number): { rumo: number; girando: boolean } {
   for (const o of pp.olhares) ev(o.t);
   for (const a of pp.acoes) { ev(a.t - 0.32); ev(a.t + 1.2); }
   const agora = rumoAlvo(ctx, t, false);
-  if (t - te >= TROCA_RUMO) return { rumo: agora, girando: false };
+  if (te <= 1e-3 || t - te >= TROCA_RUMO) return { rumo: agora, girando: false };
   const antes = rumoAlvo(ctx, te - 1e-3, false);
   const k = sss(0, 1, (t - te) / TROCA_RUMO);
   const r = lerpAng(antes, agora, k);
@@ -482,6 +482,16 @@ export function animarPersonagem(plano: Plano, pp: PlanoPersonagem, t: number, c
       const compT = o ? (o.ponta?.[1] ?? 0.7) - (o.pega?.[1] ?? 0.2) : 0.5;
       eixoW = v3.norm(v3.add(v3.mul(dA, 0.42), [0, -0.9, 0]));
       alvoW = v3.sub(G, v3.mul(eixoW, compT)); toqueChao = G;
+    } else if (acNow.nome === 'da-na-boca') {
+      // a ponta do objeto na boca do alvo, um pouco para o lado da câmera (na frente do rosto)
+      const cb = acNow.alvo ? cabecaDe(ctx, acNow.alvo, t) : null;
+      if (cb) {
+        const o = segura ? getObjeto(segura.objeto) : null, comp = o ? (o.ponta?.[1] ?? o.tamanho[1]) - (o.pega?.[1] ?? 0) : 0;
+        const d = v3.norm([cb[0] - pos[0], 0, cb[2] - pos[2]]), c = v3.norm([camPos[0] - cb[0], 0, camPos[2] - cb[2]]);
+        eixoW = segura?.objeto.startsWith('ovo') ? [0, 1, 0] : v3.norm(v3.add(d, [0, 0.35, 0]));   // garrafa deita; ovo fica em pé na mão
+        const boca = v3.add(v3.add(cb, [0, -0.13, 0]), v3.add(v3.mul(d, -0.06), v3.mul(c, 0.16)));
+        alvoW = v3.sub(boca, v3.mul(eixoW, comp));
+      }
     } else if (acNow.alvoPos) {
       const ap = acNow.alvoPos; const alt = acNow.nome === 'bate' ? 1.25 : 1.0;
       const d = v3.norm([ap[0] - pos[0], 0, ap[2] - pos[2]]);

@@ -229,6 +229,20 @@ export function formar(tipo: string, m: Montador, v: Var): boolean {
     case 'tubo':
       m.cil('liso', '#2e2a33', 0.034, 0.034, 1.1, [0, 0.55, 0], 12); for (const y of [0.03, 1.07]) m.cil('liso', '#d8453a', 0.042, 0.042, 0.06, [0, y, 0], 12);
       return true;
+    case 'maca':
+      m.bolha('liso', '#d8322a', 0.065, [0, 0.062, 0], [1, 0.95, 1], 1); m.bolha('liso', '#7a4a24', 0.03, [0.03, 0.07, 0.045], [1, 1, 0.6], 0);
+      m.cil('madeira', '#6b4a2a', 0.006, 0.006, 0.04, [0, 0.135, 0], 6); m.bolha('folha', '#5a9e38', 0.022, [0.022, 0.15, 0], [1.3, 0.5, 0.8], 0);
+      return true;
+    case 'ovo':
+      for (const x of [-0.085, 0.085]) m.bolha('liso', '#f2b06c', 0.08, [x, 0.105, 0], [1, 1.28, 1], 2);
+      return true;
+    case 'ovo-quebrado':
+      for (const x of [-0.09, 0.09]) {
+        m.cil('liso', '#f2b06c', 0.082, 0.045, 0.08, [x, 0.05, 0], 9); m.bolha('liso', '#ffc21e', 0.066, [x, 0.115, 0.02], [1, 0.85, 1], 2);
+        m.bolha('liso', '#f2b06c', 0.05, [x * 1.55, 0.2, -0.02], [1.2, 0.7, 1], 0);
+        m.cil('liso', '#ffd257', 0.016, 0.024, 0.12, [x * 0.8, 0.0, 0.08], 8);
+      }
+      return true;
     case 'ervilha':
       m.bolha('liso', '#8fd03a', 0.065, [0, 0.065, 0], [1, 1, 1], 2);
       return true;
