@@ -1,6 +1,4 @@
 # Em andamento
 
-- **1/jan COMPLETO: não refazer.** TikTok 14:00 blocos `mentira` e 17:00 `maratona-2-pt` agendados; YouTube `maratona-2` 17:00 será enviado 1/jan 05:10 (send_later).
-- Blocos `mentira-en` PRONTO no ramo `publicar` (2026-12-30-blocos-mentira-en.mp4): YouTube 2/jan 17:00.
-- Falta `historia.js` de blocos `sombra` (vai 2/jan 17:00 TikTok).
+- **PAUSA (andre, 31/12): NÃO postar nem agendar nada.** Ele reprovou a voz em português e o visual. Próximo passo: amostra com voz em inglês e visual mais realista, e aprovação dele. Posts de 1/jan estão como rascunho no Buffer; YouTube não enviado; tarefa diária desligada.
 - **Rodada de 3/jan:** antes dos vídeos, faça "em que segundo as pessoas saem" (fim de `dados/aprendizados.md`). Comparação dos estilos: 5/jan.
