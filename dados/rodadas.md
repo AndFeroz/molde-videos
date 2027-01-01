@@ -32,3 +32,4 @@ Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprova
 
 - 31/12 20:11: 1/jan agendado no TikTok (14:00 blocos mentira, 17:00 maratona-2-pt); YouTube maratona-2 às 05:10. Sem render. sonnet.
 - 31/12 20:40: andre pediu pausa. 1/jan virou rascunho no Buffer, envio do YouTube cancelado.
+- 1/jan 12:30: mentira-3d-en (Blender) agendado 17:00 TikTok+YouTube. 1 versão. sonnet.

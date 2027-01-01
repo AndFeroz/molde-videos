@@ -2,6 +2,14 @@
 
 Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. YouTube em **inglês**, TikTok em **português**; notas em português. andre viaja até >= 4/jan/2027: **postar sem aprovação, não perguntar nada**. Só falar com ele se algo falhar (1-2 linhas).
 
+## ESTILO EM VIGOR (andre, 1/jan/2027): 3D "In this town". VALE MAIS QUE TUDO ABAIXO (blocos 2D, molde 2D, voz em português e fotos por IA foram reprovados)
+andre: "faz que nem os virais e posta tudo". Postar sem aprovação, só se estiver no nível do vídeo `mentira-3d-en` (1º aprovado por nós).
+- Tudo em inglês (TikTok também): voz, legendas, título. Série "In this town, ...", 25-40 s, roteiros `blocos/historias/<h>-en/roteiro.json`.
+- Referências (miniaturas): youtube.com/@inthistownq5v0/shorts e @goopie_yt (cenário cheio, gente ao fundo, ação no quadro 0, legenda de 2-3 palavras com destaque amarelo).
+- Como fazer: `bash nuvem/preparar.sh`; `pip install bpy`; `source nuvem/env.sh`; `python3 blocos/voz.py <h>-en`. Em `b3d/`: copie `cena.py` para `cena_<h>.py`, mantenha a biblioteca (Boneco, casa, rua, vizinhanca, povo...) e troque só o json lido, os lugares/personagens e as cenas (`pose_at`). Folha de conferência: `bash folha.sh 1,4,9,...` (troque o nome do arquivo nele). Render: `SPP=8 RX=504 timeout 585 python3 cena_<h>.py /tmp/b3d/<h> 0 900` repetido em primeiro plano (pula quadros prontos; ~9 s/quadro, ~1h45 por vídeo). Depois `montar.py /tmp/b3d/<h> saida.mp4` (ajuste a pasta do json e os efeitos) com `cp /usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf /tmp/b3d/font.ttf`.
+- Nunca deixar personagem não posicionado na origem (aparece na rua principal).
+- Publicar: mp4 em `publicar/` no ramo `publicar` (acrescente, sem recriar); TikTok pelo Buffer, YouTube pelo Windsor (1/dia, `publish_at`). Se o Metricool tiver YouTube conectado (getBrandSettings), use-o para o 2º YouTube (andre prefere 2 YouTube + 1 TikTok); senão 1 YouTube + 2 TikTok.
+
 ## Meta (andre, 30/12): 10 mil inscritos em 20 dias. PADRÃO NOVO, vale mais que qualquer regra antiga
 Os vídeos antigos param em ~1.000-1.700 views porque ~40% passam direto no começo. No TikTok, mais de 90% de quem vê está no Brasil (dado de 2 vídeos).
 0. **A partir de 1/jan o estilo principal é o de BONECOS DE BLOCOS** (`blocos/`, seção abaixo); o motor antigo (`molde/`) fica para as dublagens das 14:00 e como reserva.
