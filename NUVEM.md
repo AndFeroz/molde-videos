@@ -3,6 +3,7 @@
 Canal **Plot Twist Club**, hashtag **#WaitWhatTales**. YouTube em **inglês**, TikTok em **português**; notas em português. andre viaja até >= 4/jan/2027: **postar sem aprovação, não perguntar nada**. Só falar com ele se algo falhar (1-2 linhas).
 
 ## ESTILO EM VIGOR (andre, 1/jan/2027): 3D "In this town". VALE MAIS QUE TUDO ABAIXO (blocos 2D, molde 2D, voz em português e fotos por IA foram reprovados)
+**TESTE DE 3 FORMATOS em curso: dados/plano-formatos.md manda no que produzir em cada horário (o 3D "In this town" é o formato A).**
 andre: "faz que nem os virais e posta tudo". Postar sem aprovação, só se estiver no nível do vídeo `mentira-3d-en` (1º aprovado por nós).
 - Tudo em inglês (TikTok também): voz, legendas, título. Série "In this town, ...", 25-40 s, roteiros `blocos/historias/<h>-en/roteiro.json`.
 - Referências (miniaturas): youtube.com/@inthistownq5v0/shorts e @goopie_yt (cenário cheio, gente ao fundo, ação no quadro 0, legenda de 2-3 palavras com destaque amarelo).
