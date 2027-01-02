@@ -18,3 +18,5 @@ Não usar: fotos por IA, blocos 2D de 30/12, boneco 2D.
 
 Se faltar tempo/limite, faça só o das 17:00 (é o que vale na comparação). Se não der um formato no dia, não troque por outro: empurre a tabela.
 Comparar em **11/jan** (vídeos com 48 h+), dentro de cada rede e no mesmo horário (17:00): média por formato de inscritos ganhos, tempo assistido/% e views (Windsor youtube e tiktok_organic; Buffer). Prévia em 8/jan. Anotar o formato em dados/posts.jsonl (campo "formato").
+
+Como fazer B: `b3d/corrida_sim.py` (troque o seed e confira resumo()), `corrida.py` (render ~4 s/quadro, 950 quadros), `corrida_montar.py` (falas nos tempos dos eventos; ajuste o vencedor no texto). Varie pista, cores de obstáculo e cenário a cada corrida. A: `b3d/cena_sombra.py` + `montar_sombra.py` como exemplo recente.

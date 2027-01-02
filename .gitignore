@@ -15,3 +15,4 @@ projects/*/relatorios/
 node_modules
 projects/*/narracao.*
 projects/*/final-remendo.mp4
+__pycache__/

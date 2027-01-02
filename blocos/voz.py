@@ -5,7 +5,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = f'{R}/bloco
 from kokoro_onnx import Kokoro
 k = Kokoro(f'{M}/kokoro-v1.0.onnx', f'{M}/voices-v1.0.bin')
 EN = sys.argv[1].endswith('-en')   # pasta <historia>-en = inglês
-VOZ = {'menino': ('am_puck', 1.2, 1.15), 'mae': ('af_heart', 1.05, 1.04), 'prefeito': ('am_santa', 1.1, 0.92)} if EN else {'menino': ('pm_alex', 1.12, 1.17), 'mae': ('pf_dora', 1.05, 1.04), 'prefeito': ('pm_santa', 1.1, 0.92)}   # voz, velocidade final, tom
+VOZ = {'menino': ('am_puck', 1.2, 1.15), 'mae': ('af_heart', 1.05, 1.04), 'prefeito': ('am_santa', 1.1, 0.92), 'pai': ('am_adam', 1.05, 0.95)} if EN else {'menino': ('pm_alex', 1.12, 1.17), 'mae': ('pf_dora', 1.05, 1.04), 'prefeito': ('pm_santa', 1.1, 0.92), 'pai': ('pm_santa', 1.0, 0.95)}   # voz, velocidade final, tom
 def tom(a, f):
     if f == 1: return a
     p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={int(SR*f)},aresample={SR}', '-f', 'f32le', '-'], input=a.astype('f4').tobytes(), capture_output=True); return np.frombuffer(p.stdout, 'f4')
