@@ -34,3 +34,4 @@ Retomada 26/12: Centralia v3 (reprovada pelo revisor) e Tama (2 renders, reprova
 - 31/12 20:40: andre pediu pausa. 1/jan virou rascunho no Buffer, envio do YouTube cancelado.
 - 1/jan 12:30: mentira-3d-en (Blender) agendado 17:00 TikTok+YouTube. 1 versão. sonnet.
 - 1/jan 20:10-22:50: 2/jan feito (sombra-en 14:00 e corrida-1 17:00), 1 versão cada com remendo na corrida (arcos tapavam a câmera). sonnet. YouTube da corrida pendente para 05:10.
+- 2/jan 05:10: corrida-1 no YouTube (MsM6plAlxLc, sai 17:00). sonnet.
